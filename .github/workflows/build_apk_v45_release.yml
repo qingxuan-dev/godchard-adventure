@@ -46,15 +46,15 @@ jobs:
           assert hashlib.sha256(open("/tmp/base.zip", "rb").read()).hexdigest() == "6b10190deaa3b401dfb42784bef286e9b5b88f8ecbf25872b4fbc3e788ffac01"
 
           ov_ids = [
-              "1zZQPOh5MxpOaeSFHuwwaX-N126MwWWmx",
-              "1e-typmwak9uIXipjEg0mCdf0T6WgnN-r",
+              "1QHOcxKYBxxC03q-KncB1mAhlbUMq3jNO",
+              "15w8RwDJ5WI30abP-nJ9bEEFV3lGFAVnm",
           ]
           with open("/tmp/ov45.zip", "wb") as out_o:
               for i, fid in enumerate(ov_ids):
                   p = f"/tmp/o_{i}.bin"
                   gdown.download(id=fid, output=p, quiet=False)
                   out_o.write(open(p, "rb").read())
-          assert hashlib.sha256(open("/tmp/ov45.zip", "rb").read()).hexdigest() == "80f01e2e25afab18dc1081fc356bcc9575cfd26f3cb90edbdaacf8d87aebc371"
+          assert hashlib.sha256(open("/tmp/ov45.zip", "rb").read()).hexdigest() == "3f682fcaa6444e30333feaf352e2ca04c2840fb34366d399ec95235cbff9f94d"
           PY
           rm -rf /tmp/build_ws && mkdir -p /tmp/build_ws
           unzip -oq /tmp/base.zip -d /tmp/build_ws
