@@ -2722,11 +2722,11 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 		elif et == "spring":
 			if float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -25.0 and float(e.get("spring_anim", 0.0)) < 0.86:
 				player["y"] = minf(float(player["y"]), float(e["y"]) - float(player["h"]) + 10.0)
-				player["vy"] = -865.0
+				player["vy"] = -945.0
 				player["on_ground"] = false
 				player["coyote"] = 0.0
-				player["jumps_left"] = int(player["max_jumps"])
-				player["spring_trail_timer"] = 0.48
+				player["jumps_left"] = maxi(int(player["max_jumps"]), 2)
+				player["spring_trail_timer"] = 0.56
 				e["spring_anim"] = 1.0
 				spring_impulse_scale(0.68, 1.38)
 				add_shock_ring(float(e["x"]) + float(e["w"]) * 0.5, float(e["y"]) + 6.0, Color("#fde047"), 42.0, 0.26)

@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
+  "version": "4.2.0",
   "assets": {
     "ach_alchemy": "assets/ach_alchemy.png",
     "ach_blades": "assets/ach_blades.png",
@@ -423,7 +423,22 @@
     "level_btn_27": "assets/level_buttons/level_27.png",
     "level_btn_28": "assets/level_buttons/level_28.png",
     "level_btn_29": "assets/level_buttons/level_29.png",
-    "level_btn_30": "assets/level_buttons/level_30.png"
+    "level_btn_30": "assets/level_buttons/level_30.png",
+    "plat_pipe_ceiling": "assets/plat_pipe_ceiling.png",
+    "plat_chain_ceiling": "assets/plat_chain_ceiling.png",
+    "plat_hover_smoke": "assets/plat_hover_smoke.png",
+    "plat_wide_pipes": "assets/plat_wide_pipes.png",
+    "plat_geared_legs": "assets/plat_geared_legs.png",
+    "plat_medium": "assets/plat_medium.png",
+    "plat_wide": "assets/plat_wide.png",
+    "plat_copper_pipes": "assets/plat_copper_pipes.png",
+    "plat_pixel_small": "assets/plat_pixel_small.png",
+    "plat_pixel_small2": "assets/plat_pixel_small2.png",
+    "tile_cyan_ice": "assets/tile_cyan_ice.png",
+    "tile_teal_circuit": "assets/tile_teal_circuit.png",
+    "tile_magenta_brick": "assets/tile_magenta_brick.png",
+    "tile_red_factory": "assets/tile_red_factory.png",
+    "tile_gold_hazard": "assets/tile_gold_hazard.png"
   },
   "bgmFiles": {
     "title": "audio/bgm_title.ogg",

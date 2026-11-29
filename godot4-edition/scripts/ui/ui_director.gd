@@ -474,6 +474,7 @@ func _build_base_theme(f: Font) -> Theme:
 
 func _make_flat_box(bg: Color, border: Color, bw: int = 2, radius: int = 8, pad_h: int = 10, pad_v: int = 6) -> StyleBoxFlat:
 	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.anti_aliasing = false
 	sb.bg_color = bg
 	sb.border_color = border
 	sb.set_border_width_all(bw)
@@ -1651,14 +1652,7 @@ func _recompute_touch_actions() -> void:
 		if role == "dpad":
 			_apply_dpad_finger(idx_k, cur_p, start_p, min_yv)
 		elif role == "action":
-			var dy_a: float = cur_p.y - min_yv
-			var dx_a: float = cur_p.x - start_p.x
-			# Swipe-down on Jump button while airborne -> triggers Ground Pound (`down` + `jump`) cleanly!
-			if dy_a >= 24.0 and dy_a > absf(dx_a) * 1.25 and not _point_hits_action_btn(cur_p):
-				touch_state["down"] = true
-				swipe_down_hold_timer = maxf(swipe_down_hold_timer, 0.20)
-			else:
-				_apply_action_finger(cur_p)
+			_apply_action_finger(cur_p)
 		else:
 			var dy_c: float = cur_p.y - min_yv
 			var dx_c: float = cur_p.x - start_p.x
@@ -1728,8 +1722,7 @@ func consume_touch_edges() -> Dictionary:
 		prev_touch_state[k] = touch_state[k]
 		touch_latched_press[k] = false
 		touch_latched_release[k] = false
-	if jp and not bool(touch_state["jump"]):
-		prev_touch_state["jump"] = true
+
 	return out
 
 func _draw_touch_overlay() -> void:

@@ -2003,8 +2003,9 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					p["coyote"] = 0.0
 					if bool(e.get("calibrated", false)):
 						p["y"] = minf(float(p["y"]), float(e["y"]) - float(p["h"]) + 10.0)
-						p["vy"] = -865.0
-						p["spring_trail_timer"] = 0.48
+						p["vy"] = -945.0
+						p["jumps_left"] = maxi(int(p.get("max_jumps", 1)), 2)
+						p["spring_trail_timer"] = 0.56
 						eng.spring_impulse_scale(0.68, 1.38)
 						eng.add_shock_ring(float(e["x"]) + 22.0, float(e["y"]) + 8.0, Color("#4ade80"), 44.0, 0.26)
 						eng.emit_sfx("spring")

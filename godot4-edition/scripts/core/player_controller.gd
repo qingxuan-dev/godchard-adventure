@@ -415,7 +415,6 @@ static func step_movement_and_actions(
 		elif float(p["coyote"]) > 0.0 or int(p["jumps_left"]) > 0:
 			var is_air: bool = float(p["coyote"]) <= 0.0
 			eng.jump_buffer_timer = 0.0
-			p["spring_trail_timer"] = 0.0
 			var foot_py: float = (float(p["y"]) + float(p["h"])) if float(p["grav_dir"]) > 0.0 else float(p["y"])
 			if is_air:
 				p["jumps_left"] = int(p["jumps_left"]) - 1
@@ -448,8 +447,14 @@ static func step_movement_and_actions(
 
 			p["coyote"] = 0.0
 			p["on_ground"] = false
-			var jvy: float = JUMP_VY_HEAVY if (float(p["heavy_curse_timer"]) > 0.0 or int(p.get("carried_coins", 0)) >= 4) else JUMP_VY_NORMAL
-			p["vy"] = jvy * float(p["grav_dir"])
+			var jvy: float = JUMP_VY_HEAVY if (float(p["heavy_curse_timer"]) > 0.0 or int(p.get("carried_coins", 0)) >= 4) else (-615.0 if is_air else JUMP_VY_NORMAL)
+			var cur_vy_rel: float = float(p["vy"]) * float(p["grav_dir"])
+			if is_air and cur_vy_rel < jvy:
+				p["vy"] = clampf(cur_vy_rel - 240.0, -1080.0, jvy) * float(p["grav_dir"])
+			else:
+				p["vy"] = jvy * float(p["grav_dir"])
+			if is_air:
+				p["spring_trail_timer"] = maxf(float(p.get("spring_trail_timer", 0.0)), 0.14)
 			if bool(p["in_curse_jump_shot"]):
 				shoot_triggered = true
 			eng.spring_impulse_scale(0.77, 1.27)
