@@ -878,6 +878,79 @@ func _draw_alternating_tiled_on(
 		yy += sh
 		row_i += 1
 
+func _draw_3slice_horiz_on(
+	c: Control,
+	tex: Texture2D,
+	dst_r: Rect2,
+	src_cap_w: float,
+	dst_cap_w: float,
+	tint: Color = Color.WHITE
+) -> void:
+	if dst_r.size.x <= 1.0 or dst_r.size.y <= 1.0:
+		return
+	if tex == null:
+		c.draw_rect(dst_r, tint, true)
+		return
+	var tsz: Vector2 = tex.get_size()
+	var rx: float = roundf(dst_r.position.x)
+	var ry: float = roundf(dst_r.position.y)
+	var rw: float = maxf(4.0, roundf(dst_r.size.x))
+	var rh: float = maxf(4.0, roundf(dst_r.size.y))
+	var sc_w: float = clampf(src_cap_w, 4.0, tsz.x * 0.45)
+	var dc_w: float = minf(dst_cap_w, rw * 0.48)
+	# Left end-cap
+	c.draw_texture_rect_region(tex, Rect2(rx, ry, ceilf(dc_w), rh), Rect2(0.0, 0.0, sc_w, tsz.y), tint, false, false)
+	# Middle repeating span
+	var mid_w: float = rw - dc_w * 2.0
+	if mid_w > 0.5:
+		var mid_src_x: float = sc_w
+		var mid_src_w: float = maxf(8.0, tsz.x - sc_w * 2.0)
+		var mid_seg_w: float = maxf(16.0, mid_src_w * (rh / maxf(1.0, tsz.y)))
+		var mx: float = rx + dc_w
+		var mend: float = rx + rw - dc_w
+		while mx < mend - 0.25:
+			var cw: float = minf(mid_seg_w, mend - mx)
+			var sw_part: float = mid_src_w * (cw / mid_seg_w)
+			c.draw_texture_rect_region(tex, Rect2(floorf(mx), ry, ceilf(cw), rh), Rect2(mid_src_x, 0.0, sw_part, tsz.y), tint, false, false)
+			mx += cw
+	# Right end-cap
+	c.draw_texture_rect_region(tex, Rect2(floorf(rx + rw - dc_w), ry, ceilf(dc_w), rh), Rect2(tsz.x - sc_w, 0.0, sc_w, tsz.y), tint, false, false)
+
+func _draw_3slice_ground_bays_on(
+	c: Control,
+	tex_keys: Array,
+	dst_r: Rect2,
+	seg_w: float,
+	seg_h: float,
+	cap_w: float,
+	tint: Color = Color.WHITE,
+	seed_idx: int = 0
+) -> void:
+	if dst_r.size.x <= 1.0 or dst_r.size.y <= 1.0:
+		return
+	var base_tex: Texture2D = _tex(str(tex_keys[0])) if not tex_keys.is_empty() else null
+	if base_tex == null:
+		c.draw_rect(dst_r, tint, true)
+		return
+	var rx: float = roundf(dst_r.position.x)
+	var ry: float = roundf(dst_r.position.y)
+	var rw: float = maxf(8.0, roundf(dst_r.size.x))
+	var rh: float = maxf(8.0, roundf(dst_r.size.y))
+	var cw_cap: float = minf(cap_w, rw * 0.45)
+	var inner_w: float = maxf(0.0, rw - cw_cap)
+	if inner_w > 1.0:
+		_draw_alternating_tiled_on(c, tex_keys, Rect2(rx, ry, inner_w, rh), seg_w, seg_h, tint, seed_idx)
+	# Seal right cliff edge with explicit right I-beam stanchion from base_tex so NO bay is ever chopped mid-reactor!
+	var bsz: Vector2 = base_tex.get_size()
+	var yy: float = ry
+	var end_y: float = ry + rh
+	while yy < end_y - 0.25:
+		var ch: float = minf(seg_h, end_y - yy)
+		var src_h: float = bsz.y * (ch / seg_h)
+		var src_cw: float = bsz.x * (cw_cap / seg_w)
+		c.draw_texture_rect_region(base_tex, Rect2(floorf(rx + rw - cw_cap), floorf(yy), ceilf(cw_cap), ceilf(ch)), Rect2(maxf(0.0, bsz.x - src_cw), 0.0, src_cw, src_h), tint, false, false)
+		yy += seg_h
+
 func _draw_dashed_line_on(_c: Control, _p0: Vector2, _p1: Vector2, _col: Color, _width: float = 1.6, _dash_len: float = 9.0, _gap_len: float = 6.0) -> void:
 	return
 
@@ -1306,44 +1379,58 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			return
 
 		var tile_seed: int = absi(int(roundf(sx / 48.0)) * 7 + lv_id * 13)
+		var is_ground_foundation: bool = (sy + sh >= GridMath.WORLD_ORIGIN_Y - 36.0) and (sh >= 56.0) and (sw >= 136.0) and (st != "fake_wall")
 		if lv_id >= 101:
 			var skin3: String = str(s.get("skin", ""))
 			if skin3 == "wood" or skin3 == "crate":
 				c.draw_rect(r.grow(-1.0), Color(0.28, 0.16, 0.08, f_alpha), true)
-				_draw_alternating_tiled_on(c, ["s3_wood_crate", "s3_stone_brick"], r, 48.0, 48.0, f_tint, tile_seed)
-			elif skin3 == "stone":
-				c.draw_rect(r.grow(-1.0), Color(0.22, 0.25, 0.30, f_alpha), true)
-				_draw_alternating_tiled_on(c, ["s3_stone_brick", "s3_stone_cracked"], r, 48.0, 48.0, f_tint, tile_seed)
-			elif skin3 == "grass" or (skin3 == "" and sy + sh >= GridMath.WORLD_ORIGIN_Y - 4.0):
-				c.draw_rect(Rect2(sx, sy + 8.0, sw, maxf(4.0, sh - 8.0)), Color(0.26, 0.16, 0.09, f_alpha), true)
-				var top_h3: float = minf(48.0, sh)
-				_draw_alternating_tiled_on(c, ["s3_ground_top", "s3_float_grass", "s3_ground_top"], Rect2(sx, sy, sw, top_h3), 96.0, 48.0, f_tint, tile_seed)
+				_draw_uv_tiled_on(c, _tex("s3_wood_crate"), r, 48.0, 48.0, f_tint)
+			elif skin3 == "stone" or (not is_ground_foundation and sh > 44.0):
+				# Classic Syobon/Mario clean 48x48 stone masonry blocks for all elevated walls, steps & pillars!
+				c.draw_rect(r.grow(-1.0), Color(0.20, 0.22, 0.26, f_alpha), true)
+				_draw_uv_tiled_on(c, _tex("s3_stone_brick"), r, 48.0, 48.0, f_tint)
+				c.draw_rect(r, Color(0.08, 0.09, 0.14, 0.85 * f_alpha), false, 1.5)
+			elif is_ground_foundation or skin3 == "grass":
+				c.draw_rect(Rect2(sx + 1.0, sy + 6.0, maxf(2.0, sw - 2.0), maxf(4.0, sh - 7.0)), Color(0.32, 0.18, 0.10, f_alpha), true)
+				var top_h3: float = minf(42.0, sh)
 				if sh > top_h3 + 1.0:
-					_draw_alternating_tiled_on(c, ["s3_ground_dirt", "s3_stone_brick", "s3_ground_dirt"], Rect2(sx, sy + top_h3, sw, sh - top_h3), 64.0, 48.0, f_tint, tile_seed + 2)
+					_draw_uv_tiled_on(c, _tex("s3_ground_dirt"), Rect2(sx, sy + top_h3, sw, sh - top_h3), 96.0, 48.0, f_tint)
+				_draw_uv_tiled_on(c, _tex("s3_ground_top"), Rect2(sx, sy, sw, top_h3), 128.0, top_h3, f_tint)
+				# Clean pixel cliff border on left & right chasm edges
+				c.draw_line(Vector2(sx + 1.0, sy + 2.0), Vector2(sx + 1.0, sy + sh), Color(0.14, 0.08, 0.04, 0.90 * f_alpha), 2.0)
+				c.draw_line(Vector2(sx + sw - 1.0, sy + 2.0), Vector2(sx + sw - 1.0, sy + sh), Color(0.14, 0.08, 0.04, 0.90 * f_alpha), 2.0)
 			else:
-				_draw_alternating_tiled_on(c, ["s3_float_grass", "s3_stone_brick"], Rect2(sx, sy, sw, sh), 96.0, sh, f_tint, tile_seed)
+				# 3-slice cohesive floating grass island (rounded left & right island caps, zero sawtooth seams!)
+				_draw_3slice_horiz_on(c, _tex("s3_float_grass"), Rect2(sx, sy, sw, maxf(sh, 34.0)), 32.0, 26.0, f_tint)
 		else:
 			var is_s2: bool = (lv_id >= 51)
 			var skin_s: String = str(s.get("skin", ""))
 			var use_purple: bool = (skin_s == "purple" or st == "fake_wall")
-			if sw <= 108.0 and (sh >= sw * 0.92 or st == "fake_wall"):
+			if sw <= 76.0 and (sh >= sw * 1.15 or st == "fake_wall"):
 				c.draw_rect(r.grow(-1.0), Color(0.05, 0.06, 0.14, f_alpha), true)
 				var col_pal: Array = ["s2_plat_column"] if (use_purple or is_s2) else ["plat_column"]
 				_draw_alternating_tiled_on(c, col_pal, r, sw, 96.0, f_tint, tile_seed)
-			elif sh <= 58.0 and sy + sh < GridMath.WORLD_ORIGIN_Y + 8.0:
-				# Clean beveled cyber catwalk decks (no registration marks, no mismatched end cuts)
-				var deck_pal: Array = ["s2_plat_float_deck"] if (is_s2 or use_purple or skin_s == "cyan") else ["plat_float_deck", "plat_wide_pipes"]
-				_draw_alternating_tiled_on(c, deck_pal, Rect2(sx, sy, sw, maxf(sh, 38.0)), 192.0, maxf(sh, 38.0), f_tint, tile_seed)
+				c.draw_rect(r, Color(0.06, 0.08, 0.18, 0.92 * f_alpha), false, 1.5)
+			elif sh <= 44.0 and not is_ground_foundation:
+				# True 3-slice beveled cyber catwalk deck (intact left & right beveled caps at ANY width!)
+				var deck_tex: Texture2D = _tex("s2_plat_float_deck" if (is_s2 or use_purple) else "plat_float_deck")
+				_draw_3slice_horiz_on(c, deck_tex, Rect2(sx, sy, sw, maxf(sh, 34.0)), 38.0, 28.0, f_tint)
+			elif not is_ground_foundation:
+				# Classic Syobon/Adventure modular 48x48 dark-indigo steel bricks for ALL elevated blocks & ground steps!
+				c.draw_rect(r.grow(-1.0), Color(0.06, 0.07, 0.16, f_alpha), true)
+				var brick_key: String = "plat_wide" if (is_s2 or use_purple) else "plat_medium"
+				_draw_uv_tiled_on(c, _tex(brick_key), r, 48.0, 48.0, f_tint)
+				c.draw_rect(r, Color(0.04, 0.05, 0.14, 0.92 * f_alpha), false, 1.5)
 			else:
-				# Full-height (192x96) seamless architectural industrial bays with aligned vertical I-beam stanchions!
+				# 3-slice framed full-height (192x96) ground bays with sealed right cliff stanchion!
 				c.draw_rect(Rect2(sx + 1.0, sy + 2.0, maxf(2.0, sw - 2.0), maxf(2.0, sh - 3.0)), Color(0.05, 0.065, 0.14, f_alpha), true)
 				var bay_tint: Color = Color(f_tint.r * 1.04, f_tint.g * 0.92, f_tint.b * 1.08, f_tint.a) if (use_purple or is_s2) else f_tint
 				var top_pal: Array = ["s2_plat_ground_top", "plat_ground_top_gears", "plat_ground_top_pipes", "plat_ground_top_reactor"] if (is_s2 or use_purple) else ["plat_ground_top", "plat_ground_top_gears", "plat_ground_top_pipes", "plat_ground_top_reactor"]
-				var sub_pal: Array = ["s2_plat_sub_block", "plat_sub_dark_hull", "plat_sub_dark_reactor", "plat_sub_dark_girder"] if (is_s2 or use_purple) else ["plat_sub_dark_hull", "plat_sub_dark_pipes", "plat_sub_dark_girder", "plat_sub_dark_reactor"]
+				var sub_pal: Array = ["s2_plat_sub_block", "plat_sub_dark_hull", "plat_sub_dark_girder"] if (is_s2 or use_purple) else ["plat_sub_dark_hull", "plat_sub_dark_pipes", "plat_sub_dark_girder"]
 				var top_h: float = minf(sh, 96.0)
 				if sh > top_h + 2.0:
-					_draw_alternating_tiled_on(c, sub_pal, Rect2(sx, sy + top_h, sw, sh - top_h), 192.0, 96.0, bay_tint, tile_seed)
-				_draw_alternating_tiled_on(c, top_pal, Rect2(sx, sy, sw, top_h), 192.0, 96.0, bay_tint, tile_seed)
+					_draw_3slice_ground_bays_on(c, sub_pal, Rect2(sx, sy + top_h, sw, sh - top_h), 192.0, 96.0, 16.0, bay_tint, tile_seed)
+				_draw_3slice_ground_bays_on(c, top_pal, Rect2(sx, sy, sw, top_h), 192.0, 96.0, 16.0, bay_tint, tile_seed)
 
 			if sw >= 44.0 and not world_frozen:
 				var span_p: float = maxf(24.0, sw - 16.0)
@@ -2180,17 +2267,16 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 
 	var is_melee: bool = (melee_t > 0.0)
 	var is_wide_atk: bool = is_melee or (atk_t > 0.0)
-	var stride_lift: float = -absf(sin(float(p.get("walk_cycle", 0.0)) * PI)) * 2.2 if (on_gnd and vx_abs > 20.0) else 0.0
 	var crouch_squash: float = 0.86 if bool(p.get("crouching", false)) else 1.0
 
-	var sc_x: float = float(p.get("scale_x", 1.0)) * (1.10 if crouch_squash < 0.95 else 1.0)
+	var sc_x: float = float(p.get("scale_x", 1.0)) * (1.08 if crouch_squash < 0.95 else 1.0)
 	var sc_y: float = float(p.get("scale_y", 1.0)) * crouch_squash
 	var base_w: float = (pw + 56.0) if is_wide_atk else (pw + 32.0)
 	var base_h: float = (ph + 26.0) if is_melee else (ph + 24.0)
-	var draw_w: float = base_w * sc_x
-	var draw_h: float = base_h * sc_y
-	var cx: float = px + pw * 0.5 + (6.0 * float(facing) if is_wide_atk else 0.0)
-	var by: float = py + ph + 2.0 + stride_lift
+	var draw_w: float = roundf(base_w * sc_x)
+	var draw_h: float = roundf(base_h * sc_y)
+	var cx: float = roundf(px + pw * 0.5 + (6.0 * float(facing) if is_wide_atk else 0.0))
+	var by: float = roundf(py + ph + 2.0)
 
 	# Ground-Pound Meteor Streak VFX
 	if is_pounding:
@@ -2515,5 +2601,5 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v4.4.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
+	print("[SMOKE TEST PASS] v4.5.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
 	get_tree().quit(0)

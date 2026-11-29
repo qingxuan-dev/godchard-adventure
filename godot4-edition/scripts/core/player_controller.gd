@@ -8,7 +8,7 @@ const JUMP_BUFFER_ASSIST: float = 0.185
 
 const GRAVITY_ACCEL: float = 1520.0
 const TERMINAL_FALL_VY: float = 825.0
-const JUMP_VY_NORMAL: float = -638.0
+const JUMP_VY_NORMAL: float = -636.0
 const JUMP_VY_HEAVY: float = -458.0
 const FLIGHT_FLAP_VY: float = -410.0
 const GROUND_POUND_VY: float = 820.0
@@ -420,24 +420,22 @@ static func step_movement_and_actions(
 		move_dir = -move_dir
 
 	var weight_penalty: float = clampf(1.0 - float(int(p.get("carried_coins", 0))) * 0.035, 0.78, 1.0)
-	var max_run_spd: float = (250.0 + (sens - 1.0) * 18.0) * loop_mul * weight_penalty
-	var is_turning: bool = move_dir != 0 and absf(float(p["vx"])) > 16.0 and int(signf(float(p["vx"]))) != move_dir
+	var sens_spd: float = (sens - 1.0) * 14.0
+	var max_run_spd: float = (248.0 + sens_spd) * loop_mul * weight_penalty
+	var is_turning: bool = move_dir != 0 and absf(float(p["vx"])) > 12.0 and int(signf(float(p["vx"]))) != move_dir
 	var is_braking: bool = move_dir == 0
-
-	if move_dir != 0 and absf(float(p["vx"])) < 64.0:
-		p["vx"] = float(move_dir) * 64.0
+	var ctl_mul: float = clampf(0.84 + 0.32 * sens, 0.85, 1.25)
 
 	var accel: float = 0.0
 	if is_turning:
-		accel = (7400.0 if bool(p["on_ground"]) else 5200.0) * resp_mul
+		accel = (6600.0 if bool(p["on_ground"]) else 4900.0) * ctl_mul
 	elif is_braking:
-		accel = (5600.0 if bool(p["on_ground"]) else 3300.0) * resp_mul
+		accel = (5100.0 if bool(p["on_ground"]) else 2250.0) * ctl_mul
 	else:
-		accel = (4300.0 if bool(p["on_ground"]) else 3450.0) * resp_mul
+		accel = (3850.0 if bool(p["on_ground"]) else 3250.0) * ctl_mul
 
 	var jump_held: bool = bool(inp.get("jump_held", false))
-	var near_apex: bool = (not bool(p["on_ground"])) and (not bool(p["has_flight"])) and absf(float(p["vy"])) < 85.0 and jump_held
-	var target_vx: float = float(move_dir) * max_run_spd * (1.07 if near_apex else 1.0)
+	var target_vx: float = float(move_dir) * max_run_spd
 	if float(p["vx"]) < target_vx:
 		p["vx"] = minf(target_vx, float(p["vx"]) + accel * dt)
 	elif float(p["vx"]) > target_vx:
@@ -537,10 +535,11 @@ static func step_movement_and_actions(
 			eng.emit_sfx("jump_air" if is_air else "jump")
 			eng.spawn_particles(float(p["x"]) + 14.0, foot_py, Color("#c084fc") if is_air else Color("#00f5ff"), 8, 0.9)
 
+	# Smooth variable-gravity short-hop handled continuously in gravity integration (no abrupt vy kink!)
 	if bool(inp.get("jump_released", false)):
-		if not bool(p["has_flight"]) and not bool(p.get("ground_pounding", false)) and float(p.get("spring_trail_timer", 0.0)) <= 0.0 and float(p["vy"]) * float(p["grav_dir"]) < -165.0:
-			var cut_f: float = clampf(0.54 - (sens - 0.5) * 0.10, 0.42, 0.56)
-			p["vy"] = float(p["vy"]) * cut_f
+		p["jump_cut_active"] = true
+	elif bool(p["on_ground"]) or jump_held:
+		p["jump_cut_active"] = false
 
 	# Combat gating when sword is actively sheathed
 	if bool(inp.get("slash_pressed", false)):
@@ -587,14 +586,17 @@ static func step_movement_and_actions(
 			eng.hud_dirty = true
 
 	var grav_scale: float = 1.0
+	var rel_vy: float = float(p["vy"]) * float(p["grav_dir"])
 	if bool(p.get("ground_pounding", false)):
 		grav_scale = 1.90
 	elif not bool(p["on_ground"]) and not bool(p["has_flight"]):
-		if jump_held and absf(float(p["vy"])) < 80.0:
-			grav_scale = 0.72
-		elif float(p["vy"]) * float(p["grav_dir"]) > 35.0:
-			grav_scale = 1.35
-	elif bool(p["has_flight"]) and not bool(p.get("wings_folded", false)) and jump_held and float(p["vy"]) * float(p["grav_dir"]) > 110.0:
+		if rel_vy < -55.0 and (not jump_held) and float(p.get("spring_trail_timer", 0.0)) <= 0.0:
+			grav_scale = 2.62
+		elif jump_held and absf(rel_vy) <= 65.0:
+			grav_scale = 0.78
+		elif rel_vy > 35.0:
+			grav_scale = 1.38
+	elif bool(p["has_flight"]) and not bool(p.get("wings_folded", false)) and jump_held and rel_vy > 110.0:
 		grav_scale = 0.42
 
 	p["vy"] = float(p["vy"]) + GRAVITY_ACCEL * grav_scale * float(p["grav_dir"]) * dt

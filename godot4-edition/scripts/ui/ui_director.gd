@@ -1216,13 +1216,13 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 	var base_y: float = vh - maxf(18.0, safe_bottom)
 
 	var move_on_left: bool = not swap
-	var dpad_total_w: float = dpad_w * 2.0 + down_sz + 18.0 * sc
+	var dpad_total_w: float = dpad_w * 2.0 + down_sz + 36.0 * sc
 	var left_x0: float = pad_l if move_on_left else (vw - pad_r - dpad_total_w)
 	var act_right_edge: float = (vw - pad_r) if move_on_left else (pad_l + jump_sz + act_sz + sub_sz + 32.0 * sc)
 
 	dpad_left_rect = Rect2(left_x0, base_y - dpad_h, dpad_w, dpad_h)
-	dpad_right_rect = Rect2(left_x0 + dpad_w + 9.0 * sc, base_y - dpad_h, dpad_w, dpad_h)
-	dpad_down_rect = Rect2(left_x0 + dpad_w * 2.0 + 18.0 * sc, base_y - down_sz, down_sz, down_sz)
+	dpad_right_rect = Rect2(left_x0 + dpad_w + 8.0 * sc, base_y - dpad_h, dpad_w, dpad_h)
+	dpad_down_rect = Rect2(left_x0 + dpad_w * 2.0 + 36.0 * sc, base_y - down_sz, down_sz, down_sz)
 	dpad_zone_rect = Rect2(left_x0 - 28.0 * sc, base_y - dpad_h - 92.0 * sc, dpad_total_w + 56.0 * sc, dpad_h + 116.0 * sc)
 
 	pad_buttons.append({ "action": "left", "tex": "ui_btn_left", "rect": dpad_left_rect, "label": "", "cluster": "dpad" })
@@ -1491,8 +1491,6 @@ func handle_unhandled_gameplay_input(event: InputEvent) -> bool:
 			touch_min_y[st.index] = st.position.y
 			touch_currs[st.index] = st.position
 			consumed = true
-			if role != "canvas" and save.vibrate_on and is_mobile_platform:
-				Input.vibrate_handheld(10)
 		else:
 			if touch_currs.has(st.index):
 				touch_currs.erase(st.index)
@@ -1568,6 +1566,8 @@ func _step_hall_chapter(delta_ch: int) -> void:
 
 func _classify_touch_zone(pt: Vector2) -> String:
 	var pad_grow: float = 14.0 * clampf(save.sensitivity, 0.5, 1.5)
+	if dpad_down_rect.grow(10.0).has_point(pt) and pt.x >= dpad_right_rect.position.x + dpad_right_rect.size.x + 10.0:
+		return "dpad_down"
 	if dpad_zone_rect.grow(pad_grow).has_point(pt):
 		return "dpad"
 	if action_zone_rect.grow(pad_grow).has_point(pt):
@@ -1575,12 +1575,7 @@ func _classify_touch_zone(pt: Vector2) -> String:
 	return "canvas"
 
 func _apply_dpad_finger(idx_key: Variant, cur_p: Vector2, _start_p: Vector2, _min_y_val: float) -> void:
-	# Dedicated `↓` button ONLY triggers down/interact — NEVER hijack left/right thumb movement!
-	var lr_right_edge: float = dpad_right_rect.position.x + dpad_right_rect.size.x
-	if cur_p.x >= lr_right_edge + 3.0 and dpad_down_rect.grow(10.0).has_point(cur_p):
-		touch_state["down"] = true
-		return
-
+	# Fingers that started on Left/Right STAY 100% locked to Left/Right steering — zero crouch hijack!
 	var mid_x: float = (dpad_left_rect.get_center().x + dpad_right_rect.get_center().x) * 0.5
 	var prev_dir: String = str(touch_prev_lr.get(idx_key, ""))
 	var chosen: String = ""
@@ -1621,13 +1616,19 @@ func _recompute_touch_actions() -> void:
 		var cur_p: Vector2 = touch_currs[idx_k]
 		var start_p: Vector2 = touch_starts.get(idx_k, cur_p)
 		var min_yv: float = float(touch_min_y.get(idx_k, start_p.y))
-		if role == "dpad":
+		if role == "dpad_down":
+			if dpad_down_rect.grow(24.0).has_point(cur_p):
+				touch_state["down"] = true
+		elif role == "dpad":
 			_apply_dpad_finger(idx_k, cur_p, start_p, min_yv)
 		elif role == "action":
 			_apply_action_finger(cur_p)
 
 	if mouse_pad_pressed:
-		if mouse_pad_role == "dpad":
+		if mouse_pad_role == "dpad_down":
+			if dpad_down_rect.grow(24.0).has_point(mouse_pad_pos):
+				touch_state["down"] = true
+		elif mouse_pad_role == "dpad":
 			_apply_dpad_finger("mouse", mouse_pad_pos, mouse_pad_start, mouse_pad_min_y)
 		elif mouse_pad_role == "action":
 			_apply_action_finger(mouse_pad_pos)

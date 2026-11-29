@@ -3,8 +3,8 @@ config_version=5
 [application]
 
 config/name="哥查德的大冒险"
-config/version="4.4.0"
-config/description="GODCHARD ADVENTURE · 重制版 v4.3 全150关高密度反套路平台解谜冒险（支持双端触控键鼠、三级渐进提示、四级奖章与无障碍视觉音频字幕）"
+config/version="4.5.0"
+config/description="GODCHARD ADVENTURE · v4.5.0 全150关反套路平台解谜冒险（经典大冒险级丝滑操控、死区镜头与工整像素砖构美学）"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://icon.png"

@@ -95,6 +95,7 @@ var mirror_input_active: bool = false
 
 var cam_x: float = 0.0
 var cam_y: float = 0.0
+var cam_lead_x: float = 0.0
 var shake_timer: float = 0.0
 var shake_dur: float = 0.2
 var shake_mag: float = 0.0
@@ -928,8 +929,8 @@ func save_checkpoint_at(gx: float, gy: float) -> void:
 func spring_impulse_scale(sx: float, sy: float) -> void:
 	if player.is_empty():
 		return
-	player["scale_x"] = sx
-	player["scale_y"] = sy
+	player["scale_x"] = clampf(lerpf(1.0, sx, 0.45), 0.93, 1.07)
+	player["scale_y"] = clampf(lerpf(1.0, sy, 0.45), 0.92, 1.08)
 	player["scale_vx"] = 0.0
 	player["scale_vy"] = 0.0
 
@@ -1689,13 +1690,12 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	if bool(inp.get("gold_pressed", false)):
 		try_trigger_golden_body()
 
-	# Spring-damper squash & stretch
-	player["scale_vx"] = (float(player["scale_vx"]) + (1.0 - float(player["scale_x"])) * 230.0 * dt) * maxf(0.0, 1.0 - 17.0 * dt)
-	player["scale_vy"] = (float(player["scale_vy"]) + (1.0 - float(player["scale_y"])) * 230.0 * dt) * maxf(0.0, 1.0 - 17.0 * dt)
-	player["scale_x"] = clampf(float(player["scale_x"]) + float(player["scale_vx"]) * dt, 0.68, 1.36)
-	player["scale_y"] = clampf(float(player["scale_y"]) + float(player["scale_vy"]) * dt, 0.68, 1.38)
-	var target_tilt: float = clampf((float(player["vx"]) / 250.0) * 0.065, -0.11, 0.11) * float(player["grav_dir"])
-	player["tilt_rad"] = lerpf(float(player["tilt_rad"]), target_tilt, minf(1.0, dt * 18.0))
+	# Crisp non-oscillating recovery & zero pixel-sprite rotation shimmer
+	player["scale_x"] = move_toward(float(player["scale_x"]), 1.0, dt * 1.15)
+	player["scale_y"] = move_toward(float(player["scale_y"]), 1.0, dt * 1.15)
+	player["scale_vx"] = 0.0
+	player["scale_vy"] = 0.0
+	player["tilt_rad"] = 0.0
 
 	for s_var in solids:
 		var s: Dictionary = s_var
@@ -1904,22 +1904,22 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		if GridMath.aabb_overlap(p_rect_x, sr_x):
 			if bool(player.get("has_wall_phase", false)) and (float(player["y"]) + float(player["h"]) > float(s_x["y"]) + 10.0) and float(s_x["w"]) <= GridMath.TILE * 3.4:
 				continue
-			# Vertical Corner-Correction / Side-Gap Entry Assist:
-			# 1) Head-tuck under upper wall lintel when jumping slightly too high into a side opening (up to 22px)
+			# Precision Side-Gap Assist (ONLY when entering a genuine enclosed wall gap — NEVER on floating ledges or qblocks!)
 			var over_lintel: float = (sr_x.position.y + sr_x.size.y) - p_rect_x.position.y
 			var over_ledge: float = (p_rect_x.position.y + p_rect_x.size.y) - sr_x.position.y
 			var nudged_gap: bool = false
-			if (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and over_lintel > 0.0 and over_lintel <= 22.0:
+			if st_x == "solid" and sr_x.size.y >= 46.0 and (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) > -175.0 and over_lintel > 0.0 and over_lintel <= 16.0:
 				var tuck_y: float = sr_x.position.y + sr_x.size.y + 0.5
 				var tuck_r: Rect2 = Rect2(p_rect_x.position.x, tuck_y, p_rect_x.size.x, p_rect_x.size.y)
-				if not _rect_hits_any_active_solid(tuck_r, active_solids, s_x):
+				var sill_probe: Rect2 = Rect2(p_rect_x.position.x, tuck_y + p_rect_x.size.y, p_rect_x.size.x, 54.0)
+				if (not _rect_hits_any_active_solid(tuck_r, active_solids, s_x)) and _rect_hits_any_active_solid(sill_probe, active_solids, s_x):
 					player["y"] = tuck_y
 					p_rect_x.position.y = tuck_y
 					if float(player["vy"]) < 0.0:
 						player["vy"] = 0.0
 					nudged_gap = true
-			# 2) Toe-lift over lower gap sill / platform lip when clipping top corner by <= 15px
-			if (not nudged_gap) and float(player["grav_dir"]) > 0.0 and over_ledge > 0.0 and over_ledge <= 15.0 and float(player["vy"]) >= -140.0:
+			# Gentle toe-lift ONLY while descending/landing onto a lip (<= 11px)
+			if (not nudged_gap) and (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and over_ledge > 0.0 and over_ledge <= 11.0 and float(player["vy"]) >= -45.0:
 				var lift_y: float = sr_x.position.y - p_rect_x.size.y - 0.5
 				var lift_r: Rect2 = Rect2(p_rect_x.position.x, lift_y, p_rect_x.size.x, p_rect_x.size.y)
 				if not _rect_hits_any_active_solid(lift_r, active_solids, s_x):
@@ -2014,17 +2014,21 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					s_y["vanish_timer"] = 0.48
 			elif float(player["vy"]) < 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - 16.0:
 				var corner_ok: bool = false
-				if st_y == "solid":
+				if st_y == "solid" or (st_y == "qblock" and bool(s_y.get("used", false))):
 					var over_r: float = (float(s_y["x"]) + float(s_y["w"])) - float(player["x"])
 					var over_l: float = (float(player["x"]) + float(player["w"])) - float(s_y["x"])
-					if over_r > 0.0 and over_r <= 7.5:
-						player["x"] = float(s_y["x"]) + float(s_y["w"]) + 0.5
-						p_rect_y.position.x = float(player["x"])
-						corner_ok = true
-					elif over_l > 0.0 and over_l <= 7.5:
-						player["x"] = float(s_y["x"]) - float(player["w"]) - 0.5
-						p_rect_y.position.x = float(player["x"])
-						corner_ok = true
+					if over_r > 0.0 and over_r <= 10.5:
+						var nr_x: float = float(s_y["x"]) + float(s_y["w"]) + 0.5
+						if not _rect_hits_any_active_solid(Rect2(nr_x, float(player["y"]), float(player["w"]), float(player["h"])), active_solids, s_y):
+							player["x"] = nr_x
+							p_rect_y.position.x = nr_x
+							corner_ok = true
+					elif over_l > 0.0 and over_l <= 10.5:
+						var nl_x: float = float(s_y["x"]) - float(player["w"]) - 0.5
+						if not _rect_hits_any_active_solid(Rect2(nl_x, float(player["y"]), float(player["w"]), float(player["h"])), active_solids, s_y):
+							player["x"] = nl_x
+							p_rect_y.position.x = nl_x
+							corner_ok = true
 				if not corner_ok:
 					player["y"] = float(s_y["y"]) + float(s_y["h"])
 					player["vy"] = 30.0
@@ -3258,12 +3262,28 @@ func update_camera(dt: float) -> void:
 	var bounds_d: Dictionary = lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 })
 	var min_x: float = GridMath.gx_to_px(float(bounds_d.get("minX", -2.0)))
 	var max_x: float = maxf(min_x + GridMath.VIEWPORT_W, GridMath.gx_to_px(float(bounds_d.get("maxX", 60.0))))
-	var look_ahead: float = float(player["facing"]) * 48.0
-	var target_x: float = clampf(float(player["x"]) + float(player["w"]) * 0.5 + look_ahead - 460.0, min_x, max_x - GridMath.VIEWPORT_W)
+	var px_center: float = float(player["x"]) + float(player["w"]) * 0.5
+	if dt >= 1.0:
+		cam_lead_x = 0.0
+		cam_x = clampf(px_center - 460.0, min_x, max_x - GridMath.VIEWPORT_W)
+	else:
+		var vx_cur: float = float(player.get("vx", 0.0))
+		var desired_lead: float = clampf((vx_cur / 248.0) * 20.0, -20.0, 20.0) if absf(vx_cur) > 95.0 else 0.0
+		cam_lead_x = lerpf(cam_lead_x, desired_lead, 1.0 - exp(-dt * 3.4))
+		# Classic Syobon/Mario calm horizontal deadzone [438..522] — zero turnaround whiplash!
+		var dz_left: float = cam_x + 438.0
+		var dz_right: float = cam_x + 522.0
+		var target_x: float = cam_x
+		if px_center > dz_right:
+			target_x = px_center - 522.0 + cam_lead_x
+		elif px_center < dz_left:
+			target_x = px_center - 438.0 + cam_lead_x
+		target_x = clampf(target_x, min_x, max_x - GridMath.VIEWPORT_W)
+		cam_x = lerpf(cam_x, target_x, 1.0 - exp(-dt * 13.5))
 	var py_cur: float = float(player["y"])
 	var target_y: float = 0.0
-	if py_cur < 210.0:
-		target_y = py_cur - 210.0
+	if py_cur < 196.0:
+		target_y = py_cur - 196.0
 	elif py_cur > 380.0 and not bool(player.get("dead", false)):
 		var max_under_y: float = GridMath.WORLD_ORIGIN_Y
 		for su_var in solids:
@@ -3271,6 +3291,5 @@ func update_camera(dt: float) -> void:
 			max_under_y = maxf(max_under_y, float(su.get("y", 0.0)) + float(su.get("h", 0.0)))
 		if max_under_y > GridMath.WORLD_ORIGIN_Y + 36.0:
 			target_y = minf(max_under_y - 492.0, py_cur - 340.0)
-	var k: float = 1.0 if dt >= 1.0 else (1.0 - exp(-dt * 9.5))
-	cam_x = lerpf(cam_x, target_x, k)
-	cam_y = lerpf(cam_y, target_y, k)
+	var ky: float = 1.0 if dt >= 1.0 else (1.0 - exp(-dt * 10.5))
+	cam_y = lerpf(cam_y, target_y, ky)
