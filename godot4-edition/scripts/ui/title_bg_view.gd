@@ -21,7 +21,7 @@ func _init_particles() -> void:
 		Color("#ff2ab4"), Color("#c084fc"), Color("#fde047")
 	]
 	for idx in range(126):
-		var is_meteor: bool = idx >= 92
+		var is_meteor: bool = idx >= 118
 		stars.append({
 			"x": float((idx * 89) % 1920) - 480.0,
 			"y": float((idx * 47) % 390),
@@ -128,7 +128,7 @@ func _draw() -> void:
 		draw_texture_rect(cy_tex, Rect2(stage_ox - 480.0 * scale_y, 0.0, cy_w, vh), false)
 
 	# Full moon atmospheric silver-cyan corona aligned to the moon in title_bg_ultrawide
-	var moon_pos: Vector2 = Vector2(stage_ox + 382.0 * scale_y, 108.0 * scale_y)
+	var moon_pos: Vector2 = Vector2(stage_ox + 298.0 * scale_y, 108.0 * scale_y)
 	var moon_r: float = (58.0 + sin(t_sec * 1.9) * 5.0) * scale_y
 	draw_circle(moon_pos, moon_r, Color(0.62, 0.88, 1.0, 0.06))
 	draw_circle(moon_pos, moon_r * 0.65, Color(0.86, 0.96, 1.0, 0.08))
@@ -198,7 +198,7 @@ func _draw() -> void:
 		draw_rect(Rect2(rx, ry, rsz, rsz), Color(0.0, 0.96, 1.0, ra), false, 1.2 * scale_y)
 
 	# Mysterious hooded swordsman's golden alchemy orb pulse, sword glint & rising embers locked at (stage_ox + 608, 242)
-	var orb_pos: Vector2 = Vector2(stage_ox + 608.0 * scale_y, 242.0 * scale_y)
+	var orb_pos: Vector2 = Vector2(stage_ox + 498.0 * scale_y, 152.0 * scale_y)
 	var glow_r: float = (36.0 + sin(t_sec * 4.2) * 8.5) * scale_y
 	draw_circle(orb_pos, glow_r, Color(0.98, 0.75, 0.14, 0.16))
 	draw_circle(orb_pos, glow_r * 0.58, Color(0.99, 0.94, 0.54, 0.26))
@@ -208,8 +208,8 @@ func _draw() -> void:
 	var glint_t: float = fposmod(t_sec * 0.55, 1.0)
 	if glint_t < 0.35:
 		var gp: float = glint_t / 0.35
-		var p_blade0: Vector2 = Vector2(stage_ox + 626.0 * scale_y, 272.0 * scale_y)
-		var p_blade1: Vector2 = Vector2(stage_ox + 694.0 * scale_y, 326.0 * scale_y)
+		var p_blade0: Vector2 = Vector2(stage_ox + 522.0 * scale_y, 192.0 * scale_y)
+		var p_blade1: Vector2 = Vector2(stage_ox + 612.0 * scale_y, 268.0 * scale_y)
 		var g_pt: Vector2 = p_blade0.lerp(p_blade1, gp)
 		draw_circle(g_pt, 5.0 * scale_y, Color(0.75, 0.98, 1.0, (1.0 - absf(gp - 0.5) * 2.0) * 0.65))
 

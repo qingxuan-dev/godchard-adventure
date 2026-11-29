@@ -200,28 +200,91 @@ static func on_ground_pound_land(eng: RefCounted, p: Dictionary, landed_solid: D
 static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary) -> bool:
 	if p.is_empty() or bool(p.get("dead", false)):
 		return false
-	var down_held: bool = bool(inp.get("down", false)) or bool(inp.get("down_pressed", false))
+	var reach_box: Rect2 = Rect2(float(p["x"]) - 20.0, float(p["y"]) - 12.0, float(p["w"]) + 40.0, float(p["h"]) + 24.0)
+	var p_body: Rect2 = Rect2(float(p["x"]), float(p["y"]), float(p["w"]), float(p["h"]))
+
+	# 0. Defer to Pipe warp or Shop stall if player is directly overlapping one!
+	for pe_var in eng.entities:
+		var pe: Dictionary = pe_var
+		var pet: String = str(pe.get("t", ""))
+		if pet in ["pipe", "shop"]:
+			var per: Rect2 = Rect2(float(pe.get("x", 0.0)), float(pe.get("y", 0.0)), float(pe.get("w", 48.0)), float(pe.get("h", 48.0)))
+			if GridMath.aabb_overlap(p_body, per):
+				return false
+
+	# 0B. Trigger overlapping interactive mechanisms (`layer_term`, `root_term`, `s3_sundial`, `s3_valve`, `sign`, `rotatable mirror`) via `↓`!
+	for ie_var in eng.entities:
+		var ie: Dictionary = ie_var
+		var iet: String = str(ie.get("t", ""))
+		var ier: Rect2 = Rect2(float(ie.get("x", 0.0)), float(ie.get("y", 0.0)), float(ie.get("w", 36.0)), float(ie.get("h", 36.0)))
+		if not GridMath.aabb_overlap(reach_box, ier):
+			continue
+		if iet == "layer_term" and float(ie.get("hit_cd", 0.0)) <= 0.0:
+			ie["hit_cd"] = 0.28
+			Sector1And2Mechanics.try_shift_dual_layer(eng, true)
+			return true
+		elif iet == "root_term":
+			var pmodes_i: Array = ie.get("permModes", []) if typeof(ie.get("permModes", null)) == TYPE_ARRAY else []
+			if not pmodes_i.is_empty():
+				var c_idx: int = pmodes_i.find(eng.world_state.root_permission)
+				var nxt_p: String = str(pmodes_i[(c_idx + 1) % pmodes_i.size()])
+				eng.world_state.set_permission(nxt_p)
+				eng.emit_sfx("node_on")
+				eng.hud_dirty = true
+				return true
+			elif not bool(ie.get("activated", false)) and str(ie.get("mode", "")) in ["shoot", "interact", ""]:
+				ie["activated"] = true
+				if str(ie.get("group", "")) != "":
+					eng.signal_groups[str(ie["group"])] = true
+				if str(ie.get("countGroup", "")) != "":
+					eng.signal_groups[str(ie["countGroup"])] = int(eng.signal_groups.get(str(ie["countGroup"]), 0)) + 1
+				eng.emit_sfx("node_on")
+				if eng.has_method("fire_logic_event"):
+					eng.fire_logic_event(str(ie.get("uuid", "")), "on_interact", {})
+				return true
+		elif iet == "s3_sundial" and float(ie.get("hit_cd", 0.0)) <= 0.0:
+			ie["hit_cd"] = 0.35
+			var np_s: String = eng.world_state.advance_sundial_phase(1)
+			eng.s3_sundial_phase = (np_s != WorldState.PHASE_DAY)
+			eng.emit_sfx("sundial_shift")
+			if eng.has_method("fire_logic_event"):
+				eng.fire_logic_event(str(ie.get("uuid", "")), "on_activate", {})
+			return true
+		elif iet == "sign" and eng.has_method("fire_logic_event"):
+			eng.fire_logic_event(str(ie.get("uuid", "")), "on_interact", {})
+
+	for ms_var in eng.solids:
+		var ms: Dictionary = ms_var
+		if str(ms.get("t", "")) == "mirror" and bool(ms.get("rotatable", false)):
+			var mr: Rect2 = Rect2(float(ms["x"]), float(ms["y"]), float(ms["w"]), float(ms["h"]))
+			if GridMath.aabb_overlap(reach_box, mr):
+				ms["angle"] = fposmod(float(ms.get("angle", 45.0)) + 45.0, 180.0)
+				eng.emit_sfx("mirror_ping")
+				if eng.has_method("fire_logic_event"):
+					eng.fire_logic_event(str(ms.get("uuid", "")), "on_interact", {})
+				return true
+
+	var moving_horiz: bool = absf(float(p.get("vx", 0.0))) > 55.0 or bool(inp.get("left", false)) or bool(inp.get("right", false))
 	var px_front: float = (float(p["x"]) + float(p["w"]) + 8.0) if int(p["facing"]) >= 0 else (float(p["x"]) - 34.0)
 	var py_foot: float = float(p["y"]) + float(p["h"]) - 32.0
 
-	# 1. If currently carrying a portable entity, place or throw it!
+	# 1. If currently carrying a portable entity, place cleanly when still or toss forward when moving!
 	if not eng.carrying_item.is_empty():
 		var item: Dictionary = eng.carrying_item
 		item["carried"] = false
-		item["x"] = (float(p["x"]) + 2.0) if down_held else px_front
+		item["x"] = px_front if moving_horiz else (float(p["x"]) + float(p["facing"]) * 12.0)
 		item["y"] = py_foot
-		item["thrown_vx"] = 0.0 if down_held else (float(p["facing"]) * 285.0)
-		item["thrown_vy"] = 0.0 if down_held else (-195.0 * float(p["grav_dir"]))
+		item["thrown_vx"] = (float(p["facing"]) * 285.0) if moving_horiz else 0.0
+		item["thrown_vy"] = (-195.0 * float(p["grav_dir"])) if moving_horiz else 0.0
 		eng.carrying_item = {}
 		eng.emit_sfx("block")
 		eng.hud_dirty = true
 		var iuid: String = str(item.get("uuid", item.get("key", "")))
 		if iuid != "" and eng.has_method("fire_logic_event"):
-			eng.fire_logic_event(iuid, "on_place", { "thrown": not down_held })
+			eng.fire_logic_event(iuid, "on_place", { "thrown": moving_horiz })
 		return true
 
-	# 2. Check nearby pickable objects (patch_chip, spore_key, debt_tag, control_orb, signal_battery, root_item, trojan_heart)
-	var reach_box: Rect2 = Rect2(float(p["x"]) - 18.0, float(p["y"]) - 12.0, float(p["w"]) + 36.0, float(p["h"]) + 24.0)
+	# 2. Check nearby pickable objects (patch_chip, spore_key, debt_tag, control_orb, signal_battery, root_item)
 	for e_var in eng.entities:
 		var e: Dictionary = e_var
 		var et: String = str(e.get("t", ""))
@@ -235,8 +298,22 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 					eng.hud_dirty = true
 					return true
 
-	# 3. Unequip / throw active shield as counterweight or magnetic core tool (Lv011, Lv020, Lv053)
-	if bool(p.get("shield", false)) and down_held:
+	# 3. Unequip / drop active shield ONLY in stages/zones with weight_scale, magnetic flower, or shield-tool puzzles!
+	var shield_puzzle_near: bool = int(eng.lv_id) in [11, 20, 33, 53]
+	if not shield_puzzle_near and bool(p.get("shield", false)):
+		for ws_v in eng.solids:
+			var wsd: Dictionary = ws_v
+			if str(wsd.get("t", "")) == "weight_scale" or str(wsd.get("role", "")) == "weight_scale":
+				if absf(float(wsd.get("x", 0.0)) - float(p["x"])) < 360.0:
+					shield_puzzle_near = true
+					break
+		if not shield_puzzle_near:
+			for mf_v in eng.entities:
+				var mfd: Dictionary = mf_v
+				if str(mfd.get("sub_type", mfd.get("subType", ""))) == "magnetic" and absf(float(mfd.get("x", 0.0)) - float(p["x"])) < 360.0:
+					shield_puzzle_near = true
+					break
+	if bool(p.get("shield", false)) and shield_puzzle_near:
 		p["shield"] = false
 		p["shield_cache"] = ""
 		var dropped_shield: Dictionary = {

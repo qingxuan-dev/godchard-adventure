@@ -526,6 +526,8 @@ func _gather_gameplay_input(_dt: float) -> Dictionary:
 	var p_cur: Dictionary = _eng_get("player", {})
 	var airborne_now: bool = (not p_cur.is_empty()) and (not bool(p_cur.get("on_ground", true)))
 	var gp_pressed: bool = airborne_now and down_pressed and int(p_cur.get("jumps_left", 0)) <= 0
+	var unified_interact: bool = interact_pressed or (down_pressed and not gp_pressed)
+	var unified_interact_held: bool = interact_held or down_now
 
 	var inp: Dictionary = {
 		"left": bool(t_edges["left"]) or kb_left,
@@ -540,10 +542,10 @@ func _gather_gameplay_input(_dt: float) -> Dictionary:
 		"slash_pressed": bool(t_edges["slash_pressed"]) or (kb_slash and not bool(prev_kb["slash"])),
 		"sheathe_pressed": sheathe_pressed,
 		"sheathe_toggle": sheathe_pressed,
-		"interact_pressed": interact_pressed,
-		"interact": interact_pressed,
-		"interact_held": interact_held,
-		"pick_place_pressed": interact_pressed,
+		"interact_pressed": unified_interact,
+		"interact": unified_interact,
+		"interact_held": unified_interact_held,
+		"pick_place_pressed": unified_interact,
 		"bomb_pressed": bool(t_edges["bomb_pressed"]) or (kb_bomb and not bool(prev_kb["bomb"])),
 		"layer_pressed": bool(t_edges["layer_pressed"]) or (kb_layer and not bool(prev_kb["layer"])),
 		"gold_pressed": bool(t_edges["gold_pressed"]) or (kb_gold and not bool(prev_kb["gold"]))
@@ -967,7 +969,7 @@ func _draw_stage_world() -> void:
 	if not shadow_clone.is_empty():
 		var sc_tex: Texture2D = _tex("hero_run2")
 		var sc_f: bool = int(shadow_clone.get("facing", 1)) < 0
-		_draw_sprite_on(stage_box, sc_tex, Rect2(float(shadow_clone["x"]) - 10.0, float(shadow_clone["y"]) - 6.0, 48.0, 50.0), sc_f, false, Color(0.85, 0.28, 0.96, 0.84), 0.0, cam_off)
+		_draw_sprite_on(stage_box, sc_tex, Rect2(float(shadow_clone["x"]) - 10.0, float(shadow_clone["y"]) - 6.0, 58.0, 64.0), sc_f, false, Color(0.85, 0.28, 0.96, 0.84), 0.0, cam_off)
 
 	var act_layer: int = int(_eng_get("active_layer", 0))
 	var echo_clones: Array = _eng_get("echo_clones", [])
@@ -982,7 +984,7 @@ func _draw_stage_world() -> void:
 			var ec_al: float = 0.78 if same_l else 0.34
 			var ec_col: Color = Color(0.98, 0.25, 0.55, ec_al) if bool(ec.get("hazard", false)) else Color(0.20, 0.96, 1.0, ec_al)
 			var ec_f: bool = int(ec.get("facing", 1)) < 0
-			_draw_sprite_on(stage_box, _tex("hero_run1"), Rect2(float(ec["x"]) - 10.0, float(ec["y"]) - 6.0, 48.0, 50.0), ec_f, false, ec_col, 0.0, cam_off)
+			_draw_sprite_on(stage_box, _tex("hero_run1"), Rect2(float(ec["x"]) - 10.0, float(ec["y"]) - 6.0, 58.0, 64.0), ec_f, false, ec_col, 0.0, cam_off)
 
 	var afterimages: Array = _eng_get("afterimages", [])
 	for ai_var in afterimages:
@@ -990,7 +992,7 @@ func _draw_stage_world() -> void:
 		var a_col: Color = ai.get("color", Color("#00f5ff"))
 		var a_alpha: float = clampf(float(ai.get("life", 0.1)) / maxf(0.05, float(ai.get("max_life", 0.22))), 0.0, 1.0) * 0.42
 		var ai_flip: bool = int(ai.get("facing", 1)) < 0
-		_draw_sprite_on(stage_box, _tex("hero_jump1"), Rect2(float(ai["x"]) - 10.0, float(ai["y"]) - 6.0, 48.0, 50.0), ai_flip, float(ai.get("grav_dir", 1.0)) < 0.0, Color(a_col.r, a_col.g, a_col.b, a_alpha), 0.0, cam_off)
+		_draw_sprite_on(stage_box, _tex("hero_jump1"), Rect2(float(ai["x"]) - 10.0, float(ai["y"]) - 6.0, 58.0, 64.0), ai_flip, float(ai.get("grav_dir", 1.0)) < 0.0, Color(a_col.r, a_col.g, a_col.b, a_alpha), 0.0, cam_off)
 
 	_draw_hero_on(stage_box, cam_off)
 
@@ -1091,9 +1093,7 @@ func _draw_world_links_and_cones(c: Control, vw: float) -> void:
 					lamp_c + Vector2(118.0, 260.0),
 					lamp_c + Vector2(-118.0, 260.0)
 				])
-				c.draw_colored_polygon(cone_pts, Color(1.0, 0.94, 0.52, 0.13))
-				_draw_dashed_line_on(c, lamp_c, lamp_c + Vector2(-118.0, 260.0), Color(1.0, 0.92, 0.38, 0.30), 1.2)
-				_draw_dashed_line_on(c, lamp_c, lamp_c + Vector2(118.0, 260.0), Color(1.0, 0.92, 0.38, 0.30), 1.2)
+				c.draw_colored_polygon(cone_pts, Color(1.0, 0.94, 0.52, 0.14))
 
 		# v2.0 Clock Scope Color Tether Lines (Lv.008 & Lv.028: "钟摆影响到的对象会有同色细线")
 		if et == "clock" or et == "beat_clock":
@@ -1104,11 +1104,12 @@ func _draw_world_links_and_cones(c: Control, vw: float) -> void:
 				var c_origin: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5)
 				if map_lens_on:
 					c.draw_arc(c_origin, 26.0, 0.0, TAU, 20, Color(sc_col.r, sc_col.g, sc_col.b, 0.38), 1.4)
-				for s2_v in solids:
-					var s2d: Dictionary = s2_v
-					if clk_grp != "" and str(s2d.get("group", "")) == clk_grp:
-						var sp1: Vector2 = Vector2(float(s2d["x"]) + float(s2d["w"]) * 0.5, float(s2d["y"]) + float(s2d["h"]) * 0.5)
-						_draw_dashed_line_on(c, c_origin, sp1, Color(sc_col.r, sc_col.g, sc_col.b, 0.45), 1.4)
+				if map_lens_on:
+					for s2_v in solids:
+						var s2d: Dictionary = s2_v
+						if clk_grp != "" and str(s2d.get("group", "")) == clk_grp:
+							var sp1: Vector2 = Vector2(float(s2d["x"]) + float(s2d["w"]) * 0.5, float(s2d["y"]) + float(s2d["h"]) * 0.5)
+							c.draw_line(c_origin, sp1, Color(sc_col.r, sc_col.g, sc_col.b, 0.35), 1.5)
 
 	if not nodes_by_grp.is_empty():
 		for s_var in solids:
@@ -1202,8 +1203,8 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			var p_ref: Dictionary = _eng_get("player", {})
 			var in_dir: Vector2 = Vector2(1.0 if (p_ref.is_empty() or float(p_ref.get("x", 0.0)) <= m_center.x) else -1.0, 0.0)
 			var out_dir: Vector2 = GridMath.reflect_by_mirror_angle(in_dir, ang_deg, 1.0).normalized()
-			_draw_dashed_line_on(c, m_center - in_dir * 64.0, m_center, Color(0.0, 0.96, 1.0, 0.42 * alpha_mul), 1.5, 7.0, 5.0)
-			_draw_dashed_line_on(c, m_center, m_center + out_dir * 148.0, Color(0.99, 0.88, 0.28, 0.68 * alpha_mul), 1.8, 9.0, 5.0)
+			c.draw_line(m_center - in_dir * 52.0, m_center, Color(0.0, 0.96, 1.0, 0.28 * alpha_mul), 1.5)
+			c.draw_line(m_center, m_center + out_dir * 124.0, Color(0.99, 0.88, 0.28, 0.42 * alpha_mul), 1.6)
 			c.draw_circle(m_center + out_dir * 148.0, 3.5, Color(0.99, 0.88, 0.28, 0.78 * alpha_mul))
 			if font_main != null:
 				c.draw_string(font_main, Vector2(sx - 12.0, sy - 8.0), "%.0f°" % ang_deg, HORIZONTAL_ALIGNMENT_CENTER, sw + 24.0, 10, Color("#67e8f9"))
@@ -1309,42 +1310,37 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			var skin3: String = str(s.get("skin", ""))
 			if skin3 == "wood" or skin3 == "crate":
 				c.draw_rect(r.grow(-1.0), Color(0.28, 0.16, 0.08, f_alpha), true)
-				_draw_alternating_tiled_on(c, ["s3_wood_crate", "s3_stone_brick", "plat_copper_pipes"], r, 48.0, 48.0, f_tint, tile_seed)
+				_draw_alternating_tiled_on(c, ["s3_wood_crate", "s3_stone_brick"], r, 48.0, 48.0, f_tint, tile_seed)
 			elif skin3 == "stone":
 				c.draw_rect(r.grow(-1.0), Color(0.22, 0.25, 0.30, f_alpha), true)
-				_draw_alternating_tiled_on(c, ["s3_stone_brick", "s3_stone_cracked", "tile_cyan_ice"], r, 48.0, 48.0, f_tint, tile_seed)
+				_draw_alternating_tiled_on(c, ["s3_stone_brick", "s3_stone_cracked"], r, 48.0, 48.0, f_tint, tile_seed)
 			elif skin3 == "grass" or (skin3 == "" and sy + sh >= GridMath.WORLD_ORIGIN_Y - 4.0):
 				c.draw_rect(Rect2(sx, sy + 8.0, sw, maxf(4.0, sh - 8.0)), Color(0.26, 0.16, 0.09, f_alpha), true)
 				var top_h3: float = minf(48.0, sh)
-				_draw_alternating_tiled_on(c, ["s3_ground_top", "s3_float_grass", "s3_ground_top", "s3_stone_brick"], Rect2(sx, sy, sw, top_h3), 96.0, 48.0, f_tint, tile_seed)
+				_draw_alternating_tiled_on(c, ["s3_ground_top", "s3_float_grass", "s3_ground_top"], Rect2(sx, sy, sw, top_h3), 96.0, 48.0, f_tint, tile_seed)
 				if sh > top_h3 + 1.0:
-					_draw_alternating_tiled_on(c, ["s3_ground_dirt", "s3_stone_brick", "s3_wood_crate"], Rect2(sx, sy + top_h3, sw, sh - top_h3), 48.0, 48.0, f_tint, tile_seed + 2)
+					_draw_alternating_tiled_on(c, ["s3_ground_dirt", "s3_stone_brick", "s3_ground_dirt"], Rect2(sx, sy + top_h3, sw, sh - top_h3), 64.0, 48.0, f_tint, tile_seed + 2)
 			else:
-				c.draw_rect(Rect2(sx + 1.0, sy + 6.0, sw - 2.0, maxf(4.0, sh - 8.0)), Color(0.24, 0.16, 0.10, f_alpha), true)
-				_draw_alternating_tiled_on(c, ["s3_float_grass", "s3_wood_crate", "s3_stone_brick"], Rect2(sx, sy, sw, maxf(sh, 46.0)), 96.0, maxf(sh, 46.0), f_tint, tile_seed)
+				_draw_alternating_tiled_on(c, ["s3_float_grass", "s3_stone_brick"], Rect2(sx, sy, sw, sh), 96.0, sh, f_tint, tile_seed)
 		else:
-			if sh > 14.0:
-				c.draw_rect(Rect2(sx, sy + 6.0, sw, sh - 6.0), Color(0.027, 0.055, 0.149, f_alpha), true)
-			else:
-				c.draw_rect(r, Color(0.027, 0.055, 0.149, f_alpha), true)
-
 			var is_s2: bool = (lv_id >= 51)
 			if sh > sw * 1.35 and sw <= 100.0:
-				var col_pal: Array = ["s2_plat_column", "plat_column", "tile_magenta_brick"] if is_s2 else ["plat_column", "plat_pipe_ceiling", "tile_teal_circuit"]
+				c.draw_rect(r.grow(-2.0), Color(0.055, 0.075, 0.135, f_alpha), true)
+				var col_pal: Array = ["s2_plat_column", "plat_column"] if is_s2 else ["plat_column", "plat_sub_dark_girder"]
 				_draw_alternating_tiled_on(c, col_pal, r, sw, 96.0, f_tint, tile_seed)
-			elif sy < 110.0 and sh <= 72.0:
-				var ceil_pal: Array = ["plat_pipe_ceiling", "plat_chain_ceiling", "plat_copper_pipes"]
-				_draw_alternating_tiled_on(c, ceil_pal, r, 128.0, maxf(sh, 44.0), f_tint, tile_seed)
-			elif sh <= 54.0 and sy + sh < GridMath.WORLD_ORIGIN_Y + 8.0:
-				var deck_pal: Array = ["s2_plat_float_deck", "plat_medium", "plat_hover_smoke", "plat_pixel_small", "plat_pixel_small2"] if is_s2 else ["plat_float_deck", "plat_medium", "plat_wide_pipes", "plat_hover_smoke", "plat_pixel_small"]
-				_draw_alternating_tiled_on(c, deck_pal, Rect2(sx, sy, sw, maxf(sh, 44.0)), 128.0, maxf(sh, 44.0), f_tint, tile_seed)
+			elif sh <= 58.0 and sy + sh < GridMath.WORLD_ORIGIN_Y + 8.0:
+				# Floating industrial decks: ZERO dark-blue rectangle box behind transparent girders!
+				var deck_pal: Array = ["s2_plat_float_deck", "plat_medium", "plat_wide_pipes", "platform_steel"] if is_s2 else ["plat_float_deck", "plat_medium", "plat_wide_pipes", "platform_steel"]
+				_draw_alternating_tiled_on(c, deck_pal, Rect2(sx, sy, sw, maxf(sh, 34.0)), 144.0, maxf(sh, 34.0), f_tint, tile_seed)
 			else:
-				var top_pal: Array = ["s2_plat_ground_top", "plat_wide_pipes", "plat_geared_legs", "plat_copper_pipes", "plat_reactor_wall"] if is_s2 else ["plat_ground_top", "plat_wide_pipes", "plat_geared_legs", "plat_wide", "plat_copper_pipes"]
-				var sub_pal: Array = ["tile_magenta_brick", "tile_cyan_ice", "tile_teal_circuit", "s2_plat_sub_block", "tile_gold_hazard"] if is_s2 else ["tile_teal_circuit", "tile_red_factory", "tile_gold_hazard", "tile_cyan_ice", "tile_magenta_brick"]
-				var top_h: float = minf(sh, 54.0)
+				# Cohesive dark steampunk/cyber-industrial alternating modules (zero rainbow candy tiles!)
+				c.draw_rect(Rect2(sx + 1.0, sy + 6.0, maxf(2.0, sw - 2.0), maxf(2.0, sh - 7.0)), Color(0.055, 0.078, 0.135, f_alpha), true)
+				var top_pal: Array = ["s2_plat_ground_top", "plat_ground_top_pipes", "plat_ground_top_gears", "plat_ground_top_reactor"] if is_s2 else ["plat_ground_top", "plat_ground_top_pipes", "plat_ground_top_gears", "plat_ground_top_reactor"]
+				var sub_pal: Array = ["s2_plat_sub_block", "plat_sub_dark_hull", "plat_sub_dark_reactor", "plat_sub_dark_girder"] if is_s2 else ["plat_sub_dark_hull", "plat_sub_dark_reactor", "plat_sub_dark_girder", "plat_sub_dark_pipes"]
+				var top_h: float = minf(sh, 48.0)
 				if sh > top_h + 2.0:
-					_draw_alternating_tiled_on(c, sub_pal, Rect2(sx, sy + top_h - 4.0, sw, sh - (top_h - 4.0)), 64.0, 56.0, f_tint, tile_seed + 3)
-				_draw_alternating_tiled_on(c, top_pal, Rect2(sx, sy, sw, top_h), 144.0, top_h, f_tint, tile_seed)
+					_draw_alternating_tiled_on(c, sub_pal, Rect2(sx, sy + top_h - 2.0, sw, sh - (top_h - 2.0)), 144.0, 50.0, f_tint, tile_seed + 3)
+				_draw_alternating_tiled_on(c, top_pal, Rect2(sx, sy, sw, top_h), 168.0, top_h, f_tint, tile_seed)
 
 			if sw >= 44.0 and not world_frozen:
 				var span_p: float = maxf(24.0, sw - 16.0)
@@ -1625,8 +1621,10 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var fl_sway: float = sin(t_sec * (13.5 if is_fk else 3.2) + ex * 0.04) * (2.5 if is_fk else 0.6)
 		var fl_tint: Color = Color(1.0, 1.0, 1.0, 0.48) if (xray_on and is_fk) else tint
 		c.draw_texture_rect(_tex(flk), Rect2(ex - 4.0 + fl_sway, ey, ew + 14.0, eh), false, fl_tint)
-		if bool(e.get("requireBackEntry", false)):
-			c.draw_line(Vector2(ex + ew + 6.0, ey + 6.0), Vector2(ex + ew + 6.0, ey + eh), Color("#fde047"), 2.0)
+		if bool(e.get("requireBackEntry", e.get("require_back_entry", false))):
+			var b_side_f: String = str(e.get("back_side", e.get("backSide", "")))
+			var bar_x: float = (ex + ew + 6.0) if b_side_f == "left" else (ex - 4.0)
+			c.draw_line(Vector2(bar_x, ey + 6.0), Vector2(bar_x, ey + eh), Color("#fde047"), 2.0)
 		if xray_on and is_fk:
 			c.draw_rect(r, Color("#fb7185"), false, 2.0)
 		_draw_colorblind_glyph(c, Vector2(ex + ew * 0.5, ey - 6.0), "bait" if is_fk else "safe", Color("#fb7185") if is_fk else Color("#4ade80"))
@@ -2055,7 +2053,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		if sun_mad and not p_sun.is_empty() and not bool(e.get("blinded", false)):
 			var s_c: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5)
 			var t_c: Vector2 = Vector2(float(p_sun["x"]) + 14.0, float(p_sun["y"]) + 21.0)
-			_draw_dashed_line_on(c, s_c, t_c, Color(0.99, 0.45, 0.18, 0.42 * tint.a), 1.8, 10.0, 6.0)
+			c.draw_line(s_c, t_c, Color(0.99, 0.45, 0.18, 0.28 * tint.a), 2.0)
 		_draw_sprite_on(c, _tex("v2_sunglasses_sun" if sun_mad else "s3_sun_calm"), r, false, false, tint, sin(t_sec * 2.0) * 0.08, cam_off)
 
 func _draw_dashed_arc_hint(_c: Control, _center: Vector2, _rad: float, _col: Color) -> void:
@@ -2178,17 +2176,18 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 		h_tex = _tex("hero_idle")
 
 	var is_melee: bool = (melee_t > 0.0)
+	var is_wide_atk: bool = is_melee or (atk_t > 0.0)
 	var stride_lift: float = -absf(sin(float(p.get("walk_cycle", 0.0)) * PI)) * 2.2 if (on_gnd and vx_abs > 20.0) else 0.0
 	var crouch_squash: float = 0.86 if bool(p.get("crouching", false)) else 1.0
 
 	var sc_x: float = float(p.get("scale_x", 1.0)) * (1.10 if crouch_squash < 0.95 else 1.0)
 	var sc_y: float = float(p.get("scale_y", 1.0)) * crouch_squash
-	var base_w: float = (pw + 34.0) if is_melee else (pw + 22.0)
-	var base_h: float = (ph + 10.0) if is_melee else (ph + 8.0)
+	var base_w: float = (pw + 56.0) if is_wide_atk else (pw + 32.0)
+	var base_h: float = (ph + 26.0) if is_melee else (ph + 24.0)
 	var draw_w: float = base_w * sc_x
 	var draw_h: float = base_h * sc_y
-	var cx: float = px + pw * 0.5 + (5.0 * float(facing) if is_melee else 0.0)
-	var by: float = py + ph + stride_lift
+	var cx: float = px + pw * 0.5 + (6.0 * float(facing) if is_wide_atk else 0.0)
+	var by: float = py + ph + 2.0 + stride_lift
 
 	# Ground-Pound Meteor Streak VFX
 	if is_pounding:

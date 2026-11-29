@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv4_23d8e32ad401"
-path="res://.godot/imported/hero_run1.png-23d8e32ad401.ctex"
+uid="uid://v4323d8e32ad401"
+path="res://.godot/imported/hero_run1.png-23d8e32ad40159eb4503d2ed99d5f9fb.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/hero_run1.png"
-dest_files=["res://.godot/imported/hero_run1.png-23d8e32ad401.ctex"]
+dest_files=["res://.godot/imported/hero_run1.png-23d8e32ad40159eb4503d2ed99d5f9fb.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

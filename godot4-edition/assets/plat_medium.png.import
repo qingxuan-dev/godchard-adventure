@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv41_15932093d560"
-path="res://.godot/imported/plat_medium.png-15932093d560.ctex"
+uid="uid://v4315932093d560"
+path="res://.godot/imported/plat_medium.png-15932093d5602cc33e7c51cdcecbf056.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/plat_medium.png"
-dest_files=["res://.godot/imported/plat_medium.png-15932093d560.ctex"]
+dest_files=["res://.godot/imported/plat_medium.png-15932093d5602cc33e7c51cdcecbf056.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

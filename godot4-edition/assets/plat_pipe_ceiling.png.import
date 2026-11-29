@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv41_99e02e3b2cf5"
-path="res://.godot/imported/plat_pipe_ceiling.png-99e02e3b2cf5.ctex"
+uid="uid://v4399e02e3b2cf5"
+path="res://.godot/imported/plat_pipe_ceiling.png-99e02e3b2cf5db7a4648a2dc631bb659.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/plat_pipe_ceiling.png"
-dest_files=["res://.godot/imported/plat_pipe_ceiling.png-99e02e3b2cf5.ctex"]
+dest_files=["res://.godot/imported/plat_pipe_ceiling.png-99e02e3b2cf5db7a4648a2dc631bb659.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

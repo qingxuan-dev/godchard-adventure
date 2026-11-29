@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv4_1383e46bd871"
-path="res://.godot/imported/hero_walk3.png-1383e46bd871.ctex"
+uid="uid://v431383e46bd871"
+path="res://.godot/imported/hero_walk3.png-1383e46bd871a88ccdf6d36c2713e7d3.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/hero_walk3.png"
-dest_files=["res://.godot/imported/hero_walk3.png-1383e46bd871.ctex"]
+dest_files=["res://.godot/imported/hero_walk3.png-1383e46bd871a88ccdf6d36c2713e7d3.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

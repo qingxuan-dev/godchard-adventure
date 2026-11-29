@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv41_27acf09e9dae"
-path="res://.godot/imported/plat_geared_legs.png-27acf09e9dae.ctex"
+uid="uid://v4327acf09e9dae"
+path="res://.godot/imported/plat_geared_legs.png-27acf09e9dae0e95195e35b4f11b1531.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/plat_geared_legs.png"
-dest_files=["res://.godot/imported/plat_geared_legs.png-27acf09e9dae.ctex"]
+dest_files=["res://.godot/imported/plat_geared_legs.png-27acf09e9dae0e95195e35b4f11b1531.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

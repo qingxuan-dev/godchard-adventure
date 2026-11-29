@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv4_068daabb27a3"
-path="res://.godot/imported/hero_hurt.png-068daabb27a3.ctex"
+uid="uid://v43068daabb27a3"
+path="res://.godot/imported/hero_hurt.png-068daabb27a3c6e7a07844c2ace205ba.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/hero_hurt.png"
-dest_files=["res://.godot/imported/hero_hurt.png-068daabb27a3.ctex"]
+dest_files=["res://.godot/imported/hero_hurt.png-068daabb27a3c6e7a07844c2ace205ba.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

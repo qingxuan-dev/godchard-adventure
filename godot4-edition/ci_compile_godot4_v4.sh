@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# 《哥查德的大冒险 · GODCHARD ADVENTURE》v4.0 一键无头导入、冒烟校验、全平台编译与 GitHub 发布脚本
+# 《哥查德的大冒险 · GODCHARD ADVENTURE》v4.3 一键无头导入、冒烟校验、全平台编译与 GitHub 发布脚本
 # 适用引擎：Godot 4.2.2-stable (GL Compatibility)
 # ==============================================================================
 
@@ -46,7 +46,7 @@ gd_files = sorted(glob.glob(os.path.join(proj, "scripts/**/*.gd"), recursive=Tru
 assert len(gd_files) >= 20, f"Expected >=20 GDScript modules, got {len(gd_files)}"
 for gp in gd_files:
     assert ":=" not in open(gp, "r", encoding="utf-8").read(), f"Forbidden ':=' found in {gp}"
-print(f"[AUDIT v4.2.0 PASS] 150 stages, {len(meta['assets'])} lossless textures, {len(meta['bgmFiles'])} BGMs, {len(meta['sfxFiles'])} SFXs, {len(gd_files)} GDScript files verified!")
+print(f"[AUDIT v4.3.0 PASS] 150 stages, {len(meta['assets'])} lossless textures, {len(meta['bgmFiles'])} BGMs, {len(meta['sfxFiles'])} SFXs, {len(gd_files)} GDScript files verified!")
 PY_AUDIT
 
 echo "=== [2/8] 准备 Godot 4.2.2-stable 编译器与官方导出模板 ==="
@@ -91,8 +91,8 @@ if grep -E "SCRIPT ERROR:|Parse Error:" "$SMOKE_LOG"; then
   exit 1
 fi
 
-echo "=== [4/8] 导出 Android 强制横屏正式签名版 (.apk v4.2.0) ==="
-OUT_APK="$DIST_DIR/GodchardAdventure-Android-v4.2.0-release.apk"
+echo "=== [4/8] 导出 Android 强制横屏正式签名版 (.apk v4.3.0) ==="
+OUT_APK="$DIST_DIR/GodchardAdventure-Android-v4.3.0-release.apk"
 SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
 if [ -d "$SDK_ROOT" ] && command -v keytool >/dev/null 2>&1; then
   mkdir -p "$HOME/.android" "$HOME/.config/godot"
@@ -148,8 +148,8 @@ config_version=5
 [application]
 
 config/name="哥查德的大冒险"
-config/version="4.2.0"
-config/description="GODCHARD ADVENTURE · 重制版 v4.0 全150关高密度反套路平台解谜冒险（电脑桌面原生版）"
+config/version="4.3.0"
+config/description="GODCHARD ADVENTURE · 重制版 v4.3 全150关高密度反套路平台解谜冒险（电脑桌面原生版）"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://icon.png"
@@ -186,8 +186,8 @@ anti_aliasing/quality/msaa_3d=0
 anti_aliasing/quality/screen_space_aa=0
 anti_aliasing/quality/use_taa=false
 anti_aliasing/quality/use_debanding=false
-textures/vram_compression/import_etc2_astc=false
-textures/vram_compression/import_s3tc_bptc=false
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=true
 EOF
 
 PC_STAGE="$WORK_DIR/pc_win64/GodchardAdventure_PC_Win64"
@@ -197,7 +197,7 @@ test -f "$PC_STAGE/GodchardAdventure.exe"
 test -f "$PC_STAGE/GodchardAdventure.pck"
 
 cat > "$PC_STAGE/README_运行与键位说明.txt" <<'EOF'
-《哥查德的大冒险 · GODCHARD ADVENTURE》v4.2.0 电脑桌面原生版 (Windows x64)
+《哥查德的大冒险 · GODCHARD ADVENTURE》v4.3.0 电脑桌面原生版 (Windows x64)
 =============================================================================
 1. 运行方式：请保持 GodchardAdventure.exe 与 GodchardAdventure.pck 位于同一文件夹，双击 GodchardAdventure.exe 启动（默认隐藏手机虚拟触控键）。
 2. 键位操作：
@@ -205,12 +205,12 @@ cat > "$PC_STAGE/README_运行与键位说明.txt" <<'EOF'
    - W / Space / K：跳跃 / 二段跳 / 飞翼滑翔
    - S / ↓：下蹲进管道；空中按 S 触发下砸重击 (Ground Pound)
    - J：发射子弹    U：破魔圣剑挥砍    H：收剑/背身静置切换 (应对镜像/凝视/终章太阳神机制)
-   - F：调查/拾取/放置/拨动阀门与日晷    B / I：投掷炸弹
+   - S / ↓（或 F）：统一交互/进管/拨动阀门日晷/拾取放置    B / I：投掷炸弹
    - E / L：表里双层空间切换            G：不灭金身 (每关限1次，落坑必死)
    - R：快速重开本关    Esc：暂停/选关大厅    F3：调试诊断面板    F11：全屏切换
 EOF
 
-OUT_PC_ZIP="$DIST_DIR/GodchardAdventure-PC-Windows-x64-v4.2.0.zip"
+OUT_PC_ZIP="$DIST_DIR/GodchardAdventure-PC-Windows-x64-v4.3.0.zip"
 (cd "$WORK_DIR/pc_win64" && zip -rq "$OUT_PC_ZIP" GodchardAdventure_PC_Win64)
 
 echo "=== [6/8] 导出 Linux x86_64 电脑桌面原生版 ==="
@@ -218,10 +218,10 @@ LIN_STAGE="$WORK_DIR/linux_x64/GodchardAdventure_Linux_x64"
 mkdir -p "$LIN_STAGE"
 "$GODOT_BIN" --headless --path "$WORK_DIR/project" --export-release "Linux/X11" "$LIN_STAGE/GodchardAdventure.x86_64"
 chmod +x "$LIN_STAGE/GodchardAdventure.x86_64"
-OUT_LIN_ZIP="$DIST_DIR/GodchardAdventure-Linux-x86_64-v4.2.0.zip"
+OUT_LIN_ZIP="$DIST_DIR/GodchardAdventure-Linux-x86_64-v4.3.0.zip"
 (cd "$WORK_DIR/linux_x64" && zip -rq "$OUT_LIN_ZIP" GodchardAdventure_Linux_x64)
 
-echo "=== [7/8] 同步 v4.2.0 源码与正式安装包至 GitHub 仓库及 Releases (若处于 GitHub Actions) ==="
+echo "=== [7/8] 同步 v4.3.0 源码与正式安装包至 GitHub 仓库及 Releases (若处于 GitHub Actions) ==="
 if [ "${GITHUB_ACTIONS:-false}" = "true" ] && [ -d "$REPO_ROOT/.git" ]; then
   cd "$REPO_ROOT"
   BR="${GITHUB_REF_NAME:-main}"
@@ -238,7 +238,7 @@ if [ "${GITHUB_ACTIONS:-false}" = "true" ] && [ -d "$REPO_ROOT/.git" ]; then
   rm -rf apk pc
   git add -A godot4-edition
   git add -u
-  git commit -m "Sync verified Godot 4.2.2 v4.2.0 full 150-stage remake source [skip ci]" || true
+  git commit -m "Sync verified Godot 4.2.2 v4.3.0 full 150-stage remake source [skip ci]" || true
   git pull --rebase origin "$BR" || true
   git push origin "HEAD:$BR" || true
 
@@ -246,9 +246,9 @@ if [ "${GITHUB_ACTIONS:-false}" = "true" ] && [ -d "$REPO_ROOT/.git" ]; then
     APK_SZ=$(stat -c%s "$OUT_APK")
     if [ "$APK_SZ" -lt 95000000 ]; then
       mkdir -p apk
-      cp "$OUT_APK" apk/GodchardAdventure-Android-v4.2.0-release.apk
+      cp "$OUT_APK" apk/GodchardAdventure-Android-v4.3.0-release.apk
       git add -A apk
-      git commit -m "Publish verified v4.2.0 Android sensorLandscape APK [skip ci]" || true
+      git commit -m "Publish verified v4.3.0 Android sensorLandscape APK [skip ci]" || true
       git push origin "HEAD:$BR" || git reset --hard HEAD~1
     fi
   fi
@@ -257,15 +257,15 @@ if [ "${GITHUB_ACTIONS:-false}" = "true" ] && [ -d "$REPO_ROOT/.git" ]; then
     PC_SZ=$(stat -c%s "$OUT_PC_ZIP")
     if [ "$PC_SZ" -lt 95000000 ]; then
       mkdir -p pc
-      cp "$OUT_PC_ZIP" pc/GodchardAdventure-PC-Windows-x64-v4.2.0.zip
+      cp "$OUT_PC_ZIP" pc/GodchardAdventure-PC-Windows-x64-v4.3.0.zip
       git add -A pc
-      git commit -m "Publish verified v4.2.0 Windows x64 Desktop ZIP [skip ci]" || true
+      git commit -m "Publish verified v4.3.0 Windows x64 Desktop ZIP [skip ci]" || true
       git push origin "HEAD:$BR" || git reset --hard HEAD~1
     fi
   fi
 
   cat > "$WORK_DIR/notes_v410.md" <<'EOF'
-### 《哥查德的大冒险 · GODCHARD ADVENTURE》v4.2.0 完整重制版（全目录重绘高清透明素材 + 150关 v2.0 高密度反套路重构）
+### 《哥查德的大冒险 · GODCHARD ADVENTURE》v4.3.0 完整重制版（全目录重绘高清透明素材 + 150关 v2.0 高密度反套路重构）
 
 1. **全 150 关严格按《150关高难度详细关卡设计 v2.0》重制实现**：
    - 覆盖三大幕 15 章节（第 001–150 关），包含 4,730 个独立 UUID 场景实体、639 条 `logic_graph` 有向因果边与 294 个中途检查点；
@@ -274,8 +274,8 @@ if [ "${GITHUB_ACTIONS:-false}" = "true" ] && [ -d "$REPO_ROOT/.git" ]; then
    - 内置全部 **423 项 `compress/mode=0` 无损透明贴图**（含 22 帧哥查德主角动作组、30 张 v2.0 新增解谜机关精灵、12 张大型 Boss 精灵）、**9 首 `.ogg` BGM** 与 **38 种 `.wav` 音效**。
 3. **模块化架构、三级渐进提示、四级奖章与双端原生操控**：
    - 完整实现 `TrapBase`/`TrapRegistry`（125 项契约）、原子双槽存档、`铜章`/`银章`/`金章`/`反套路徽章`、`轻提示`/`中提示`/`完整解法`（仅查看完整解法才禁用反套路徽章）及无障碍视觉音频字幕；
-   - **Android 端 (`GodchardAdventure-Android-v4.2.0-release.apk`)**：强制双向横屏 (`sensorLandscape`)、安全区多指边沿锁存触控与 `960×540` 像素对齐舞台；
-   - **Windows x64 (`GodchardAdventure-PC-Windows-x64-v4.2.0.zip`)** & **Linux x64**：原生 `1280×720` 可缩放桌面窗口，默认隐藏手机触控虚拟键，支持 `F11` 全屏与 `F3` 诊断面板。
+   - **Android 端 (`GodchardAdventure-Android-v4.3.0-release.apk`)**：强制双向横屏 (`sensorLandscape`)、安全区多指边沿锁存触控与 `960×540` 像素对齐舞台；
+   - **Windows x64 (`GodchardAdventure-PC-Windows-x64-v4.3.0.zip`)** & **Linux x64**：原生 `1280×720` 可缩放桌面窗口，默认隐藏手机触控虚拟键，支持 `F11` 全屏与 `F3` 诊断面板。
 EOF
 
   if command -v gh >/dev/null 2>&1; then
@@ -286,8 +286,8 @@ EOF
     for OLD_TAG in $(gh release list --limit 30 --json tagName -q '.[].tagName' 2>/dev/null || true); do
       gh release delete "$OLD_TAG" --yes --cleanup-tag 2>/dev/null || true
     done
-    gh release create v4.2.0 "${REL_FILES[@]}" \
-      --title "Godchard Adventure v4.2.0 · 150关高难v2.0重制版 + 全高清重绘素材（Android .apk + Windows .exe + Linux）" \
+    gh release create v4.3.0 "${REL_FILES[@]}" \
+      --title "Godchard Adventure v4.3.0 · 150关高难v2.0重制版 + 全高清重绘素材（Android .apk + Windows .exe + Linux）" \
       --notes-file "$WORK_DIR/notes_v410.md"
   fi
 fi

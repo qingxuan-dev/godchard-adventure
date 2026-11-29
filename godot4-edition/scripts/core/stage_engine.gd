@@ -551,6 +551,7 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			ent["fake"] = bool(o.get("fake", false))
 			ent["fake_type"] = str(o.get("fakeType", ""))
 			ent["require_back_entry"] = bool(o.get("requireBackEntry", false))
+			ent["back_side"] = str(o.get("backSide", ""))
 			ent["tentacle_disarmed"] = false
 			ent["has_run_away"] = false
 		elif t == "clock":
@@ -2908,10 +2909,18 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 			if bool(e.get("fake", false)):
 				trigger_fake_flag(e)
 				return
-			if bool(e.get("require_back_entry", false)) and float(player["x"]) < float(e["x"]) + float(e["w"]) * 0.25:
-				emit_sfx("block")
-				emit_toast("正面有透明屏障 · 绕到真旗背面落脚通关！", "APPROACH REAL FLAG FROM BEHIND!", "flag_idle", "#fde047")
-				continue
+			if bool(e.get("require_back_entry", false)):
+				var b_side: String = str(e.get("back_side", e.get("backSide", "")))
+				if b_side != "left" and b_side != "right":
+					var sp_x0: float = GridMath.gx_to_px(float(lv_data.get("spawn", {}).get("x", 0.0)))
+					b_side = "left" if float(e["x"]) < sp_x0 else "right"
+				var p_cx_f: float = float(player["x"]) + float(player["w"]) * 0.5
+				var f_cx_f: float = float(e["x"]) + float(e["w"]) * 0.5
+				var blocked_front: bool = (p_cx_f > f_cx_f + 12.0) if b_side == "left" else (p_cx_f < f_cx_f - 12.0)
+				if blocked_front:
+					emit_sfx("block")
+					emit_toast("正面有透明屏障 · 请绕到真旗背面触旗通关！", "APPROACH REAL FLAG FROM ITS BACK SIDE!", "flag_idle", "#fde047")
+					continue
 			var has_s3_boss: bool = false
 			for sb_check_var in entities:
 				var sb_check: Dictionary = sb_check_var
@@ -3138,7 +3147,17 @@ func update_camera(dt: float) -> void:
 	var max_x: float = maxf(min_x + GridMath.VIEWPORT_W, GridMath.gx_to_px(float(bounds_d.get("maxX", 60.0))))
 	var look_ahead: float = float(player["facing"]) * 48.0
 	var target_x: float = clampf(float(player["x"]) + float(player["w"]) * 0.5 + look_ahead - 460.0, min_x, max_x - GridMath.VIEWPORT_W)
-	var target_y: float = minf(0.0, float(player["y"]) - 190.0) if float(player["y"]) < 140.0 else 0.0
+	var py_cur: float = float(player["y"])
+	var target_y: float = 0.0
+	if py_cur < 210.0:
+		target_y = py_cur - 210.0
+	elif py_cur > 380.0 and not bool(player.get("dead", false)):
+		var max_under_y: float = GridMath.WORLD_ORIGIN_Y
+		for su_var in solids:
+			var su: Dictionary = su_var
+			max_under_y = maxf(max_under_y, float(su.get("y", 0.0)) + float(su.get("h", 0.0)))
+		if max_under_y > GridMath.WORLD_ORIGIN_Y + 36.0:
+			target_y = minf(max_under_y - 492.0, py_cur - 340.0)
 	var k: float = 1.0 if dt >= 1.0 else (1.0 - exp(-dt * 9.5))
 	cam_x = lerpf(cam_x, target_x, k)
 	cam_y = lerpf(cam_y, target_y, k)

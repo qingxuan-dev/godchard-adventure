@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv4_99b3d6ff67f9"
-path="res://.godot/imported/hero_melee_slash.png-99b3d6ff67f9.ctex"
+uid="uid://v4399b3d6ff67f9"
+path="res://.godot/imported/hero_melee_slash.png-99b3d6ff67f9ed604e1837838f1bf27a.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://assets/hero_melee_slash.png"
-dest_files=["res://.godot/imported/hero_melee_slash.png-99b3d6ff67f9.ctex"]
+dest_files=["res://.godot/imported/hero_melee_slash.png-99b3d6ff67f9ed604e1837838f1bf27a.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
-process/fix_alpha_border=true
+process/fix_alpha_border=false
 process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false

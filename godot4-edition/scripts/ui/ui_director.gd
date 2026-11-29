@@ -550,71 +550,16 @@ func _build_title_view() -> void:
 	title_safe_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_view.add_child(title_safe_frame)
 
-	# Top-right Quick Bar: 15-Chapter Cards + CG Gallery + Language Switch
-	var tr_quick: HBoxContainer = HBoxContainer.new()
-	tr_quick.anchor_left = 1.0
-	tr_quick.anchor_right = 1.0
-	tr_quick.offset_left = -362.0
-	tr_quick.offset_right = -18.0
-	tr_quick.offset_top = 18.0
-	tr_quick.offset_bottom = 56.0
-	tr_quick.alignment = BoxContainer.ALIGNMENT_END
-	tr_quick.add_theme_constant_override("separation", 8)
-	title_safe_frame.add_child(tr_quick)
-
-	btn_title_chapters = Button.new()
-	btn_title_chapters.custom_minimum_size = Vector2(114.0, 36.0)
-	btn_title_chapters.pressed.connect(func() -> void:
-		audio.play_named("coin", 1.06)
-		hall_view_mode = "chapters"
-		open_level_select_from_title()
-	)
-	tr_quick.add_child(btn_title_chapters)
-
-	btn_title_gallery = Button.new()
-	btn_title_gallery.custom_minimum_size = Vector2(114.0, 36.0)
-	btn_title_gallery.pressed.connect(func() -> void:
-		audio.play_named("coin", 1.06)
-		open_options_modal("lore")
-	)
-	tr_quick.add_child(btn_title_gallery)
-
-	btn_title_lang = Button.new()
-	btn_title_lang.custom_minimum_size = Vector2(92.0, 36.0)
-	btn_title_lang.flat = true
-	var lang_bg: TextureRect = TextureRect.new()
-	lang_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	lang_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	lang_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	lang_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	lang_bg.texture = _tex("btn_frame_cyan")
-	btn_title_lang.add_child(lang_bg)
-	lbl_title_lang = Label.new()
-	lbl_title_lang.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	lbl_title_lang.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl_title_lang.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl_title_lang.add_theme_font_size_override("font_size", 14)
-	lbl_title_lang.add_theme_color_override("font_color", Color("#ecfeff"))
-	lbl_title_lang.add_theme_color_override("font_outline_color", Color("#040b24"))
-	lbl_title_lang.add_theme_constant_override("outline_size", 4)
-	btn_title_lang.add_child(lbl_title_lang)
-	btn_title_lang.pressed.connect(func() -> void:
-		audio.play_named("coin", 1.08)
-		save.lang = "en" if save.lang == "zh" else "zh"
-		save.persist()
-		refresh_language_and_assets()
-	)
-	tr_quick.add_child(btn_title_lang)
-
+	# Clean Minimalist Title Screen: ONLY Logo + Start / Options / Exit (Language, 15-Chapter Overview & CG Gallery live strictly inside Options!)
 	var left_col: Control = Control.new()
-	left_col.position = Vector2(42.0, 84.0)
-	left_col.size = Vector2(344.0, 378.0)
+	left_col.position = Vector2(34.0, 68.0)
+	left_col.size = Vector2(380.0, 404.0)
 	left_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_safe_frame.add_child(left_col)
 
 	title_logo_tex = TextureRect.new()
 	title_logo_tex.position = Vector2(0.0, 0.0)
-	title_logo_tex.size = Vector2(336.0, 118.0)
+	title_logo_tex.size = Vector2(368.0, 128.0)
 	title_logo_base_y = 0.0
 	title_logo_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	title_logo_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -622,9 +567,9 @@ func _build_title_view() -> void:
 	left_col.add_child(title_logo_tex)
 
 	var menu_vbox: VBoxContainer = VBoxContainer.new()
-	menu_vbox.position = Vector2(54.0, 134.0)
-	menu_vbox.size = Vector2(216.0, 208.0)
-	menu_vbox.add_theme_constant_override("separation", 12)
+	menu_vbox.position = Vector2(68.0, 148.0)
+	menu_vbox.size = Vector2(228.0, 224.0)
+	menu_vbox.add_theme_constant_override("separation", 14)
 	left_col.add_child(menu_vbox)
 
 	btn_start_img = _make_arcade_img_btn("btn_start_zh", Vector2(212.0, 58.0))
@@ -1205,7 +1150,6 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 	var act_l: int = int(_eng_get("active_layer", _ws_get("active_layer", 0)))
 	var l_lbl: String = "B" if act_l == 1 else "A"
 	var sh_lbl: String = _tr("拔剑" if sheathed_now else "收剑", "DRAW" if sheathed_now else "SHTH")
-	var int_lbl: String = _tr("交互", "ACT")
 
 	var sig: String = "%.0f_%.0f_%.0f_%.0f_%.2f_%s_%s_%s_%s_%d_%s_%s_%s_%s" % [
 		vw, vh, safe_left, safe_right, save.pad_scale, str(save.pad_swap),
@@ -1247,14 +1191,13 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 	var jy: float = base_y - jump_sz
 	pad_buttons.append({ "action": "jump", "tex": "ui_btn_jump", "rect": Rect2(jx, jy, jump_sz, jump_sz), "label": "", "cluster": "action" })
 
-	var sx: float = jx - act_sz - 10.0 * sc
+	var sx: float = jx - act_sz - 12.0 * sc
 	var sy: float = base_y - act_sz
 	pad_buttons.append({ "action": "shoot", "tex": "ui_btn_bullet", "rect": Rect2(sx, sy, act_sz, act_sz), "label": "", "cluster": "action" })
 
-	# Context Interact / Pick-Place-Throw Button (`F` / Touch Interact)
+	# D-Pad Down (`↓`) already handles all Pipe / Shop / Valve / Terminal / Pick-Place interactions — NO redundant `√` checkmark button!
 	var ix: float = sx - sub_sz - 10.0 * sc
 	var iy: float = base_y - sub_sz
-	pad_buttons.append({ "action": "interact", "tex": "ui_btn_check", "rect": Rect2(ix, iy, sub_sz, sub_sz), "label": int_lbl, "cluster": "action" })
 
 	# Sword Slash + Dedicated Sheathe Toggle (`H` / Touch Sheathe)
 	var top_mid_y: float = sy - act_sz - 9.0 * sc
@@ -1263,7 +1206,7 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 		pad_buttons.append({
 			"action": "sheathe",
 			"tex": "icon_sword",
-			"rect": Rect2(ix, iy - sub_sz - 9.0 * sc, sub_sz, sub_sz),
+			"rect": Rect2(ix, iy, sub_sz, sub_sz),
 			"label": sh_lbl,
 			"cluster": "action",
 			"highlight": sheathed_now
@@ -2009,7 +1952,9 @@ func _refresh_hall_contents() -> void:
 
 	hall_mode_toggle_btn.text = _tr("▦ 10关面板" if hall_view_mode == "chapters" else "❖ 15章卡片", "▦ 10-STAGE GRID" if hall_view_mode == "chapters" else "❖ 15 CHAPTERS")
 	var cur_cg_lv: int = selected_chapter * 10
-	hall_cg_shortcut_btn.text = _tr("▶ 本章CG" if save.is_stage_cleared(cur_cg_lv) else "▶ CG图鉴", "▶ CH CG" if save.is_stage_cleared(cur_cg_lv) else "▶ GALLERY")
+	hall_cg_shortcut_btn.text = _tr("▶ 本章CG", "▶ CH CG")
+	hall_cg_shortcut_btn.visible = false
+	hall_mode_toggle_btn.visible = (hall_view_mode == "chapters")
 	hall_home_btn.text = _tr("主页", "HOME")
 	hall_home_btn.visible = in_game
 
@@ -2451,7 +2396,7 @@ func _refresh_options_contents() -> void:
 	(opt_tab_btns["assist"] as Button).text = _tr("♿ 无障碍与辅助", "♿ ACCESSIBILITY")
 	(opt_tab_btns["shop"] as Button).text = _tr("◆ 商城%s" % shop_lock_tag, "◆ SHOP%s" % shop_lock_tag)
 	(opt_tab_btns["ach"] as Button).text = _tr("★ 成就", "★ ACHIEVEMENTS")
-	(opt_tab_btns["lore"] as Button).text = _tr("▶ 剧情CG", "▶ CG GALLERY")
+	(opt_tab_btns["lore"] as Button).text = _tr("▶ CG图鉴", "▶ CG GALLERY")
 
 	for tk in opt_tab_btns.keys():
 		var b: Button = opt_tab_btns[tk]
@@ -2517,13 +2462,13 @@ func _populate_config_tab() -> void:
 	kb_lbl.add_theme_font_size_override("font_size", 12)
 	kb_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 	kb_lbl.text = _tr(
-		"键鼠快捷键：[A/D或←/→] 移动 · [W/Space/↑] 跳跃/三段下砸 · [S/↓] 下蹲/进管 · [J/Z] 远程射击 · [U/X] 破魔剑 · [H] 收剑切换 · [F] 情境交互/拾取放置投掷 · [E] 表里切层 · [R] 快速重开 · [F3] 碰撞调试",
-		"PC Keys: [A/D] Move · [W/Space] Jump/Pound · [S] Crouch/Pipe · [J/Z] Shoot · [U/X] Sword · [H] Sheathe Toggle · [F] Interact/Pick/Throw · [E] Layer Shift · [R] Retry · [F3] Debug"
+		"操控说明：[←/→ 或 A/D] 左右移动 · [↓ 或 S] 统一下蹲/进管/机关交互/拾取放置 · [JUMP 或 W/Space] 跳跃/二段跳 · [射击 J/Z] 远程子弹 · [破魔剑 U/X] 近战斩击 · [H] 收剑切换 · [E] 表里切层 · [R] 快速重开",
+		"Controls: [Left/Right or A/D] Move · [Down or S] Unified Crouch / Pipe / Interact / Pick-Place · [Jump or W/Space] Jump · [J/Z] Shoot · [U/X] Sword · [H] Sheathe · [E] Layer · [R] Retry"
 	)
 	kb_card.add_child(kb_lbl)
 	opt_body_vbox.add_child(kb_card)
 
-	var r_lang: HBoxContainer = _make_setting_row("ui_grid", _tr("界面语言 / Language", "Language / 界面语言"))
+	var r_lang: HBoxContainer = _make_setting_row("ui_grid", _tr("界面语言 / Language (中文 · EN)", "Language / 界面语言 (EN · 中文)"))
 	var b_lang: Button = Button.new()
 	b_lang.mouse_filter = Control.MOUSE_FILTER_PASS
 	b_lang.text = "简体中文  ⇄  English" if save.lang == "zh" else "English  ⇄  简体中文"
@@ -2535,6 +2480,33 @@ func _populate_config_tab() -> void:
 		_refresh_options_contents()
 	)
 	r_lang.add_child(b_lang)
+
+	var r_ch15: HBoxContainer = _make_setting_row("ui_grid", _tr("15章选关总览与章节卡片", "15-Chapter Stage Select Overview"))
+	var b_ch15: Button = Button.new()
+	b_ch15.mouse_filter = Control.MOUSE_FILTER_PASS
+	b_ch15.text = _tr("❖ 查看 15 章选关", "❖ Open 15 Chapters")
+	b_ch15.pressed.connect(func() -> void:
+		audio.play_named("coin", 1.06)
+		hall_view_mode = "chapters"
+		if in_game:
+			open_level_select_modal()
+		else:
+			open_level_select_from_title()
+	)
+	r_ch15.add_child(b_ch15)
+
+	var r_cggal: HBoxContainer = _make_setting_row("ach_trophy", _tr("剧情插画与里程碑 CG 图鉴", "Milestone Story CG Gallery"))
+	var b_cggal: Button = Button.new()
+	b_cggal.mouse_filter = Control.MOUSE_FILTER_PASS
+	b_cggal.text = _tr("▶ 查看 CG 图鉴", "▶ Open CG Gallery")
+	b_cggal.pressed.connect(func() -> void:
+		audio.play_named("coin", 1.06)
+		options_tab = "lore"
+		scroll_velocity_y = 0.0
+		_apply_smooth_scroll("options", 0.0)
+		_refresh_options_contents()
+	)
+	r_cggal.add_child(b_cggal)
 
 	var r_full: HBoxContainer = _make_setting_row("ui_fullscreen", _tr("全屏显示切换 (电脑端 F11)", "Fullscreen Mode (PC F11)"))
 	var b_full: Button = Button.new()
@@ -2625,7 +2597,7 @@ func _populate_config_tab() -> void:
 	)
 	r_pad.add_child(b_pad)
 
-	var r_swap: HBoxContainer = _make_setting_row("ui_hand_swap", _tr("左右手镜像互换 (含收剑钮与情境交互钮)", "Left/Right Hand Layout Swap"))
+	var r_swap: HBoxContainer = _make_setting_row("ui_hand_swap", _tr("左右手按键布局互换", "Left/Right Hand Layout Swap"))
 	var b_swap: Button = Button.new()
 	b_swap.mouse_filter = Control.MOUSE_FILTER_PASS
 	b_swap.text = _tr("已开启 (右方向/左动作)" if save.pad_swap else "默认 (左方向/右动作)", "SWAPPED" if save.pad_swap else "STANDARD")
@@ -3902,7 +3874,8 @@ func _set_btn_badge(b: Button, txt: String) -> void:
 
 func refresh_language_and_assets() -> void:
 	var is_en: bool = (save.lang == "en")
-	lbl_title_lang.text = "中文" if is_en else "EN"
+	if lbl_title_lang != null:
+		lbl_title_lang.text = "中文" if is_en else "EN"
 	if btn_title_chapters != null:
 		btn_title_chapters.text = "❖ 15 CHAPTERS" if is_en else "❖ 15章选关"
 	if btn_title_gallery != null:
