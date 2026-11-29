@@ -1,0 +1,67 @@
+name: Build Godchard v4.3.0 Signed APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build_apk_v43_release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-v43-release:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Fetch Base Payload and v4.3.0 Overlay from Google Drive
+        run: |
+          python3 -m pip install -q --upgrade gdown
+          mkdir -p /tmp/dl_v43
+          cd /tmp/dl_v43
+          python3 - << 'PY'
+          import gdown
+          parts = [
+              ("1SpYWc1gUw6AKFjQ9SrZdaDj_tAnWrDCW", "p1"),
+              ("1Xin4426ieW_UYDJ4TP85Qn0KfAzq401I", "p2"),
+              ("1DCGAnV9dlCEvOGmuP2Eb4qquc3QQzSbm", "p3"),
+              ("1CT7qbXvCIbRHoi1vzb91RDDAuCMDVTAR", "p4"),
+              ("1TUEJA4BA900_4BDMpmoq6-6bvYrjHHl6", "p5"),
+              ("1gIXU9gt7ni2Uj2Mm0zQDT_pOlHKR6lS5", "p6"),
+              ("1_HK2bjVdXkNEEinHHEBz05FPclhWqqm_", "p7"),
+              ("1Wcz3lhZ56e_hjckKOIzjUv241I_pOgjt", "overlay.zip"),
+          ]
+          for fid, out in parts:
+              res = gdown.download(id=fid, output=out, quiet=False)
+              assert res, f"Failed to download {out}"
+          PY
+          cat p1 p2 p3 p4 p5 p6 p7 > base.zip
+          echo "6b10190deaa3b401dfb42784bef286e9b5b88f8ecbf25872b4fbc3e788ffac01  base.zip" | sha256sum -c -
+          echo "c1d566f718101ff32916bda3500c2121dc0fe14cb23ec6d9ee4afca3093c81c8  overlay.zip" | sha256sum -c -
+          unzip -oq base.zip -d /tmp/stage_v43
+          unzip -oq overlay.zip -d /tmp/stage_v43/Godchard_v4_Project
+
+      - name: Compile Signed Android APK + Windows x64 + Publish Release v4.3.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_ROOT: ${{ github.workspace }}
+        run: |
+          chmod +x /tmp/stage_v43/Godchard_v4_Project/ci_compile_godot4_v4.sh
+          bash /tmp/stage_v43/Godchard_v4_Project/ci_compile_godot4_v4.sh
+
+      - name: Upload Compiled v4.3.0 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodchardAdventure-v4.3.0-Releases
+          path: /tmp/stage_v43/Godchard_v4_Project/dist/*
