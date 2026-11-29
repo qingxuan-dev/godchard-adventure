@@ -1,0 +1,59 @@
+name: Build Godchard v4.3.0 Release APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build_apk_v43.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-v43:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Fetch Base Payload and v4.3.0 Overlay from Google Drive
+        run: |
+          pip install -q gdown
+          mkdir -p /tmp/dl_v43
+          cd /tmp/dl_v43
+          gdown --fuzzy 1SpYWc1gUw6AKFjQ9SrZdaDj_tAnWrDCW -O p1
+          gdown --fuzzy 1Xin4426ieW_UYDJ4TP85Qn0KfAzq401I -O p2
+          gdown --fuzzy 1DCGAnV9dlCEvOGmuP2Eb4qquc3QQzSbm -O p3
+          gdown --fuzzy 1CT7qbXvCIbRHoi1vzb91RDDAuCMDVTAR -O p4
+          gdown --fuzzy 1TUEJA4BA900_4BDMpmoq6-6bvYrjHHl6 -O p5
+          gdown --fuzzy 1gIXU9gt7ni2Uj2Mm0zQDT_pOlHKR6lS5 -O p6
+          gdown --fuzzy 1_HK2bjVdXkNEEinHHEBz05FPclhWqqm_ -O p7
+          cat p1 p2 p3 p4 p5 p6 p7 > base.zip
+          echo "6b10190deaa3b401dfb42784bef286e9b5b88f8ecbf25872b4fbc3e788ffac01  base.zip" | sha256sum -c -
+          gdown --fuzzy 1Wcz3lhZ56e_hjckKOIzjUv241I_pOgjt -O overlay.zip
+          echo "c1d566f718101ff32916bda3500c2121dc0fe14cb23ec6d9ee4afca3093c81c8  overlay.zip" | sha256sum -c -
+          unzip -oq base.zip -d /tmp/stage_v43
+          unzip -oq overlay.zip -d /tmp/stage_v43/Godchard_v4_Project
+
+      - name: Compile Signed Android APK + Windows x64 + Publish Release v4.3.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_ROOT: ${{ github.workspace }}
+        run: |
+          chmod +x /tmp/stage_v43/Godchard_v4_Project/ci_compile_godot4_v4.sh
+          bash /tmp/stage_v43/Godchard_v4_Project/ci_compile_godot4_v4.sh
+
+      - name: Upload Compiled v4.3.0 Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodchardAdventure-v4.3.0-Releases
+          path: /tmp/stage_v43/Godchard_v4_Project/dist/*
