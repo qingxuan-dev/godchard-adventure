@@ -1324,23 +1324,26 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 				_draw_alternating_tiled_on(c, ["s3_float_grass", "s3_stone_brick"], Rect2(sx, sy, sw, sh), 96.0, sh, f_tint, tile_seed)
 		else:
 			var is_s2: bool = (lv_id >= 51)
-			if sh > sw * 1.35 and sw <= 100.0:
-				c.draw_rect(r.grow(-2.0), Color(0.055, 0.075, 0.135, f_alpha), true)
-				var col_pal: Array = ["s2_plat_column", "plat_column"] if is_s2 else ["plat_column", "plat_sub_dark_girder"]
+			var skin_s: String = str(s.get("skin", ""))
+			var use_purple: bool = (skin_s == "purple" or st == "fake_wall")
+			if sw <= 108.0 and (sh >= sw * 0.92 or st == "fake_wall"):
+				c.draw_rect(r.grow(-1.0), Color(0.05, 0.06, 0.14, f_alpha), true)
+				var col_pal: Array = ["s2_plat_column"] if (use_purple or is_s2) else ["plat_column"]
 				_draw_alternating_tiled_on(c, col_pal, r, sw, 96.0, f_tint, tile_seed)
 			elif sh <= 58.0 and sy + sh < GridMath.WORLD_ORIGIN_Y + 8.0:
-				# Floating industrial decks: ZERO dark-blue rectangle box behind transparent girders!
-				var deck_pal: Array = ["s2_plat_float_deck", "plat_medium", "plat_wide_pipes", "platform_steel"] if is_s2 else ["plat_float_deck", "plat_medium", "plat_wide_pipes", "platform_steel"]
-				_draw_alternating_tiled_on(c, deck_pal, Rect2(sx, sy, sw, maxf(sh, 34.0)), 144.0, maxf(sh, 34.0), f_tint, tile_seed)
+				# Clean beveled cyber catwalk decks (no registration marks, no mismatched end cuts)
+				var deck_pal: Array = ["s2_plat_float_deck"] if (is_s2 or use_purple or skin_s == "cyan") else ["plat_float_deck", "plat_wide_pipes"]
+				_draw_alternating_tiled_on(c, deck_pal, Rect2(sx, sy, sw, maxf(sh, 38.0)), 192.0, maxf(sh, 38.0), f_tint, tile_seed)
 			else:
-				# Cohesive dark steampunk/cyber-industrial alternating modules (zero rainbow candy tiles!)
-				c.draw_rect(Rect2(sx + 1.0, sy + 6.0, maxf(2.0, sw - 2.0), maxf(2.0, sh - 7.0)), Color(0.055, 0.078, 0.135, f_alpha), true)
-				var top_pal: Array = ["s2_plat_ground_top", "plat_ground_top_pipes", "plat_ground_top_gears", "plat_ground_top_reactor"] if is_s2 else ["plat_ground_top", "plat_ground_top_pipes", "plat_ground_top_gears", "plat_ground_top_reactor"]
-				var sub_pal: Array = ["s2_plat_sub_block", "plat_sub_dark_hull", "plat_sub_dark_reactor", "plat_sub_dark_girder"] if is_s2 else ["plat_sub_dark_hull", "plat_sub_dark_reactor", "plat_sub_dark_girder", "plat_sub_dark_pipes"]
-				var top_h: float = minf(sh, 48.0)
+				# Full-height (192x96) seamless architectural industrial bays with aligned vertical I-beam stanchions!
+				c.draw_rect(Rect2(sx + 1.0, sy + 2.0, maxf(2.0, sw - 2.0), maxf(2.0, sh - 3.0)), Color(0.05, 0.065, 0.14, f_alpha), true)
+				var bay_tint: Color = Color(f_tint.r * 1.04, f_tint.g * 0.92, f_tint.b * 1.08, f_tint.a) if (use_purple or is_s2) else f_tint
+				var top_pal: Array = ["s2_plat_ground_top", "plat_ground_top_gears", "plat_ground_top_pipes", "plat_ground_top_reactor"] if (is_s2 or use_purple) else ["plat_ground_top", "plat_ground_top_gears", "plat_ground_top_pipes", "plat_ground_top_reactor"]
+				var sub_pal: Array = ["s2_plat_sub_block", "plat_sub_dark_hull", "plat_sub_dark_reactor", "plat_sub_dark_girder"] if (is_s2 or use_purple) else ["plat_sub_dark_hull", "plat_sub_dark_pipes", "plat_sub_dark_girder", "plat_sub_dark_reactor"]
+				var top_h: float = minf(sh, 96.0)
 				if sh > top_h + 2.0:
-					_draw_alternating_tiled_on(c, sub_pal, Rect2(sx, sy + top_h - 2.0, sw, sh - (top_h - 2.0)), 144.0, 50.0, f_tint, tile_seed + 3)
-				_draw_alternating_tiled_on(c, top_pal, Rect2(sx, sy, sw, top_h), 168.0, top_h, f_tint, tile_seed)
+					_draw_alternating_tiled_on(c, sub_pal, Rect2(sx, sy + top_h, sw, sh - top_h), 192.0, 96.0, bay_tint, tile_seed)
+				_draw_alternating_tiled_on(c, top_pal, Rect2(sx, sy, sw, top_h), 192.0, 96.0, bay_tint, tile_seed)
 
 			if sw >= 44.0 and not world_frozen:
 				var span_p: float = maxf(24.0, sw - 16.0)
@@ -1356,7 +1359,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 	if st == "destructible":
 		c.draw_rect(r.grow(-1.0), Color(0.05, 0.08, 0.18, alpha_mul), true)
 		var dk: String = "s3_stone_cracked" if lv_id >= 101 else "plat_copper_destruct"
-		_draw_uv_tiled_on(c, _tex(dk), r, 144.0 if lv_id < 101 else 48.0, 48.0, base_tint)
+		_draw_uv_tiled_on(c, _tex(dk), r, 96.0 if lv_id < 101 else 48.0, 64.0 if lv_id < 101 else 48.0, base_tint)
 		var wp: float = 0.55 + 0.40 * absf(sin(t_sec * 4.2))
 	elif st == "vanish":
 		var v_shaking: bool = float(s.get("vanish_timer", -1.0)) >= 0.0
@@ -2508,5 +2511,9 @@ func _run_ci_smoke_test() -> void:
 		if FileAccess.file_exists(sp_clean):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(sp_clean))
 
-	print("[SMOKE TEST PASS] 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
+	if ui.hud_tl_vbox.visible or ui.btn_hud_grid.visible or ui.btn_hud_next.visible:
+		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
+		get_tree().quit(1)
+		return
+	print("[SMOKE TEST PASS] v4.4.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
 	get_tree().quit(0)

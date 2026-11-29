@@ -341,21 +341,48 @@ func reset_attempt() -> void:
 			xray_level = true
 
 	var spawned_uuids: Dictionary = {}
+	var spawned_cp_positions: Array = []
+	var has_spawned_shard: bool = false
 	var objs: Array = lv_data.get("objs", [])
 	for idx in range(objs.size()):
 		if typeof(objs[idx]) != TYPE_DICTIONARY:
 			continue
 		var o: Dictionary = objs[idx]
 		var o_uid: String = str(o.get("uuid", "")).strip_edges()
+		var o_cp_ref: String = str(o.get("cpRef", "")).strip_edges()
+		var o_col_ref: String = str(o.get("collectibleRef", "")).strip_edges()
+		var ot_raw: String = str(o.get("t", ""))
+		if ot_raw == "cp_pole":
+			o = o.duplicate(true)
+			o["t"] = "checkpoint"
+			ot_raw = "checkpoint"
+		if ot_raw == "checkpoint" and not bool(o.get("s3Fake", o.get("fake", false))):
+			var cand_cp_pt: Vector2 = Vector2(float(o.get("x", 0.0)), float(o.get("y", 0.0)))
+			var dup_cp_in_objs: bool = false
+			for ex_pt_v in spawned_cp_positions:
+				if (ex_pt_v as Vector2).distance_to(cand_cp_pt) < 6.5:
+					dup_cp_in_objs = true
+					break
+			if dup_cp_in_objs:
+				continue
+			spawned_cp_positions.append(cand_cp_pt)
+		if ot_raw == "mem_shard":
+			if has_spawned_shard:
+				continue
+			has_spawned_shard = true
 		if o_uid != "":
 			spawned_uuids[o_uid] = true
+		if o_cp_ref != "":
+			spawned_uuids[o_cp_ref] = true
+		if o_col_ref != "":
+			spawned_uuids[o_col_ref] = true
 		if Sector3Arcadia.spawn_obj(self, o, idx, lv_data):
 			continue
 		if Sector1And2Mechanics.spawn_obj(self, o, idx, lv_data):
 			continue
 		_spawn_core_obj(o, idx)
 
-	# Also spawn top-level checkpoints & collectibles from v2.0 schema if not already in objs
+	# Spawn top-level checkpoints & collectibles from v2.0 schema ONLY if not already spawned via objs/cpRef/proximity
 	if typeof(lv_data.get("checkpoints", null)) == TYPE_ARRAY:
 		var cp_arr: Array = lv_data["checkpoints"]
 		for cpi in range(cp_arr.size()):
@@ -365,6 +392,17 @@ func reset_attempt() -> void:
 			var cp_uid: String = str(cpo.get("uuid", "")).strip_edges()
 			if cp_uid != "" and spawned_uuids.has(cp_uid):
 				continue
+			var cp_pt: Vector2 = Vector2(float(cpo.get("x", 0.0)), float(cpo.get("y", 0.0)))
+			var too_close_cp: bool = false
+			for ex_cp_v in spawned_cp_positions:
+				if (ex_cp_v as Vector2).distance_to(cp_pt) < 6.5:
+					too_close_cp = true
+					break
+			if too_close_cp:
+				continue
+			spawned_cp_positions.append(cp_pt)
+			if cp_uid != "":
+				spawned_uuids[cp_uid] = true
 			cpo["t"] = str(cpo.get("t", "checkpoint"))
 			_spawn_core_obj(cpo, 5000 + cpi)
 
@@ -377,7 +415,14 @@ func reset_attempt() -> void:
 			var col_uid: String = str(colo.get("uuid", "")).strip_edges()
 			if col_uid != "" and spawned_uuids.has(col_uid):
 				continue
-			colo["t"] = str(colo.get("t", "mem_shard"))
+			var col_t: String = str(colo.get("t", "mem_shard"))
+			if col_t == "mem_shard" and has_spawned_shard:
+				continue
+			if col_t == "mem_shard":
+				has_spawned_shard = true
+			if col_uid != "":
+				spawned_uuids[col_uid] = true
+			colo["t"] = col_t
 			if not Sector1And2Mechanics.spawn_obj(self, colo, 6000 + coli, lv_data):
 				_spawn_core_obj(colo, 6000 + coli)
 
@@ -435,6 +480,7 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			"reflects_bomb": bool(o.get("reflectsBomb", false)),
 			"pound_break": bool(o.get("poundBreak", false)),
 			"bullet_break": bool(o.get("bulletBreak", false)),
+			"require_upgrade": bool(o.get("requireUpgrade", false)),
 			"mirror_break": bool(o.get("mirrorBreak", false)),
 			"move_dx_px": float(o.get("moveDx", 0.0)) * GridMath.TILE,
 			"move_dy_px": float(o.get("moveDy", 0.0)) * GridMath.TILE,
@@ -551,6 +597,7 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			ent["fake"] = bool(o.get("fake", false))
 			ent["fake_type"] = str(o.get("fakeType", ""))
 			ent["require_back_entry"] = bool(o.get("requireBackEntry", false))
+			ent["require_healthy"] = bool(o.get("requireHealthy", false))
 			ent["back_side"] = str(o.get("backSide", ""))
 			ent["tentacle_disarmed"] = false
 			ent["has_run_away"] = false
@@ -675,7 +722,7 @@ func _does_logic_event_match(edge_evt: String, runtime_evt: String) -> bool:
 		return true
 	if runtime_evt == "on_activate" and (edge_evt in ["on_activated", "on_triggered", "on_trigger", "on_opened", "on_weight_satisfied", "on_all_3_ring_lit", "on_ring", "on_pressure_rise"]):
 		return true
-	if runtime_evt == "on_step" and (edge_evt in ["on_touch", "on_board", "on_enter", "on_slot_enter", "on_walk_flat", "on_back_facing_walk", "on_sprint_pass", "on_pass_through", "on_stand_beneath", "on_stand_behind", "on_idle_beneath"]):
+	if runtime_evt == "on_step" and (edge_evt in ["on_touch", "on_board", "on_enter", "on_slot_enter", "on_walk_flat", "on_back_facing_walk", "on_sprint_pass", "on_pass_through", "on_pass_behind", "on_player_shadow_enter", "on_stand_beneath", "on_stand_behind", "on_idle_beneath"]):
 		return true
 	if runtime_evt == "on_interact" and (edge_evt.begins_with("on_interact") or edge_evt in ["on_inspect", "on_click_or_hit_x", "on_bullet_hit_or_interact", "on_interact_or_shot", "on_safe_mode", "on_sheathe_retreat", "on_sheathe_backturn_wait", "on_half_swing_sheathe"]):
 		return true
@@ -818,6 +865,9 @@ func fire_logic_event(trigger_uuid: String, event_name: String, context: Diction
 		elif action == "toggle_signal":
 			var sg_t: String = str(edge.get("group", target_obj.get("group", targ_uid)))
 			signal_groups[sg_t] = not bool(signal_groups.get(sg_t, false))
+		elif action == "sink_open_underpass":
+			target_obj["broken"] = true
+			broken_solid_keys[str(target_obj.get("key", targ_uid))] = true
 		elif action.begins_with("lower_") or action == "shift_carrier_height":
 			target_obj["lowered"] = true
 			var pg_l: String = str(target_obj.get("pipe_group", target_obj.get("pipeGroup", "")))
@@ -1854,6 +1904,30 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		if GridMath.aabb_overlap(p_rect_x, sr_x):
 			if bool(player.get("has_wall_phase", false)) and (float(player["y"]) + float(player["h"]) > float(s_x["y"]) + 10.0) and float(s_x["w"]) <= GridMath.TILE * 3.4:
 				continue
+			# Vertical Corner-Correction / Side-Gap Entry Assist:
+			# 1) Head-tuck under upper wall lintel when jumping slightly too high into a side opening (up to 22px)
+			var over_lintel: float = (sr_x.position.y + sr_x.size.y) - p_rect_x.position.y
+			var over_ledge: float = (p_rect_x.position.y + p_rect_x.size.y) - sr_x.position.y
+			var nudged_gap: bool = false
+			if (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and over_lintel > 0.0 and over_lintel <= 22.0:
+				var tuck_y: float = sr_x.position.y + sr_x.size.y + 0.5
+				var tuck_r: Rect2 = Rect2(p_rect_x.position.x, tuck_y, p_rect_x.size.x, p_rect_x.size.y)
+				if not _rect_hits_any_active_solid(tuck_r, active_solids, s_x):
+					player["y"] = tuck_y
+					p_rect_x.position.y = tuck_y
+					if float(player["vy"]) < 0.0:
+						player["vy"] = 0.0
+					nudged_gap = true
+			# 2) Toe-lift over lower gap sill / platform lip when clipping top corner by <= 15px
+			if (not nudged_gap) and float(player["grav_dir"]) > 0.0 and over_ledge > 0.0 and over_ledge <= 15.0 and float(player["vy"]) >= -140.0:
+				var lift_y: float = sr_x.position.y - p_rect_x.size.y - 0.5
+				var lift_r: Rect2 = Rect2(p_rect_x.position.x, lift_y, p_rect_x.size.x, p_rect_x.size.y)
+				if not _rect_hits_any_active_solid(lift_r, active_solids, s_x):
+					player["y"] = lift_y
+					p_rect_x.position.y = lift_y
+					nudged_gap = true
+			if nudged_gap:
+				continue
 			if float(player["vx"]) > 0.0:
 				player["x"] = float(s_x["x"]) - float(player["w"])
 			elif float(player["vx"]) < 0.0:
@@ -1930,7 +2004,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			if float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + 16.0:
 				player["y"] = float(s_y["y"]) - float(player["h"])
 				if not bool(player["was_on_ground"]) and pre_land_vy > 210.0:
-					spring_impulse_scale(1.22, 0.80)
+					spring_impulse_scale(1.08, 0.92)
 				player["vy"] = 0.0
 				player["on_ground"] = true
 				p_rect_y.position.y = float(player["y"])
@@ -2085,6 +2159,18 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 
 	update_camera(dt)
 
+func _rect_hits_any_active_solid(test_r: Rect2, active_solids: Array, ignore_s: Dictionary) -> bool:
+	for s_chk_v in active_solids:
+		var s_chk: Dictionary = s_chk_v
+		if s_chk == ignore_s or bool(s_chk.get("slope_ramp", false)):
+			continue
+		var st_c: String = str(s_chk.get("t", ""))
+		if (st_c == "invis" or st_c == "qblock") and not bool(s_chk.get("revealed", false)):
+			continue
+		if GridMath.aabb_overlap(test_r, Rect2(float(s_chk["x"]), float(s_chk["y"]), float(s_chk["w"]), float(s_chk["h"]))):
+			return true
+	return false
+
 func _collect_active_solids() -> Array:
 	var out: Array = []
 	for s_var in solids:
@@ -2211,7 +2297,7 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 						else:
 							emit_sfx("block")
 						removed = true
-					elif bool(b.get("upgraded", false)) or bool(b.get("reflected", false)):
+					elif (not bool(s.get("require_upgrade", false))) or bool(b.get("upgraded", false)) or bool(b.get("reflected", false)):
 						s["broken"] = true
 						broken_solid_keys[str(s["key"])] = true
 						emit_sfx("boom")
@@ -2429,15 +2515,17 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 						var sidx: int = int(e.get("shot_idx", 0))
 						mtype = str(mtypes[sidx % mtypes.size()])
 						e["shot_idx"] = sidx + 1
+					var raw_mspd: float = float(e.get("speed", 3.2))
+					var eff_mspd: float = clampf(raw_mspd, 2.2, 3.35) if mtype in ["cooled_rideable", "rideable", "cracked"] else raw_mspd
 					entities.append({
 						"uuid": "msl_" + str(Time.get_ticks_msec()) + "_" + str(i),
 						"key": "msl_" + str(Time.get_ticks_msec()) + "_" + str(i),
 						"t": "missile",
 						"missile_type": mtype,
 						"ride_timer": 0.0,
-						"x": mx, "spawn_x": mx, "y": float(e["y"]) + 8.0,
+						"x": mx, "spawn_x": mx, "y": float(e["y"]) - 4.0,
 						"w": 68.0, "h": 26.0, "dir": ldir,
-						"speed": float(e.get("speed", 3.6)) * GridMath.TILE,
+						"speed": eff_mspd * GridMath.TILE,
 						"layer": -1
 					})
 			continue
@@ -2470,34 +2558,45 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 				entities.remove_at(i)
 				continue
 			if absf(float(e["x"]) - float(e.get("spawn_x", e["x"]))) > 76.0:
-				var nose_wall: Rect2 = Rect2((float(e["x"]) + float(e["w"]) - 8.0) if mdir > 0.0 else float(e["x"]), float(e["y"]) + 5.0, 8.0, float(e["h"]) - 10.0)
+				var nose_x: float = (float(e["x"]) + float(e["w"])) if mdir > 0.0 else float(e["x"])
+				var nose_wall: Rect2 = Rect2((nose_x - 8.0) if mdir > 0.0 else nose_x, float(e["y"]) + 5.0, 8.0, float(e["h"]) - 10.0)
 				var hit_cliff: bool = false
 				for sw_var in active_solids:
 					var sw: Dictionary = sw_var
 					var sw_t: String = str(sw.get("t", ""))
 					if (sw_t == "solid" or sw_t == "destructible" or sw_t == "glass_panel") and float(sw["h"]) >= GridMath.TILE * 0.8 and GridMath.aabb_overlap(nose_wall, Rect2(float(sw["x"]), float(sw["y"]), float(sw["w"]), float(sw["h"]))):
 						hit_cliff = true
-						if sw_t == "destructible" or sw_t == "glass_panel":
-							sw["broken"] = true
-							broken_solid_keys[str(sw["key"])] = true
-							if boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv010_grad":
-								boss_sm.on_puzzle_event(self, "glass_shattered", {})
-							fire_logic_event(str(sw.get("uuid", "")), "on_break", {})
 						break
 				if hit_cliff:
-					spawn_particles((float(e["x"]) + float(e["w"])) if mdir > 0.0 else float(e["x"]), float(e["y"]) + float(e["h"]) * 0.5, Color("#fb923c"), 10, 0.75)
+					var blast_box: Rect2 = Rect2(nose_x - 32.0, float(e["y"]) - 28.0, 64.0, float(e["h"]) + 56.0)
+					for sw2_var in solids:
+						var sw2: Dictionary = sw2_var
+						var sw2_t: String = str(sw2.get("t", ""))
+						if (sw2_t == "destructible" or sw2_t == "glass_panel") and not bool(sw2.get("broken", false)):
+							if GridMath.aabb_overlap(blast_box, Rect2(float(sw2["x"]), float(sw2["y"]), float(sw2["w"]), float(sw2["h"]))):
+								sw2["broken"] = true
+								broken_solid_keys[str(sw2["key"])] = true
+								if boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv010_grad":
+									boss_sm.on_puzzle_event(self, "glass_shattered", {})
+								fire_logic_event(str(sw2.get("uuid", "")), "on_break", {})
+					spawn_particles(nose_x, float(e["y"]) + float(e["h"]) * 0.5, Color("#fb923c"), 12, 0.85)
 					entities.remove_at(i)
 					continue
-			var rider_box: Rect2 = Rect2(float(e["x"]) + 4.0, float(e["y"]) - 8.0, float(e["w"]) - 10.0, 16.0)
+			var rider_box: Rect2 = Rect2(float(e["x"]) + 2.0, float(e["y"]) - 10.0, float(e["w"]) - 4.0, 20.0)
 			var nose_box: Rect2 = Rect2((float(e["x"]) + float(e["w"]) - 13.0) if float(e["dir"]) > 0.0 else float(e["x"]), float(e["y"]) + 5.0, 13.0, float(e["h"]) - 10.0)
-			var foot_box: Rect2 = Rect2(float(player["x"]), float(player["y"]) + float(player["h"]) - 7.0, float(player["w"]), 12.0)
-			var can_ride: bool = (mtype_m != "cracked") or (float(e.get("ride_timer", 0.0)) < 0.55)
-			if can_ride and float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -25.0 and prev_y + float(player["h"]) <= float(e["y"]) + 15.0 and GridMath.aabb_overlap(foot_box, rider_box):
+			var foot_box: Rect2 = Rect2(float(player["x"]), float(player["y"]) + float(player["h"]) - 8.0, float(player["w"]), 14.0)
+			var can_ride: bool = (mtype_m != "cracked") or (float(e.get("ride_timer", 0.0)) < 0.65)
+			if can_ride and float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -30.0 and prev_y + float(player["h"]) <= float(e["y"]) + 16.0 and GridMath.aabb_overlap(foot_box, rider_box):
 				e["ride_timer"] = float(e.get("ride_timer", 0.0)) + dt
 				player["y"] = float(e["y"]) - float(player["h"])
 				player["vy"] = 0.0
 				player["on_ground"] = true
-				player["x"] = float(player["x"]) + mdx
+				player["coyote"] = PlayerController.COYOTE_TIME_BASE
+				player["jumps_left"] = int(player["max_jumps"])
+				var cand_rx: float = float(player["x"]) + mdx
+				var cand_rr: Rect2 = Rect2(cand_rx, float(player["y"]), float(player["w"]), float(player["h"]))
+				if not _rect_hits_any_active_solid(cand_rr, active_solids, {}):
+					player["x"] = cand_rx
 				p_rect.position = Vector2(float(player["x"]), float(player["y"]))
 				unlock_ach("missile_rider")
 			elif not world_frozen and GridMath.aabb_overlap(p_rect, nose_box):
@@ -2585,6 +2684,9 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 			elif smode == "knife" and GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 8.0, float(e["y"]) + 8.0, float(e["w"]) - 16.0, float(e["h"]) - 10.0)):
 				kill_player(true, "sign")
 				return
+			if not bool(e.get("passed_fired", false)) and absf((float(player["x"]) + 14.0) - (float(e["x"]) + float(e["w"]) * 0.5)) < 48.0 and absf((float(player["y"]) + 21.0) - (float(e["y"]) + float(e["h"]) * 0.5)) < 68.0:
+				e["passed_fired"] = true
+				fire_logic_event(str(e.get("uuid", "")), "on_step", {})
 			continue
 
 		if et == "enemy":
@@ -2612,7 +2714,7 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 				var is_loop_p: bool = bool(e.get("loopPipe", false)) and not bool(signal_groups.get(str(e.get("rerouteGroup", "")), false))
 				emit_sfx("pipe_echo_double" if is_loop_p else "pipe_echo_single")
 
-		var is_lethal_prop: bool = et in ["flower", "amanita", "poop", "spikes", "cloud_knife"]
+		var is_lethal_prop: bool = et in ["flower", "white_flower", "amanita", "poop", "spikes", "cloud_knife"]
 		var hit_box: Rect2 = (
 			Rect2(float(e["x"]) + 6.0, float(e["y"]) + 6.0, maxf(8.0, ew - 12.0), maxf(8.0, eh - 8.0))
 			if is_lethal_prop
@@ -2621,11 +2723,19 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 		if not GridMath.aabb_overlap(p_rect, hit_box):
 			continue
 
-		if et == "flower":
+		if et == "flower" or et == "white_flower":
+			if et == "white_flower":
+				e["sub_type"] = "white_cure_aggro"
 			if (bool(e.get("rule_swap", false)) and rule_phase_b) or world_frozen:
 				continue
 			var fl_sub: String = str(e.get("sub_type", ""))
 			if fl_sub == "white_cure_aggro" and float(player["poison_timer"]) > 0.0:
+				player["poison_timer"] = 0.0
+				player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.6)
+				emit_sfx("real_win")
+				emit_toast("圣白花净化剧毒 · 已恢复健康状态！", "WHITE FLOWER PURIFIED TOXIN · HEALTHY!", "v2_flower_white", "#4ade80")
+				entities.remove_at(i)
+				hud_dirty = true
 				continue
 			if float(player["antidote_window"]) > 0.0:
 				player["shield"] = true
@@ -2935,6 +3045,9 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 				e["x"] = GridMath.gx_to_px(float(e.get("runDestGx", 35.0)))
 				emit_sfx("spring")
 				fire_logic_event(str(e.get("uuid", "")), "on_flee", {})
+			elif bool(e.get("require_healthy", e.get("requireHealthy", false))) and float(player.get("poison_timer", 0.0)) > 0.0:
+				emit_sfx("block")
+				emit_toast("剧毒未清 · 请先触碰白花/解毒台恢复健康再碰真旗！", "CURE TOXIN FIRST BEFORE TOUCHING GOAL FLAG!", "v2_flower_white", "#4ade80")
 			elif bool(e.get("lockedByPrincess", false)) and not princess_satisfied:
 				emit_sfx("block")
 				emit_toast("需先集齐宝石献给公主解封！", "DELIVER GEMS TO PRINCESS FIRST!", "npc_princess", "#f472b6")

@@ -440,8 +440,9 @@ func sync_safe_area_and_layout() -> void:
 
 	if hud_tl_vbox != null:
 		hud_tl_vbox.position = Vector2(safe_left, safe_top)
+		hud_tl_vbox.visible = false
 	if hud_tr_hbox != null:
-		hud_tr_hbox.offset_left = -(safe_right + 286.0)
+		hud_tr_hbox.offset_left = -(safe_right + 190.0)
 		hud_tr_hbox.offset_right = -safe_right
 		hud_tr_hbox.offset_top = safe_top
 		hud_tr_hbox.offset_bottom = safe_top + 52.0
@@ -449,8 +450,9 @@ func sync_safe_area_and_layout() -> void:
 	last_pad_sig = ""
 	if touch_overlay != null:
 		touch_overlay.queue_redraw()
-	if hud_bars_canvas != null:
-		hud_bars_canvas.queue_redraw()
+	if hud_tl_vbox != null:
+		hud_tl_vbox.visible = false
+	_sync_hint_button_lock_visual()
 
 func _build_base_theme(f: Font) -> Theme:
 	var th: Theme = Theme.new()
@@ -678,12 +680,15 @@ func _build_hud_view() -> void:
 	hud_bars_canvas.custom_minimum_size = Vector2(460.0, 44.0)
 	hud_bars_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_bars_canvas.draw.connect(_draw_hud_status_bars)
+	hud_bars_canvas.visible = false
 	hud_tl_vbox.add_child(hud_bars_canvas)
+	hud_tl_vbox.visible = false
+	btn_hud_grid.visible = false
 
 	hud_tr_hbox = HBoxContainer.new()
 	hud_tr_hbox.anchor_left = 1.0
 	hud_tr_hbox.anchor_right = 1.0
-	hud_tr_hbox.offset_left = -(safe_right + 286.0)
+	hud_tr_hbox.offset_left = -(safe_right + 190.0)
 	hud_tr_hbox.offset_right = -safe_right
 	hud_tr_hbox.offset_top = safe_top
 	hud_tr_hbox.offset_bottom = safe_top + 52.0
@@ -693,6 +698,7 @@ func _build_hud_view() -> void:
 	hud_view.add_child(hud_tr_hbox)
 
 	btn_hud_next = _make_icon_slot_button("ui_next_lv", 50.0, Color("#38bdf8"), "下关")
+	btn_hud_next.visible = false
 	btn_hud_next.pressed.connect(_on_hud_next_pressed)
 	hud_tr_hbox.add_child(btn_hud_next)
 
@@ -879,8 +885,9 @@ func _draw_visual_subtitles() -> void:
 		)
 
 func _draw_hud_status_bars() -> void:
-	if not in_game or font_main == null:
-		return
+	if hud_bars_canvas != null:
+		hud_bars_canvas.visible = false
+	return
 	var p: Dictionary = _player_dict()
 	if p.is_empty():
 		return
@@ -974,8 +981,43 @@ func _on_hud_reset_pressed() -> void:
 	audio.play_named("block", 1.08)
 	request_retry_stage.emit()
 
+func _get_stage_max_deaths_ui() -> int:
+	var lv_id: int = _cur_lv_id()
+	var att_d: int = int(_eng_get("attempt_deaths", 0))
+	var tot_d: int = int(_eng_get("total_lv_deaths", 0))
+	if save != null and save.has_method("get_stage_max_deaths"):
+		return save.get_stage_max_deaths(lv_id, att_d, tot_d)
+	return maxi(att_d, tot_d)
+
+func _is_stage_hint_unlocked_ui() -> bool:
+	return _get_stage_max_deaths_ui() >= 5
+
+func _sync_hint_button_lock_visual() -> void:
+	if btn_hud_hint == null:
+		return
+	var max_d: int = _get_stage_max_deaths_ui()
+	var unlocked_h: bool = max_d >= 5
+	var is_en: bool = (save.lang == "en")
+	if unlocked_h:
+		_sync_hint_button_lock_visual()
+		btn_hud_hint.add_theme_stylebox_override("normal", _make_flat_box(Color(0.03, 0.07, 0.22, 0.94), Color("#fde047"), 2, 9, 4, 4))
+		btn_hud_hint.modulate = Color.WHITE
+	else:
+		_set_btn_badge(btn_hud_hint, "%d/5" % clampi(max_d, 0, 5))
+		btn_hud_hint.add_theme_stylebox_override("normal", _make_flat_box(Color(0.03, 0.06, 0.16, 0.88), Color("#64748b"), 2, 9, 4, 4))
+		btn_hud_hint.modulate = Color(0.84, 0.88, 0.95, 0.95)
+
 func _on_hud_hint_pressed() -> void:
-	# Master GDD 11.2: 3-tier progressive hint is ALWAYS accessible (Light hint never spoils!)
+	var max_d: int = _get_stage_max_deaths_ui()
+	if max_d < 5:
+		var need_d: int = maxi(1, 5 - max_d)
+		audio.play_named("fake_buzz", 1.0)
+		push_toast(
+			_tr("本关死亡满 5 次解锁提示（当前 %d/5，再失误 %d 次解锁）" % [max_d, need_d], "Die 5 times on this stage to unlock Hint (%d/5, %d more)" % [max_d, need_d]),
+			"ui_hint",
+			"#fde047"
+		)
+		return
 	audio.play_named("hint_popup", 1.02)
 	open_hint_modal()
 
@@ -1181,7 +1223,7 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 	dpad_left_rect = Rect2(left_x0, base_y - dpad_h, dpad_w, dpad_h)
 	dpad_right_rect = Rect2(left_x0 + dpad_w + 9.0 * sc, base_y - dpad_h, dpad_w, dpad_h)
 	dpad_down_rect = Rect2(left_x0 + dpad_w * 2.0 + 18.0 * sc, base_y - down_sz, down_sz, down_sz)
-	dpad_zone_rect = Rect2(left_x0 - 22.0 * sc, base_y - dpad_h - 42.0 * sc, dpad_total_w + 44.0 * sc, dpad_h + 66.0 * sc)
+	dpad_zone_rect = Rect2(left_x0 - 28.0 * sc, base_y - dpad_h - 92.0 * sc, dpad_total_w + 56.0 * sc, dpad_h + 116.0 * sc)
 
 	pad_buttons.append({ "action": "left", "tex": "ui_btn_left", "rect": dpad_left_rect, "label": "", "cluster": "dpad" })
 	pad_buttons.append({ "action": "right", "tex": "ui_btn_right", "rect": dpad_right_rect, "label": "", "cluster": "dpad" })
@@ -1532,29 +1574,19 @@ func _classify_touch_zone(pt: Vector2) -> String:
 		return "action"
 	return "canvas"
 
-func _apply_dpad_finger(idx_key: Variant, cur_p: Vector2, start_p: Vector2, min_y_val: float) -> void:
-	var dy_from_peak: float = cur_p.y - min_y_val
-	var dy_from_start: float = cur_p.y - start_p.y
-	var dy: float = maxf(dy_from_peak, dy_from_start)
-	var dx: float = cur_p.x - start_p.x
-	var swipe_thresh: float = 14.0 * clampf(1.25 - save.sensitivity * 0.25, 0.60, 1.10)
-
-	if dpad_down_rect.grow(12.0).has_point(cur_p):
+func _apply_dpad_finger(idx_key: Variant, cur_p: Vector2, _start_p: Vector2, _min_y_val: float) -> void:
+	# Dedicated `↓` button ONLY triggers down/interact — NEVER hijack left/right thumb movement!
+	var lr_right_edge: float = dpad_right_rect.position.x + dpad_right_rect.size.x
+	if cur_p.x >= lr_right_edge + 3.0 and dpad_down_rect.grow(10.0).has_point(cur_p):
 		touch_state["down"] = true
 		return
-
-	if dy >= swipe_thresh:
-		touch_state["down"] = true
-		swipe_down_hold_timer = maxf(swipe_down_hold_timer, 0.20)
-		if dy_from_start > absf(dx) * 1.05 or dy_from_peak >= swipe_thresh + 4.0:
-			return
 
 	var mid_x: float = (dpad_left_rect.get_center().x + dpad_right_rect.get_center().x) * 0.5
 	var prev_dir: String = str(touch_prev_lr.get(idx_key, ""))
 	var chosen: String = ""
-	if cur_p.x < mid_x - 4.0:
+	if cur_p.x < mid_x - 3.0:
 		chosen = "left"
-	elif cur_p.x > mid_x + 4.0:
+	elif cur_p.x > mid_x + 3.0:
 		chosen = "right"
 	elif prev_dir != "":
 		chosen = prev_dir
@@ -1584,9 +1616,6 @@ func _recompute_touch_actions() -> void:
 	var before_state: Dictionary = touch_state.duplicate()
 	for k in touch_state.keys():
 		touch_state[k] = false
-	if swipe_down_hold_timer > 0.0:
-		touch_state["down"] = true
-
 	for idx_k in touch_currs.keys():
 		var role: String = str(touch_roles.get(idx_k, "canvas"))
 		var cur_p: Vector2 = touch_currs[idx_k]
@@ -1596,12 +1625,6 @@ func _recompute_touch_actions() -> void:
 			_apply_dpad_finger(idx_k, cur_p, start_p, min_yv)
 		elif role == "action":
 			_apply_action_finger(cur_p)
-		else:
-			var dy_c: float = cur_p.y - min_yv
-			var dx_c: float = cur_p.x - start_p.x
-			if dy_c >= 18.0 and dy_c > absf(dx_c) * 1.10:
-				touch_state["down"] = true
-				swipe_down_hold_timer = maxf(swipe_down_hold_timer, 0.24)
 
 	if mouse_pad_pressed:
 		if mouse_pad_role == "dpad":
@@ -1944,11 +1967,11 @@ func _refresh_hall_contents() -> void:
 	hall_title_lbl.text = _tr("15章总览" if hall_view_mode == "chapters" else "选择关卡", "15 CHAPTERS" if hall_view_mode == "chapters" else "STAGE SELECT")
 	hall_prog_lbl.text = "%d / 150" % save.get_cleared_count(150)
 
-	var m_counts: Dictionary = save.get_medal_counts() if save.has_method("get_medal_counts") else { "copper": 0, "silver": 0, "gold": 0, "anti_troll": 0 }
-	hall_medal_sum_lbl.text = _tr(
-		"铜%d · 银%d · 金%d · 反套路%d" % [int(m_counts.get("copper", 0)), int(m_counts.get("silver", 0)), int(m_counts.get("gold", 0)), int(m_counts.get("anti_troll", 0))],
-		"C:%d · S:%d · G:%d · T:%d" % [int(m_counts.get("copper", 0)), int(m_counts.get("silver", 0)), int(m_counts.get("gold", 0)), int(m_counts.get("anti_troll", 0))]
-	)
+	var tot_stars_earned: int = 0
+	for s_lv in range(1, 151):
+		if save.is_stage_cleared(s_lv):
+			tot_stars_earned += clampi(int(save.best_stars.get(str(s_lv), 1)), 1, 5)
+	hall_medal_sum_lbl.text = _tr("★ %d / 750 星" % tot_stars_earned, "★ %d / 750 STARS" % tot_stars_earned)
 
 	hall_mode_toggle_btn.text = _tr("▦ 10关面板" if hall_view_mode == "chapters" else "❖ 15章卡片", "▦ 10-STAGE GRID" if hall_view_mode == "chapters" else "❖ 15 CHAPTERS")
 	var cur_cg_lv: int = selected_chapter * 10
@@ -2061,13 +2084,11 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 	var lv_b: int = ch_n * 10
 	var ch_unlocked: bool = save.is_stage_unlocked(lv_a)
 	var clr_cnt: int = 0
-	var gold_cnt: int = 0
+	var ch_stars: int = 0
 	for k in range(lv_a, lv_b + 1):
 		if save.is_stage_cleared(k):
 			clr_cnt += 1
-		var md: Dictionary = save.get_stage_medals(k) if save.has_method("get_stage_medals") else {}
-		if bool(md.get("gold", false)):
-			gold_cnt += 1
+			ch_stars += clampi(int(save.best_stars.get(str(k), 1)), 1, 5)
 
 	var act_cols: Array[Color] = [Color("#00f5ff"), Color("#c084fc"), Color("#38bdf8")]
 	var b_col: Color = act_cols[clampi(act_n - 1, 0, 2)] if ch_unlocked else Color("#334155")
@@ -2117,7 +2138,7 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 	var prog_l: Label = Label.new()
 	prog_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	prog_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	prog_l.text = _tr("进度 %d/10 · 金章 %d" % [clr_cnt, gold_cnt], "%d/10 · Gold %d" % [clr_cnt, gold_cnt])
+	prog_l.text = _tr("进度 %d/10 · ★ %d/50" % [clr_cnt, ch_stars], "%d/10 · ★ %d/50" % [clr_cnt, ch_stars])
 	prog_l.add_theme_font_size_override("font_size", 11)
 	prog_l.add_theme_color_override("font_color", Color("#4ade80") if clr_cnt > 0 else Color("#64748b"))
 	bot_hb.add_child(prog_l)
@@ -2252,28 +2273,28 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(name_lbl)
 
-	# Bottom Row: 4-Tier Medals (Copper/Silver/Gold/Anti-Troll) + Best Time
-	var medal_bar: Control = Control.new()
-	medal_bar.anchor_left = 0.0
-	medal_bar.anchor_right = 1.0
-	medal_bar.offset_left = 8.0
-	medal_bar.offset_right = -8.0
-	medal_bar.offset_top = 96.0
-	medal_bar.offset_bottom = 122.0
-	medal_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var cap_medals: Dictionary = medals.duplicate()
-	var cap_best_t: float = best_t
-	var cap_unlocked: bool = unlocked
-	medal_bar.draw.connect(func() -> void:
-		var order_m: Array[String] = ["copper", "silver", "gold", "anti_troll"]
-		for mi in range(4):
-			var mk: String = order_m[mi]
-			_draw_medal_pip(medal_bar, Vector2(10.0 + float(mi) * 16.0, 12.0), 6.0, mk, cap_unlocked and bool(cap_medals.get(mk, false)))
-		if font_main != null and cap_unlocked:
-			var t_str: String = _format_time_sec(cap_best_t)
-			medal_bar.draw_string(font_main, Vector2(72.0, 16.0), t_str, HORIZONTAL_ALIGNMENT_RIGHT, maxf(40.0, medal_bar.size.x - 74.0), 10, Color("#94a3b8") if cap_best_t <= 0.0 else Color("#67e8f9"))
-	)
-	btn.add_child(medal_bar)
+	# Bottom Row: Prominent Classic 5-Star Rating (`star_gold` / `star_empty`)!
+	var earned_stars: int = clampi(int(save.best_stars.get(str(lv_num), 1 if cleared_lv else 0)), 0, 5) if cleared_lv else 0
+	var stars_hb: HBoxContainer = HBoxContainer.new()
+	stars_hb.anchor_left = 0.0
+	stars_hb.anchor_right = 1.0
+	stars_hb.offset_left = 6.0
+	stars_hb.offset_right = -6.0
+	stars_hb.offset_top = 96.0
+	stars_hb.offset_bottom = 120.0
+	stars_hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	stars_hb.add_theme_constant_override("separation", 4)
+	stars_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for si_c in range(5):
+		var st_ic: TextureRect = TextureRect.new()
+		st_ic.custom_minimum_size = Vector2(18.0, 18.0)
+		st_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		st_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		st_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		st_ic.texture = _tex("star_gold" if si_c < earned_stars else "star_empty")
+		st_ic.modulate = Color.WHITE if unlocked else Color(0.38, 0.42, 0.54, 0.65)
+		stars_hb.add_child(st_ic)
+	btn.add_child(stars_hb)
 
 	btn.pressed.connect(func() -> void:
 		if hall_swipe_consumed:
@@ -2452,6 +2473,33 @@ func _register_slider(sl: HSlider) -> void:
 	active_sliders.append(sl)
 
 func _populate_config_tab() -> void:
+	if in_game:
+		var cur_id_opt: int = _cur_lv_id()
+		var cur_lv_opt: Dictionary = _cur_lv_data()
+		var cur_nm_opt: String = str(cur_lv_opt.get("nameEn" if save.lang == "en" else "name", ""))
+		var nav_row: HBoxContainer = _make_setting_row(
+			"ui_grid",
+			_tr("当前关卡：LV.%03d · %s   |   金币：%d G" % [cur_id_opt, cur_nm_opt, save.coins], "Current: LV.%03d · %s   |   Coins: %d G" % [cur_id_opt, cur_nm_opt, save.coins])
+		)
+		var b_sel_lv: Button = Button.new()
+		b_sel_lv.mouse_filter = Control.MOUSE_FILTER_PASS
+		b_sel_lv.text = _tr("▦ 选关大厅", "▦ Stage Select")
+		b_sel_lv.pressed.connect(func() -> void:
+			audio.play_named("coin", 1.06)
+			hall_view_mode = "stages"
+			open_level_select_modal()
+		)
+		nav_row.add_child(b_sel_lv)
+		var b_ret_home: Button = Button.new()
+		b_ret_home.mouse_filter = Control.MOUSE_FILTER_PASS
+		b_ret_home.text = _tr("⌂ 返回主界面", "⌂ Main Menu")
+		b_ret_home.pressed.connect(func() -> void:
+			audio.play_named("block", 1.02)
+			close_all_modals(false)
+			request_return_title.emit()
+		)
+		nav_row.add_child(b_ret_home)
+
 	# Keybinding Quick Legend Card
 	var kb_card: PanelContainer = PanelContainer.new()
 	kb_card.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -3118,10 +3166,9 @@ func _build_death_modal() -> void:
 	btn_row.add_child(btn_death_retry)
 
 	btn_death_hint = Button.new()
-	btn_death_hint.custom_minimum_size = Vector2(156.0, 40.0)
+	btn_death_hint.custom_minimum_size = Vector2(174.0, 40.0)
 	btn_death_hint.pressed.connect(func() -> void:
-		audio.play_named("hint_popup", 1.04)
-		open_hint_modal()
+		_on_hud_hint_pressed()
 	)
 	btn_row.add_child(btn_death_hint)
 
@@ -3386,17 +3433,17 @@ func _build_clear_modal() -> void:
 	clear_sub_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
 	vb.add_child(clear_sub_lbl)
 
-	# Animated 4-Tier Medal Promotion Showcase (Copper -> Silver -> Gold -> Anti-Troll)
+	clear_stars_box = HBoxContainer.new()
+	clear_stars_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	clear_stars_box.add_theme_constant_override("separation", 10)
+	vb.add_child(clear_stars_box)
+
+	# Secondary Medal Showcase below 5-Star Rating
 	clear_medals_canvas = Control.new()
-	clear_medals_canvas.custom_minimum_size = Vector2(540.0, 74.0)
+	clear_medals_canvas.custom_minimum_size = Vector2(540.0, 66.0)
 	clear_medals_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clear_medals_canvas.draw.connect(_draw_clear_medals_showcase)
 	vb.add_child(clear_medals_canvas)
-
-	clear_stars_box = HBoxContainer.new()
-	clear_stars_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	clear_stars_box.add_theme_constant_override("separation", 6)
-	vb.add_child(clear_stars_box)
 
 	clear_stats_lbl = Label.new()
 	clear_stats_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -3727,10 +3774,9 @@ func enter_gameplay_hud(stage_id: int) -> void:
 	sync_safe_area_and_layout()
 	last_hud_sig = ""
 	last_pad_sig = ""
-	var lv: Dictionary = _levels_map().get(stage_id, _cur_lv_data())
-	var st_title: String = str(lv.get("nameEn" if save.lang == "en" else "name", ""))
-	var sec_col: Color = Color("#38bdf8") if stage_id >= 101 else (Color("#c084fc") if stage_id >= 51 else Color("#00f5ff"))
-	show_stage_banner("LV.%03d · %s" % [stage_id, st_title], sec_col, 3.0)
+	if special_banner_panel != null:
+		special_banner_panel.visible = false
+	banner_timer = 0.0
 	refresh_hud()
 	touch_overlay.queue_redraw()
 
@@ -3769,16 +3815,29 @@ func open_death_modal(cause_key: String) -> void:
 		var pick: Dictionary = pool[randi() % pool.size()]
 		death_taunt_lbl.text = str(pick.get("en" if save.lang == "en" else "zh", ""))
 
-	# Master GDD 11.2: After first death, gently prompt observation without spoiling!
 	var att_d: int = int(_eng_get("attempt_deaths", 1))
-	var max_d: int = int(_eng_call("get_max_deaths", [], att_d))
-	death_obs_tip_lbl.text = _tr(
-		"◈ 复盘线索：回想刚才触发机关的声音、阴影或状态变化（点击【三级提示】可查看不剧透观察焦点）",
-		"◈ Review Clue: Notice the sound, shadow, or state change right before failure (Tap [3-Tier Hint] for spoiler-free focus)"
-	)
-	death_stat_lbl.text = _tr("本局失误：%d 次  |  历史最高：%d 次" % [att_d, max_d], "Attempt Fails: %d  |  Stage Max: %d" % [att_d, max_d])
+	var max_d: int = maxi(att_d, _get_stage_max_deaths_ui())
+	var hint_ok: bool = max_d >= 5
+	_sync_hint_button_lock_visual()
+	if hint_ok:
+		death_obs_tip_lbl.text = _tr(
+			"★ 已累计满 5 次失误，本关提示已解锁！点击下方【查看本关提示】获取过关指引",
+			"★ 5 Fails Reached — Stage Hint Unlocked! Tap [VIEW HINT] below."
+		)
+		death_obs_tip_lbl.add_theme_color_override("font_color", Color("#fde047"))
+		btn_death_hint.text = _tr("💡 查看本关提示", "💡 VIEW HINT")
+		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#3b2a08"), Color("#fde047"), 2, 8, 12, 6))
+	else:
+		var rem_d: int = maxi(1, 5 - max_d)
+		death_obs_tip_lbl.text = _tr(
+			"◈ 提示解锁进度：%d / 5 次死亡（再失误 %d 次自动解锁本关提示）" % [max_d, rem_d],
+			"◈ Hint Unlock: %d / 5 Deaths (%d more to unlock stage hint)" % [max_d, rem_d]
+		)
+		death_obs_tip_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
+		btn_death_hint.text = _tr("🔒 提示 (%d/5解锁)" % max_d, "🔒 HINT (%d/5)" % max_d)
+		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#0f172a"), Color("#475569"), 1, 8, 12, 6))
+	death_stat_lbl.text = _tr("本局失误：%d 次  |  本关累计最高：%d 次" % [att_d, max_d], "Attempt Fails: %d  |  Stage Max: %d" % [att_d, max_d])
 	btn_death_retry.text = _tr("↻ 立即重来 (R)", "↻ RETRY (R)")
-	btn_death_hint.text = _tr("◈ 三级渐进提示", "◈ 3-TIER HINT")
 	btn_death_hall.text = _tr("▦ 选关大厅", "▦ STAGES")
 
 func open_hint_modal() -> void:
@@ -3825,7 +3884,7 @@ func open_clear_modal(win_res: Dictionary) -> void:
 		ch.queue_free()
 	for si in range(5):
 		var sr: TextureRect = TextureRect.new()
-		sr.custom_minimum_size = Vector2(26.0, 26.0)
+		sr.custom_minimum_size = Vector2(38.0, 38.0)
 		sr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		sr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		sr.texture = _tex("star_gold" if si < stars_n else "star_empty")
@@ -3887,7 +3946,7 @@ func refresh_language_and_assets() -> void:
 	_set_btn_badge(btn_hud_grid, "MAP" if is_en else "选关")
 	_set_btn_badge(btn_hud_next, "NXT" if is_en else "下关")
 	_set_btn_badge(btn_hud_reset, "RST" if is_en else "重开")
-	_set_btn_badge(btn_hud_hint, "HNT" if is_en else "提示")
+	_sync_hint_button_lock_visual()
 	_set_btn_badge(btn_hud_gear, "CFG" if is_en else "设置")
 	standby_veil.text = "◈ STANDBY MODE · Tap Anywhere to Resume" if is_en else "◈ 静音待机中 · 轻触屏幕任意位置唤醒哥查德"
 	last_hud_sig = ""
