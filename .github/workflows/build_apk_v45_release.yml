@@ -1,0 +1,68 @@
+name: Build Godchard v4.5.0 Release
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build_apk_v45_release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-v45:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Assemble v4.5.0 Project, Run 150-Stage Smoke Test & Compile Signed APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pip install -q gdown
+          python3 - << 'PY'
+          import gdown, hashlib
+          base_ids = [
+              "1SpYWc1gUw6AKFjQ9SrZdaDj_tAnWrDCW",
+              "1Xin4426ieW_UYDJ4TP85Qn0KfAzq401I",
+              "1DCGAnV9dlCEvOGmuP2Eb4qquc3QQzSbm",
+              "1CT7qbXvCIbRHoi1vzb91RDDAuCMDVTAR",
+              "1TUEJA4BA900_4BDMpmoq6-6bvYrjHHl6",
+              "1gIXU9gt7ni2Uj2Mm0zQDT_pOlHKR6lS5",
+              "1_HK2bjVdXkNEEinHHEBz05FPclhWqqm_",
+          ]
+          with open("/tmp/base.zip", "wb") as out_f:
+              for i, fid in enumerate(base_ids):
+                  p = f"/tmp/b_{i}.bin"
+                  gdown.download(id=fid, output=p, quiet=False)
+                  out_f.write(open(p, "rb").read())
+          assert hashlib.sha256(open("/tmp/base.zip", "rb").read()).hexdigest() == "6b10190deaa3b401dfb42784bef286e9b5b88f8ecbf25872b4fbc3e788ffac01"
+
+          ov_ids = [
+              "1zZQPOh5MxpOaeSFHuwwaX-N126MwWWmx",
+              "1e-typmwak9uIXipjEg0mCdf0T6WgnN-r",
+          ]
+          with open("/tmp/ov45.zip", "wb") as out_o:
+              for i, fid in enumerate(ov_ids):
+                  p = f"/tmp/o_{i}.bin"
+                  gdown.download(id=fid, output=p, quiet=False)
+                  out_o.write(open(p, "rb").read())
+          assert hashlib.sha256(open("/tmp/ov45.zip", "rb").read()).hexdigest() == "80f01e2e25afab18dc1081fc356bcc9575cfd26f3cb90edbdaacf8d87aebc371"
+          PY
+          rm -rf /tmp/build_ws && mkdir -p /tmp/build_ws
+          unzip -oq /tmp/base.zip -d /tmp/build_ws
+          unzip -oq /tmp/ov45.zip -d /tmp/build_ws
+          chmod +x /tmp/build_ws/Godchard_v4_Project/ci_compile_godot4_v4.sh
+          REPO_ROOT="$GITHUB_WORKSPACE" bash /tmp/build_ws/Godchard_v4_Project/ci_compile_godot4_v4.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GodchardAdventure-v4.5.0-Releases
+          path: /tmp/build_ws/Godchard_v4_Project/dist/*
