@@ -26,26 +26,26 @@ jobs:
           python3 -m pip install -q gdown
           mkdir -p /tmp/dl /tmp/base_unz
           cd /tmp/dl
-          gdown --id 1SpYWc1gUw6AKFjQ9SrZdaDj_tAnWrDCW -O b0.bin
-          gdown --id 1Xin4426ieW_UYDJ4TP85Qn0KfAzq401I -O b1.bin
-          gdown --id 1DCGAnV9dlCEvOGmuP2Eb4qquc3QQzSbm -O b2.bin
-          gdown --id 1CT7qbXvCIbRHoi1vzb91RDDAuCMDVTAR -O b3.bin
-          gdown --id 1TUEJA4BA900_4BDMpmoq6-6bvYrjHHl6 -O b4.bin
-          gdown --id 1gIXU9gt7ni2Uj2Mm0zQDT_pOlHKR6lS5 -O b5.bin
-          gdown --id 1_HK2bjVdXkNEEinHHEBz05FPclhWqqm_ -O b6.bin
+          gdown 1SpYWc1gUw6AKFjQ9SrZdaDj_tAnWrDCW -O b0.bin
+          gdown 1Xin4426ieW_UYDJ4TP85Qn0KfAzq401I -O b1.bin
+          gdown 1DCGAnV9dlCEvOGmuP2Eb4qquc3QQzSbm -O b2.bin
+          gdown 1CT7qbXvCIbRHoi1vzb91RDDAuCMDVTAR -O b3.bin
+          gdown 1TUEJA4BA900_4BDMpmoq6-6bvYrjHHl6 -O b4.bin
+          gdown 1gIXU9gt7ni2Uj2Mm0zQDT_pOlHKR6lS5 -O b5.bin
+          gdown 1_HK2bjVdXkNEEinHHEBz05FPclhWqqm_ -O b6.bin
           cat b0.bin b1.bin b2.bin b3.bin b4.bin b5.bin b6.bin > base.zip
           unzip -oq base.zip -d /tmp/base_unz
           PROJ_ROOT="$(dirname "$(find /tmp/base_unz -name project.godot | head -n 1)")"
 
-          gdown --id 1_nUeqhdFzM-hYCKOLEceq0ANY9q46jo3 -O ov0.bin
-          gdown --id 1Gv0kYGtXjJqa6YKg89dyNqz7jSKmT2C9 -O ov1.bin
-          gdown --id 1r7Rfy7wIdwCy8CeoD7k0vC5muWMLqkY3 -O ov2.bin
-          gdown --id 1pXHUJ1peSTHizyW_1sVyiXVLP4oORNSV -O ov3.bin
+          gdown 1_nUeqhdFzM-hYCKOLEceq0ANY9q46jo3 -O ov0.bin
+          gdown 1Gv0kYGtXjJqa6YKg89dyNqz7jSKmT2C9 -O ov1.bin
+          gdown 1r7Rfy7wIdwCy8CeoD7k0vC5muWMLqkY3 -O ov2.bin
+          gdown 1pXHUJ1peSTHizyW_1sVyiXVLP4oORNSV -O ov3.bin
           cat ov0.bin ov1.bin ov2.bin ov3.bin > v46_ov.zip
           echo "a41a9f82103741708a8a5641a8d89f8f2dbdd6ce877ced3e6604f75c2e703add  v46_ov.zip" | sha256sum -c -
           unzip -oq v46_ov.zip -d "$PROJ_ROOT"
 
-          gdown --id 1hQo8n7uXoD0qxdx4t8NGWij7CbBn2mc8 -O v46_gm.zip
+          gdown 1hQo8n7uXoD0qxdx4t8NGWij7CbBn2mc8 -O v46_gm.zip
           unzip -oq v46_gm.zip -d "$PROJ_ROOT"
 
           chmod +x "$PROJ_ROOT/ci_compile_godot4_v4.sh"
