@@ -119,11 +119,7 @@ const LEGACY_KIND_MAP: Dictionary = {
 }
 
 const STAGE_DEFAULT_BOSS: Dictionary = {
-	10: "lv010_grad",
-	20: "lv020_gate",
-	30: "lv030_fortress",
 	38: "lv038_mechaskull",
-	40: "lv040_museum",
 	50: "lv050_author",
 	60: "lv060_signal",
 	67: "lv067_blindbox",
@@ -181,6 +177,8 @@ static func resolve_boss_key(lv_id: int, lv_data: Dictionary, boss_ent: Dictiona
 			return str(LEGACY_KIND_MAP[bkind])
 	var props: Dictionary = lv_data.get("props", {}) if typeof(lv_data.get("props", null)) == TYPE_DICTIONARY else {}
 	var prop_bid: String = str(props.get("bossId", ""))
+	if prop_bid in ["lv010_grad", "lv020_gate", "lv030_fortress", "lv040_museum"]:
+		return ""
 	if BOSS_CATALOG.has(prop_bid):
 		return prop_bid
 	if LEGACY_KIND_MAP.has(prop_bid):
@@ -366,7 +364,7 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 			eng.emit_toast("承重柱侧槽爆破成功 · 整座高塔倾斜化作通天斜坡！", "TOWER TILTED INTO RAMP!", "boom", "#4ade80")
 
 	elif bkey == "lv038_mechaskull":
-		if event_tag in ["gate_lock_reflected", "shatter_gate_lock", "advance_into_mirror_room"]:
+		if event_tag in ["gate_lock_reflected", "shatter_gate_lock", "advance_into_mirror_room", "notify_boss"]:
 			flags["gate_lock_reflected"] = true
 			state["boss_armor"] = 1
 			state["phase"] = 4

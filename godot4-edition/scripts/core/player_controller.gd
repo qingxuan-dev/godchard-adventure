@@ -6,11 +6,11 @@ const COYOTE_TIME_ASSIST: float = 0.175
 const JUMP_BUFFER_BASE: float = 0.145
 const JUMP_BUFFER_ASSIST: float = 0.185
 
-const GRAVITY_ACCEL: float = 1520.0
+const GRAVITY_ACCEL: float = 1580.0
 const TERMINAL_FALL_VY: float = 825.0
-const JUMP_VY_NORMAL: float = -636.0
-const JUMP_VY_HEAVY: float = -458.0
-const FLIGHT_FLAP_VY: float = -410.0
+const JUMP_VY_NORMAL: float = -620.0
+const JUMP_VY_HEAVY: float = -462.0
+const FLIGHT_FLAP_VY: float = -415.0
 const GROUND_POUND_VY: float = 820.0
 
 static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Dictionary) -> Dictionary:
@@ -35,7 +35,7 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 	return {
 		"x": spawn_px.x,
 		"y": spawn_px.y,
-		"w": 28.0,
+		"w": 26.0,
 		"h": 42.0,
 		"vx": 0.0,
 		"vy": 0.0,
@@ -428,11 +428,11 @@ static func step_movement_and_actions(
 
 	var accel: float = 0.0
 	if is_turning:
-		accel = (6600.0 if bool(p["on_ground"]) else 4900.0) * ctl_mul
+		accel = (6800.0 if bool(p["on_ground"]) else 5400.0) * ctl_mul
 	elif is_braking:
-		accel = (5100.0 if bool(p["on_ground"]) else 2250.0) * ctl_mul
+		accel = (5450.0 if bool(p["on_ground"]) else 4680.0) * ctl_mul
 	else:
-		accel = (3850.0 if bool(p["on_ground"]) else 3250.0) * ctl_mul
+		accel = (4180.0 if bool(p["on_ground"]) else 3680.0) * ctl_mul
 
 	var jump_held: bool = bool(inp.get("jump_held", false))
 	var target_vx: float = float(move_dir) * max_run_spd
@@ -591,11 +591,11 @@ static func step_movement_and_actions(
 		grav_scale = 1.90
 	elif not bool(p["on_ground"]) and not bool(p["has_flight"]):
 		if rel_vy < -55.0 and (not jump_held) and float(p.get("spring_trail_timer", 0.0)) <= 0.0:
-			grav_scale = 2.62
-		elif jump_held and absf(rel_vy) <= 65.0:
-			grav_scale = 0.78
+			grav_scale = 2.02
+		elif jump_held and absf(rel_vy) <= 68.0:
+			grav_scale = 0.80
 		elif rel_vy > 35.0:
-			grav_scale = 1.38
+			grav_scale = 1.32
 	elif bool(p["has_flight"]) and not bool(p.get("wings_folded", false)) and jump_held and rel_vy > 110.0:
 		grav_scale = 0.42
 

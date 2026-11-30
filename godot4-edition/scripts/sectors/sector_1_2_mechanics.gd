@@ -1247,6 +1247,8 @@ static func handle_bullet_hit(eng: RefCounted, b: Dictionary) -> bool:
 					var ug_fe: String = str(fe.get("unlock_group", ""))
 					if ug_fe != "":
 						eng.signal_groups[ug_fe] = true
+					if eng.has_method("_hide_attached_popup_nodes"):
+						eng._hide_attached_popup_nodes(fe)
 					eng.emit_sfx("fake_wall_shatter")
 					eng.spawn_particles(fe_rect.get_center().x, fe_rect.get_center().y, Color("#4ade80"), 18)
 					eng.emit_toast("已点中右上角 [X] · 伪报错弹窗关闭！", "CLICKED [X] · FAKE ERROR CLOSED!", "s2_fake_error", "#4ade80")
@@ -1362,6 +1364,16 @@ static func handle_bullet_hit(eng: RefCounted, b: Dictionary) -> bool:
 			else:
 				eng.signal_groups[grp_n] = not bool(eng.signal_groups.get(grp_n, false))
 			var is_on: bool = bool(eng.signal_groups.get(grp_n, true)) if grp_n != "" else true
+			if is_on and grp_n != "":
+				for fe_host_v in eng.solids:
+					var fe_host: Dictionary = fe_host_v
+					if str(fe_host.get("t", "")) == "fake_error" and not bool(fe_host.get("broken", false)) and str(fe_host.get("unlock_group", "")) == grp_n:
+						var fhx: float = float(fe_host.get("x", 0.0))
+						var fhw: float = float(fe_host.get("w", 96.0))
+						if float(e["x"]) >= fhx - 28.0 and float(e["x"]) <= fhx + fhw + 28.0:
+							fe_host["broken"] = true
+							eng.broken_solid_keys[str(fe_host["key"])] = true
+							e["hidden_with_popup"] = true
 			eng.emit_sfx("node_on" if is_on else "node_off")
 			eng.unlock_ach("signal_hacker")
 			eng.add_shock_ring(er.get_center().x, er.get_center().y, Color("#00f5ff"), 40.0, 0.26)

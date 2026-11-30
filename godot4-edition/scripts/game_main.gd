@@ -171,7 +171,7 @@ func _ready() -> void:
 		root_vp.use_taa = false
 		root_vp.use_debanding = false
 		root_vp.snap_2d_transforms_to_pixel = true
-		root_vp.snap_2d_vertices_to_pixel = true
+		root_vp.snap_2d_vertices_to_pixel = false
 		root_vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	is_mobile_platform = _detect_mobile_platform()
 	_configure_platform_window()
@@ -295,10 +295,11 @@ func _sync_stage_box_rect() -> void:
 	var vp: Vector2 = get_viewport_rect().size
 	var vw: float = maxf(960.0, vp.x)
 	var vh: float = maxf(540.0, vp.y)
-	var ox: float = floorf((vw - 960.0) * 0.5)
-	var oy: float = floorf((vh - 540.0) * 0.5)
-	stage_box.position = Vector2(ox, oy)
-	stage_box.size = Vector2(960.0, 540.0)
+	stage_box.position = Vector2.ZERO
+	stage_box.size = Vector2(vw, vh)
+	if engine != null:
+		engine.viewport_w = vw
+		engine.viewport_h = vh
 
 func _detect_mobile_platform() -> bool:
 	if FileAccess.file_exists("res://data/build_profile.json"):
@@ -319,7 +320,7 @@ func _configure_platform_window() -> void:
 		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	else:
-		DisplayServer.window_set_title("哥查德的大冒险 · GODCHARD ADVENTURE v4.2")
+		DisplayServer.window_set_title("哥查德的大冒险 · GODCHARD ADVENTURE v4.6.0")
 
 func _toggle_fullscreen() -> void:
 	var cur_m: DisplayServer.WindowMode = DisplayServer.window_get_mode()
@@ -988,8 +989,8 @@ func _draw_stage_world() -> void:
 	if ui == null or not ui.in_game or lv_data.is_empty():
 		return
 
-	var vw: float = 960.0
-	var vh: float = 540.0
+	var vw: float = maxf(960.0, stage_box.size.x)
+	var vh: float = maxf(540.0, stage_box.size.y)
 	var props: Dictionary = lv_data.get("props", {})
 	var is_zen: bool = _is_in_zen_sanctuary(props)
 	var t_sec: float = float(_eng_get("time_elapsed", 0.0))
@@ -1085,7 +1086,9 @@ func _draw_stage_world() -> void:
 		_draw_spotlight_mask(stage_box, vw, vh, Vector2(px_s, py_s), rad)
 
 	var boss_sm_state: Dictionary = _eng_get("boss_state", {})
-	if bool(boss_sm_state.get("active", false)) and not bool(boss_sm_state.get("defeated", false)):
+	var cur_lid_b: int = int(_eng_get("lv_id", 1))
+	var is_true_boss_lv: bool = (not active_boss.is_empty()) or (cur_lid_b in [38, 50, 60, 67, 70, 80, 88, 90, 98, 100, 110, 120, 130, 140, 150])
+	if is_true_boss_lv and bool(boss_sm_state.get("active", false)) and not bool(boss_sm_state.get("defeated", false)):
 		_draw_boss_hud_bar(stage_box, vw, boss_sm_state, active_boss)
 	elif not active_boss.is_empty():
 		_draw_boss_hud_bar(stage_box, vw, {}, active_boss)
@@ -1156,17 +1159,24 @@ func _draw_world_links_and_cones(c: Control, vw: float) -> void:
 			if grp != "":
 				nodes_by_grp[grp] = Vector2(ex + ew * 0.5, ey + eh * 0.5)
 
-		# v2.0 Spotlight Shadow/Light Cone (`v2_spotlight_lamp`)
+		# v2.0 Spotlight Volumetric Light Cone (`v2_spotlight_lamp`)
 		if (et == "spotlight" or role_s == "spotlight") and not bool(e.get("off", false)) and not bool(e.get("broken", false)):
-			if absf(ex - cam_x) < vw + 260.0:
-				var lamp_c: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.82)
-				var cone_pts: PackedVector2Array = PackedVector2Array([
-					lamp_c + Vector2(-10.0, 0.0),
-					lamp_c + Vector2(10.0, 0.0),
-					lamp_c + Vector2(118.0, 260.0),
-					lamp_c + Vector2(-118.0, 260.0)
+			if absf(ex - cam_x) < vw + 280.0:
+				var lamp_c: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.68)
+				var outer_pts: PackedVector2Array = PackedVector2Array([
+					lamp_c + Vector2(-15.0, 0.0),
+					lamp_c + Vector2(15.0, 0.0),
+					lamp_c + Vector2(126.0, 268.0),
+					lamp_c + Vector2(-126.0, 268.0)
 				])
-				c.draw_colored_polygon(cone_pts, Color(1.0, 0.94, 0.52, 0.14))
+				var inner_pts: PackedVector2Array = PackedVector2Array([
+					lamp_c + Vector2(-9.0, 0.0),
+					lamp_c + Vector2(9.0, 0.0),
+					lamp_c + Vector2(74.0, 268.0),
+					lamp_c + Vector2(-74.0, 268.0)
+				])
+				c.draw_colored_polygon(outer_pts, Color(1.0, 0.90, 0.42, 0.09))
+				c.draw_colored_polygon(inner_pts, Color(1.0, 0.96, 0.68, 0.11))
 
 		# v2.0 Clock Scope Color Tether Lines (Lv.008 & Lv.028: "钟摆影响到的对象会有同色细线")
 		if et == "clock" or et == "beat_clock":
@@ -1627,7 +1637,8 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		return
 	elif et == "spotlight" or str(e.get("role", "")) == "spotlight":
 		var lamp_off: bool = bool(e.get("off", false)) or bool(e.get("broken", false))
-		c.draw_texture_rect(_tex("v2_spotlight_lamp"), r, false, Color(tint.r, tint.g, tint.b, tint.a * (0.38 if lamp_off else 1.0)))
+		var lamp_r: Rect2 = Rect2(ex + 2.0, ey, ew - 4.0, eh * 0.78)
+		c.draw_texture_rect(_tex("v2_spotlight_lamp"), lamp_r, false, Color(tint.r, tint.g, tint.b, tint.a * (0.42 if lamp_off else 1.0)))
 		return
 	elif et == "patch_chip" or (et == "coin" and str(e.get("role", "")) == "signal_chip_item"):
 		if bool(e.get("carried", false)) or bool(e.get("inserted", false)):
@@ -1708,6 +1719,9 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var is_fk: bool = bool(e.get("fake", false))
 		var fake_ph: int = int(_eng_get("fake_phase", 0))
 		var flk: String = ("s3_flag_win" if fake_ph == 1 else "s3_flag_idle") if lv_id >= 101 else ("flag_win" if fake_ph == 1 else "flag_idle")
+		if bool(e.get("fallen_lever", false)):
+			_draw_sprite_on(c, _tex(flk), Rect2(ex - 36.0, ey + eh - 44.0, 76.0, 48.0), false, false, tint, -1.28, cam_off)
+			return
 		var fl_sway: float = sin(t_sec * (13.5 if is_fk else 3.2) + ex * 0.04) * (2.5 if is_fk else 0.6)
 		var fl_tint: Color = Color(1.0, 1.0, 1.0, 0.48) if (xray_on and is_fk) else tint
 		c.draw_texture_rect(_tex(flk), Rect2(ex - 4.0 + fl_sway, ey, ew + 14.0, eh), false, fl_tint)
@@ -1776,12 +1790,19 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	elif et == "sign":
 		var smode: String = str(e.get("mode", ""))
 		var sk: String = "sign_knife_trap" if (smode == "knife_trap" and textures.has("sign_knife_trap")) else ("s3_wood_sign" if lv_id >= 101 else ("sign_left" if str(e.get("dir", "right")) == "left" else "sign_right"))
+		var fstate_s: int = int(e.get("fall_state", 0))
+		if fstate_s == 2:
+			var ramp_pts: PackedVector2Array = PackedVector2Array([Vector2(ex, ey + eh), Vector2(ex + ew, ey + 2.0), Vector2(ex + ew, ey + eh)]) if smode == "fall_slope" else PackedVector2Array([Vector2(ex, ey + 4.0), Vector2(ex + ew, ey + 4.0), Vector2(ex + ew, ey + eh), Vector2(ex, ey + eh)])
+			c.draw_colored_polygon(ramp_pts, Color(0.11, 0.16, 0.28, 0.96 * tint.a))
+			c.draw_polyline(PackedVector2Array([ramp_pts[0], ramp_pts[1]]), Color(0.18, 0.92, 1.0, 0.95 * tint.a), 2.5)
+			_draw_sprite_on(c, _tex(sk), Rect2(ex + 12.0, ey - 8.0, 52.0, 28.0), false, false, tint, -0.18 if smode == "fall_slope" else 0.0, cam_off)
+			return
 		# Clue: red shock wire at foot (`wire_shock`) or loose top bolt (`fall_slope`) per v2.0 Lv.003!
 		if smode == "wire_shock":
 			c.draw_line(Vector2(ex - 10.0, ey + eh - 2.0), Vector2(ex + ew + 10.0, ey + eh - 2.0), Color("#f43f5e"), 2.2)
-		elif smode == "fall_slope" and int(e.get("fall_state", 0)) == 0:
+		elif smode == "fall_slope" and fstate_s == 0:
 			c.draw_circle(Vector2(ex + ew * 0.5, ey + 4.0), 3.0, Color("#fde047"))
-		c.draw_texture_rect(_tex(sk), r, false, tint)
+		_draw_sprite_on(c, _tex(sk), r, false, false, tint, 0.35 if fstate_s == 1 else 0.0, cam_off)
 		var stxt: String = str(e.get("textEn" if save.lang == "en" else "text", ""))
 		if stxt != "" and font_main != null and int(e.get("fall_state", 0)) == 0:
 			var bob_s: float = sin(t_sec * 3.4 + ex) * 1.5
@@ -1826,6 +1847,8 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		c.draw_rect(r.grow(-1.0), Color(0.05, 0.08, 0.20, tint.a), true)
 		_draw_uv_tiled_on(c, _tex("s2_piston_head"), r, ew, 48.0, tint)
 	elif et == "signal_node":
+		if bool(e.get("hidden_with_popup", false)):
+			return
 		var n_on: bool = _is_signal_group_on(str(e.get("group", "")))
 		var nk: String = "s2_node_overload" if bool(e.get("fake", false)) else ("s2_node_on" if n_on else "s2_node_off")
 		c.draw_texture_rect(_tex(nk), Rect2(ex, ey + sin(t_sec * 4.0 + ex) * 2.0, ew, eh), false, tint)
@@ -2271,34 +2294,38 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 
 	var sc_x: float = float(p.get("scale_x", 1.0)) * (1.08 if crouch_squash < 0.95 else 1.0)
 	var sc_y: float = float(p.get("scale_y", 1.0)) * crouch_squash
-	var base_w: float = (pw + 56.0) if is_wide_atk else (pw + 32.0)
-	var base_h: float = (ph + 26.0) if is_melee else (ph + 24.0)
-	var draw_w: float = roundf(base_w * sc_x)
-	var draw_h: float = roundf(base_h * sc_y)
-	var cx: float = roundf(px + pw * 0.5 + (6.0 * float(facing) if is_wide_atk else 0.0))
-	var by: float = roundf(py + ph + 2.0)
+	# Calibrated 1:1 visual-to-physics silhouette: 46x48 normal (opaque body 43px vs ph=42px, torso 22px vs pw=26px!)
+	var base_w: float = (pw + 38.0) if is_wide_atk else (pw + 20.0)
+	var base_h: float = (ph + 8.0) if is_melee else (ph + 6.0)
+	var draw_w: float = base_w * sc_x
+	var draw_h: float = base_h * sc_y
+	var cx: float = px + pw * 0.5 + (5.0 * float(facing) if is_wide_atk else 0.0)
+	var by: float = py + ph + 1.0
 
 	# Ground-Pound Meteor Streak VFX
 	if is_pounding:
 		c.draw_line(Vector2(cx - 8.0, py - 24.0 * grav_d), Vector2(cx - 8.0, py + ph * 0.5), Color(0.66, 0.33, 0.97, 0.72), 2.5)
 		c.draw_line(Vector2(cx + 8.0, py - 28.0 * grav_d), Vector2(cx + 8.0, py + ph * 0.5), Color(0.0, 0.96, 1.0, 0.72), 2.5)
 
-	# Active Flight Wings Visual
+	# Articulated Holographic Cyber-Alchemy Energy Wings VFX (ZERO pasted UI icon!)
 	if bool(p.get("has_flight", false)):
-		var wf_folded: bool = bool(p.get("wings_folded", false))
-		var w_sz: float = 22.0 if wf_folded else (34.0 + sin(t_sec * 14.0) * 4.0)
-		_draw_sprite_on(c, _tex("icon_wing"), Rect2(cx - float(facing) * 16.0 - w_sz * 0.5, py + 6.0, w_sz, w_sz), facing < 0, grav_d < 0.0, Color(1.0, 1.0, 1.0, 0.55 if wf_folded else 0.92), 0.0, cam_off)
+		_draw_hero_cyber_wings_vfx(c, Vector2(cx, py + 15.0), facing, grav_d, bool(p.get("wings_folded", false)), on_gnd, vy_dir, float(p.get("wing_fuel", 100.0)), t_sec)
 
-	# Golden Body Radiant Aura
+	# Golden Body Radiant Aura + Rising Gold Motes
 	if float(p.get("golden_timer", 0.0)) > 0.0:
-		var pulse_r: float = 28.0 + sin(t_sec * 12.0) * 4.0
-		c.draw_circle(Vector2(cx, py + ph * 0.5), pulse_r, Color(0.99, 0.88, 0.22, 0.30))
-		c.draw_arc(Vector2(cx, py + ph * 0.5), pulse_r + 3.0, 0.0, TAU, 24, Color("#fde047"), 2.0)
+		var pulse_r: float = 26.0 + sin(t_sec * 12.0) * 3.5
+		c.draw_circle(Vector2(cx, py + ph * 0.5), pulse_r, Color(0.99, 0.88, 0.22, 0.24))
+		c.draw_arc(Vector2(cx, py + ph * 0.5), pulse_r + 2.5, 0.0, TAU, 28, Color("#fde047"), 2.0)
 
 	# Calm Sheathed Zen Lotus Ring (`收剑姿态特效`)
 	if is_sheathed:
-		var sh_r: float = 22.0 + sin(t_sec * 4.2) * 2.0
-		c.draw_arc(Vector2(cx, py + ph - 6.0), sh_r, 0.0, TAU, 24, Color(0.29, 0.87, 0.50, 0.65), 1.8)
+		var sh_r: float = 20.0 + sin(t_sec * 4.2) * 2.0
+		c.draw_arc(Vector2(cx, py + ph - 5.0), sh_r, 0.0, TAU, 24, Color(0.29, 0.87, 0.50, 0.65), 1.8)
+
+	# Antidote Sacred Emerald Aura
+	if float(p.get("antidote_window", 0.0)) > 0.0:
+		var ant_r: float = 24.0 + sin(t_sec * 9.0) * 2.5
+		c.draw_arc(Vector2(cx, py + ph * 0.5), ant_r, t_sec * 3.0, t_sec * 3.0 + TAU * 0.78, 20, Color(0.29, 0.87, 0.50, 0.75), 2.0)
 
 	var h_tint: Color = Color.WHITE
 	if float(p.get("golden_timer", 0.0)) > 0.0:
@@ -2306,34 +2333,28 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 	elif is_sheathed:
 		h_tint = Color(0.88, 1.06, 0.96, 1.0)
 	elif float(p.get("poison_timer", 0.0)) > 0.0:
-		h_tint = Color(0.75, 1.15, 0.65, 1.0)
+		h_tint = Color(0.78, 1.14, 0.72, 1.0)
 	elif float(p.get("invuln_timer", 0.0)) > 0.0 and int(t_sec * 20.0) % 2 == 0:
 		h_tint.a = 0.55
 
 	if h_tex != null:
-		var hero_rect: Rect2 = Rect2(cx - draw_w * 0.5, (by - draw_h) if grav_d >= 0.0 else py, draw_w, draw_h)
+		var hero_rect: Rect2 = Rect2(cx - draw_w * 0.5, (by - draw_h) if grav_d >= 0.0 else (py - 1.0), draw_w, draw_h)
 		_draw_sprite_on(c, h_tex, hero_rect, facing < 0, grav_d < 0.0, h_tint, float(p.get("tilt_rad", 0.0)), cam_off)
 	else:
 		c.draw_rect(Rect2(px, py, pw, ph), Color("#00f5ff"), true)
 
+	# Hexagonal Aegis Forcefield Dome VFX (ZERO spinning square sticker!)
 	if bool(p.get("shield", false)):
-		var sh_tex: Texture2D = _tex("fx_shield_aegis")
-		var sh_sz: float = 62.0 * (1.0 + sin(t_sec * 6.5) * 0.05)
-		var sh_cache: String = str(p.get("shield_cache", ""))
-		var sh_col: Color = Color(1.0, 0.62, 0.45, 0.85) if sh_cache != "" else Color(1.0, 1.0, 1.0, 0.82)
-		if sh_tex != null:
-			_draw_sprite_on(c, sh_tex, Rect2(cx - sh_sz * 0.5, py + ph * 0.5 - sh_sz * 0.5, sh_sz, sh_sz), false, false, sh_col, t_sec * 1.35, cam_off)
-		else:
-			c.draw_arc(Vector2(cx, py + ph * 0.5), 26.0, 0.0, TAU, 24, Color("#38bdf8"), 2.0)
+		_draw_hero_hex_shield_vfx(c, Vector2(cx, py + ph * 0.5), str(p.get("shield_cache", "")) != "", t_sec)
 
+	# Bio-Toxin Miasma Bubbles & Rim Aura VFX (ZERO icon_poison sticker!)
 	if float(p.get("poison_timer", 0.0)) > 0.0:
-		c.draw_texture_rect(_tex("icon_poison"), Rect2(cx - 12.0, py - 28.0 + sin(t_sec * 7.0) * 2.0, 24.0, 24.0), false)
+		_draw_hero_poison_vfx(c, Vector2(cx, py + ph * 0.5), py, float(p["poison_timer"]), t_sec)
 
+	# Orbiting Holographic Tether Drone for Carried Puzzle Relic (ZERO raw icon pasted on head!)
 	var carry_d: Dictionary = _eng_get("carrying_item", {})
 	if not carry_d.is_empty():
-		var ct: String = str(carry_d.get("t", ""))
-		var ck_carry: String = "v2_spore_key" if ct == "spore_key" else ("v2_patch_chip" if ct == "patch_chip" else ("s2_root_key" if ct == "root_item" else "s2_battery"))
-		c.draw_texture_rect(_tex(ck_carry), Rect2(cx - 12.0, py - 30.0, 24.0, 24.0), false)
+		_draw_hero_carried_mote_vfx(c, Vector2(cx, py + 12.0), facing, str(carry_d.get("t", "")), t_sec)
 
 func _draw_combat_and_fx_on(c: Control, cam_off: Vector2) -> void:
 	var t_sec: float = float(_eng_get("time_elapsed", 0.0))
@@ -2408,15 +2429,139 @@ func _draw_combat_and_fx_on(c: Control, cam_off: Vector2) -> void:
 			fcol.a = fal
 			c.draw_string(font_main, Vector2(float(ft["x"]) - 40.0, float(ft["y"])), str(ft.get("txt", "")), HORIZONTAL_ALIGNMENT_CENTER, 120.0, 13, fcol)
 
-func _draw_spotlight_mask(c: Control, vw: float, vh: float, center: Vector2, r: float) -> void:
-	var dark: Color = Color(0.01, 0.02, 0.06, 0.93)
-	c.draw_rect(Rect2(0.0, 0.0, vw, maxf(0.0, center.y - r)), dark, true)
-	c.draw_rect(Rect2(0.0, minf(vh, center.y + r), vw, maxf(0.0, vh - (center.y + r))), dark, true)
-	c.draw_rect(Rect2(0.0, maxf(0.0, center.y - r), maxf(0.0, center.x - r), r * 2.0), dark, true)
-	c.draw_rect(Rect2(minf(vw, center.x + r), maxf(0.0, center.y - r), maxf(0.0, vw - (center.x + r)), r * 2.0), dark, true)
-	c.draw_arc(center, r, 0.0, TAU, 32, Color(0.0, 0.96, 1.0, 0.35), 2.0)
+func _draw_hero_cyber_wings_vfx(
+	c: Control,
+	shoulder: Vector2,
+	facing: int,
+	grav_d: float,
+	folded: bool,
+	on_gnd: bool,
+	vy_dir: float,
+	fuel: float,
+	t_sec: float
+) -> void:
+	var fuel_rat: float = clampf(fuel / 100.0, 0.15, 1.0)
+	var core_col: Color = Color(0.75, 0.99, 1.0, 0.92 * fuel_rat)
+	var blade_col: Color = Color(0.0, 0.88, 1.0, (0.34 if folded else 0.56) * fuel_rat)
+	var rim_col: Color = Color(0.24, 0.96, 1.0, 0.88 * fuel_rat)
+	var g_flip: float = -1.0 if grav_d < 0.0 else 1.0
+	var flap_spd: float = 18.0 if (not on_gnd and vy_dir < -20.0) else (7.5 if on_gnd else 11.5)
+	var flap: float = sin(t_sec * flap_spd) * (0.08 if on_gnd else 0.34)
+	# Twin symmetrical wings (back wing slightly larger, front-shoulder wing slightly tucked so silhouette stays crisp)
+	for side_i in range(2):
+		var s_dir: float = -float(facing) if side_i == 0 else float(facing)
+		var scale_s: float = 1.0 if side_i == 0 else 0.68
+		var root: Vector2 = shoulder + Vector2(s_dir * 4.0, 2.0 * g_flip)
+		if folded:
+			var f_tip: Vector2 = root + Vector2(s_dir * 13.0 * scale_s, 18.0 * g_flip)
+			var f_mid: Vector2 = root + Vector2(s_dir * 17.0 * scale_s, 7.0 * g_flip)
+			var f_pts: PackedVector2Array = PackedVector2Array([root, f_mid, f_tip, root + Vector2(0.0, 10.0 * g_flip)])
+			c.draw_colored_polygon(f_pts, blade_col)
+			c.draw_line(root, f_tip, rim_col, 1.8)
+			continue
+		for fi in range(4):
+			var ang_base: float = (-0.52 + float(fi) * 0.34 + flap) * g_flip
+			var span: float = (27.0 - float(fi) * 3.6) * scale_s
+			var dir_v: Vector2 = Vector2(s_dir * cos(ang_base), sin(ang_base))
+			var ortho: Vector2 = Vector2(-dir_v.y, dir_v.x) * s_dir * g_flip
+			var tip: Vector2 = root + dir_v * span
+			var p_up: Vector2 = root + dir_v * (span * 0.58) - ortho * 4.2 * scale_s
+			var p_dn: Vector2 = root + dir_v * (span * 0.46) + ortho * 3.4 * scale_s
+			c.draw_colored_polygon(PackedVector2Array([root, p_up, tip, p_dn]), blade_col)
+			c.draw_line(root, tip, core_col if fi == 0 else rim_col, 1.8 if fi == 0 else 1.2)
+		if not on_gnd and side_i == 0:
+			for pi in range(2):
+				var drop_t: float = fposmod(t_sec * 3.4 + float(pi) * 0.5, 1.0)
+				var sp_pt: Vector2 = root + Vector2(s_dir * (10.0 + float(pi) * 7.0), (6.0 + drop_t * 18.0) * g_flip)
+				c.draw_circle(sp_pt, 2.2 * (1.0 - drop_t), Color(0.45, 0.98, 1.0, (1.0 - drop_t) * 0.80))
 
-# Master GDD & v2.0 Boss HUD: Separates Segmented Armor Bar (`护甲条`) from Core HP Bar (`生命条`)!
+func _draw_hero_hex_shield_vfx(c: Control, center: Vector2, cached_hit: bool, t_sec: float) -> void:
+	var rad: float = 27.5 + sin(t_sec * 6.2) * 1.4
+	var base_c: Color = Color("#fb923c") if cached_hit else Color("#38bdf8")
+	var rim_c: Color = Color("#fde047") if cached_hit else Color("#67e8f9")
+	var rot0: float = t_sec * 0.95
+	var hex_pts: PackedVector2Array = PackedVector2Array()
+	for hi in range(6):
+		var a_h: float = rot0 + float(hi) * (TAU / 6.0)
+		hex_pts.append(center + Vector2(cos(a_h), sin(a_h)) * rad)
+	c.draw_colored_polygon(hex_pts, Color(base_c.r, base_c.g, base_c.b, 0.14))
+	for hi2 in range(6):
+		var p0: Vector2 = hex_pts[hi2]
+		var p1: Vector2 = hex_pts[(hi2 + 1) % 6]
+		c.draw_line(p0, p1, Color(rim_c.r, rim_c.g, rim_c.b, 0.82), 1.8)
+		c.draw_circle(p0, 2.4, Color(1.0, 1.0, 1.0, 0.88))
+	# Inner specular energy arc
+	c.draw_arc(center, rad * 0.76, -rot0 * 1.6, -rot0 * 1.6 + PI * 0.85, 16, Color(1.0, 1.0, 1.0, 0.45), 1.4)
+
+func _draw_hero_poison_vfx(c: Control, center: Vector2, head_y: float, rem_t: float, t_sec: float) -> void:
+	# Pulsing bio-toxin miasma aura + rising procedural bubbles + sleek mini arc gauge (ZERO icon sticker!)
+	var pulse_a: float = 0.22 + 0.12 * sin(t_sec * 8.0)
+	c.draw_circle(center, 22.0, Color(0.66, 0.22, 0.94, pulse_a * 0.55))
+	c.draw_arc(center, 22.5, 0.0, TAU, 24, Color(0.52, 0.94, 0.42, pulse_a + 0.22), 1.5)
+	for bi in range(6):
+		var ph_b: float = fposmod(t_sec * (0.95 + float(bi % 3) * 0.22) + float(bi) * 0.19, 1.0)
+		var bx_b: float = center.x + sin(t_sec * 4.5 + float(bi) * 1.7) * 14.0
+		var by_b: float = center.y + 16.0 - ph_b * 44.0
+		var br_b: float = (3.4 - ph_b * 1.8)
+		var b_col: Color = Color("#a855f7") if (bi % 2 == 0) else Color("#4ade80")
+		c.draw_circle(Vector2(bx_b, by_b), br_b, Color(b_col.r, b_col.g, b_col.b, (1.0 - ph_b) * 0.78))
+		c.draw_arc(Vector2(bx_b, by_b), br_b, 0.0, TAU, 10, Color(0.92, 1.0, 0.92, (1.0 - ph_b) * 0.85), 1.0)
+	# Sleek 8px circular countdown ring above head
+	var ratio_p: float = clampf(rem_t / 12.0, 0.0, 1.0)
+	var ring_c: Vector2 = Vector2(center.x, head_y - 12.0)
+	c.draw_arc(ring_c, 6.5, 0.0, TAU, 18, Color(0.08, 0.04, 0.16, 0.75), 2.4)
+	c.draw_arc(ring_c, 6.5, -PI * 0.5, -PI * 0.5 + TAU * ratio_p, 18, Color("#c084fc") if ratio_p > 0.3 else Color("#fb7185"), 2.4)
+
+func _draw_hero_carried_mote_vfx(c: Control, shoulder: Vector2, facing: int, item_t: String, t_sec: float) -> void:
+	var orb_pos: Vector2 = shoulder + Vector2(-float(facing) * 22.0, -6.0 + sin(t_sec * 5.2) * 3.5)
+	var m_col: Color = Color("#4ade80") if item_t == "spore_key" else (Color("#38bdf8") if item_t == "patch_chip" else (Color("#fde047") if item_t == "root_item" else Color("#fb7185")))
+	c.draw_line(shoulder, orb_pos, Color(m_col.r, m_col.g, m_col.b, 0.42), 1.5)
+	c.draw_circle(orb_pos, 9.5, Color(0.03, 0.08, 0.20, 0.82))
+	c.draw_circle(orb_pos, 5.2 + sin(t_sec * 8.0) * 0.8, Color(m_col.r, m_col.g, m_col.b, 0.88))
+	c.draw_circle(orb_pos, 2.4, Color.WHITE)
+	c.draw_arc(orb_pos, 10.0, t_sec * 2.6, t_sec * 2.6 + PI * 1.35, 16, m_col, 1.6)
+
+# True 64-Segment Fullscreen Feathered Circular Spotlight Mask (Covers 100% of Ultrawide Screen, Zero Square Corners!)
+func _draw_spotlight_mask(c: Control, vw: float, vh: float, center: Vector2, r: float) -> void:
+	var segs: int = 64
+	var max_r: float = sqrt(vw * vw + vh * vh) + 96.0
+	var dark_full: Color = Color(0.008, 0.014, 0.045, 0.975)
+	# 1. Pitch-black exterior from radius r out to full ultrawide screen corners
+	for i in range(segs):
+		var a0: float = float(i) * TAU / float(segs)
+		var a1: float = float(i + 1) * TAU / float(segs)
+		var d0: Vector2 = Vector2(cos(a0), sin(a0))
+		var d1: Vector2 = Vector2(cos(a1), sin(a1))
+		var quad: PackedVector2Array = PackedVector2Array([
+			center + d0 * r,
+			center + d0 * max_r,
+			center + d1 * max_r,
+			center + d1 * r
+		])
+		c.draw_colored_polygon(quad, dark_full)
+	# 2. Six concentric soft-feathered penumbra rings inside [0.70*r .. r] for smooth natural vignette!
+	var feather_alphas: Array[float] = [0.07, 0.16, 0.30, 0.48, 0.68, 0.86]
+	var inner_start: float = r * 0.70
+	var band_w: float = (r - inner_start) / float(feather_alphas.size())
+	for fi in range(feather_alphas.size()):
+		var r0: float = inner_start + float(fi) * band_w
+		var r1: float = r0 + band_w + 0.6
+		var f_col: Color = Color(0.008, 0.014, 0.045, feather_alphas[fi])
+		for i2 in range(segs):
+			var b0: float = float(i2) * TAU / float(segs)
+			var b1: float = float(i2 + 1) * TAU / float(segs)
+			var u0: Vector2 = Vector2(cos(b0), sin(b0))
+			var u1: Vector2 = Vector2(cos(b1), sin(b1))
+			c.draw_colored_polygon(PackedVector2Array([
+				center + u0 * r0,
+				center + u0 * r1,
+				center + u1 * r1,
+				center + u1 * r0
+			]), f_col)
+	# Subtle cyber-lantern inner rim glow
+	c.draw_arc(center, r * 0.72, 0.0, TAU, segs, Color(0.22, 0.92, 1.0, 0.14), 1.5)
+
+# Sleek Beveled Dark-Cyber Boss Nameplate (Only active on true Boss encounters!)
 func _draw_boss_hud_bar(c: Control, vw: float, bstate: Dictionary, boss_ent: Dictionary) -> void:
 	var use_sm: bool = not bstate.is_empty() and bool(bstate.get("active", false))
 	var hp: int = maxi(0, int(bstate.get("boss_hp", boss_ent.get("hp", 1)))) if use_sm else maxi(0, int(boss_ent.get("hp", 1)))
@@ -2426,39 +2571,59 @@ func _draw_boss_hud_bar(c: Control, vw: float, bstate: Dictionary, boss_ent: Dic
 	var phase_i: int = int(bstate.get("phase", boss_ent.get("phase", 1)))
 	var max_phase: int = maxi(phase_i, int(bstate.get("max_phase", 3)))
 	var bname: String = str(bstate.get("name_en" if save.lang == "en" else "name_zh", "BOSS"))
-	var sheathe_req: bool = bool(bstate.get("sheathe_required", false))
+	var sheathe_req: bool = bool(bstate.get("sheathe_required", false)) and _is_stage_sword_capable()
 
-	var bw: float = 368.0
+	var bw: float = 316.0
 	var bx: float = (vw - bw) * 0.5
-	var by: float = 54.0
-	var panel_h: float = 42.0 if max_armor > 0 else 28.0
-
-	c.draw_rect(Rect2(bx - 6.0, by - 4.0, bw + 12.0, panel_h + 8.0), Color(0.02, 0.04, 0.14, 0.90), true)
-	c.draw_rect(Rect2(bx - 6.0, by - 4.0, bw + 12.0, panel_h + 8.0), Color("#fde047"), false, 1.5)
+	var by: float = 16.0
+	var panel_h: float = 38.0 if max_armor > 0 else 28.0
+	var cut: float = 8.0
+	var frame_pts: PackedVector2Array = PackedVector2Array([
+		Vector2(bx - 8.0 + cut, by - 4.0),
+		Vector2(bx + bw + 8.0 - cut, by - 4.0),
+		Vector2(bx + bw + 8.0, by - 4.0 + cut),
+		Vector2(bx + bw + 8.0, by + panel_h + 4.0 - cut),
+		Vector2(bx + bw + 8.0 - cut, by + panel_h + 4.0),
+		Vector2(bx - 8.0 + cut, by + panel_h + 4.0),
+		Vector2(bx - 8.0, by + panel_h + 4.0 - cut),
+		Vector2(bx - 8.0, by - 4.0 + cut)
+	])
+	c.draw_colored_polygon(frame_pts, Color(0.025, 0.045, 0.125, 0.90))
+	var border_ring: PackedVector2Array = frame_pts.duplicate()
+	border_ring.append(frame_pts[0])
+	c.draw_polyline(border_ring, Color(0.0, 0.90, 1.0, 0.72), 1.5)
 
 	if font_main != null:
-		var tag_sh: String = ("  [收剑破局]" if save.lang != "en" else "  [SHEATHE]") if sheathe_req else ""
-		var title_line: String = "%s · PHASE %d/%d%s" % [bname, phase_i, max_phase, tag_sh]
-		c.draw_string(font_main, Vector2(bx, by + 9.0), title_line, HORIZONTAL_ALIGNMENT_CENTER, bw, 10, Color("#fde047"))
+		var tag_sh: String = (" · [收剑]" if save.lang != "en" else " · [SHEATHE]") if sheathe_req else ""
+		var title_line: String = "%s  P%d/%d%s" % [bname, phase_i, max_phase, tag_sh]
+		c.draw_string(font_main, Vector2(bx, by + 9.0), title_line, HORIZONTAL_ALIGNMENT_CENTER, bw, 10, Color("#e0f2fe"))
 
-	# Top Segmented Armor Bar (when Boss has puzzle armor layers!)
-	var hp_y: float = by + 13.0
+	var hp_y: float = by + 14.0
 	if max_armor > 0:
 		var seg_gap: float = 4.0
 		var seg_w: float = (bw - float(max_armor - 1) * seg_gap) / float(max_armor)
 		for ai in range(max_armor):
 			var sx_a: float = bx + float(ai) * (seg_w + seg_gap)
 			var intact: bool = ai < armor
-			c.draw_rect(Rect2(sx_a, by + 13.0, seg_w, 8.0), Color("#38bdf8") if intact else Color(0.15, 0.22, 0.34, 0.65), true)
-			c.draw_rect(Rect2(sx_a, by + 13.0, seg_w, 8.0), Color("#e0f2fe") if intact else Color("#334155"), false, 1.0)
-		hp_y = by + 25.0
+			c.draw_rect(Rect2(sx_a, by + 13.0, seg_w, 5.0), Color("#22d3ee") if intact else Color(0.12, 0.18, 0.30, 0.65), true)
+			if intact:
+				c.draw_rect(Rect2(sx_a, by + 13.0, seg_w, 1.5), Color(0.88, 0.99, 1.0, 0.90), true)
+		hp_y = by + 22.0
 
 	var ratio: float = clampf(float(hp) / float(max_hp), 0.0, 1.0)
-	c.draw_rect(Rect2(bx, hp_y, bw, 12.0), Color(0.12, 0.05, 0.12, 0.85), true)
-	c.draw_rect(Rect2(bx, hp_y, bw * ratio, 12.0), Color("#fb7185") if int(_eng_get("lv_id", 1)) < 101 else Color("#f59e0b"), true)
-	if font_main != null:
-		var hp_lbl: String = ("HP %d/%d  |  ARMOR %d/%d" % [hp, max_hp, armor, max_armor]) if max_armor > 0 else ("BOSS HP  %d / %d" % [hp, max_hp])
-		c.draw_string(font_main, Vector2(bx, hp_y + 10.0), hp_lbl, HORIZONTAL_ALIGNMENT_CENTER, bw, 10, Color.WHITE)
+	c.draw_rect(Rect2(bx, hp_y, bw, 8.0), Color(0.08, 0.10, 0.20, 0.92), true)
+	if ratio > 0.0:
+		var is_s3_b: bool = int(_eng_get("lv_id", 1)) >= 101
+		var bar_c: Color = Color("#f59e0b") if is_s3_b else Color("#06b6d4")
+		var hi_c: Color = Color("#fef08a") if is_s3_b else Color("#a5f3fc")
+		c.draw_rect(Rect2(bx, hp_y, bw * ratio, 8.0), bar_c, true)
+		c.draw_rect(Rect2(bx, hp_y, bw * ratio, 2.0), hi_c, true)
+	c.draw_rect(Rect2(bx, hp_y, bw, 8.0), Color(0.38, 0.52, 0.72, 0.65), false, 1.0)
+
+func _is_stage_sword_capable() -> bool:
+	if engine != null and engine.has_method("is_magic_sword_enabled"):
+		return bool(engine.is_magic_sword_enabled())
+	return int(_eng_get("lv_id", 1)) >= 51
 
 func _draw_fake_flag_prank(c: Control, vw: float, vh: float) -> void:
 	var card_w: float = 460.0

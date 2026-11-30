@@ -93,6 +93,8 @@ var used_full_hint: bool = false
 var sword_sheathed: bool = false
 var mirror_input_active: bool = false
 
+var viewport_w: float = 960.0
+var viewport_h: float = 540.0
 var cam_x: float = 0.0
 var cam_y: float = 0.0
 var cam_lead_x: float = 0.0
@@ -322,7 +324,7 @@ func reset_attempt() -> void:
 	var spawn_d: Dictionary = lv_data.get("spawn", { "x": 2.0, "y": 2.0 })
 	var sp_gx: float = float(active_checkpoint.get("x", spawn_d.get("x", 2.0))) if not active_checkpoint.is_empty() else float(spawn_d.get("x", 2.0))
 	var sp_gy: float = float(active_checkpoint.get("y", spawn_d.get("y", 2.0))) if not active_checkpoint.is_empty() else float(spawn_d.get("y", 2.0))
-	var spx: float = GridMath.gx_to_px(sp_gx) + 10.0
+	var spx: float = GridMath.gx_to_px(sp_gx) + 11.0
 	var spy: float = GridMath.gy_to_py(sp_gy, 0.0) - 42.0
 
 	player = PlayerController.create_player_dict(Vector2(spx, spy), props, active_checkpoint)
@@ -1420,6 +1422,7 @@ func perform_melee_slash() -> void:
 				broken_solid_keys[str(s["key"])] = true
 				if str(s.get("unlock_group", "")) != "":
 					signal_groups[str(s["unlock_group"])] = true
+				_hide_attached_popup_nodes(s)
 				emit_sfx("fake_wall_shatter")
 				fire_logic_event(str(s.get("uuid", "")), "on_break", {})
 			else:
@@ -1495,6 +1498,8 @@ func perform_melee_slash() -> void:
 			else:
 				e["fake"] = false
 				e["broken_pole"] = true
+				if lv_id == 10:
+					signal_groups["lv010_sky_ladder"] = true
 				if boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv010_grad":
 					boss_sm.on_puzzle_event(self, "fake_flag_knocked", {})
 				fire_logic_event(str(e.get("uuid", "")), "on_hit", {})
@@ -1890,7 +1895,8 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	var min_bx: float = GridMath.gx_to_px(float(bounds_d.get("minX", -2.0)))
 	var max_bx: float = GridMath.gx_to_px(float(bounds_d.get("maxX", 60.0)))
 
-	player["x"] = clampf(float(player["x"]) + float(player["vx"]) * dt, min_bx, max_bx - float(player["w"]))
+	var prev_x: float = float(player["x"])
+	player["x"] = clampf(prev_x + float(player["vx"]) * dt, min_bx, max_bx - float(player["w"]))
 	var p_rect_x: Rect2 = Rect2(float(player["x"]), float(player["y"]), float(player["w"]), float(player["h"]))
 
 	for s_x_var in active_solids:
@@ -1904,11 +1910,11 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		if GridMath.aabb_overlap(p_rect_x, sr_x):
 			if bool(player.get("has_wall_phase", false)) and (float(player["y"]) + float(player["h"]) > float(s_x["y"]) + 10.0) and float(s_x["w"]) <= GridMath.TILE * 3.4:
 				continue
-			# Precision Side-Gap Assist (ONLY when entering a genuine enclosed wall gap — NEVER on floating ledges or qblocks!)
 			var over_lintel: float = (sr_x.position.y + sr_x.size.y) - p_rect_x.position.y
 			var over_ledge: float = (p_rect_x.position.y + p_rect_x.size.y) - sr_x.position.y
 			var nudged_gap: bool = false
-			if st_x == "solid" and sr_x.size.y >= 46.0 and (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) > -175.0 and over_lintel > 0.0 and over_lintel <= 16.0:
+			# Enclosed wall tunnel head-tuck assist
+			if st_x == "solid" and sr_x.size.y >= 46.0 and (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) > -175.0 and over_lintel > 0.0 and over_lintel <= 15.0:
 				var tuck_y: float = sr_x.position.y + sr_x.size.y + 0.5
 				var tuck_r: Rect2 = Rect2(p_rect_x.position.x, tuck_y, p_rect_x.size.x, p_rect_x.size.y)
 				var sill_probe: Rect2 = Rect2(p_rect_x.position.x, tuck_y + p_rect_x.size.y, p_rect_x.size.x, 54.0)
@@ -1918,9 +1924,9 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					if float(player["vy"]) < 0.0:
 						player["vy"] = 0.0
 					nudged_gap = true
-			# Gentle toe-lift ONLY while descending/landing onto a lip (<= 11px)
-			if (not nudged_gap) and (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and over_ledge > 0.0 and over_ledge <= 11.0 and float(player["vy"]) >= -45.0:
-				var lift_y: float = sr_x.position.y - p_rect_x.size.y - 0.5
+			# Smooth ground & landing lip step-up (<= 12.5px) — works BOTH while walking on ground AND descending!
+			if (not nudged_gap) and float(player["grav_dir"]) > 0.0 and over_ledge > 0.0 and over_ledge <= 12.5 and float(player["vy"]) >= -65.0:
+				var lift_y: float = sr_x.position.y - p_rect_x.size.y - 0.25
 				var lift_r: Rect2 = Rect2(p_rect_x.position.x, lift_y, p_rect_x.size.x, p_rect_x.size.y)
 				if not _rect_hits_any_active_solid(lift_r, active_solids, s_x):
 					player["y"] = lift_y
@@ -1928,11 +1934,32 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					nudged_gap = true
 			if nudged_gap:
 				continue
-			if float(player["vx"]) > 0.0:
-				player["x"] = float(s_x["x"]) - float(player["w"])
-			elif float(player["vx"]) < 0.0:
-				player["x"] = float(s_x["x"]) + float(s_x["w"])
-			player["vx"] = 0.0
+			# Swept X face check + full 4-way MTV depenetration (impossible to stay stuck when vx == 0!)
+			var pw_cur: float = p_rect_x.size.x
+			var ph_cur: float = p_rect_x.size.y
+			if prev_x + pw_cur <= sr_x.position.x + 2.0:
+				player["x"] = sr_x.position.x - pw_cur
+				if float(player["vx"]) > 0.0:
+					player["vx"] = 0.0
+			elif prev_x >= sr_x.position.x + sr_x.size.x - 2.0:
+				player["x"] = sr_x.position.x + sr_x.size.x
+				if float(player["vx"]) < 0.0:
+					player["vx"] = 0.0
+			else:
+				var pen_l: float = (p_rect_x.position.x + pw_cur) - sr_x.position.x
+				var pen_r: float = (sr_x.position.x + sr_x.size.x) - p_rect_x.position.x
+				var pen_t: float = (p_rect_x.position.y + ph_cur) - sr_x.position.y
+				if float(player["grav_dir"]) > 0.0 and pen_t > 0.0 and pen_t <= 22.0 and not _rect_hits_any_active_solid(Rect2(p_rect_x.position.x, sr_x.position.y - ph_cur - 0.5, pw_cur, ph_cur), active_solids, s_x):
+					player["y"] = sr_x.position.y - ph_cur
+					player["vy"] = minf(0.0, float(player["vy"]))
+					player["on_ground"] = true
+					p_rect_x.position.y = float(player["y"])
+					continue
+				if pen_l <= pen_r:
+					player["x"] = sr_x.position.x - pw_cur
+				else:
+					player["x"] = sr_x.position.x + sr_x.size.x
+				player["vx"] = 0.0
 			p_rect_x.position.x = float(player["x"])
 
 	player["was_on_ground"] = bool(player["on_ground"])
@@ -1942,10 +1969,11 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	player["on_ground"] = false
 	var p_rect_y: Rect2 = Rect2(float(player["x"]), float(player["y"]), float(player["w"]), float(player["h"]))
 	var landed_solid_ref: Dictionary = {}
+	var y_sweep_margin: float = maxf(18.0, absf(pre_land_vy) * dt + 8.0)
 
 	for s_y_var in active_solids:
 		var s_y: Dictionary = s_y_var
-		if bool(s_y.get("slope_ramp", false)) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -20.0:
+		if bool(s_y.get("slope_ramp", false)) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -25.0:
 			var sl_res: Dictionary = GridMath.collide_aabb_with_slope(
 				p_rect_y,
 				float(s_y.get("x0", s_y["x"])),
@@ -1968,8 +1996,8 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		var st_y: String = str(s_y.get("t", ""))
 
 		if (st_y == "invis" or st_y == "qblock") and not bool(s_y.get("revealed", false)):
-			var hit_below: bool = float(player["grav_dir"]) > 0.0 and float(player["vy"]) < 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - 12.0
-			var step_top: bool = float(player["grav_dir"]) > 0.0 and bool(s_y.get("step_reveal", false)) and float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + 15.0
+			var hit_below: bool = float(player["grav_dir"]) > 0.0 and float(player["vy"]) < 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin
+			var step_top: bool = float(player["grav_dir"]) > 0.0 and bool(s_y.get("step_reveal", false)) and float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin
 			if hit_below:
 				s_y["revealed"] = true
 				s_y["bump_offset"] = -7.0
@@ -2001,7 +2029,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			continue
 
 		if float(player["grav_dir"]) > 0.0:
-			if float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + 16.0:
+			if float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin:
 				player["y"] = float(s_y["y"]) - float(player["h"])
 				if not bool(player["was_on_ground"]) and pre_land_vy > 210.0:
 					spring_impulse_scale(1.08, 0.92)
@@ -2012,18 +2040,18 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 				world_state.record_surface_material(str(s_y.get("skin", st_y)))
 				if st_y == "vanish" and float(s_y.get("vanish_timer", -1.0)) < 0.0:
 					s_y["vanish_timer"] = 0.48
-			elif float(player["vy"]) < 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - 16.0:
+			elif float(player["vy"]) < 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin:
 				var corner_ok: bool = false
 				if st_y == "solid" or (st_y == "qblock" and bool(s_y.get("used", false))):
 					var over_r: float = (float(s_y["x"]) + float(s_y["w"])) - float(player["x"])
 					var over_l: float = (float(player["x"]) + float(player["w"])) - float(s_y["x"])
-					if over_r > 0.0 and over_r <= 10.5:
+					if over_r > 0.0 and over_r <= 11.5:
 						var nr_x: float = float(s_y["x"]) + float(s_y["w"]) + 0.5
 						if not _rect_hits_any_active_solid(Rect2(nr_x, float(player["y"]), float(player["w"]), float(player["h"])), active_solids, s_y):
 							player["x"] = nr_x
 							p_rect_y.position.x = nr_x
 							corner_ok = true
-					elif over_l > 0.0 and over_l <= 10.5:
+					elif over_l > 0.0 and over_l <= 11.5:
 						var nl_x: float = float(s_y["x"]) - float(player["w"]) - 0.5
 						if not _rect_hits_any_active_solid(Rect2(nl_x, float(player["y"]), float(player["w"]), float(player["h"])), active_solids, s_y):
 							player["x"] = nl_x
@@ -2050,15 +2078,38 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 						s_y["bump_offset"] = -7.0
 						emit_sfx("block")
 						grant_loot(str(s_y["loot"]), float(s_y["x"]) + float(s_y["w"]) * 0.5, float(s_y["y"]))
+			else:
+				# Fallback MTV depenetration if embedded mid-body
+				var py_pen_t: float = (p_rect_y.position.y + p_rect_y.size.y) - sr_y.position.y
+				var py_pen_b: float = (sr_y.position.y + sr_y.size.y) - p_rect_y.position.y
+				var py_pen_l: float = (p_rect_y.position.x + p_rect_y.size.x) - sr_y.position.x
+				var py_pen_r: float = (sr_y.position.x + sr_y.size.x) - p_rect_y.position.x
+				var min_p: float = minf(minf(py_pen_t, py_pen_b), minf(py_pen_l, py_pen_r))
+				if py_pen_t <= 22.0 or min_p == py_pen_t:
+					player["y"] = sr_y.position.y - float(player["h"])
+					player["vy"] = 0.0
+					player["on_ground"] = true
+					p_rect_y.position.y = float(player["y"])
+					landed_solid_ref = s_y
+				elif min_p == py_pen_b:
+					player["y"] = sr_y.position.y + sr_y.size.y
+					player["vy"] = maxf(0.0, float(player["vy"]))
+					p_rect_y.position.y = float(player["y"])
+				elif py_pen_l <= py_pen_r:
+					player["x"] = sr_y.position.x - float(player["w"])
+					p_rect_y.position.x = float(player["x"])
+				else:
+					player["x"] = sr_y.position.x + sr_y.size.x
+					p_rect_y.position.x = float(player["x"])
 		else:
-			if float(player["vy"]) <= 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - 16.0:
+			if float(player["vy"]) <= 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin:
 				player["y"] = float(s_y["y"]) + float(s_y["h"])
 				player["vy"] = 0.0
 				player["on_ground"] = true
 				p_rect_y.position.y = float(player["y"])
 				landed_solid_ref = s_y
 				world_state.record_surface_material(str(s_y.get("skin", st_y)))
-			elif float(player["vy"]) > 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + 16.0:
+			elif float(player["vy"]) > 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin:
 				player["y"] = float(s_y["y"]) - float(player["h"])
 				player["vy"] = -30.0
 				p_rect_y.position.y = float(player["y"])
@@ -2200,22 +2251,38 @@ func _collect_active_solids() -> Array:
 		var e: Dictionary = e_var
 		if str(e.get("t", "")) == "sign" and int(e.get("fall_state", 0)) == 2:
 			var is_slope: bool = str(e.get("mode", "")) == "fall_slope"
+			var lw: float = float(e.get("w", 76.0))
+			var lh: float = float(e.get("h", 20.0))
 			out.append({
 				"uuid": str(e.get("uuid", e["key"])),
 				"key": str(e["key"]),
 				"t": "sign_landed",
 				"slope_ramp": is_slope,
 				"x": float(e["x"]),
-				"y": float(e["y"]) + 8.0,
-				"w": float(e["w"]),
-				"h": float(e["h"]) - 8.0,
+				"y": float(e["y"]),
+				"w": lw,
+				"h": lh,
 				"x0": float(e["x"]),
-				"y0": float(e["y"]) + float(e["h"]),
-				"x1": float(e["x"]) + float(e["w"]),
-				"y1": float(e["y"]) + 10.0,
+				"y0": float(e["y"]) + lh,
+				"x1": float(e["x"]) + lw,
+				"y1": float(e["y"]) + 2.0,
 				"revealed": true
 			})
 	return out
+
+func _hide_attached_popup_nodes(popup_s: Dictionary) -> void:
+	var px0: float = float(popup_s.get("x", 0.0))
+	var py0: float = float(popup_s.get("y", 0.0))
+	pw_val_hide(px0, py0, float(popup_s.get("w", 96.0)), float(popup_s.get("h", 96.0)))
+
+func pw_val_hide(px0: float, py0: float, pw0: float, ph0: float) -> void:
+	for ne_v in entities:
+		var ne: Dictionary = ne_v
+		if str(ne.get("t", "")) == "signal_node":
+			var nx: float = float(ne.get("x", 0.0))
+			var ny: float = float(ne.get("y", 0.0))
+			if nx >= px0 - 28.0 and nx <= px0 + pw0 + 28.0 and ny >= py0 - 44.0 and ny <= py0 + ph0 + 24.0:
+				ne["hidden_with_popup"] = true
 
 func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 	for i in range(bullets.size() - 1, -1, -1):
@@ -2667,7 +2734,9 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 					var ss: Dictionary = ss_var
 					if str(ss.get("key", "")) != str(e["key"]) and str(ss.get("t", "")) != "invis":
 						if GridMath.aabb_overlap(Rect2(float(e["x"]), float(e["y"]), float(e["w"]), float(e["h"])), Rect2(float(ss["x"]), float(ss["y"]), float(ss["w"]), float(ss["h"]))):
-							e["y"] = float(ss["y"]) - float(e["h"])
+							e["w"] = 76.0
+							e["h"] = 20.0
+							e["y"] = float(ss["y"]) - 20.0
 							e["fall_state"] = 2
 							emit_sfx("block")
 							fire_logic_event(str(e.get("uuid", "")), "on_land", {})
@@ -2675,6 +2744,8 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 				if float(e["y"]) > GridMath.WORLD_ORIGIN_Y + 80.0:
 					e["x"] = float(e["spawn_x"])
 					e["y"] = float(e["spawn_y"])
+					e["w"] = 1.15 * GridMath.TILE
+					e["h"] = 1.15 * GridMath.TILE
 					e["vy"] = 0.0
 					e["fall_state"] = 0
 			elif smode == "wire_shock":
@@ -3259,27 +3330,30 @@ func _step_enemy_shots(dt: float, world_dt: float, active_solids: Array) -> void
 func update_camera(dt: float) -> void:
 	if player.is_empty() or lv_data.is_empty():
 		return
+	var eff_vw: float = maxf(960.0, viewport_w)
 	var bounds_d: Dictionary = lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 })
 	var min_x: float = GridMath.gx_to_px(float(bounds_d.get("minX", -2.0)))
-	var max_x: float = maxf(min_x + GridMath.VIEWPORT_W, GridMath.gx_to_px(float(bounds_d.get("maxX", 60.0))))
+	var max_x: float = maxf(min_x + eff_vw, GridMath.gx_to_px(float(bounds_d.get("maxX", 60.0))))
 	var px_center: float = float(player["x"]) + float(player["w"]) * 0.5
+	var half_vw: float = eff_vw * 0.5
 	if dt >= 1.0:
 		cam_lead_x = 0.0
-		cam_x = clampf(px_center - 460.0, min_x, max_x - GridMath.VIEWPORT_W)
+		cam_x = clampf(px_center - (half_vw - 20.0), min_x, max_x - eff_vw)
 	else:
 		var vx_cur: float = float(player.get("vx", 0.0))
-		var desired_lead: float = clampf((vx_cur / 248.0) * 20.0, -20.0, 20.0) if absf(vx_cur) > 95.0 else 0.0
+		var desired_lead: float = clampf((vx_cur / 248.0) * 18.0, -18.0, 18.0) if absf(vx_cur) > 95.0 else 0.0
 		cam_lead_x = lerpf(cam_lead_x, desired_lead, 1.0 - exp(-dt * 3.4))
-		# Classic Syobon/Mario calm horizontal deadzone [438..522] — zero turnaround whiplash!
-		var dz_left: float = cam_x + 438.0
-		var dz_right: float = cam_x + 522.0
+		var dz_l_off: float = half_vw - 42.0
+		var dz_r_off: float = half_vw + 42.0
+		var dz_left: float = cam_x + dz_l_off
+		var dz_right: float = cam_x + dz_r_off
 		var target_x: float = cam_x
 		if px_center > dz_right:
-			target_x = px_center - 522.0 + cam_lead_x
+			target_x = px_center - dz_r_off + cam_lead_x
 		elif px_center < dz_left:
-			target_x = px_center - 438.0 + cam_lead_x
-		target_x = clampf(target_x, min_x, max_x - GridMath.VIEWPORT_W)
-		cam_x = lerpf(cam_x, target_x, 1.0 - exp(-dt * 13.5))
+			target_x = px_center - dz_l_off + cam_lead_x
+		target_x = clampf(target_x, min_x, max_x - eff_vw)
+		cam_x = lerpf(cam_x, target_x, 1.0 - exp(-dt * 14.0))
 	var py_cur: float = float(player["y"])
 	var target_y: float = 0.0
 	if py_cur < 196.0:

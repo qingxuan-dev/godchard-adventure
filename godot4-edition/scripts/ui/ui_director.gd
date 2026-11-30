@@ -1223,7 +1223,8 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 	dpad_left_rect = Rect2(left_x0, base_y - dpad_h, dpad_w, dpad_h)
 	dpad_right_rect = Rect2(left_x0 + dpad_w + 8.0 * sc, base_y - dpad_h, dpad_w, dpad_h)
 	dpad_down_rect = Rect2(left_x0 + dpad_w * 2.0 + 36.0 * sc, base_y - down_sz, down_sz, down_sz)
-	dpad_zone_rect = Rect2(left_x0 - 28.0 * sc, base_y - dpad_h - 92.0 * sc, dpad_total_w + 56.0 * sc, dpad_h + 116.0 * sc)
+	var dpad_lr_w: float = dpad_w * 2.0 + 8.0 * sc
+	dpad_zone_rect = Rect2(left_x0 - 18.0 * sc, base_y - dpad_h - 22.0 * sc, dpad_lr_w + 36.0 * sc, dpad_h + 40.0 * sc)
 
 	pad_buttons.append({ "action": "left", "tex": "ui_btn_left", "rect": dpad_left_rect, "label": "", "cluster": "dpad" })
 	pad_buttons.append({ "action": "right", "tex": "ui_btn_right", "rect": dpad_right_rect, "label": "", "cluster": "dpad" })
