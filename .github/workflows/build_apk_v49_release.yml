@@ -1,0 +1,51 @@
+name: Build and Release Godchard v4.9.0
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build_apk_v49_release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release-v490:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Apply v4.9.0 Full Verified Overlay onto godot4-edition
+        run: |
+          mkdir -p godot4-edition
+          python3 -m pip install -q gdown
+          gdown --id 1DqEZKUeggRVL2i8V-kJyPU9-a8U-NVNU -O p0.bin
+          gdown --id 1LaBs59JILn0ifqQ3-1zwomlEzYDZ_tj_ -O p1.bin
+          gdown --id 1ivJKKj2L-q4h5QvhGQ3orewZ9Y1bOZgr -O p2.bin
+          gdown --id 1DbgKWYXBx4EsTwI42dea-TJ-hF_Nx_2T -O p3.bin
+          cat p0.bin p1.bin p2.bin p3.bin > godchard_v47_overlay.zip
+          echo "7e4f55e7fed7e7171594dfb0b5fc944af9c6e794e3b8f618f1163b5db2b764a4  godchard_v47_overlay.zip" | sha256sum -c -
+          unzip -oq godchard_v47_overlay.zip -d godot4-edition
+          gdown --id 1r958Yf7AEpvsJPew6WfiGscEXe9dKYpT -O godchard_v49_delta.zip
+          echo "4163485063e351de987fc2ea83e01c0b94c88c1859807f3af4173f57a1524671  godchard_v49_delta.zip" | sha256sum -c -
+          unzip -oq godchard_v49_delta.zip -d godot4-edition
+          chmod +x godot4-edition/ci_compile_godot4_v4.sh
+
+      - name: Compile v4.9.0, Delete All Older Packages & Publish Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_ROOT: ${{ github.workspace }}
+        run: |
+          bash godot4-edition/ci_compile_godot4_v4.sh
+          gh release edit v4.9.0 --title "Godchard Adventure v4.9.0 · 7智能体全150关机关闭环 + 零重复跑道 + 三段式充实终检正式版" --notes "v4.9.0 终检正式版：全150关机关闭环、去重扩充并通过60FPS端到端通关实测，已自动清空旧版安装包。" || true
