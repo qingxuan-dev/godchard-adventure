@@ -55,7 +55,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO_ROOT: ${{ github.workspace }}
         run: |
-          bash godot4-edition/ci_compile_godot4_v4.sh
+          rm -rf /tmp/godchard_v49_src && cp -r godot4-edition /tmp/godchard_v49_src
+          chmod +x /tmp/godchard_v49_src/ci_compile_godot4_v4.sh
+          bash /tmp/godchard_v49_src/ci_compile_godot4_v4.sh
           cd "${GITHUB_WORKSPACE}"
           git pull --rebase origin main || true
           git rm -rf --ignore-unmatch android || true
