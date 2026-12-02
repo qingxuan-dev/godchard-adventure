@@ -36,7 +36,7 @@ jobs:
               ("1LaBs59JILn0ifqQ3-1zwomlEzYDZ_tj_", "p1.bin"),
               ("1ivJKKj2L-q4h5QvhGQ3orewZ9Y1bOZgr", "p2.bin"),
               ("1DbgKWYXBx4EsTwI42dea-TJ-hF_Nx_2T", "p3.bin"),
-              ("1h2dCEusQweM2xp6g8lO49ft-i3isUxaH", "godchard_v49_delta.zip"),
+              ("1nD3Q3nbS6OV3SOTDdgCFGMSJ7B884Pvi", "godchard_v49_delta.zip"),
           ]
           for fid, out in files:
               path = gdown.download(id=fid, output=out, quiet=False)
@@ -45,7 +45,7 @@ jobs:
           cat p0.bin p1.bin p2.bin p3.bin > godchard_v47_overlay.zip
           echo "7e4f55e7fed7e7171594dfb0b5fc944af9c6e794e3b8f618f1163b5db2b764a4  godchard_v47_overlay.zip" | sha256sum -c -
           unzip -oq godchard_v47_overlay.zip -d godot4-edition
-          echo "bf9ef7a6dfdc5af635867fd263f64ab05a3a302026bfdaba6e86b81f278249fb  godchard_v49_delta.zip" | sha256sum -c -
+          echo "499700b07d53fac6b52d3c690da053e5bd0c05c932b221456fd86045f4835c58  godchard_v49_delta.zip" | sha256sum -c -
           unzip -oq godchard_v49_delta.zip -d godot4-edition
           chmod +x godot4-edition/ci_compile_godot4_v4.sh
 
