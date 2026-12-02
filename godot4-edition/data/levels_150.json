@@ -306,24 +306,24 @@
       {
         "uuid": "lv001_invis_1",
         "t": "invis",
-        "x": -17.2,
-        "y": 4.3,
+        "x": -16.2,
+        "y": 4.6,
         "w": 2.2,
         "stepReveal": true
       },
       {
         "uuid": "lv001_invis_2",
         "t": "invis",
-        "x": -14.4,
-        "y": 5.4,
+        "x": -13.6,
+        "y": 5.6,
         "w": 2.2,
         "stepReveal": true
       },
       {
         "uuid": "lv001_invis_3",
         "t": "invis",
-        "x": -11.6,
-        "y": 6.5,
+        "x": -11.4,
+        "y": 6.6,
         "w": 2.2,
         "stepReveal": true
       },
@@ -568,16 +568,16 @@
         "t": "solid",
         "x": 19.0,
         "y": 4.6,
-        "w": 4.0,
+        "w": 2.8,
         "h": 0.6,
         "skin": "copper"
       },
       {
         "uuid": "lv002_seg2_bait_spikes",
         "t": "spikes",
-        "x": 19.3,
+        "x": 19.2,
         "y": 5.2,
-        "w": 3.4,
+        "w": 2.4,
         "ceil": false
       },
       {
@@ -585,7 +585,7 @@
         "t": "solid",
         "x": 19.0,
         "y": 8.0,
-        "w": 4.0,
+        "w": 2.8,
         "h": 1.0,
         "skin": "steel"
       },
@@ -594,18 +594,18 @@
         "t": "spikes",
         "x": 23.2,
         "y": 2.0,
-        "w": 1.4,
+        "w": 1.2,
         "ceil": false
       },
       {
         "uuid": "lv002_under_safe_cloud",
         "t": "cloud",
-        "x": 23.0,
-        "y": 3.1,
+        "x": 23.1,
+        "y": 2.9,
         "subType": "solid",
         "knife": false,
         "brittleCore": false,
-        "w": 1.8
+        "w": 1.7
       },
       {
         "uuid": "lv002_under_gate_node",
@@ -684,7 +684,7 @@
         "x": 35.4,
         "y": 10.4,
         "w": 2.0,
-        "h": 1.0,
+        "h": 3.6,
         "skin": "steel"
       },
       {
@@ -1172,7 +1172,7 @@
         "t": "solid",
         "x": 6.8,
         "y": 3.8,
-        "w": 2.2,
+        "w": 1.6,
         "h": 0.6,
         "skin": "cyan"
       },
@@ -1212,7 +1212,7 @@
         "x": 11.2,
         "y": 5.2,
         "w": 5.8,
-        "h": 4.2,
+        "h": 6.8,
         "skin": "steel"
       },
       {
@@ -1258,7 +1258,7 @@
         "x": 22.4,
         "y": 5.2,
         "w": 2.4,
-        "h": 4.2,
+        "h": 6.8,
         "skin": "steel"
       },
       {
@@ -1291,8 +1291,8 @@
         "uuid": "lv004_white_flower_arch",
         "t": "solid",
         "x": 26.8,
-        "y": 4.2,
-        "w": 4.4,
+        "y": 4.6,
+        "w": 3.4,
         "h": 1.2,
         "skin": "steel"
       },
@@ -1309,7 +1309,7 @@
         "t": "spikes",
         "x": 31.0,
         "y": 2.0,
-        "w": 1.2,
+        "w": 1.1,
         "ceil": false
       },
       {
@@ -1638,15 +1638,15 @@
       {
         "uuid": "lv005_goal_front_guard",
         "t": "spikes",
-        "x": 14.0,
+        "x": 13.8,
         "y": 5.4,
-        "w": 1.0,
+        "w": 0.9,
         "ceil": false
       },
       {
         "uuid": "lv005_real_flag",
         "t": "flag",
-        "x": 11.4,
+        "x": 11.6,
         "y": 5.4,
         "fake": false,
         "requireBackEntry": false
@@ -1667,6 +1667,15 @@
         "w": 2.0,
         "h": 0.6,
         "skin": "purple"
+      },
+      {
+        "uuid": "lv005_goal_west_shield",
+        "t": "solid",
+        "x": 9.8,
+        "y": 4.8,
+        "w": 1.0,
+        "h": 5.2,
+        "skin": "steel"
       }
     ]
   },
@@ -1926,17 +1935,17 @@
       {
         "uuid": "lv006_east_flank_step_1",
         "t": "solid",
-        "x": 34.8,
+        "x": 35.4,
         "y": 0.0,
         "w": 3.6,
-        "h": 4.2,
+        "h": 5.0,
         "skin": "purple"
       },
       {
         "uuid": "lv006_flank_spring",
         "t": "spring",
-        "x": 36.0,
-        "y": 4.2
+        "x": 36.4,
+        "y": 5.0
       },
       {
         "uuid": "lv006_right_flag_deck",
@@ -2184,9 +2193,11 @@
       },
       {
         "uuid": "lv007_t1_to_t2_spring",
-        "t": "spring",
-        "x": 25.2,
-        "y": 2.5
+        "t": "vanish",
+        "x": 24.6,
+        "y": 3.6,
+        "w": 1.8,
+        "h": 0.6
       },
       {
         "uuid": "lv007_east_mid_step",
@@ -2263,16 +2274,16 @@
         "x": 6.6,
         "y": 5.6,
         "w": 0.8,
-        "h": 3.2,
+        "h": 4.2,
         "group": "lv007_sync"
       },
       {
         "uuid": "lv007_t3_gate_roof",
         "t": "solid",
         "x": 6.2,
-        "y": 8.8,
+        "y": 9.8,
         "w": 1.8,
-        "h": 1.2,
+        "h": 3.4,
         "skin": "steel"
       },
       {
@@ -2335,7 +2346,7 @@
         "uuid": "lv007_east_sky_goal",
         "t": "solid",
         "x": 26.8,
-        "y": 7.4,
+        "y": 8.2,
         "w": 5.2,
         "h": 0.6,
         "skin": "steel"
@@ -2344,7 +2355,7 @@
         "uuid": "lv007_real_flag",
         "t": "flag",
         "x": 29.2,
-        "y": 8.0,
+        "y": 8.8,
         "fake": false,
         "requireBackEntry": false
       }
@@ -2539,25 +2550,25 @@
         "t": "solid",
         "x": 11.6,
         "y": 4.4,
-        "w": 3.0,
+        "w": 2.4,
         "h": 0.6,
         "skin": "steel"
       },
       {
         "uuid": "lv008_balcony_end_wall",
         "t": "solid",
-        "x": 14.6,
+        "x": 14.0,
         "y": 4.4,
         "w": 1.0,
-        "h": 5.2,
+        "h": 6.6,
         "skin": "purple"
       },
       {
         "uuid": "lv008_z2_floor_spikes",
         "t": "spikes",
-        "x": 15.8,
+        "x": 16.0,
         "y": 2.0,
-        "w": 1.2,
+        "w": 1.1,
         "ceil": false
       },
       {
@@ -2605,7 +2616,7 @@
       {
         "uuid": "lv008_z2_phase_step",
         "t": "phase_plat",
-        "x": 15.6,
+        "x": 15.8,
         "y": 3.2,
         "w": 2.0,
         "h": 0.68,
@@ -2689,7 +2700,7 @@
         "x": 31.2,
         "y": 11.8,
         "w": 2.0,
-        "h": 1.0,
+        "h": 2.2,
         "skin": "steel"
       },
       {
@@ -2990,7 +3001,7 @@
         "x": 29.8,
         "y": 2.0,
         "w": 2.4,
-        "h": 2.4,
+        "h": 2.2,
         "skin": "cyan"
       },
       {
@@ -3256,7 +3267,7 @@
         "x": 27.4,
         "y": 2.0,
         "w": 1.0,
-        "h": 2.0,
+        "h": 2.8,
         "missileBreak": true
       },
       {
@@ -3402,6 +3413,15 @@
         "x": 42.6,
         "y": -2.6,
         "subType": "skull"
+      },
+      {
+        "uuid": "lv010_s2_skylight_roof",
+        "t": "solid",
+        "x": 27.0,
+        "y": 4.8,
+        "w": 1.8,
+        "h": 7.2,
+        "skin": "steel"
       }
     ]
   },
@@ -3535,7 +3555,7 @@
         "t": "solid",
         "x": 0.0,
         "y": 0.0,
-        "w": 38.0,
+        "w": 38.5,
         "h": 2.0,
         "skin": "steel"
       },
@@ -3698,22 +3718,22 @@
         "x": 33.8,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.6,
+        "h": 4.0,
         "group": "lv011_end"
       },
       {
         "uuid": "lv011_end_gate_roof",
         "t": "solid",
         "x": 33.4,
-        "y": 5.6,
-        "w": 2.6,
-        "h": 1.0,
+        "y": 6.0,
+        "w": 1.6,
+        "h": 6.2,
         "skin": "steel"
       },
       {
         "uuid": "lv011_real_flag",
         "t": "flag",
-        "x": 36.0,
+        "x": 36.6,
         "y": 2.0,
         "fake": false,
         "requireBackEntry": false
@@ -3729,8 +3749,8 @@
       {
         "uuid": "lv011_s3_guard_flower",
         "t": "flower",
-        "x": 34.2,
-        "y": 6.6,
+        "x": 35.0,
+        "y": 2.0,
         "subType": "skull"
       }
     ]
@@ -3944,7 +3964,7 @@
       {
         "uuid": "lv012_monster_room_rusty_valve",
         "t": "s3_valve",
-        "x": 29.8,
+        "x": 28.8,
         "y": 2.0,
         "pipeGroup": "lv012_rear_v"
       },
@@ -3954,7 +3974,7 @@
         "x": 31.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.4,
+        "h": 8.6,
         "group": "lv012_rear"
       },
       {
@@ -3968,7 +3988,7 @@
         "t": "solid",
         "x": 17.0,
         "y": 6.4,
-        "w": 14.8,
+        "w": 14.0,
         "h": 0.6,
         "skin": "cyan"
       },
@@ -4059,7 +4079,7 @@
         "x": 30.8,
         "y": 10.6,
         "w": 3.2,
-        "h": 1.0,
+        "h": 1.8,
         "skin": "steel"
       }
     ]
@@ -4425,7 +4445,7 @@
       {
         "uuid": "lv013_final_scale",
         "t": "weight_scale",
-        "x": 35.8,
+        "x": 35.6,
         "y": 6.4,
         "w": 2.2,
         "h": 0.6,
@@ -4447,7 +4467,7 @@
         "x": 34.4,
         "y": 9.6,
         "w": 5.4,
-        "h": 1.0,
+        "h": 2.8,
         "skin": "steel"
       },
       {
@@ -4594,7 +4614,7 @@
         "uuid": "lv014_low_blade_roof",
         "t": "solid",
         "x": 5.8,
-        "y": 5.2,
+        "y": 5.35,
         "w": 5.8,
         "h": 1.0,
         "skin": "purple"
@@ -4603,7 +4623,7 @@
         "uuid": "lv014_low_roof_blades",
         "t": "spikes",
         "x": 6.0,
-        "y": 4.55,
+        "y": 4.7,
         "w": 5.4,
         "ceil": true
       },
@@ -4612,7 +4632,7 @@
         "t": "spikes",
         "x": 6.8,
         "y": 2.0,
-        "w": 1.1,
+        "w": 0.65,
         "ceil": false
       },
       {
@@ -4620,16 +4640,16 @@
         "t": "spikes",
         "x": 9.8,
         "y": 2.0,
-        "w": 1.1,
+        "w": 0.65,
         "ceil": false
       },
       {
         "uuid": "lv014_shaft_left_wall_lip",
         "t": "solid",
         "x": 11.6,
-        "y": 5.2,
+        "y": 5.35,
         "w": 1.0,
-        "h": 4.2,
+        "h": 4.05,
         "skin": "cyan"
       },
       {
@@ -4702,24 +4722,24 @@
       {
         "uuid": "lv014_upper_bait_goal_deck",
         "t": "solid",
-        "x": 30.5,
+        "x": 29.6,
         "y": 6.4,
-        "w": 5.4,
+        "w": 3.0,
         "h": 0.6,
         "skin": "purple"
       },
       {
         "uuid": "lv014_upper_bait_spikes",
         "t": "spikes",
-        "x": 31.0,
+        "x": 30.0,
         "y": 7.0,
-        "w": 1.2,
+        "w": 0.9,
         "ceil": false
       },
       {
         "uuid": "lv014_upper_fake_flag",
         "t": "flag",
-        "x": 33.4,
+        "x": 31.4,
         "y": 7.0,
         "fake": true,
         "requireBackEntry": false,
@@ -4737,16 +4757,16 @@
       {
         "uuid": "lv014_lower_true_goal_deck",
         "t": "solid",
-        "x": 30.5,
+        "x": 30.2,
         "y": 0.0,
-        "w": 6.6,
+        "w": 7.2,
         "h": 2.0,
         "skin": "steel"
       },
       {
         "uuid": "lv014_zig_gate",
         "t": "signal_gate",
-        "x": 31.4,
+        "x": 33.0,
         "y": 2.0,
         "w": 0.8,
         "h": 4.4,
@@ -4755,7 +4775,7 @@
       {
         "uuid": "lv014_real_flag",
         "t": "flag",
-        "x": 34.6,
+        "x": 35.8,
         "y": 2.0,
         "fake": false,
         "requireBackEntry": false
@@ -4770,10 +4790,19 @@
       {
         "uuid": "lv014_goal_guard_spikes",
         "t": "spikes",
-        "x": 32.8,
+        "x": 34.3,
         "y": 2.0,
-        "w": 1.0,
+        "w": 0.9,
         "ceil": false
+      },
+      {
+        "uuid": "lv014_zig_gate_roof",
+        "t": "solid",
+        "x": 32.6,
+        "y": 6.4,
+        "w": 1.6,
+        "h": 9.2,
+        "skin": "steel"
       }
     ]
   },
@@ -5021,7 +5050,7 @@
         "x": 18.8,
         "y": 5.4,
         "w": 2.6,
-        "h": 1.0,
+        "h": 6.6,
         "skin": "purple"
       },
       {
@@ -5037,8 +5066,8 @@
       {
         "uuid": "lv015_shard_obj_01",
         "t": "mem_shard",
-        "x": 19.6,
-        "y": 6.8,
+        "x": 11.9,
+        "y": 5.2,
         "optional": true
       },
       {
@@ -5115,14 +5144,14 @@
         "t": "solid",
         "x": 32.0,
         "y": 5.4,
-        "w": 2.2,
-        "h": 1.0,
+        "w": 1.6,
+        "h": 6.6,
         "skin": "steel"
       },
       {
         "uuid": "lv015_real_flag",
         "t": "flag",
-        "x": 34.8,
+        "x": 35.3,
         "y": 2.0,
         "fake": false,
         "requireBackEntry": false
@@ -5130,7 +5159,7 @@
       {
         "uuid": "lv015_east_guard_spikes",
         "t": "spikes",
-        "x": 33.4,
+        "x": 33.8,
         "y": 2.0,
         "w": 0.9,
         "ceil": false
@@ -5382,7 +5411,7 @@
         "x": 26.2,
         "y": 2.0,
         "w": 0.8,
-        "h": 0.9,
+        "h": 0.56,
         "rotatable": true,
         "angle": 135,
         "reflectsBomb": false
@@ -5390,7 +5419,7 @@
       {
         "uuid": "lv016_lamp_2_east",
         "t": "spotlight",
-        "x": 26.4,
+        "x": 25.65,
         "y": 5.2,
         "role": "spotlight",
         "castsShadow": true,
@@ -5429,7 +5458,7 @@
         "x": 30.0,
         "y": 5.4,
         "w": 2.0,
-        "h": 1.0,
+        "h": 6.6,
         "skin": "steel"
       },
       {
@@ -5788,7 +5817,7 @@
         "x": 32.8,
         "y": 6.6,
         "w": 2.2,
-        "h": 1.0,
+        "h": 6.4,
         "skin": "steel"
       },
       {
@@ -6044,10 +6073,10 @@
       {
         "uuid": "lv018_mirror_right_2",
         "t": "mirror",
-        "x": 20.45,
-        "y": 5.8,
-        "w": 0.45,
-        "h": 0.8,
+        "x": 20.6,
+        "y": 7.2,
+        "w": 0.95,
+        "h": 0.9,
         "rotatable": true,
         "angle": 135,
         "reflectsBomb": false
@@ -6058,7 +6087,7 @@
         "x": 23.8,
         "y": 2.0,
         "w": 0.9,
-        "h": 3.4,
+        "h": 4.8,
         "group": "lv018_gate"
       },
       {
@@ -6067,14 +6096,14 @@
         "x": 23.4,
         "y": 6.8,
         "w": 1.8,
-        "h": 2.4,
+        "h": 5.8,
         "skin": "steel"
       },
       {
         "uuid": "lv018_gate_rear_lock",
         "t": "signal_node",
-        "x": 25.8,
-        "y": 5.5,
+        "x": 22.2,
+        "y": 7.15,
         "group": "lv018_gate",
         "mode": "on"
       },
@@ -6104,7 +6133,7 @@
         "x": 28.8,
         "y": 5.0,
         "w": 2.0,
-        "h": 1.0,
+        "h": 7.0,
         "skin": "steel"
       },
       {
@@ -6457,8 +6486,8 @@
         "t": "solid",
         "x": 30.0,
         "y": 11.2,
-        "w": 2.0,
-        "h": 1.0,
+        "w": 6.2,
+        "h": 4.8,
         "skin": "steel"
       },
       {
@@ -6476,6 +6505,15 @@
         "y": 3.0,
         "w": 1.1,
         "ceil": false
+      },
+      {
+        "uuid": "lv019_summit_back_wall",
+        "t": "solid",
+        "x": 35.2,
+        "y": 7.2,
+        "w": 1.0,
+        "h": 4.0,
+        "skin": "steel"
       }
     ]
   },
@@ -6503,7 +6541,7 @@
     },
     "bounds": {
       "minX": -2.0,
-      "maxX": 75.3,
+      "maxX": 73.5,
       "minY": -4.0,
       "maxY": 16.0
     },
@@ -6953,7 +6991,7 @@
         "x": 20.4,
         "y": 7.6,
         "w": 2.0,
-        "h": 1.4,
+        "h": 7.4,
         "skin": "steel"
       },
       {
@@ -6962,7 +7000,43 @@
         "x": 59.6,
         "y": 8.6,
         "w": 2.0,
-        "h": 1.4,
+        "h": 6.4,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv020_z4_em_gate_roof",
+        "t": "solid",
+        "x": 44.8,
+        "y": 9.4,
+        "w": 1.8,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv020_z5_sky_seal_1",
+        "t": "solid",
+        "x": 61.6,
+        "y": 11.4,
+        "w": 6.0,
+        "h": 3.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv020_z5_sky_seal_2",
+        "t": "solid",
+        "x": 67.6,
+        "y": 11.4,
+        "w": 5.9,
+        "h": 3.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv020_z5_back_wall",
+        "t": "solid",
+        "x": 72.5,
+        "y": 4.8,
+        "w": 1.0,
+        "h": 6.6,
         "skin": "steel"
       }
     ]
@@ -7096,7 +7170,7 @@
         "t": "solid",
         "x": 0.0,
         "y": 0.0,
-        "w": 35.5,
+        "w": 36.5,
         "h": 2.0,
         "skin": "purple"
       },
@@ -7129,7 +7203,7 @@
         "uuid": "lv021_decoy_shelf",
         "t": "solid",
         "x": 11.4,
-        "y": 3.6,
+        "y": 4.4,
         "w": 2.2,
         "h": 0.6,
         "skin": "cyan"
@@ -7138,28 +7212,28 @@
         "uuid": "lv021_decoy_static_flower",
         "t": "flower",
         "x": 12.0,
-        "y": 4.2,
+        "y": 5.0,
         "subType": "skull"
       },
       {
         "uuid": "lv021_mid_spike_strip",
         "t": "spikes",
-        "x": 12.0,
+        "x": 12.2,
         "y": 2.0,
-        "w": 1.6,
+        "w": 0.95,
         "ceil": false
       },
       {
         "uuid": "lv021_shard_obj_01",
         "t": "mem_shard",
         "x": 12.2,
-        "y": 5.8,
+        "y": 6.6,
         "optional": true
       },
       {
         "uuid": "lv021_shield_scale",
         "t": "weight_scale",
-        "x": 14.2,
+        "x": 14.0,
         "y": 2.0,
         "w": 2.2,
         "h": 0.6,
@@ -7181,7 +7255,7 @@
         "x": 16.6,
         "y": 5.4,
         "w": 2.0,
-        "h": 1.0,
+        "h": 6.6,
         "skin": "steel"
       },
       {
@@ -7239,7 +7313,7 @@
         "x": 27.8,
         "y": 5.4,
         "w": 2.2,
-        "h": 1.0,
+        "h": 6.6,
         "skin": "steel"
       },
       {
@@ -7261,7 +7335,7 @@
       {
         "uuid": "lv021_real_flag",
         "t": "flag",
-        "x": 33.0,
+        "x": 34.4,
         "y": 2.0,
         "fake": false,
         "requireBackEntry": false
@@ -7278,15 +7352,15 @@
         "uuid": "lv021_z1_vanish",
         "t": "vanish",
         "x": 11.8,
-        "y": 5.2,
+        "y": 6.0,
         "w": 1.8,
         "h": 0.6
       },
       {
         "uuid": "lv021_z2_guard_flower",
         "t": "flower",
-        "x": 17.0,
-        "y": 6.4,
+        "x": 32.4,
+        "y": 2.0,
         "subType": "skull"
       }
     ]
@@ -7508,7 +7582,7 @@
       {
         "uuid": "lv022_relay_scale",
         "t": "weight_scale",
-        "x": 19.2,
+        "x": 18.9,
         "y": 3.0,
         "w": 2.0,
         "h": 0.6,
@@ -7530,7 +7604,7 @@
         "x": 21.2,
         "y": 6.4,
         "w": 1.8,
-        "h": 3.8,
+        "h": 8.6,
         "skin": "steel"
       },
       {
@@ -7625,7 +7699,7 @@
       {
         "uuid": "lv022_real_flag",
         "t": "flag",
-        "x": 41.6,
+        "x": 41.9,
         "y": 4.0,
         "fake": false,
         "requireBackEntry": false
@@ -7633,9 +7707,9 @@
       {
         "uuid": "lv022_goal_guard_spikes",
         "t": "spikes",
-        "x": 39.8,
+        "x": 40.4,
         "y": 4.0,
-        "w": 1.0,
+        "w": 0.9,
         "ceil": false
       },
       {
@@ -7650,10 +7724,10 @@
       {
         "uuid": "lv022_goal_gate_roof",
         "t": "solid",
-        "x": 38.6,
+        "x": 38.5,
         "y": 7.6,
         "w": 1.8,
-        "h": 3.8,
+        "h": 7.4,
         "skin": "steel"
       }
     ]
@@ -7936,16 +8010,16 @@
         "x": 28.4,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.6,
+        "h": 4.6,
         "group": "lv023_jam"
       },
       {
         "uuid": "lv023_low_gate_lintel",
         "t": "solid",
         "x": 28.0,
-        "y": 5.6,
+        "y": 6.6,
         "w": 5.8,
-        "h": 1.0,
+        "h": 5.0,
         "skin": "purple"
       },
       {
@@ -8168,7 +8242,7 @@
         "t": "solid",
         "x": 15.0,
         "y": 0.0,
-        "w": 13.0,
+        "w": 11.6,
         "h": 2.0,
         "skin": "steel"
       },
@@ -8252,17 +8326,17 @@
       {
         "uuid": "lv024_bomb_2_supply",
         "t": "bomb_pickup",
-        "x": 25.8,
+        "x": 25.6,
         "y": 2.0,
         "respawnOnReset": true
       },
       {
         "uuid": "lv024_east_seal_tower",
         "t": "solid",
-        "x": 27.0,
+        "x": 26.6,
         "y": 2.0,
-        "w": 1.0,
-        "h": 6.4,
+        "w": 1.4,
+        "h": 9.6,
         "skin": "purple"
       },
       {
@@ -8284,24 +8358,24 @@
       {
         "uuid": "lv024_shaft_hatch_gate",
         "t": "signal_gate",
-        "x": 21.8,
+        "x": 26.8,
         "y": -2.6,
         "w": 0.9,
-        "h": 2.6,
+        "h": 4.6,
         "group": "lv024_chain_done"
       },
       {
         "uuid": "lv024_under_spikes",
         "t": "spikes",
-        "x": 24.0,
+        "x": 23.2,
         "y": -2.6,
-        "w": 1.2,
+        "w": 1.05,
         "ceil": false
       },
       {
         "uuid": "lv024_underground_exit_spring",
         "t": "spring",
-        "x": 28.5,
+        "x": 28.6,
         "y": -2.6
       },
       {
@@ -8445,7 +8519,7 @@
         "t": "solid",
         "x": 0.0,
         "y": 0.0,
-        "w": 8.0,
+        "w": 7.6,
         "h": 2.0,
         "skin": "copper"
       },
@@ -8488,7 +8562,7 @@
         "x": 2.8,
         "y": 8.8,
         "w": 19.6,
-        "h": 1.0,
+        "h": 2.8,
         "skin": "copper"
       },
       {
@@ -8529,9 +8603,9 @@
         "uuid": "lv025_ceil_gate_1",
         "t": "signal_gate",
         "x": 14.6,
-        "y": 5.8,
+        "y": 4.6,
         "w": 0.8,
-        "h": 3.0,
+        "h": 4.2,
         "group": "lv025_cgate"
       },
       {
@@ -8583,10 +8657,10 @@
       {
         "uuid": "lv025_east_sidewall_track",
         "t": "solid",
-        "x": 29.8,
+        "x": 29.4,
         "y": 4.0,
-        "w": 1.0,
-        "h": 5.0,
+        "w": 1.6,
+        "h": 7.6,
         "skin": "purple"
       },
       {
@@ -8879,16 +8953,16 @@
         "x": 23.8,
         "y": 5.0,
         "w": 0.85,
-        "h": 3.6,
+        "h": 4.2,
         "requireSporeKey": true
       },
       {
         "uuid": "lv026_tier2_roof",
         "t": "solid",
         "x": 23.4,
-        "y": 8.6,
+        "y": 9.2,
         "w": 11.6,
-        "h": 0.8,
+        "h": 2.6,
         "skin": "purple"
       },
       {
@@ -8925,7 +8999,7 @@
         "x": 29.8,
         "y": 5.0,
         "w": 1.0,
-        "h": 3.6,
+        "h": 4.2,
         "skin": "purple",
         "bulletBreak": true,
         "mirrorBreak": true
@@ -8936,7 +9010,7 @@
         "x": 31.4,
         "y": 5.0,
         "w": 1.0,
-        "h": 3.6,
+        "h": 4.2,
         "skin": "copper",
         "bulletBreak": true,
         "mirrorBreak": false
@@ -9086,14 +9160,14 @@
         "x": 3.0,
         "y": 2.0,
         "w": 2.0,
-        "h": 1.0,
+        "h": 1.2,
         "skin": "cyan"
       },
       {
         "uuid": "lv027_catwalk_over_w1",
         "t": "solid",
         "x": 5.4,
-        "y": 5.0,
+        "y": 4.8,
         "w": 4.0,
         "h": 0.6,
         "skin": "cyan"
@@ -9102,7 +9176,7 @@
         "uuid": "lv027_shard_obj_01",
         "t": "mem_shard",
         "x": 6.8,
-        "y": 5.8,
+        "y": 5.6,
         "optional": true
       },
       {
@@ -9111,15 +9185,15 @@
         "x": 6.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.0,
+        "h": 2.8,
         "skin": "purple"
       },
       {
         "uuid": "lv027_w1_post_spikes",
         "t": "spikes",
-        "x": 9.2,
+        "x": 9.8,
         "y": 2.0,
-        "w": 1.1,
+        "w": 1.0,
         "ceil": false
       },
       {
@@ -9147,11 +9221,11 @@
       {
         "uuid": "lv027_catwalk_over_w2",
         "t": "solid",
-        "x": 14.8,
-        "y": 4.6,
-        "w": 3.2,
-        "h": 0.6,
-        "skin": "cyan"
+        "x": 17.2,
+        "y": 7.2,
+        "w": 3.4,
+        "h": 4.8,
+        "skin": "purple"
       },
       {
         "uuid": "lv027_w2_gate_node",
@@ -9167,7 +9241,7 @@
         "x": 17.6,
         "y": 2.0,
         "w": 0.8,
-        "h": 2.6,
+        "h": 5.2,
         "group": "lv027_w2"
       },
       {
@@ -9176,7 +9250,7 @@
         "x": 19.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 2.8,
+        "h": 5.2,
         "skin": "copper",
         "bulletBreak": true,
         "mirrorBreak": false
@@ -9220,25 +9294,25 @@
       {
         "uuid": "lv027_wall4_oneway_back",
         "t": "fake_wall",
-        "x": 25.0,
+        "x": 24.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 2.4,
+        "h": 5.2,
         "skin": "purple"
       },
       {
         "uuid": "lv027_w4_rear_overpass",
         "t": "solid",
-        "x": 24.6,
-        "y": 4.8,
-        "w": 3.0,
-        "h": 0.6,
-        "skin": "cyan"
+        "x": 30.4,
+        "y": 11.4,
+        "w": 5.2,
+        "h": 1.0,
+        "skin": "purple"
       },
       {
         "uuid": "lv027_wall4_rear_button",
         "t": "signal_node",
-        "x": 26.2,
+        "x": 25.6,
         "y": 5.8,
         "group": "lv027_w4",
         "mode": "on"
@@ -9246,19 +9320,19 @@
       {
         "uuid": "lv027_wall4_gate",
         "t": "signal_gate",
-        "x": 26.6,
+        "x": 26.8,
         "y": 2.0,
         "w": 0.8,
-        "h": 2.8,
+        "h": 5.2,
         "group": "lv027_w4"
       },
       {
         "uuid": "lv027_w4_seal_tower",
         "t": "solid",
-        "x": 27.6,
-        "y": 5.4,
-        "w": 1.2,
-        "h": 4.2,
+        "x": 26.4,
+        "y": 7.2,
+        "w": 1.8,
+        "h": 4.8,
         "skin": "purple"
       },
       {
@@ -9573,7 +9647,7 @@
         "x": 29.2,
         "y": 5.2,
         "w": 0.9,
-        "h": 3.6
+        "h": 4.2
       },
       {
         "uuid": "lv028_exit_sig_gate",
@@ -9581,16 +9655,16 @@
         "x": 30.6,
         "y": 5.2,
         "w": 0.8,
-        "h": 3.6,
+        "h": 4.2,
         "group": "lv028_exit"
       },
       {
         "uuid": "lv028_exit_roof",
         "t": "solid",
-        "x": 28.8,
-        "y": 8.8,
-        "w": 6.8,
-        "h": 0.8,
+        "x": 28.6,
+        "y": 9.4,
+        "w": 7.0,
+        "h": 2.4,
         "skin": "steel"
       },
       {
@@ -9608,7 +9682,7 @@
         "t": "spikes",
         "x": 31.2,
         "y": 2.0,
-        "w": 1.6,
+        "w": 1.2,
         "ceil": false
       },
       {
@@ -9784,9 +9858,9 @@
       {
         "uuid": "lv029_mid_spikes",
         "t": "spikes",
-        "x": 12.2,
+        "x": 14.8,
         "y": 2.0,
-        "w": 1.4,
+        "w": 1.2,
         "ceil": false
       },
       {
@@ -9933,16 +10007,16 @@
         "x": 34.4,
         "y": 3.0,
         "w": 0.9,
-        "h": 3.6,
+        "h": 4.6,
         "group": "lv029_exit"
       },
       {
         "uuid": "lv029_palace_exit_roof",
         "t": "solid",
         "x": 33.6,
-        "y": 6.6,
+        "y": 7.6,
         "w": 5.8,
-        "h": 0.8,
+        "h": 4.0,
         "skin": "steel"
       },
       {
@@ -9980,7 +10054,7 @@
       "minX": -2.0,
       "maxX": 46.0,
       "minY": -4.0,
-      "maxY": 18.8
+      "maxY": 19.2
     },
     "props": {
       "abilities": [
@@ -10300,16 +10374,16 @@
         "x": 26.6,
         "y": 12.8,
         "w": 0.8,
-        "h": 3.4,
+        "h": 4.2,
         "group": "lv030_tower_tilted"
       },
       {
         "uuid": "lv030_t3_gate_roof",
         "t": "solid",
         "x": 25.8,
-        "y": 16.2,
-        "w": 2.4,
-        "h": 0.8,
+        "y": 17.0,
+        "w": 2.8,
+        "h": 1.4,
         "skin": "purple"
       }
     ]
@@ -10440,7 +10514,7 @@
         "t": "spikes",
         "x": 5.4,
         "y": 2.0,
-        "w": 1.3,
+        "w": 1.0,
         "ceil": false
       },
       {
@@ -10448,14 +10522,14 @@
         "t": "spikes",
         "x": 9.2,
         "y": 2.0,
-        "w": 1.3,
+        "w": 1.0,
         "ceil": false
       },
       {
         "uuid": "lv031_seg2_low_ceiling",
         "t": "solid",
         "x": 8.4,
-        "y": 4.8,
+        "y": 5.2,
         "w": 7.2,
         "h": 1.0,
         "skin": "purple"
@@ -10463,8 +10537,8 @@
       {
         "uuid": "lv031_seg2_ceil_spikes",
         "t": "spikes",
-        "x": 11.4,
-        "y": 4.15,
+        "x": 11.6,
+        "y": 4.55,
         "w": 2.6,
         "ceil": true
       },
@@ -10472,7 +10546,7 @@
         "uuid": "lv031_shard_obj_01",
         "t": "mem_shard",
         "x": 14.2,
-        "y": 6.2,
+        "y": 6.5,
         "optional": true
       },
       {
@@ -10597,16 +10671,16 @@
         "x": 28.6,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.4,
+        "h": 5.6,
         "group": "lv031_pit"
       },
       {
         "uuid": "lv031_exit_roof",
         "t": "solid",
         "x": 28.0,
-        "y": 6.4,
+        "y": 7.6,
         "w": 9.5,
-        "h": 0.8,
+        "h": 4.4,
         "skin": "purple"
       },
       {
@@ -10832,16 +10906,16 @@
         "x": 12.4,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.6,
+        "h": 5.2,
         "group": "lv032_g1"
       },
       {
         "uuid": "lv032_z1_roof",
         "t": "solid",
-        "x": 12.2,
-        "y": 5.6,
-        "w": 1.2,
-        "h": 1.2,
+        "x": 11.8,
+        "y": 7.2,
+        "w": 2.0,
+        "h": 4.6,
         "skin": "cyan"
       },
       {
@@ -10856,7 +10930,7 @@
         "x": 14.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 2.4,
+        "h": 2.2,
         "skin": "purple"
       },
       {
@@ -10907,16 +10981,16 @@
         "x": 24.0,
         "y": 2.0,
         "w": 0.9,
-        "h": 4.6,
+        "h": 5.2,
         "group": "lv032_gate"
       },
       {
         "uuid": "lv032_z2_ceiling",
         "t": "solid",
         "x": 23.2,
-        "y": 6.6,
+        "y": 7.2,
         "w": 11.8,
-        "h": 0.8,
+        "h": 4.6,
         "skin": "purple"
       },
       {
@@ -10951,7 +11025,7 @@
         "t": "spikes",
         "x": 30.2,
         "y": 2.0,
-        "w": 1.3,
+        "w": 1.2,
         "ceil": false
       },
       {
@@ -11196,8 +11270,8 @@
         "uuid": "lv033_flank_over_flower",
         "t": "solid",
         "x": 27.2,
-        "y": 4.2,
-        "w": 2.8,
+        "y": 3.8,
+        "w": 2.6,
         "h": 0.6,
         "skin": "cyan"
       },
@@ -11205,7 +11279,7 @@
         "uuid": "lv033_shard_obj_01",
         "t": "mem_shard",
         "x": 28.0,
-        "y": 5.4,
+        "y": 5.0,
         "optional": true
       },
       {
@@ -11223,7 +11297,7 @@
         "x": 30.0,
         "y": 6.6,
         "w": 9.8,
-        "h": 2.4,
+        "h": 5.2,
         "skin": "purple"
       },
       {
@@ -11239,7 +11313,7 @@
         "t": "spikes",
         "x": 34.2,
         "y": 2.0,
-        "w": 1.4,
+        "w": 1.2,
         "ceil": false
       },
       {
@@ -11466,16 +11540,16 @@
         "x": 13.0,
         "y": 6.7,
         "w": 0.8,
-        "h": 3.2,
+        "h": 4.2,
         "group": "lv034_h1"
       },
       {
         "uuid": "lv034_climb_roof",
         "t": "solid",
         "x": 12.4,
-        "y": 9.9,
+        "y": 10.9,
         "w": 2.2,
-        "h": 0.8,
+        "h": 1.6,
         "skin": "purple"
       },
       {
@@ -11584,17 +11658,17 @@
         "x": 31.4,
         "y": 6.8,
         "w": 7.2,
-        "h": 0.8,
+        "h": 5.2,
         "skin": "steel"
       },
       {
         "uuid": "lv034_low_gate_h2",
-        "t": "signal_gate",
-        "x": 22.8,
+        "t": "electric_arc",
+        "x": 22.2,
         "y": 2.0,
-        "w": 0.8,
-        "h": 3.4,
-        "group": "lv034_h2"
+        "w": 1.6,
+        "h": 1.8,
+        "offGroup": "lv034_h2"
       },
       {
         "uuid": "lv034_real_flag",
@@ -11730,33 +11804,33 @@
       {
         "uuid": "lv035_step_d1",
         "t": "solid",
-        "x": 4.2,
+        "x": 4.0,
         "y": 2.0,
         "w": 2.0,
-        "h": 1.8,
+        "h": 1.4,
         "skin": "cyan"
       },
       {
         "uuid": "lv035_tower_door_1",
         "t": "paradox_gate",
-        "x": 7.6,
+        "x": 9.2,
         "y": 2.0,
         "w": 0.8,
-        "h": 2.5
+        "h": 5.6
       },
       {
         "uuid": "lv035_over_d1",
         "t": "solid",
-        "x": 7.0,
-        "y": 4.5,
+        "x": 8.6,
+        "y": 7.6,
         "w": 2.0,
-        "h": 0.6,
+        "h": 4.2,
         "skin": "purple"
       },
       {
         "uuid": "lv035_z1_bubble",
         "t": "time_bubble",
-        "x": 9.6,
+        "x": 12.2,
         "y": 3.2,
         "r": 1.8,
         "slowFactor": 0.35
@@ -11764,73 +11838,74 @@
       {
         "uuid": "lv035_step_d2",
         "t": "solid",
-        "x": 10.8,
+        "x": 14.2,
         "y": 2.0,
         "w": 2.0,
-        "h": 1.8,
+        "h": 1.4,
         "skin": "cyan"
       },
       {
         "uuid": "lv035_tower_door_2",
         "t": "paradox_gate",
-        "x": 14.2,
+        "x": 19.4,
         "y": 2.0,
         "w": 0.8,
-        "h": 2.5
+        "h": 5.6
       },
       {
         "uuid": "lv035_over_d2",
         "t": "solid",
-        "x": 13.6,
-        "y": 4.5,
+        "x": 18.8,
+        "y": 7.6,
         "w": 2.0,
-        "h": 0.6,
+        "h": 4.2,
         "skin": "purple"
       },
       {
         "uuid": "lv035_mid_spikes",
         "t": "spikes",
-        "x": 8.8,
+        "x": 11.4,
         "y": 2.0,
-        "w": 1.0,
+        "w": 1.1,
         "ceil": false
       },
       {
         "uuid": "lv035_step_d3",
         "t": "solid",
-        "x": 17.4,
+        "x": 22.8,
         "y": 2.0,
-        "w": 2.0,
-        "h": 1.8,
+        "w": 1.8,
+        "h": 1.2,
         "skin": "cyan"
       },
       {
         "uuid": "lv035_tower_door_3",
-        "t": "paradox_gate",
-        "x": 20.8,
+        "t": "fake_wall",
+        "x": 21.4,
         "y": 2.0,
-        "w": 0.8,
-        "h": 2.5
+        "w": 1.0,
+        "h": 4.2,
+        "skin": "purple"
       },
       {
         "uuid": "lv035_over_d3",
         "t": "solid",
-        "x": 20.2,
-        "y": 4.5,
-        "w": 2.0,
-        "h": 0.6,
+        "x": 21.8,
+        "y": 6.2,
+        "w": 1.0,
+        "h": 2.4,
         "skin": "purple"
       },
       {
         "uuid": "lv035_cp_pole_01",
         "t": "checkpoint",
-        "x": 23.8,
+        "x": 25.2,
         "y": 2.0
       },
       {
         "uuid": "lv035_spacetime_culvert_in",
         "t": "hourglass",
-        "x": 25.8,
+        "x": 6.8,
         "y": 2.0,
         "rewindSec": 6.0
       },
@@ -11852,8 +11927,8 @@
       {
         "uuid": "lv035_restore_present_hourglass",
         "t": "hourglass",
-        "x": 23.4,
-        "y": 6.8,
+        "x": 17.0,
+        "y": 2.0,
         "rewindSec": 4.0
       },
       {
@@ -11875,17 +11950,17 @@
         "t": "solid",
         "x": 29.6,
         "y": 7.6,
-        "w": 1.0,
-        "h": 3.4,
+        "w": 1.4,
+        "h": 4.2,
         "skin": "purple"
       },
       {
         "uuid": "lv035_sanctuary_roof",
         "t": "solid",
-        "x": 29.6,
+        "x": 31.8,
         "y": 6.8,
-        "w": 8.2,
-        "h": 0.8,
+        "w": 6.0,
+        "h": 5.0,
         "skin": "steel"
       },
       {
@@ -12079,7 +12154,7 @@
         "x": -10.2,
         "y": 6.4,
         "w": 2.4,
-        "h": 0.8,
+        "h": 5.2,
         "skin": "steel"
       },
       {
@@ -12118,9 +12193,9 @@
       {
         "uuid": "lv036_canyon_bridge",
         "t": "signal_bridge",
-        "x": -22.2,
+        "x": -23.0,
         "y": 2.0,
-        "w": 3.2,
+        "w": 4.0,
         "h": 0.65,
         "group": "lv036_g2"
       },
@@ -12154,15 +12229,15 @@
       {
         "uuid": "lv036_z3_spikes",
         "t": "spikes",
-        "x": -28.8,
+        "x": -30.0,
         "y": 2.0,
-        "w": 1.2,
+        "w": 1.1,
         "ceil": false
       },
       {
         "uuid": "lv036_seg3_crouch_cue_pad",
         "t": "echo_rec_pad",
-        "x": -30.8,
+        "x": -31.6,
         "y": 2.0
       },
       {
@@ -12215,8 +12290,8 @@
         "t": "solid",
         "x": -40.6,
         "y": 6.6,
-        "w": 6.4,
-        "h": 0.8,
+        "w": 6.8,
+        "h": 5.0,
         "skin": "purple"
       },
       {
@@ -12448,10 +12523,10 @@
       {
         "uuid": "lv037_step_before_real_purple",
         "t": "solid",
-        "x": 24.0,
+        "x": 24.6,
         "y": 2.0,
-        "w": 1.8,
-        "h": 2.0,
+        "w": 2.0,
+        "h": 1.8,
         "skin": "cyan"
       },
       {
@@ -12539,7 +12614,7 @@
         "x": 33.4,
         "y": 6.8,
         "w": 7.4,
-        "h": 0.8,
+        "h": 5.0,
         "skin": "steel"
       },
       {
@@ -12905,7 +12980,7 @@
         "x": 59.6,
         "y": 7.8,
         "w": 4.2,
-        "h": 0.8,
+        "h": 4.0,
         "skin": "purple"
       },
       {
@@ -12914,7 +12989,7 @@
         "x": 70.2,
         "y": 2.0,
         "w": 1.2,
-        "h": 4.4,
+        "h": 4.6,
         "group": "lv038_cage",
         "invert": true
       },
@@ -12940,16 +13015,16 @@
         "x": 75.6,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.6,
         "group": "lv038_hatch_open"
       },
       {
         "uuid": "lv038_z5_hatch_lintel",
         "t": "solid",
-        "x": 73.0,
-        "y": 5.8,
-        "w": 5.0,
-        "h": 1.0,
+        "x": 69.6,
+        "y": 6.6,
+        "w": 8.4,
+        "h": 5.2,
         "skin": "copper"
       },
       {
@@ -13114,7 +13189,7 @@
         "x": 12.4,
         "y": 6.6,
         "w": 2.0,
-        "h": 0.8,
+        "h": 5.2,
         "skin": "purple"
       },
       {
@@ -13176,16 +13251,16 @@
         "x": 25.2,
         "y": 6.4,
         "w": 0.8,
-        "h": 3.6,
+        "h": 4.2,
         "group": "lv039_up"
       },
       {
         "uuid": "lv039_upper_roof",
         "t": "solid",
         "x": 24.6,
-        "y": 10.0,
+        "y": 10.6,
         "w": 2.2,
-        "h": 0.8,
+        "h": 1.6,
         "skin": "steel"
       },
       {
@@ -13199,12 +13274,12 @@
       },
       {
         "uuid": "lv039_lower_seal_gate",
-        "t": "signal_gate",
-        "x": 24.0,
+        "t": "solid",
+        "x": 25.5,
         "y": 2.0,
-        "w": 0.8,
+        "w": 1.0,
         "h": 3.8,
-        "group": "lv039_up"
+        "skin": "purple"
       },
       {
         "uuid": "lv039_shadow_pad_a",
@@ -13253,7 +13328,7 @@
         "x": 32.4,
         "y": 6.6,
         "w": 5.2,
-        "h": 0.8,
+        "h": 5.2,
         "skin": "purple"
       },
       {
@@ -13291,7 +13366,7 @@
       "minX": -2.0,
       "maxX": 106.5,
       "minY": -4.0,
-      "maxY": 16.0
+      "maxY": 17.5
     },
     "props": {
       "abilities": [
@@ -13448,16 +13523,16 @@
         "x": 12.4,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.5,
+        "h": 6.0,
         "group": "lv040_h1"
       },
       {
         "uuid": "lv040_h1_roof",
         "t": "solid",
         "x": 11.8,
-        "y": 7.5,
+        "y": 8.0,
         "w": 2.2,
-        "h": 0.8,
+        "h": 6.0,
         "skin": "purple"
       },
       {
@@ -13505,16 +13580,16 @@
         "x": 29.4,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.5,
+        "h": 6.4,
         "group": "lv040_h2"
       },
       {
         "uuid": "lv040_h2_roof",
         "t": "solid",
         "x": 28.8,
-        "y": 7.5,
-        "w": 2.0,
-        "h": 0.8,
+        "y": 8.4,
+        "w": 2.2,
+        "h": 5.6,
         "skin": "purple"
       },
       {
@@ -13552,7 +13627,7 @@
         "x": 43.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 7.4,
+        "h": 10.5,
         "skin": "purple",
         "bulletBreak": false,
         "mirrorBreak": false
@@ -13583,16 +13658,16 @@
         "x": 59.2,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.5,
+        "h": 6.0,
         "group": "lv040_h4"
       },
       {
         "uuid": "lv040_h4_roof",
         "t": "solid",
         "x": 58.6,
-        "y": 7.5,
+        "y": 8.0,
         "w": 2.2,
-        "h": 0.8,
+        "h": 5.0,
         "skin": "purple"
       },
       {
@@ -13627,16 +13702,16 @@
         "x": 77.2,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.5,
+        "h": 6.0,
         "group": "lv040_h5"
       },
       {
         "uuid": "lv040_h5_roof",
         "t": "solid",
         "x": 76.6,
-        "y": 7.5,
+        "y": 8.0,
         "w": 2.2,
-        "h": 0.8,
+        "h": 5.0,
         "skin": "purple"
       },
       {
@@ -13736,7 +13811,7 @@
         "x": 95.8,
         "y": 11.9,
         "w": 7.6,
-        "h": 0.8,
+        "h": 2.6,
         "skin": "steel"
       },
       {
@@ -14010,7 +14085,7 @@
         "x": 30.0,
         "y": 6.8,
         "w": 7.0,
-        "h": 0.8,
+        "h": 5.0,
         "skin": "purple"
       },
       {
@@ -14044,7 +14119,7 @@
         "uuid": "lv041_z3_over_roof",
         "t": "solid",
         "x": 31.4,
-        "y": 3.8,
+        "y": 3.6,
         "w": 4.6,
         "h": 0.8,
         "skin": "cyan"
@@ -14260,7 +14335,7 @@
         "x": 16.8,
         "y": 6.6,
         "w": 2.2,
-        "h": 0.8,
+        "h": 5.2,
         "skin": "purple"
       },
       {
@@ -14281,7 +14356,7 @@
       {
         "uuid": "lv042_error_popup",
         "t": "fake_error",
-        "x": 23.8,
+        "x": 22.8,
         "y": 2.0,
         "w": 2.4,
         "h": 2.1,
@@ -14292,7 +14367,7 @@
       {
         "uuid": "lv042_shard_obj_01",
         "t": "mem_shard",
-        "x": 24.4,
+        "x": 23.6,
         "y": 5.4,
         "optional": true
       },
@@ -14344,7 +14419,7 @@
         "x": 38.0,
         "y": 7.4,
         "w": 1.2,
-        "h": 3.8,
+        "h": 4.2,
         "skin": "purple",
         "bulletBreak": true,
         "mirrorBreak": false
@@ -14363,25 +14438,25 @@
         "x": 41.2,
         "y": 7.4,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.2,
         "group": "lv042_exit"
       },
       {
         "uuid": "lv042_copier_roof",
         "t": "solid",
         "x": 37.6,
-        "y": 11.2,
+        "y": 11.6,
         "w": 7.0,
-        "h": 0.8,
+        "h": 1.6,
         "skin": "steel"
       },
       {
         "uuid": "lv042_low_trap_gate",
         "t": "signal_gate",
-        "x": 35.2,
+        "x": 26.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.8,
+        "h": 5.2,
         "group": "lv042_saw_off"
       },
       {
@@ -14399,6 +14474,15 @@
         "y": 7.4,
         "fake": false,
         "requireBackEntry": false
+      },
+      {
+        "uuid": "lv042_popup_gate_roof",
+        "t": "solid",
+        "x": 25.4,
+        "y": 7.2,
+        "w": 2.0,
+        "h": 4.8,
+        "skin": "purple"
       }
     ]
   },
@@ -14703,7 +14787,7 @@
         "x": 36.0,
         "y": 5.6,
         "w": 0.8,
-        "h": 4.0,
+        "h": 4.6,
         "group": "lv043_jammer",
         "invert": true
       },
@@ -14711,9 +14795,9 @@
         "uuid": "lv043_goal_roof",
         "t": "solid",
         "x": 35.4,
-        "y": 9.6,
+        "y": 10.2,
         "w": 6.6,
-        "h": 0.8,
+        "h": 2.0,
         "skin": "purple"
       },
       {
@@ -14758,7 +14842,7 @@
       "minX": -2.0,
       "maxX": 46.5,
       "minY": -4.0,
-      "maxY": 16.0
+      "maxY": 17.5
     },
     "props": {
       "abilities": [
@@ -14892,16 +14976,16 @@
         "x": 9.2,
         "y": 9.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.2,
         "group": "lv044_bus"
       },
       {
         "uuid": "lv044_watchtower_roof",
         "t": "solid",
         "x": 8.4,
-        "y": 12.8,
+        "y": 13.2,
         "w": 6.2,
-        "h": 0.8,
+        "h": 1.8,
         "skin": "purple"
       },
       {
@@ -14910,7 +14994,7 @@
         "x": 13.6,
         "y": 9.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 4.2,
         "skin": "purple"
       },
       {
@@ -14981,16 +15065,16 @@
         "x": 25.4,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.6,
+        "h": 6.4,
         "group": "lv044_wall"
       },
       {
         "uuid": "lv044_mid_wall_roof",
         "t": "solid",
         "x": 24.6,
-        "y": 7.6,
+        "y": 8.4,
         "w": 2.4,
-        "h": 0.8,
+        "h": 5.2,
         "skin": "purple"
       },
       {
@@ -15118,7 +15202,8 @@
       "dualLayer": false,
       "bossId": "",
       "timer": 55,
-      "poopRain": true
+      "poopRain": true,
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "收集金币只会增加你的体重压沉平台！先等三块落物掉进左下回收槽帮你升起第一级阶梯。",
@@ -15304,7 +15389,7 @@
         "x": 31.4,
         "y": 8.6,
         "w": 1.0,
-        "h": 3.4,
+        "h": 4.6,
         "group": "lv045_top"
       },
       {
@@ -15439,6 +15524,15 @@
         "y": 9.1,
         "placeable": true,
         "weight": 1
+      },
+      {
+        "uuid": "lv045_top_gate_ceil",
+        "t": "solid",
+        "x": 29.8,
+        "y": 13.2,
+        "w": 4.2,
+        "h": 1.2,
+        "skin": "steel"
       }
     ]
   },
@@ -15481,7 +15575,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "randomGemOrder": false
+      "randomGemOrder": false,
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "公主开启了严格顺序校验——菜单正面是反的，必须按镜中背面的‘蓝→绿→红’顺序拾取宝石！",
@@ -15698,7 +15793,7 @@
         "x": 35.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 4.8,
+        "h": 9.4,
         "group": "lv046_exit"
       },
       {
@@ -15723,7 +15818,7 @@
         "x": 6.4,
         "y": 4.0,
         "w": 1.0,
-        "h": 2.6,
+        "h": 7.4,
         "group": "lv046_pan_ok"
       },
       {
@@ -15830,6 +15925,24 @@
         "y": 4.8,
         "w": 2.0,
         "h": 0.6
+      },
+      {
+        "uuid": "lv046_left_vault_ceil",
+        "t": "solid",
+        "x": 4.8,
+        "y": 11.4,
+        "w": 4.2,
+        "h": 1.2,
+        "skin": "purple"
+      },
+      {
+        "uuid": "lv046_final_royal_ceil",
+        "t": "solid",
+        "x": 33.5,
+        "y": 11.4,
+        "w": 4.5,
+        "h": 1.2,
+        "skin": "purple"
       }
     ]
   },
@@ -15872,7 +15985,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "mirrorInput": false
+      "mirrorInput": false,
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "看左上角HUD反转图标：一殿只反左右键，二殿只反重力，三殿只反开枪方向！",
@@ -16094,7 +16208,7 @@
         "x": 45.4,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.4,
+        "h": 9.4,
         "group": "lv047_exit"
       },
       {
@@ -16146,7 +16260,7 @@
         "x": 38.6,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.4,
+        "h": 9.4,
         "group": "lv047_s1"
       },
       {
@@ -16155,38 +16269,22 @@
         "x": 42.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.4,
+        "h": 9.4,
         "group": "lv047_s2"
-      },
-      {
-        "uuid": "lv047_chasm_bed",
-        "t": "solid",
-        "x": 17.2,
-        "y": -2.0,
-        "w": 6.8,
-        "h": 1.0
-      },
-      {
-        "uuid": "lv047_chasm_spikes",
-        "t": "spikes",
-        "x": 17.8,
-        "y": -1.0,
-        "w": 5.6,
-        "ceil": false
       },
       {
         "uuid": "lv047_ceil_hazard_spikes",
         "t": "spikes",
         "x": 20.6,
         "y": 7.05,
-        "w": 1.4,
+        "w": 1.05,
         "ceil": true
       },
       {
         "uuid": "lv047_t1_ledge",
         "t": "solid",
         "x": 4.2,
-        "y": 4.6,
+        "y": 3.6,
         "w": 3.0,
         "h": 0.6
       },
@@ -16203,6 +16301,15 @@
         "x": 23.2,
         "y": 6.8,
         "placeable": true
+      },
+      {
+        "uuid": "lv047_sanctum_gates_ceil",
+        "t": "solid",
+        "x": 37.0,
+        "y": 11.4,
+        "w": 10.4,
+        "h": 1.2,
+        "skin": "steel"
       }
     ]
   },
@@ -16246,7 +16353,8 @@
       "dualLayer": false,
       "bossId": "",
       "authorDuel": true,
-      "bulletUp": true
+      "bulletUp": true,
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "别直接射作者之手！每次空投前它的手腕电缆都会闪烁，而且它最馋涂了花粉的假控制台。",
@@ -16356,7 +16464,7 @@
       {
         "uuid": "lv048_central_dazzle_mirror",
         "t": "mirror",
-        "x": 14.8,
+        "x": 14.0,
         "y": 2.0,
         "w": 1.0,
         "h": 2.0,
@@ -16425,13 +16533,13 @@
         "x": 31.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "lv048_exit"
       },
       {
         "uuid": "lv048_real_flag",
         "t": "flag",
-        "x": 36.2,
+        "x": 37.2,
         "y": 2.0,
         "fake": false,
         "requireBackEntry": false
@@ -16449,7 +16557,7 @@
         "x": 29.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "lv048_cable_cut"
       },
       {
@@ -16480,15 +16588,15 @@
       {
         "uuid": "lv048_catwalk_right",
         "t": "solid",
-        "x": 33.4,
-        "y": 4.6,
-        "w": 3.0,
-        "h": 0.7
+        "x": 32.5,
+        "y": 3.8,
+        "w": 1.8,
+        "h": 0.6
       },
       {
         "uuid": "lv048_stage_hand_2",
         "t": "troll_hand",
-        "x": 27.6,
+        "x": 25.0,
         "y": 8.4,
         "dropInterval": 3.2
       },
@@ -16503,9 +16611,9 @@
       {
         "uuid": "lv048_stage_spikes_2",
         "t": "spikes",
-        "x": 33.8,
+        "x": 34.6,
         "y": 2.0,
-        "w": 1.4,
+        "w": 1.1,
         "ceil": false
       },
       {
@@ -16545,9 +16653,18 @@
       {
         "uuid": "lv048_coin_3",
         "t": "coin",
-        "x": 34.4,
-        "y": 5.6,
+        "x": 33.2,
+        "y": 4.8,
         "placeable": true
+      },
+      {
+        "uuid": "lv048_exit_gates_ceil",
+        "t": "solid",
+        "x": 27.6,
+        "y": 11.4,
+        "w": 5.8,
+        "h": 1.2,
+        "skin": "steel"
       }
     ]
   },
@@ -16595,7 +16712,8 @@
       "shadowClone": false,
       "echoMode": "coop",
       "echoDelay": 2.0,
-      "bulletDelayBubble": true
+      "bulletDelayBubble": true,
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "三关各改了一条底层前提：导弹别骑、残影先关回声干扰器、时间泡里千万别自己开枪！",
@@ -16725,7 +16843,7 @@
         "x": 32.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.4,
+        "h": 9.4,
         "group": "lv049_t2"
       },
       {
@@ -16848,16 +16966,16 @@
         "x": 51.4,
         "y": 7.0,
         "w": 1.0,
-        "h": 3.2,
+        "h": 5.2,
         "group": "lv049_t3_aux"
       },
       {
         "uuid": "lv049_t1_upper_ledge",
         "t": "solid",
-        "x": 8.6,
-        "y": 4.8,
-        "w": 3.4,
-        "h": 0.7
+        "x": 11.6,
+        "y": 3.8,
+        "w": 2.6,
+        "h": 0.6
       },
       {
         "uuid": "lv049_t2_shard_ledge",
@@ -16870,15 +16988,15 @@
       {
         "uuid": "lv049_t1_spikes",
         "t": "spikes",
-        "x": 10.2,
+        "x": 9.4,
         "y": 2.0,
-        "w": 1.5,
+        "w": 1.2,
         "ceil": false
       },
       {
         "uuid": "lv049_t3_approach_plat",
         "t": "phase_plat",
-        "x": 36.2,
+        "x": 35.4,
         "y": 3.6,
         "w": 2.2,
         "h": 0.7,
@@ -16888,8 +17006,8 @@
       {
         "uuid": "lv049_coin_1",
         "t": "coin",
-        "x": 9.8,
-        "y": 5.8,
+        "x": 12.5,
+        "y": 4.8,
         "placeable": true
       },
       {
@@ -16898,6 +17016,24 @@
         "x": 27.6,
         "y": 2.6,
         "placeable": true
+      },
+      {
+        "uuid": "lv049_t2_gate_ceil",
+        "t": "solid",
+        "x": 31.2,
+        "y": 11.4,
+        "w": 4.2,
+        "h": 1.2,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv049_t3_gate_ceil",
+        "t": "solid",
+        "x": 49.8,
+        "y": 12.2,
+        "w": 4.2,
+        "h": 1.2,
+        "skin": "cyan"
       }
     ]
   },
@@ -17068,16 +17204,16 @@
         "t": "solid",
         "x": 29.0,
         "y": -4.0,
-        "w": 25.0,
+        "w": 24.6,
         "h": 6.0,
         "skin": "steel"
       },
       {
         "uuid": "lv050_grand_finale_floor_d",
         "t": "solid",
-        "x": 65.2,
+        "x": 65.4,
         "y": -4.0,
-        "w": 60.8,
+        "w": 60.6,
         "h": 6.0,
         "skin": "steel"
       },
@@ -17208,7 +17344,7 @@
       {
         "uuid": "lv050_z4_grav_up",
         "t": "gravity_pad",
-        "x": 52.6,
+        "x": 52.0,
         "y": 2.0,
         "dir": -1.0,
         "gravVecY": -1.0
@@ -17243,7 +17379,7 @@
       {
         "uuid": "lv050_z4_grav_down",
         "t": "gravity_pad",
-        "x": 65.8,
+        "x": 66.0,
         "y": 7.1,
         "dir": 1.0,
         "gravVecY": 1.0
@@ -17271,7 +17407,7 @@
         "x": 75.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 5.4,
+        "h": 9.6,
         "group": "lv050_z5"
       },
       {
@@ -17311,7 +17447,7 @@
         "x": 93.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 5.6,
+        "h": 9.6,
         "group": "lv050_z6"
       },
       {
@@ -17363,7 +17499,7 @@
         "x": 120.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 5.6,
+        "h": 9.6,
         "skin": "purple",
         "bulletBreak": false,
         "mirrorBreak": false,
@@ -17454,14 +17590,6 @@
         "h": 0.6
       },
       {
-        "uuid": "lv050_z4_antiskip_wall",
-        "t": "solid",
-        "x": 59.0,
-        "y": -2.0,
-        "w": 1.2,
-        "h": 5.6
-      },
-      {
         "uuid": "lv050_maint_right_wall",
         "t": "solid",
         "x": 128.0,
@@ -17476,6 +17604,33 @@
         "y": -4.0,
         "w": 2.0,
         "h": 6.0
+      },
+      {
+        "uuid": "lv050_z5_gate_ceil",
+        "t": "solid",
+        "x": 73.5,
+        "y": 11.6,
+        "w": 4.2,
+        "h": 1.4,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv050_z6_gate_ceil",
+        "t": "solid",
+        "x": 92.2,
+        "y": 11.6,
+        "w": 4.2,
+        "h": 1.4,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv050_podium_gate_ceil",
+        "t": "solid",
+        "x": 119.2,
+        "y": 11.6,
+        "w": 4.2,
+        "h": 1.4,
+        "skin": "purple"
       }
     ]
   },
@@ -17513,7 +17668,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -17526,7 +17680,8 @@
       "bossId": "",
       "idleBootTimer": 2.5,
       "isolatedMockMenu": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "观察重启与继续按钮异样的阴影朝向——开机自检时系统最怕你真的不动手。",
@@ -17695,7 +17850,7 @@
         "x": 30.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g51_reboot_held"
       },
       {
@@ -17795,7 +17950,7 @@
         "uuid": "lv051_solid_21",
         "t": "solid",
         "x": 66.5,
-        "y": 4.4,
+        "y": 3.8,
         "w": 4.0,
         "h": 0.6,
         "skin": "steel"
@@ -17804,7 +17959,7 @@
         "uuid": "lv051_arc_off_node",
         "t": "signal_node",
         "x": 67.95,
-        "y": 5.15,
+        "y": 4.55,
         "group": "g51_arc_off",
         "mode": "on",
         "label": "SAFE-GND"
@@ -17875,8 +18030,8 @@
       {
         "uuid": "lv051_solid_33",
         "t": "solid",
-        "x": 97.0,
-        "y": 5.4,
+        "x": 97.4,
+        "y": 4.2,
         "w": 4.0,
         "h": 0.6,
         "skin": "steel"
@@ -17896,7 +18051,7 @@
         "x": 111.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g51_backend"
       },
       {
@@ -17932,7 +18087,7 @@
         "uuid": "lv051_invis_41",
         "t": "invis",
         "x": 102.0,
-        "y": 4.4,
+        "y": 3.6,
         "w": 1.6,
         "stepReveal": true
       },
@@ -17955,10 +18110,10 @@
       {
         "uuid": "lv051_v43_step_30",
         "t": "solid",
-        "x": 86.5,
+        "x": 80.2,
         "y": 2.0,
         "w": 2.0,
-        "h": 2.0
+        "h": 1.8
       },
       {
         "uuid": "lv051_sword_guard_gate",
@@ -17966,7 +18121,7 @@
         "x": 22.4,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g51_sword"
       },
       {
@@ -17975,7 +18130,7 @@
         "x": 116.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g51_real_exit"
       },
       {
@@ -17986,6 +18141,42 @@
         "group": "g51_reboot_held",
         "mode": "on",
         "label": "BOOT-OK"
+      },
+      {
+        "uuid": "lv051_z1_gates_ceil",
+        "t": "solid",
+        "x": 21.0,
+        "y": 11.4,
+        "w": 11.2,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv051_end_gates_ceil",
+        "t": "solid",
+        "x": 110.0,
+        "y": 11.4,
+        "w": 8.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv051_arc_step",
+        "t": "solid",
+        "x": 64.2,
+        "y": 2.0,
+        "w": 1.8,
+        "h": 1.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv051_pit_approach_step",
+        "t": "solid",
+        "x": 94.6,
+        "y": 2.0,
+        "w": 2.0,
+        "h": 1.8,
+        "skin": "steel"
       }
     ]
   },
@@ -18022,7 +18213,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -18034,7 +18224,8 @@
       "dualLayer": false,
       "bossId": "",
       "gazeConeDebug": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "害羞砖被角色正脸看着就会隐形；桥头那只发光监视眼也在替你『盯』着地板。",
@@ -18138,7 +18329,7 @@
         "uuid": "lv052_rear_fake_board_1",
         "t": "phase_plat",
         "x": 2.6,
-        "y": 5.0,
+        "y": 3.6,
         "w": 2.4,
         "period": 2.4,
         "duty": 0.4,
@@ -18148,7 +18339,7 @@
         "uuid": "lv052_rear_fake_board_2",
         "t": "phase_plat",
         "x": 6.0,
-        "y": 5.0,
+        "y": 3.6,
         "w": 2.4,
         "period": 2.4,
         "duty": 0.4,
@@ -18412,41 +18603,25 @@
         "skin": "duct_steel"
       },
       {
-        "uuid": "lv052_duct_step1_base",
-        "t": "solid",
-        "x": 71.0,
-        "y": -5.0,
-        "w": 5.6,
-        "h": 3.1
-      },
-      {
         "uuid": "lv052_conv_step_1",
         "t": "conveyor",
-        "x": 71.0,
-        "y": -1.9,
-        "w": 5.6,
-        "h": 0.9,
-        "beltVx": 185,
-        "belt_vx": 185,
+        "x": 72.2,
+        "y": -1.85,
+        "w": 5.2,
+        "h": 0.85,
+        "beltVx": 260.0,
+        "belt_vx": 260.0,
         "fastTrap": false
-      },
-      {
-        "uuid": "lv052_duct_step2_base",
-        "t": "solid",
-        "x": 78.2,
-        "y": -5.0,
-        "w": 5.0,
-        "h": 5.2
       },
       {
         "uuid": "lv052_conv_step_2",
         "t": "conveyor",
-        "x": 78.2,
-        "y": 0.2,
-        "w": 5.0,
-        "h": 0.9,
-        "beltVx": -155,
-        "belt_vx": -155,
+        "x": 79.0,
+        "y": 0.05,
+        "w": 5.2,
+        "h": 0.85,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
         "stopGroup": "g52_duct_stop",
         "stop_group": "g52_duct_stop",
         "fastTrap": false
@@ -18454,29 +18629,21 @@
       {
         "uuid": "lv052_duct_brake_node",
         "t": "signal_node",
-        "x": 77.4,
-        "y": 3.0,
+        "x": 77.6,
+        "y": 1.6,
         "group": "g52_duct_stop",
         "mode": "on",
         "label": "DUCT-STOP"
       },
       {
-        "uuid": "lv052_duct_step3_base",
-        "t": "solid",
-        "x": 85.0,
-        "y": -5.0,
-        "w": 6.2,
-        "h": 7.4
-      },
-      {
         "uuid": "lv052_conv_step_3",
         "t": "conveyor",
-        "x": 85.0,
-        "y": 2.4,
-        "w": 6.2,
-        "h": 0.9,
-        "beltVx": 220,
-        "belt_vx": 220,
+        "x": 85.8,
+        "y": 1.85,
+        "w": 5.6,
+        "h": 0.85,
+        "beltVx": 275.0,
+        "belt_vx": 275.0,
         "fastTrap": false
       },
       {
@@ -18523,7 +18690,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -18539,7 +18705,8 @@
         "m53_main": "orange",
         "m53_stairs": "orange"
       },
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "压顶锤正下方的金币堆是诱饵；看看头顶的磁极节点与弹簧上方的悬浮磁芯。",
@@ -18760,7 +18927,7 @@
         "x": 68.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g53_chest"
       },
       {
@@ -18922,6 +19089,15 @@
         "y": -3.0,
         "w": 2.5,
         "h": 1.2
+      },
+      {
+        "uuid": "lv053_mid_gate_ceil",
+        "t": "solid",
+        "x": 67.0,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -18958,7 +19134,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -18970,7 +19145,8 @@
       "dualLayer": false,
       "bossId": "",
       "windInertia": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "顺风加上按键冲刺会把你抬向顶刺；那颗泛紫光的毒奶心拿在手里很沉，千万别吃下肚。",
@@ -19079,7 +19255,7 @@
         "uuid": "lv054_solid_04",
         "t": "solid",
         "x": 14.0,
-        "y": 6.6,
+        "y": 5.35,
         "w": 24.0,
         "h": 1.0,
         "skin": "steel"
@@ -19088,7 +19264,7 @@
         "uuid": "lv054_ceil_spikes_1",
         "t": "spikes",
         "x": 15.0,
-        "y": 5.95,
+        "y": 4.7,
         "w": 20.0,
         "ceil": true
       },
@@ -19097,14 +19273,14 @@
         "t": "spikes",
         "x": 20.5,
         "y": 2.0,
-        "w": 1.9
+        "w": 1.05
       },
       {
         "uuid": "lv054_floor_spikes_2",
         "t": "spikes",
         "x": 29.5,
         "y": 2.0,
-        "w": 1.9
+        "w": 1.05
       },
       {
         "uuid": "lv054_obj_cp_01",
@@ -19135,7 +19311,7 @@
         "t": "wind_zone",
         "x": 56.0,
         "y": 2.0,
-        "w": 22.0,
+        "w": 19.5,
         "h": 5.6,
         "vx": 210,
         "vy": -340,
@@ -19147,7 +19323,7 @@
         "t": "solid",
         "x": 56.0,
         "y": 7.0,
-        "w": 22.0,
+        "w": 19.5,
         "h": 1.0,
         "skin": "steel"
       },
@@ -19156,7 +19332,7 @@
         "t": "spikes",
         "x": 57.5,
         "y": 6.35,
-        "w": 18.5,
+        "w": 16.5,
         "ceil": true
       },
       {
@@ -19211,7 +19387,7 @@
         "uuid": "lv054_solid_23",
         "t": "solid",
         "x": 100.0,
-        "y": 5.4,
+        "y": 5.3,
         "w": 18.0,
         "h": 1.0,
         "skin": "steel"
@@ -19220,7 +19396,7 @@
         "uuid": "lv054_ceil_spikes_final",
         "t": "spikes",
         "x": 101.0,
-        "y": 4.75,
+        "y": 4.65,
         "w": 15.5,
         "ceil": true
       },
@@ -19229,7 +19405,7 @@
         "t": "spikes",
         "x": 106.5,
         "y": 2.0,
-        "w": 1.9
+        "w": 1.05
       },
       {
         "uuid": "lv054_valve_gate",
@@ -19237,7 +19413,7 @@
         "x": 119.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g54_valve_rev"
       },
       {
@@ -19259,7 +19435,7 @@
         "uuid": "lv054_mid_rest_plat",
         "t": "phase_plat",
         "x": 48.0,
-        "y": 4.4,
+        "y": 3.6,
         "w": 2.6,
         "h": 0.7,
         "period": 3.0,
@@ -19278,6 +19454,15 @@
         "x": 68.0,
         "y": 3.4,
         "placeable": true
+      },
+      {
+        "uuid": "lv054_valve_gate_ceil",
+        "t": "solid",
+        "x": 118.0,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -19315,7 +19500,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -19326,7 +19510,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "三扇弹窗标题栏结构不同：有真X、有会繁殖的假X，还有连着信号线的无X隐藏窗。",
@@ -19446,7 +19631,7 @@
         "x": 19.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g55_p1"
       },
       {
@@ -19481,7 +19666,7 @@
         "uuid": "lv055_popup_rogue_bridge",
         "t": "fake_error",
         "x": 69.5,
-        "y": 2.2,
+        "y": 1.5,
         "w": 4.2,
         "h": 2.0,
         "popupType": "rogue_walkable",
@@ -19493,7 +19678,7 @@
         "uuid": "lv055_solid_10",
         "t": "solid",
         "x": 75.0,
-        "y": 4.8,
+        "y": 4.5,
         "w": 9.0,
         "h": 0.6,
         "skin": "narrow_beam"
@@ -19502,7 +19687,7 @@
         "uuid": "lv055_obj_shard_01",
         "t": "mem_shard",
         "x": 79.0,
-        "y": 5.9,
+        "y": 5.6,
         "shardId": "shard_055_1",
         "collectibleRef": "lv055_col_shard_01",
         "optional": true
@@ -19577,7 +19762,7 @@
         "x": 134.5,
         "y": 6.0,
         "w": 1.0,
-        "h": 3.6,
+        "h": 5.6,
         "group": "g55_wire_cut"
       },
       {
@@ -19645,9 +19830,9 @@
       {
         "uuid": "lv055_solid_01_east",
         "t": "solid",
-        "x": 51.0,
+        "x": 49.4,
         "y": -5.0,
-        "w": 15.5,
+        "w": 17.1,
         "h": 7.0,
         "skin": "cyber"
       },
@@ -19661,22 +19846,14 @@
         "label": "CLOSE-X"
       },
       {
-        "uuid": "lv055_fw_base",
-        "t": "solid",
-        "x": 22.5,
-        "y": -5.0,
-        "w": 11.6,
-        "h": 6.1
-      },
-      {
         "uuid": "lv055_firewall_conveyor",
         "t": "conveyor",
-        "x": 22.5,
+        "x": 23.8,
         "y": 1.1,
-        "w": 11.6,
+        "w": 10.8,
         "h": 0.9,
-        "beltVx": -275,
-        "belt_vx": -275,
+        "beltVx": -285.0,
+        "belt_vx": -285.0,
         "fastTrap": true,
         "stopGroup": "g55_belt_halt",
         "stop_group": "g55_belt_halt"
@@ -19684,10 +19861,10 @@
       {
         "uuid": "lv055_belt_ctrl_popup",
         "t": "fake_error",
-        "x": 20.0,
-        "y": 4.4,
-        "w": 2.4,
-        "h": 2.0,
+        "x": 20.8,
+        "y": 4.0,
+        "w": 2.0,
+        "h": 1.8,
         "popupType": "normal_x",
         "mode": "close_x",
         "titleText": "BELT_LOCK",
@@ -19696,8 +19873,8 @@
       {
         "uuid": "lv055_belt_halt_x",
         "t": "signal_node",
-        "x": 21.8,
-        "y": 6.1,
+        "x": 21.5,
+        "y": 5.5,
         "group": "g55_belt_halt",
         "mode": "on",
         "label": "HALT-X"
@@ -19707,27 +19884,19 @@
         "t": "solid",
         "x": 36.0,
         "y": -5.0,
-        "w": 15.0,
+        "w": 3.4,
         "h": 7.0
       },
       {
         "uuid": "lv055_upper_boost_belt",
         "t": "conveyor",
-        "x": 38.5,
-        "y": 3.8,
-        "w": 5.4,
+        "x": 40.6,
+        "y": 2.6,
+        "w": 6.4,
         "h": 0.9,
-        "beltVx": 175,
-        "belt_vx": 175,
+        "beltVx": 280.0,
+        "belt_vx": 280.0,
         "fastTrap": false
-      },
-      {
-        "uuid": "lv055_pier_spikes",
-        "t": "spikes",
-        "x": 39.8,
-        "y": 2.0,
-        "w": 2.2,
-        "ceil": false
       },
       {
         "uuid": "lv055_end_seal_node",
@@ -19744,8 +19913,26 @@
         "x": 139.0,
         "y": 6.0,
         "w": 1.0,
-        "h": 3.6,
+        "h": 5.6,
         "group": "g55_end"
+      },
+      {
+        "uuid": "lv055_gate_p1_ceil",
+        "t": "solid",
+        "x": 18.0,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv055_end_gates_ceil",
+        "t": "solid",
+        "x": 133.0,
+        "y": 11.6,
+        "w": 8.5,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -19782,7 +19969,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -19794,7 +19980,8 @@
       "dualLayer": false,
       "bossId": "",
       "splitBrainTotem": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "单按一侧输入会触发回传惩罚；试试左半屏按右移的同时右半屏按左跳。",
@@ -19958,7 +20145,7 @@
         "x": 66.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g56_dual_open"
       },
       {
@@ -19967,7 +20154,7 @@
         "x": 72.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 4.0,
+        "h": 9.4,
         "group": "g56_dual_open",
         "reqCount": 1
       },
@@ -20031,7 +20218,7 @@
         "x": 110.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g56_totem_cut"
       },
       {
@@ -20080,7 +20267,7 @@
         "x": 60.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g56_eye_inv"
       },
       {
@@ -20096,7 +20283,7 @@
         "uuid": "lv056_mid_phase_plat",
         "t": "phase_plat",
         "x": 36.0,
-        "y": 4.4,
+        "y": 3.6,
         "w": 2.8,
         "h": 0.7,
         "period": 2.8,
@@ -20106,8 +20293,26 @@
         "uuid": "lv056_coin_1",
         "t": "coin",
         "x": 37.0,
-        "y": 5.6,
+        "y": 4.9,
         "placeable": true
+      },
+      {
+        "uuid": "lv056_mid_gates_ceil",
+        "t": "solid",
+        "x": 58.5,
+        "y": 11.4,
+        "w": 15.5,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv056_totem_gate_ceil",
+        "t": "solid",
+        "x": 108.5,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -20143,7 +20348,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -20156,7 +20360,8 @@
       "bossId": "",
       "echoMode": "coop",
       "echoDelay": 1.8,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "走廊尽头最后那枚金币是诱使残影堵门的陷阱；中段脆砖只有被踩第二次才会碎裂。",
@@ -20410,7 +20615,7 @@
         "x": 113.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g57_dual_cnt",
         "reqCount": 2
       },
@@ -20427,9 +20632,9 @@
       {
         "uuid": "lv057_solid_30",
         "t": "solid",
-        "x": 101.5,
-        "y": 4.4,
-        "w": 5.0,
+        "x": 103.6,
+        "y": 3.8,
+        "w": 3.6,
         "h": 0.6,
         "skin": "steel"
       },
@@ -20468,7 +20673,7 @@
         "x": 102.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 2.4,
+        "h": 9.4,
         "group": "g57_dual_door"
       },
       {
@@ -20495,7 +20700,7 @@
         "x": 88.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g57_echo"
       },
       {
@@ -20523,6 +20728,33 @@
         "kind": "mech_hopper",
         "minX": 90.5,
         "maxX": 94.2
+      },
+      {
+        "uuid": "lv057_echo_gate_ceil",
+        "t": "solid",
+        "x": 87.3,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv057_pre_dual_ceil",
+        "t": "solid",
+        "x": 100.5,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv057_center_dual_ceil",
+        "t": "solid",
+        "x": 112.0,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -20558,7 +20790,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -20570,7 +20801,8 @@
       "dualLayer": false,
       "bossId": "",
       "batteryLocksBomb": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "抱起电池的瞬间你的炸弹键就会被系统上锁；注意左侧张嘴的宝箱怪和中间的绝缘管。",
@@ -20806,7 +21038,7 @@
         "x": 144.9,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g58_power_done"
       },
       {
@@ -20842,36 +21074,28 @@
         "skin": "cyber"
       },
       {
-        "uuid": "lv058_sort_lower_base",
-        "t": "solid",
-        "x": 78.0,
-        "y": -2.0,
-        "w": 10.0,
-        "h": 3.1
-      },
-      {
         "uuid": "lv058_lower_fwd_belt",
         "t": "conveyor",
-        "x": 78.0,
+        "x": 79.0,
         "y": 1.1,
-        "w": 10.0,
+        "w": 8.2,
         "h": 0.9,
-        "beltVx": 195,
-        "belt_vx": 195,
+        "beltVx": 265.0,
+        "belt_vx": 265.0,
         "fastTrap": false
       },
       {
         "uuid": "lv058_sort_mid_deck",
         "t": "solid",
-        "x": 88.0,
+        "x": 88.5,
         "y": -2.0,
-        "w": 5.0,
+        "w": 4.2,
         "h": 4.0
       },
       {
         "uuid": "lv058_sort_step_up",
         "t": "solid",
-        "x": 89.2,
+        "x": 89.4,
         "y": 2.0,
         "w": 2.2,
         "h": 1.8
@@ -20879,19 +21103,19 @@
       {
         "uuid": "lv058_upper_ret_belt",
         "t": "conveyor",
-        "x": 79.4,
+        "x": 79.6,
         "y": 4.6,
-        "w": 8.4,
+        "w": 8.2,
         "h": 0.9,
-        "beltVx": -180,
-        "belt_vx": -180,
+        "beltVx": -255.0,
+        "belt_vx": -255.0,
         "fastTrap": false
       },
       {
         "uuid": "lv058_sort_switch",
         "t": "signal_node",
         "x": 78.4,
-        "y": 6.2,
+        "y": 6.0,
         "group": "g58_sort_off",
         "mode": "on",
         "label": "SORT-OFF"
@@ -20899,20 +21123,20 @@
       {
         "uuid": "lv058_transfer_east_base",
         "t": "solid",
-        "x": 93.0,
+        "x": 101.8,
         "y": -2.0,
-        "w": 15.4,
+        "w": 6.6,
         "h": 4.0
       },
       {
         "uuid": "lv058_exit_transfer_belt",
         "t": "conveyor",
-        "x": 94.5,
-        "y": 3.4,
-        "w": 6.2,
+        "x": 93.8,
+        "y": 2.4,
+        "w": 6.8,
         "h": 0.9,
-        "beltVx": 160,
-        "belt_vx": 160,
+        "beltVx": 290.0,
+        "belt_vx": 290.0,
         "stopGroup": "g58_sort_off",
         "stop_group": "g58_sort_off",
         "fastTrap": false
@@ -20925,6 +21149,15 @@
         "w": 2.6,
         "h": 3.2,
         "offGroup": "g58_sort_off"
+      },
+      {
+        "uuid": "lv058_final_gate_ceil",
+        "t": "solid",
+        "x": 143.4,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -20960,7 +21193,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -20973,7 +21205,8 @@
       "bossId": "",
       "cipherCode": "READER",
       "cipherRaw": "FSBEFS",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "路牌字母都往后偏了一格且顺序颠倒；作者之手的手背刀枪不入，但张开的掌心能反射剑气。",
@@ -21159,7 +21392,7 @@
         "x": 104.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g59_console_ok"
       },
       {
@@ -21217,7 +21450,7 @@
         "x": 29.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g59_pre_1"
       },
       {
@@ -21259,7 +21492,7 @@
         "uuid": "lv059_prep_ledge",
         "t": "solid",
         "x": 68.0,
-        "y": 4.6,
+        "y": 3.6,
         "w": 4.0,
         "h": 0.6
       },
@@ -21267,7 +21500,7 @@
         "uuid": "lv059_shield_box",
         "t": "qblock",
         "x": 69.5,
-        "y": 6.8,
+        "y": 5.8,
         "w": 1.0,
         "invis": false,
         "loot": "shield"
@@ -21287,7 +21520,7 @@
         "x": 86.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g59_lock_broken"
       },
       {
@@ -21296,6 +21529,33 @@
         "x": 21.5,
         "y": 6.4,
         "placeable": true
+      },
+      {
+        "uuid": "lv059_pre_gate_ceil",
+        "t": "solid",
+        "x": 27.5,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv059_armor_gate_ceil",
+        "t": "solid",
+        "x": 85.3,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv059_cipher_gate_ceil",
+        "t": "solid",
+        "x": 102.5,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -21333,7 +21593,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -21344,7 +21603,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "lv060_signal",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "核心室红、蓝、绿三根电缆里有一根连接着脚下稳定器，全拔掉会导致机房断电崩塌。",
@@ -21512,7 +21772,7 @@
         "x": 46.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 4.0,
+        "h": 9.4,
         "group": "g60_ring_all",
         "reqCount": 3
       },
@@ -21590,7 +21850,7 @@
       {
         "uuid": "lv060_solid_22",
         "t": "solid",
-        "x": 110.0,
+        "x": 109.5,
         "y": 4.6,
         "w": 4.0,
         "h": 0.6,
@@ -21610,7 +21870,7 @@
       {
         "uuid": "lv060_cable_blue_ground",
         "t": "signal_node",
-        "x": 112.0,
+        "x": 111.5,
         "y": 6.95,
         "group": "b60_blue",
         "mode": "on",
@@ -21633,7 +21893,7 @@
       {
         "uuid": "lv060_boss_grounding_spike",
         "t": "signal_node",
-        "x": 99.0,
+        "x": 119.2,
         "y": 2.0,
         "group": "b60_spike",
         "mode": "on",
@@ -21658,10 +21918,10 @@
       {
         "uuid": "lv060_boss_win_gate",
         "t": "signal_gate",
-        "x": 121.0,
+        "x": 122.4,
         "y": 2.0,
         "w": 1.0,
-        "h": 4.2,
+        "h": 9.4,
         "group": "b60_win"
       },
       {
@@ -21682,9 +21942,9 @@
       {
         "uuid": "lv060_v43_arena_step_r",
         "t": "solid",
-        "x": 115.5,
+        "x": 114.2,
         "y": 2.0,
-        "w": 3.0,
+        "w": 2.4,
         "h": 2.0
       },
       {
@@ -21698,10 +21958,10 @@
       {
         "uuid": "lv060_v44_spike_shield_gate",
         "t": "signal_gate",
-        "x": 97.6,
+        "x": 117.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 2.4,
+        "h": 9.4,
         "group": "b60_cable"
       },
       {
@@ -21734,20 +21994,38 @@
       {
         "uuid": "lv060_core_overload_arc",
         "t": "electric_arc",
-        "x": 118.2,
+        "x": 120.5,
         "y": 2.0,
-        "w": 2.0,
+        "w": 1.4,
         "h": 2.8,
         "offGroup": "b60_spike"
       },
       {
         "uuid": "lv060_cable_backup_node",
         "t": "signal_node",
-        "x": 112.0,
+        "x": 111.5,
         "y": 5.4,
         "group": "b60_cable",
         "mode": "on",
         "label": "GND-UNLOCK"
+      },
+      {
+        "uuid": "lv060_storm_gate_ceil",
+        "t": "solid",
+        "x": 45.0,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv060_boss_gates_ceil",
+        "t": "solid",
+        "x": 116.5,
+        "y": 11.4,
+        "w": 7.5,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -21784,7 +22062,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -21795,7 +22072,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "VIP传送带尽头是碎纸机；入口处有一只空箱和一把VIP标记枪。",
@@ -21881,7 +22159,7 @@
         "t": "solid",
         "x": 0.0,
         "y": -2.0,
-        "w": 20.0,
+        "w": 19.0,
         "h": 4.0,
         "skin": "cyber"
       },
@@ -21893,7 +22171,6 @@
         "invis": false,
         "loot": "bullet_up",
         "respawnOnReset": true,
-        "unlockGroup": "g61_shred_jam",
         "w": 1.0
       },
       {
@@ -21911,57 +22188,57 @@
       {
         "uuid": "lv061_vip_conveyor_belt",
         "t": "conveyor",
-        "x": 18.0,
+        "x": 18.5,
         "y": 4.4,
-        "w": 16.0,
+        "w": 15.5,
         "h": 0.8,
-        "beltVx": 420,
+        "beltVx": 420.0,
         "fastTrap": true,
         "stopGroup": "g61_shred_jam",
         "speed": 420,
-        "belt_vx": 420,
+        "belt_vx": 420.0,
         "stop_group": "g61_shred_jam"
       },
       {
         "uuid": "lv061_vip_shredder",
         "t": "spikes",
-        "x": 34.2,
-        "y": 4.4,
-        "w": 2.5,
+        "x": 33.8,
+        "y": 5.2,
+        "w": 2.8,
         "role": "shredder_jam_target"
       },
       {
         "uuid": "lv061_staff_conveyor",
         "t": "conveyor",
-        "x": 38.0,
-        "y": 2.0,
-        "w": 16.0,
+        "x": 37.8,
+        "y": 1.2,
+        "w": 15.7,
         "h": 0.8,
-        "beltVx": -260,
+        "beltVx": -320.0,
         "fastTrap": false,
         "stopGroup": "g61_shred_jam",
-        "speed": -260,
-        "belt_vx": -260,
+        "speed": -320,
+        "belt_vx": -320.0,
         "stop_group": "g61_shred_jam"
       },
       {
         "uuid": "lv061_scrap_return_belt",
         "t": "conveyor",
-        "x": 20.0,
-        "y": 1.0,
-        "w": 14.0,
-        "h": 1.0,
-        "beltVx": -175,
+        "x": 20.2,
+        "y": 1.1,
+        "w": 13.5,
+        "h": 0.9,
+        "beltVx": -245.0,
         "fastTrap": false,
-        "speed": -175,
-        "belt_vx": -175
+        "speed": -245,
+        "belt_vx": -245.0
       },
       {
         "uuid": "lv061_solid_08",
         "t": "solid",
-        "x": 34.0,
+        "x": 54.5,
         "y": -2.0,
-        "w": 38.0,
+        "w": 17.5,
         "h": 4.0,
         "skin": "cyber"
       },
@@ -22031,15 +22308,15 @@
       {
         "uuid": "lv061_final_hazard_belt",
         "t": "conveyor",
-        "x": 82.0,
-        "y": 1.0,
-        "w": 22.0,
-        "h": 1.0,
-        "beltVx": 390,
+        "x": 83.0,
+        "y": 1.1,
+        "w": 20.5,
+        "h": 0.9,
+        "beltVx": 390.0,
         "fastTrap": true,
         "stopGroup": "g61_belt_cut",
         "speed": 390,
-        "belt_vx": 390,
+        "belt_vx": 390.0,
         "stop_group": "g61_belt_cut"
       },
       {
@@ -22048,7 +22325,7 @@
         "x": 108.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g61_belt_cut"
       },
       {
@@ -22067,29 +22344,11 @@
         "h": 2.0
       },
       {
-        "uuid": "lv061_solid_01_recess",
-        "t": "solid",
-        "x": 20.0,
-        "y": -2.0,
-        "w": 14.0,
-        "h": 3.0,
-        "skin": "cyber"
-      },
-      {
-        "uuid": "lv061_solid_16_recess",
-        "t": "solid",
-        "x": 82.0,
-        "y": -2.0,
-        "w": 22.0,
-        "h": 3.0,
-        "skin": "cyber"
-      },
-      {
         "uuid": "lv061_solid_16_right",
         "t": "solid",
-        "x": 104.0,
+        "x": 105.0,
         "y": -2.0,
-        "w": 28.0,
+        "w": 27.0,
         "h": 4.0,
         "skin": "cyber"
       },
@@ -22097,7 +22356,7 @@
         "uuid": "lv061_shredder_shelf",
         "t": "solid",
         "x": 34.0,
-        "y": 3.8,
+        "y": 4.6,
         "w": 3.0,
         "h": 0.6,
         "skin": "steel"
@@ -22105,8 +22364,8 @@
       {
         "uuid": "lv061_shred_jam_sw",
         "t": "signal_node",
-        "x": 32.8,
-        "y": 6.2,
+        "x": 30.8,
+        "y": 7.3,
         "group": "g61_shred_jam",
         "mode": "on",
         "label": "SHRED-JAM"
@@ -22133,6 +22392,33 @@
         "x": 92.0,
         "y": 3.2,
         "placeable": true
+      },
+      {
+        "uuid": "lv061_mid_shred_pier",
+        "t": "solid",
+        "x": 34.5,
+        "y": -2.0,
+        "w": 2.4,
+        "h": 4.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv061_jam_catwalk",
+        "t": "solid",
+        "x": 25.2,
+        "y": 6.6,
+        "w": 8.0,
+        "h": 0.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv061_exit_gate_ceil",
+        "t": "solid",
+        "x": 106.5,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -22168,7 +22454,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -22181,7 +22466,8 @@
       "bossId": "",
       "sheatheEnabled": true,
       "soundTriggersNuke": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "白鸽既看你的武器也听地面的金属脚步声；远端视线盲区里有一只静音阀。",
@@ -22289,7 +22575,7 @@
         "x": 12.5,
         "y": 3.95,
         "invis": false,
-        "loot": "spring_shoe",
+        "loot": "shield",
         "bounceSilent": true,
         "w": 1.0
       },
@@ -22434,7 +22720,7 @@
         "x": 98.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g62_fuse_sealed"
       },
       {
@@ -22483,7 +22769,7 @@
         "x": 48.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g62_peace"
       },
       {
@@ -22501,7 +22787,7 @@
         "x": 64.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g62_valve"
       },
       {
@@ -22510,8 +22796,44 @@
         "x": 81.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g62_fuse_hit"
+      },
+      {
+        "uuid": "lv062_peace_gate_ceil",
+        "t": "solid",
+        "x": 47.0,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv062_valve_gate_ceil",
+        "t": "solid",
+        "x": 63.0,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv062_reflect_gate_ceil",
+        "t": "solid",
+        "x": 79.7,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv062_iso_gate_ceil",
+        "t": "solid",
+        "x": 96.5,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -22547,7 +22869,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -22561,7 +22882,8 @@
       "initPolarity": {
         "m63_pallet": "orange"
       },
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "二层闸门太高玩家够不到，但叉车货叉能升降；宝箱怪吞下炸弹受撞击时才会向前喷吐。",
@@ -22745,7 +23067,7 @@
         "x": 127.2,
         "y": 7.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 5.4,
         "group": "g63_upper_gate"
       },
       {
@@ -22824,23 +23146,23 @@
       {
         "uuid": "lv063_catwalk_conv_1",
         "t": "conveyor",
-        "x": 76.0,
+        "x": 76.6,
         "y": 7.6,
         "w": 5.2,
         "h": 0.9,
-        "beltVx": 170,
-        "belt_vx": 170,
+        "beltVx": 265.0,
+        "belt_vx": 265.0,
         "fastTrap": false
       },
       {
         "uuid": "lv063_catwalk_conv_2",
         "t": "conveyor",
-        "x": 83.0,
+        "x": 83.2,
         "y": 6.0,
-        "w": 9.2,
+        "w": 9.0,
         "h": 1.0,
-        "beltVx": -230,
-        "belt_vx": -230,
+        "beltVx": -255.0,
+        "belt_vx": -255.0,
         "stopGroup": "g63_catwalk_stop",
         "stop_group": "g63_catwalk_stop",
         "fastTrap": false
@@ -22848,8 +23170,8 @@
       {
         "uuid": "lv063_catwalk_brake",
         "t": "signal_node",
-        "x": 86.5,
-        "y": 9.2,
+        "x": 82.2,
+        "y": 9.3,
         "group": "g63_catwalk_stop",
         "mode": "on",
         "label": "CATWALK-BRK"
@@ -22870,6 +23192,15 @@
         "kind": "mech_hopper",
         "minX": 96.0,
         "maxX": 103.5
+      },
+      {
+        "uuid": "lv063_blast_gate_ceil",
+        "t": "solid",
+        "x": 125.6,
+        "y": 12.4,
+        "w": 4.2,
+        "h": 1.2,
+        "skin": "steel"
       }
     ]
   },
@@ -22905,7 +23236,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -22918,7 +23248,8 @@
       "bossId": "",
       "bulletUp": true,
       "autoFireCurse": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "自动射击图腾每隔固定节拍替你开枪；中央吸收墙底下留了一个刚好够蹲下的安全缺口。",
@@ -23023,7 +23354,7 @@
         "x": 22.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.6,
+        "h": 2.0,
         "rotatable": true,
         "angle": 45
       },
@@ -23068,7 +23399,7 @@
         "x": 64.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 2.4,
+        "h": 2.0,
         "rotatable": true,
         "angle": 135
       },
@@ -23096,7 +23427,7 @@
         "uuid": "lv064_solid_14",
         "t": "solid",
         "x": 95.0,
-        "y": 5.2,
+        "y": 5.4,
         "w": 3.0,
         "h": 0.6,
         "skin": "steel"
@@ -23125,7 +23456,7 @@
         "x": 114.0,
         "y": 8.0,
         "w": 1.0,
-        "h": 3.6,
+        "h": 4.6,
         "group": "g64_core_broken"
       },
       {
@@ -23160,7 +23491,7 @@
         "x": 39.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.6,
+        "h": 9.4,
         "group": "g64_safe_duck"
       },
       {
@@ -23183,7 +23514,7 @@
         "uuid": "lv064_mid_shelf",
         "t": "solid",
         "x": 49.0,
-        "y": 4.6,
+        "y": 3.7,
         "w": 4.0,
         "h": 0.6
       },
@@ -23200,7 +23531,7 @@
         "uuid": "lv064_arc_off_node",
         "t": "signal_node",
         "x": 70.5,
-        "y": 5.0,
+        "y": 4.4,
         "group": "g64_arc_off",
         "mode": "on",
         "label": "ARC-OFF"
@@ -23220,7 +23551,7 @@
         "uuid": "lv064_coin_1",
         "t": "coin",
         "x": 50.5,
-        "y": 5.6,
+        "y": 4.9,
         "placeable": true
       },
       {
@@ -23236,6 +23567,24 @@
         "x": 103.0,
         "y": 8.6,
         "placeable": true
+      },
+      {
+        "uuid": "lv064_duck_gate_ceil",
+        "t": "solid",
+        "x": 37.8,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv064_top_gate_ceil",
+        "t": "solid",
+        "x": 112.5,
+        "y": 12.6,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "steel"
       }
     ]
   },
@@ -23272,7 +23621,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -23283,7 +23631,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "免费爱心会吸干健康玩家的钱包，但它最怕把毒素一块儿吸进肚子里。",
@@ -23391,7 +23740,7 @@
         "uuid": "lv065_shop_bait_flag",
         "t": "mimic_flag",
         "x": 33.5,
-        "y": 4.6,
+        "y": 4.2,
         "mode": "trap_room",
         "fake": true
       },
@@ -23483,7 +23832,7 @@
         "x": 141.9,
         "y": 2.0,
         "w": 1.0,
-        "h": 4.0,
+        "h": 9.4,
         "group": "g65_powered"
       },
       {
@@ -23527,7 +23876,7 @@
         "uuid": "lv065_bait_flag_ledge",
         "t": "solid",
         "x": 32.0,
-        "y": 4.0,
+        "y": 3.6,
         "w": 3.5,
         "h": 0.6,
         "skin": "steel"
@@ -23574,45 +23923,29 @@
         "x": 36.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 9.4,
         "group": "g65_shop_closed"
-      },
-      {
-        "uuid": "lv065_vault_step1_base",
-        "t": "solid",
-        "x": 86.0,
-        "y": -5.0,
-        "w": 5.6,
-        "h": 8.2
       },
       {
         "uuid": "lv065_vault_belt_1",
         "t": "conveyor",
-        "x": 86.0,
-        "y": 3.2,
-        "w": 5.6,
+        "x": 87.0,
+        "y": 2.95,
+        "w": 5.4,
         "h": 0.85,
-        "beltVx": 205,
-        "belt_vx": 205,
+        "beltVx": 270.0,
+        "belt_vx": 270.0,
         "fastTrap": false
-      },
-      {
-        "uuid": "lv065_vault_step2_base",
-        "t": "solid",
-        "x": 93.2,
-        "y": -5.0,
-        "w": 6.8,
-        "h": 6.15
       },
       {
         "uuid": "lv065_vault_belt_2",
         "t": "conveyor",
-        "x": 93.2,
+        "x": 94.0,
         "y": 1.15,
-        "w": 6.8,
+        "w": 6.4,
         "h": 0.85,
-        "beltVx": -195,
-        "belt_vx": -195,
+        "beltVx": -255.0,
+        "belt_vx": -255.0,
         "stopGroup": "g65_vault_brake",
         "stop_group": "g65_vault_brake",
         "fastTrap": false
@@ -23620,29 +23953,21 @@
       {
         "uuid": "lv065_vault_brake_node",
         "t": "signal_node",
-        "x": 96.0,
-        "y": 4.5,
+        "x": 92.8,
+        "y": 4.4,
         "group": "g65_vault_brake",
         "mode": "on",
         "label": "VAULT-BRK"
       },
       {
-        "uuid": "lv065_vault_step3_base",
-        "t": "solid",
-        "x": 101.6,
-        "y": -5.0,
-        "w": 5.0,
-        "h": 7.2
-      },
-      {
         "uuid": "lv065_vault_belt_3",
         "t": "conveyor",
-        "x": 101.6,
-        "y": 2.2,
-        "w": 5.0,
+        "x": 101.8,
+        "y": 2.35,
+        "w": 5.2,
         "h": 0.85,
-        "beltVx": -145,
-        "belt_vx": -145,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
         "stopGroup": "g65_vault_brake",
         "stop_group": "g65_vault_brake",
         "fastTrap": false
@@ -23662,6 +23987,33 @@
         "y": -3.0,
         "w": 2.8,
         "h": 1.5
+      },
+      {
+        "uuid": "lv065_toxin_step",
+        "t": "solid",
+        "x": 9.6,
+        "y": 2.0,
+        "w": 2.0,
+        "h": 1.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv065_shop_gate_ceil",
+        "t": "solid",
+        "x": 35.3,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv065_term_gate_ceil",
+        "t": "solid",
+        "x": 140.4,
+        "y": 11.4,
+        "w": 4.0,
+        "h": 1.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -23697,7 +24049,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -23710,7 +24061,8 @@
       "bossId": "",
       "swordWavePlatformInBubble": true,
       "initSignals": {},
-      "bulletDelayBubble": true
+      "bulletDelayBubble": true,
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "剑波一旦进入时间泡就会悬停成可踩踏板；上方节拍钟需要高速飞箭才能敲响。",
@@ -23782,7 +24134,7 @@
         "id": "lg_066_parry_arrow_out_of_bubble",
         "trigger_uuid": "lv066_choir_archer_1",
         "event": "on_kill",
-        "target_uuid": "lv066_rhythm_bell",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g66_hammers_stop"
       },
@@ -23952,7 +24304,7 @@
         "x": 112.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g66_hammers_stop"
       },
       {
@@ -24013,6 +24365,15 @@
         "x": 42.2,
         "y": -3.0,
         "power": 1.0
+      },
+      {
+        "uuid": "lv066_v50_bell_gate_ceil",
+        "t": "solid",
+        "x": 110.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -24048,7 +24409,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -24059,7 +24419,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "lv067_reassembly",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "机甲脚底是怕传送带的磁轮；先拆右肩会把背部电线锁进新装甲里。",
@@ -24233,14 +24594,14 @@
       {
         "uuid": "lv067_mag_wheel_conveyor",
         "t": "conveyor",
-        "x": 74.0,
-        "y": 1.0,
-        "w": 10.0,
-        "h": 1.0,
+        "x": 75.2,
+        "y": 2.0,
+        "w": 7.6,
+        "h": 0.85,
         "role": "conveyor_mag_trap",
-        "beltVx": -185.0,
-        "speed": -185.0,
-        "belt_vx": -185.0,
+        "beltVx": -245.0,
+        "speed": -245.0,
+        "belt_vx": -245.0,
         "stopGroup": "b67_chest_open"
       },
       {
@@ -24280,7 +24641,7 @@
         "x": 98.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.4,
+        "h": 2.1,
         "role": "mirror_reflector",
         "rotatable": false,
         "angle": 90
@@ -24324,7 +24685,7 @@
         "t": "solid",
         "x": 91.0,
         "y": 4.6,
-        "w": 3.0,
+        "w": 6.4,
         "h": 0.6,
         "skin": "steel"
       },
@@ -24370,18 +24731,18 @@
       {
         "uuid": "lv067_v43_arena_step_r_67",
         "t": "solid",
-        "x": 95.0,
+        "x": 87.6,
         "y": 2.0,
         "w": 2.0,
-        "h": 2.0
+        "h": 1.7
       },
       {
         "uuid": "lv067_solid_09_recess",
         "t": "solid",
         "x": 74.0,
-        "y": -2.0,
+        "y": -5.0,
         "w": 10.0,
-        "h": 3.0,
+        "h": 2.0,
         "skin": "cyber"
       },
       {
@@ -24399,7 +24760,7 @@
         "x": 94.2,
         "y": 5.2,
         "w": 0.65,
-        "h": 1.8,
+        "h": 2.0,
         "group": "b67_l_shoulder"
       },
       {
@@ -24410,6 +24771,53 @@
         "w": 3.2,
         "h": 0.65,
         "group": "b67_wire"
+      },
+      {
+        "uuid": "lv067_v50_conv_pit_spikes_l",
+        "t": "spikes",
+        "x": 74.2,
+        "y": -3.0,
+        "w": 3.6
+      },
+      {
+        "uuid": "lv067_v50_conv_pit_spring",
+        "t": "spring",
+        "x": 78.6,
+        "y": -3.0
+      },
+      {
+        "uuid": "lv067_v50_conv_pit_spikes_r",
+        "t": "spikes",
+        "x": 80.2,
+        "y": -3.0,
+        "w": 3.5
+      },
+      {
+        "uuid": "lv067_v50_wire_alcove_back",
+        "t": "solid",
+        "x": 96.8,
+        "y": 5.2,
+        "w": 0.6,
+        "h": 2.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv067_v50_wire_shutter_ceil",
+        "t": "solid",
+        "x": 93.8,
+        "y": 7.2,
+        "w": 3.6,
+        "h": 4.4,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv067_v50_exit_gate_ceil",
+        "t": "solid",
+        "x": 110.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -24446,7 +24854,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -24457,7 +24864,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "三块冰垫各司其职：堵风、造压、垫脚；路边的毒奶心会让你沉在冷窖里跳不出来。",
@@ -24533,7 +24941,7 @@
         "id": "lg_068_hammer_sets_valve_v49",
         "trigger_uuid": "lv068_end_frost_hammer",
         "event": "on_hit",
-        "target_uuid": "lv068_end_steam_valve",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g68_valve_frozen"
       }
@@ -24686,7 +25094,7 @@
         "x": 144.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g68_valve_frozen"
       },
       {
@@ -24799,9 +25207,9 @@
       {
         "uuid": "lv068_v49_sky_boost_belt",
         "t": "conveyor",
-        "x": 96.2,
-        "y": 4.8,
-        "w": 10.5,
+        "x": 96.0,
+        "y": 3.6,
+        "w": 10.8,
         "h": 0.85,
         "beltVx": 265.0,
         "belt_vx": 265.0,
@@ -24812,8 +25220,8 @@
         "uuid": "lv068_v49_glide_island",
         "t": "solid",
         "x": 110.2,
-        "y": 3.2,
-        "w": 3.6,
+        "y": 2.7,
+        "w": 4.0,
         "h": 0.7,
         "skin": "steel"
       },
@@ -24846,6 +25254,31 @@
         "w": 2.8,
         "offset": 1.2,
         "offGroup": "g68_valve_frozen"
+      },
+      {
+        "uuid": "lv068_v50_roast_pit_spikes",
+        "t": "spikes",
+        "x": 100.5,
+        "y": -3.0,
+        "w": 12.0
+      },
+      {
+        "uuid": "lv068_v50_exit_gate_ceil",
+        "t": "solid",
+        "x": 142.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv068_v50_updraft_launch_lip",
+        "t": "solid",
+        "x": 93.4,
+        "y": 2.0,
+        "w": 1.6,
+        "h": 1.2,
+        "skin": "steel"
       }
     ]
   },
@@ -24882,7 +25315,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -24895,7 +25327,8 @@
       "bossId": "",
       "initSignals": {
         "g69_sig_mid": true
-      }
+      },
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "三层路线两端有弹簧互通；上路圣坛一旦过早激活就会把中路监视系统锁死。",
@@ -25019,16 +25452,16 @@
         "uuid": "lv069_solid_05",
         "t": "solid",
         "x": 20.0,
-        "y": 9.6,
+        "y": 10.2,
         "w": 64.0,
-        "h": 1.0,
+        "h": 1.2,
         "skin": "top_lane_deck"
       },
       {
         "uuid": "lv069_siege_mem_shard",
         "t": "mem_shard",
         "x": 36.0,
-        "y": 10.8,
+        "y": 11.6,
         "shardId": "shard_069_1",
         "collectibleRef": "lv069_col_shard_01",
         "optional": true
@@ -25037,7 +25470,7 @@
         "uuid": "lv069_upper_altar",
         "t": "signal_node",
         "x": 68.0,
-        "y": 11.4,
+        "y": 12.0,
         "group": "g69_sig_top",
         "countGroup": "g69_gate_3",
         "mode": "on",
@@ -25160,7 +25593,7 @@
         "uuid": "lv069_v49_top_phase_plat",
         "t": "phase_plat",
         "x": 85.0,
-        "y": 9.8,
+        "y": 10.6,
         "w": 4.2,
         "h": 0.7,
         "period": 3.2,
@@ -25190,7 +25623,7 @@
         "x": 39.5,
         "y": 6.4,
         "w": 0.75,
-        "h": 2.8,
+        "h": 3.8,
         "group": "g69_lamp_off"
       },
       {
@@ -25199,7 +25632,7 @@
         "x": 99.5,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.2,
+        "h": 4.5,
         "group": "g69_sig_mid"
       },
       {
@@ -25230,6 +25663,15 @@
         "w": 5.0,
         "h": 0.65,
         "group": "g69_sig_bot"
+      },
+      {
+        "uuid": "lv069_v50_siege_gates_ceil",
+        "t": "solid",
+        "x": 98.2,
+        "y": 6.5,
+        "w": 8.0,
+        "h": 5.5,
+        "skin": "cyber"
       }
     ]
   },
@@ -25265,7 +25707,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -25277,7 +25718,8 @@
       "dualLayer": false,
       "bossId": "lv070_mecha",
       "bulletUp": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "直接打胸口心脏只会被肩甲转移充能；注意右高台的反射镜与头顶那根标着GND的地线。",
@@ -25459,7 +25901,7 @@
         "uuid": "lv070_foundry_rail",
         "t": "rail_plat",
         "x": 40.0,
-        "y": 4.45,
+        "y": 3.75,
         "w": 3.2,
         "dx": 8.0,
         "dy": 0.0,
@@ -25494,9 +25936,9 @@
       {
         "uuid": "lv070_molten_furnace_core",
         "t": "spikes",
-        "x": 96.0,
+        "x": 97.0,
         "y": 2.0,
-        "w": 4.5,
+        "w": 3.0,
         "role": "furnace_heat_zone"
       },
       {
@@ -25548,7 +25990,7 @@
       {
         "uuid": "lv070_left_shoulder_absorber",
         "t": "signal_node",
-        "x": 90.5,
+        "x": 86.0,
         "y": 7.35,
         "group": "b70_p1",
         "mode": "on",
@@ -25558,7 +26000,7 @@
       {
         "uuid": "lv070_right_shoulder_absorber",
         "t": "signal_node",
-        "x": 103.5,
+        "x": 108.0,
         "y": 7.35,
         "group": "b70_p2",
         "mode": "on",
@@ -25568,7 +26010,7 @@
       {
         "uuid": "lv070_power_cable_1",
         "t": "signal_node",
-        "x": 86.0,
+        "x": 90.8,
         "y": 7.45,
         "group": "b70_cables",
         "mode": "on",
@@ -25578,7 +26020,7 @@
       {
         "uuid": "lv070_power_cable_2",
         "t": "signal_node",
-        "x": 108.0,
+        "x": 103.2,
         "y": 7.45,
         "group": "b70_cables",
         "mode": "on",
@@ -25674,19 +26116,19 @@
       {
         "uuid": "lv070_v49_cable_gate_l",
         "t": "signal_gate",
-        "x": 87.8,
+        "x": 88.2,
         "y": 6.3,
         "w": 0.65,
-        "h": 2.2,
+        "h": 2.5,
         "group": "b70_p1"
       },
       {
         "uuid": "lv070_v49_cable_gate_r",
         "t": "signal_gate",
-        "x": 106.5,
+        "x": 105.8,
         "y": 6.3,
         "w": 0.65,
-        "h": 2.2,
+        "h": 2.5,
         "group": "b70_p2"
       },
       {
@@ -25697,6 +26139,33 @@
         "w": 2.4,
         "offset": 0.8,
         "offGroup": "b70_cables"
+      },
+      {
+        "uuid": "lv070_v50_cable_ceil_l",
+        "t": "solid",
+        "x": 87.8,
+        "y": 8.8,
+        "w": 6.2,
+        "h": 2.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv070_v50_cable_ceil_r",
+        "t": "solid",
+        "x": 101.0,
+        "y": 8.8,
+        "w": 5.6,
+        "h": 2.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv070_v50_win_gate_ceil",
+        "t": "solid",
+        "x": 118.5,
+        "y": 6.2,
+        "w": 4.0,
+        "h": 5.8,
+        "skin": "cyber"
       }
     ]
   },
@@ -25732,7 +26201,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -25744,7 +26212,8 @@
       "timeLimit": -1,
       "dualLayer": true,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "前景的存档碑和金币路都是伪装；切到背景层能看到前景金币投下的暗影圆斑。",
@@ -25892,7 +26361,7 @@
         "uuid": "lv071_fg_gate_mimic_flag",
         "t": "mimic_flag",
         "x": 38.0,
-        "y": 4.8,
+        "y": 4.3,
         "mode": "gate_jaws",
         "layer": 0,
         "unlockGroup": "g71_tame_flag"
@@ -25903,7 +26372,7 @@
         "x": 40.5,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g71_tame_flag",
         "layer": 0
       },
@@ -26018,7 +26487,7 @@
         "x": 116.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g71_disguise_off"
       },
       {
@@ -26053,7 +26522,7 @@
         "uuid": "lv071_fg_mimic_perch",
         "t": "solid",
         "x": 36.6,
-        "y": 4.2,
+        "y": 3.7,
         "w": 2.8,
         "h": 0.6,
         "skin": "steel",
@@ -26064,6 +26533,25 @@
         "t": "layer_term",
         "x": 35.5,
         "y": 2.0
+      },
+      {
+        "uuid": "lv071_v50_fg_jaws_ceil",
+        "t": "solid",
+        "x": 39.8,
+        "y": 6.0,
+        "w": 2.4,
+        "h": 6.0,
+        "skin": "cyber",
+        "layer": 0
+      },
+      {
+        "uuid": "lv071_v50_exit_gate_ceil",
+        "t": "solid",
+        "x": 114.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -26099,7 +26587,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -26113,7 +26600,8 @@
       "bossId": "",
       "echoMode": "coop",
       "echoDelay": 4.5,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "前景左开关缺一个人踩，背景右开关旁边刚好有一只可被剑气扇飞的耳光机关。",
@@ -26358,7 +26846,7 @@
         "x": 141.2,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g72_dual_bridge"
       },
       {
@@ -26408,9 +26896,9 @@
         "y": 2.6,
         "w": 11.0,
         "h": 0.9,
-        "beltVx": -215.0,
-        "belt_vx": -215.0,
-        "speed": -215.0,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
+        "speed": -245.0,
         "fastTrap": false,
         "layer": 0
       },
@@ -26428,12 +26916,12 @@
         "uuid": "lv072_v49_bg_express_belt",
         "t": "conveyor",
         "x": 104.5,
-        "y": 3.8,
+        "y": 3.3,
         "w": 13.5,
         "h": 0.9,
-        "beltVx": 245.0,
-        "belt_vx": 245.0,
-        "speed": 245.0,
+        "beltVx": 255.0,
+        "belt_vx": 255.0,
+        "speed": 255.0,
         "fastTrap": false,
         "layer": 1
       },
@@ -26486,6 +26974,31 @@
         "t": "layer_term",
         "x": 124.0,
         "y": 2.0
+      },
+      {
+        "uuid": "lv072_v50_fg_pit_spikes",
+        "t": "spikes",
+        "x": 102.0,
+        "y": -3.0,
+        "w": 16.0,
+        "layer": 0
+      },
+      {
+        "uuid": "lv072_v50_bg_pit_spikes",
+        "t": "spikes",
+        "x": 107.0,
+        "y": -3.0,
+        "w": 11.5,
+        "layer": 1
+      },
+      {
+        "uuid": "lv072_v50_exit_gate_ceil",
+        "t": "solid",
+        "x": 139.8,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -26521,7 +27034,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -26535,7 +27047,8 @@
       "bossId": "",
       "layerInvertGrav": true,
       "allowFreeLayerShift": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "前景与背景重力方向天然相反；地面那排活动地刺也会跟着重力轴搬家。",
@@ -26631,19 +27144,9 @@
         "t": "solid",
         "x": 0.0,
         "y": -4.0,
-        "w": 24.0,
+        "w": 15.5,
         "h": 6.0,
         "skin": "cyber",
-        "layer": 0
-      },
-      {
-        "uuid": "lv073_fg_block_wall_1",
-        "t": "solid",
-        "x": 23.0,
-        "y": 2.0,
-        "w": 1.0,
-        "h": 4.3,
-        "skin": "steel",
         "layer": 0
       },
       {
@@ -26677,16 +27180,16 @@
         "uuid": "lv073_fg_entry_guard_r",
         "t": "solid",
         "x": 27.0,
-        "y": 4.1,
+        "y": 5.3,
         "w": 1.0,
-        "h": 2.2,
+        "h": 1.0,
         "skin": "steel",
         "layer": 0
       },
       {
         "uuid": "lv073_ceiling_layer_term_1",
         "t": "layer_term",
-        "x": 20.5,
+        "x": 11.5,
         "y": 2.0
       },
       {
@@ -26731,25 +27234,6 @@
         "clearGroup": "g73_spikes_cleared"
       },
       {
-        "uuid": "lv073_solid_02",
-        "t": "solid",
-        "x": 32.0,
-        "y": 1.0,
-        "w": 12.0,
-        "h": 0.6,
-        "skin": "purple",
-        "layer": 1
-      },
-      {
-        "uuid": "lv073_bg_ceiling_spikes",
-        "t": "spikes",
-        "x": 34.0,
-        "y": 1.6,
-        "w": 8.0,
-        "layer": 1,
-        "gravityDynamic": true
-      },
-      {
         "uuid": "lv073_wall_gravity_anchor",
         "t": "signal_node",
         "x": 49.5,
@@ -26787,7 +27271,7 @@
         "x": 63.5,
         "y": 2.0,
         "w": 0.75,
-        "h": 3.6,
+        "h": 3.8,
         "group": "g73_spikes_cleared",
         "layer": 0
       },
@@ -26848,7 +27332,7 @@
         "t": "solid",
         "x": 82.5,
         "y": 1.0,
-        "w": 6.0,
+        "w": 5.8,
         "h": 1.0,
         "skin": "steel",
         "layer": 0
@@ -26859,7 +27343,7 @@
         "x": 85.4,
         "y": 2.0,
         "w": 0.75,
-        "h": 2.6,
+        "h": 6.0,
         "group": "g73_spikes_cleared",
         "layer": 0
       },
@@ -26877,7 +27361,7 @@
         "x": 80.0,
         "y": 8.0,
         "w": 29.0,
-        "h": 1.0,
+        "h": 3.6,
         "skin": "cyber",
         "layer": 0
       },
@@ -26904,16 +27388,16 @@
       {
         "uuid": "lv073_v43_grav_down_pad_73",
         "t": "gravity_pad",
-        "x": 104.0,
+        "x": 104.2,
         "y": 7.1,
         "dir": 1
       },
       {
         "uuid": "lv073_fg_right_floor",
         "t": "solid",
-        "x": 101.0,
+        "x": 103.0,
         "y": -4.0,
-        "w": 31.0,
+        "w": 29.0,
         "h": 6.0,
         "skin": "cyber",
         "layer": 0
@@ -26933,7 +27417,7 @@
         "x": 114.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g73_norm_grav",
         "layer": 0
       },
@@ -26947,10 +27431,10 @@
       {
         "uuid": "lv073_v49_fg_antiskip_wall_2",
         "t": "solid",
-        "x": 88.5,
-        "y": 1.0,
-        "w": 1.0,
-        "h": 5.5,
+        "x": 88.1,
+        "y": 2.0,
+        "w": 0.7,
+        "h": 4.5,
         "skin": "steel",
         "layer": 0
       },
@@ -26993,6 +27477,33 @@
         "h": 6.0,
         "skin": "purple",
         "layer": 1
+      },
+      {
+        "uuid": "lv073_v50_z1_grav_down_pad",
+        "t": "gravity_pad",
+        "x": 49.2,
+        "y": 5.4,
+        "dir": 1
+      },
+      {
+        "uuid": "lv073_v50_ng1_ceil",
+        "t": "solid",
+        "x": 63.1,
+        "y": 5.8,
+        "w": 1.6,
+        "h": 5.8,
+        "skin": "cyber",
+        "layer": 0
+      },
+      {
+        "uuid": "lv073_v50_exit_ceil",
+        "t": "solid",
+        "x": 112.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 5.8,
+        "skin": "cyber",
+        "layer": 0
       }
     ]
   },
@@ -27028,7 +27539,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -27040,7 +27550,8 @@
       "timeLimit": -1,
       "dualLayer": true,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "VIP直达票是黄牛陷阱；先拿免费旧票切去背景层看看售票机哪几个数字键被磨秃了。",
@@ -27219,7 +27730,7 @@
         "x": 57.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g74_maint_open"
       },
       {
@@ -27374,6 +27885,15 @@
         "w": 1.2,
         "reqCode": "OLD_TICKET_74",
         "group": "g74_maint_open"
+      },
+      {
+        "uuid": "lv074_v50_maint_door_ceil",
+        "t": "solid",
+        "x": 55.8,
+        "y": 6.0,
+        "w": 3.2,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -27411,7 +27931,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -27429,7 +27948,8 @@
       ],
       "initSignals": {
         "g75_dove_alive": true
-      }
+      },
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "过去层的桥表面完整实则腐朽；桥墩上的锁销控制着未来层断桥的自动重组机构。",
@@ -27501,7 +28021,7 @@
         "id": "lg_075_future_knight_rams_door",
         "trigger_uuid": "lv075_future_breach_knight",
         "event": "on_kill",
-        "target_uuid": "lv075_v49_maint_breach_latch",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g75_knight_ram"
       },
@@ -27759,6 +28279,46 @@
         "h": 3.2,
         "group": "g75_dove_alive",
         "layer": 0
+      },
+      {
+        "uuid": "lv075_v50_maint_pit_roof",
+        "t": "solid",
+        "x": 63.0,
+        "y": 0.4,
+        "w": 10.2,
+        "h": 1.5,
+        "skin": "purple",
+        "layer": 1
+      },
+      {
+        "uuid": "lv075_v50_past_ruin_pillar",
+        "t": "solid",
+        "x": 67.4,
+        "y": 0.4,
+        "w": 2.0,
+        "h": 11.2,
+        "skin": "cyber",
+        "layer": 0
+      },
+      {
+        "uuid": "lv075_v50_pier_gate_ceil",
+        "t": "solid",
+        "x": 34.5,
+        "y": 6.2,
+        "w": 2.0,
+        "h": 5.6,
+        "skin": "cyber",
+        "layer": 0
+      },
+      {
+        "uuid": "lv075_v50_exit_gate_ceil",
+        "t": "solid",
+        "x": 112.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "purple",
+        "layer": 1
       }
     ]
   },
@@ -27795,7 +28355,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -27812,7 +28371,8 @@
       "initSignals": {},
       "initPolarity": {
         "m76_relay": "blue"
-      }
+      },
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "真玻璃弹子弹、假玻璃穿子弹；第二排怕直视，终点魔镜正面挨剑会复制死路。",
@@ -28197,17 +28757,17 @@
         "y": 2.4,
         "w": 5.5,
         "h": 0.85,
-        "beltVx": 175.0,
-        "belt_vx": 175.0,
-        "speed": 175.0,
+        "beltVx": 250.0,
+        "belt_vx": 250.0,
+        "speed": 250.0,
         "fastTrap": false,
         "layer": 0
       },
       {
         "uuid": "lv076_v49_pol_node_1",
         "t": "polarity_node",
-        "x": 98.5,
-        "y": 4.5,
+        "x": 103.2,
+        "y": 4.8,
         "group": "m76_relay",
         "layer": 0
       },
@@ -28228,36 +28788,36 @@
       {
         "uuid": "lv076_v49_mag_belt_2",
         "t": "conveyor",
-        "x": 110.5,
-        "y": 4.2,
-        "w": 5.0,
+        "x": 109.0,
+        "y": 3.7,
+        "w": 6.6,
         "h": 0.85,
-        "beltVx": -155.0,
-        "belt_vx": -155.0,
-        "speed": -155.0,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
+        "speed": -245.0,
         "fastTrap": false,
         "layer": 0
       },
       {
         "uuid": "lv076_v49_pol_node_2",
         "t": "polarity_node",
-        "x": 114.0,
-        "y": 6.2,
+        "x": 117.8,
+        "y": 5.5,
         "group": "m76_relay",
         "layer": 0
       },
       {
         "uuid": "lv076_v49_pol_relay_b",
         "t": "polarity_block",
-        "x": 117.0,
-        "y": 4.2,
+        "x": 116.6,
+        "y": 3.7,
         "w": 3.2,
         "h": 0.9,
         "group": "m76_relay",
         "blueX": 120.2,
-        "blueY": 2.8,
-        "orangeX": 117.0,
-        "orangeY": 4.2,
+        "blueY": 2.6,
+        "orangeX": 116.6,
+        "orangeY": 3.7,
         "layer": 0
       },
       {
@@ -28266,6 +28826,33 @@
         "x": 36.6,
         "y": -3.0,
         "layer": 0
+      },
+      {
+        "uuid": "lv076_v50_mag_pit_spikes",
+        "t": "spikes",
+        "x": 98.0,
+        "y": -3.0,
+        "w": 22.0,
+        "layer": 0
+      },
+      {
+        "uuid": "lv076_v50_false_mirror_ceil",
+        "t": "solid",
+        "x": 138.6,
+        "y": 5.8,
+        "w": 2.4,
+        "h": 6.0,
+        "skin": "cyber",
+        "layer": 0
+      },
+      {
+        "uuid": "lv076_v50_exit_gate_ceil",
+        "t": "solid",
+        "x": 148.0,
+        "y": 6.0,
+        "w": 3.5,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -28301,7 +28888,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -28318,7 +28904,8 @@
         1.7,
         3.4
       ],
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "两具残影分别滞后1.7秒和3.4秒：耗时最长的推箱活儿最适合交给3.4秒残影。",
@@ -28430,7 +29017,7 @@
         "x": 32.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g77_warm"
       },
       {
@@ -28543,7 +29130,7 @@
         "x": 108.0,
         "y": 6.6,
         "w": 0.9,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g77_tri_sync",
         "reqCount": 1
       },
@@ -28560,14 +29147,14 @@
         "x": 104.0,
         "y": 6.6,
         "w": 0.85,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g77_echo_pair"
       },
       {
         "uuid": "lv077_v49_warmup_arch",
         "t": "solid",
         "x": 20.0,
-        "y": 4.4,
+        "y": 3.8,
         "w": 3.2,
         "h": 0.6,
         "skin": "steel"
@@ -28604,6 +29191,24 @@
         "w": 3.0,
         "h": 1.2,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv077_v50_warmup_gate_ceil",
+        "t": "solid",
+        "x": 30.8,
+        "y": 6.0,
+        "w": 3.4,
+        "h": 6.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv077_v50_upper_gates_ceil",
+        "t": "solid",
+        "x": 102.8,
+        "y": 10.6,
+        "w": 7.6,
+        "h": 4.2,
+        "skin": "cyber"
       }
     ]
   },
@@ -28640,7 +29245,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -28655,7 +29259,8 @@
       "initPolarity": {
         "m78_a": "orange"
       },
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "前景的死胡同不是惩罚，每次回环都会往背景报错框里写入一枚颜色错误码。",
@@ -28727,7 +29332,7 @@
         "id": "lg_078_left_loop_grants_red",
         "trigger_uuid": "lv078_left_culdesac_wall",
         "event": "on_break",
-        "target_uuid": "lv078_rooftop_err_console",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g78_warp_ready"
       },
@@ -28735,7 +29340,7 @@
         "id": "lg_078_right_loop_grants_blue",
         "trigger_uuid": "lv078_right_culdesac_wall",
         "event": "on_break",
-        "target_uuid": "lv078_rooftop_err_console",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g78_warp_ready"
       },
@@ -28912,7 +29517,7 @@
         "x": 78.2,
         "y": 7.6,
         "w": 0.75,
-        "h": 3.4,
+        "h": 3.6,
         "group": "g78_warp_ready",
         "layer": 1
       },
@@ -28998,6 +29603,16 @@
         "h": 4.0,
         "skin": "cyber",
         "layer": 0
+      },
+      {
+        "uuid": "lv078_v50_warp_gate_ceil",
+        "t": "solid",
+        "x": 76.8,
+        "y": 11.2,
+        "w": 5.6,
+        "h": 3.6,
+        "skin": "purple",
+        "layer": 1
       }
     ]
   },
@@ -29033,7 +29648,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -29045,7 +29659,8 @@
       "timeLimit": -1,
       "dualLayer": true,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "收藏柜有四个槽但全场只有三枚碎片；如果三枚全按真品拾取，猎人会立即拉响封锁。",
@@ -29117,7 +29732,7 @@
         "id": "lg_079_hunter_rams_cabinet",
         "trigger_uuid": "lv079_ocd_hunter_exec",
         "event": "on_kill",
-        "target_uuid": "lv079_four_slot_cabinet",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g79_cabinet_fooled"
       }
@@ -29314,7 +29929,7 @@
         "x": 105.5,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g79_slot4_forged"
       },
       {
@@ -29342,7 +29957,7 @@
         "uuid": "lv079_v49_hunter_evade_plat",
         "t": "phase_plat",
         "x": 82.0,
-        "y": 4.4,
+        "y": 3.75,
         "w": 4.2,
         "h": 0.68,
         "period": 3.4,
@@ -29359,6 +29974,15 @@
         "h": 7.0,
         "skin": "purple",
         "layer": 1
+      },
+      {
+        "uuid": "lv079_v50_exit_gates_ceil",
+        "t": "solid",
+        "x": 104.2,
+        "y": 6.0,
+        "w": 8.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -29395,7 +30019,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -29409,7 +30032,8 @@
       "bossId": "lv080_fracture",
       "echoMode": "coop",
       "echoDelay": 1.8,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "关掉全部弹窗会丢掉唯一反射面；第三阶段最安全的地方反而是Boss自己的护盾圈里面。",
@@ -29627,7 +30251,7 @@
         "x": 38.0,
         "y": 2.0,
         "w": 2.8,
-        "h": 2.4,
+        "h": 2.15,
         "popupType": "load_bearing",
         "mode": "keep_as_reflector",
         "titleText": "TRUE_REFLECTOR"
@@ -29638,7 +30262,7 @@
         "x": 46.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g80_s1"
       },
       {
@@ -29676,7 +30300,7 @@
         "uuid": "lv080_boss_outer_glass_shield",
         "t": "glass_panel",
         "x": 72.0,
-        "y": 4.45,
+        "y": 4.15,
         "w": 3.0,
         "real": true,
         "layer": 1
@@ -29695,7 +30319,7 @@
         "uuid": "lv080_solid_17",
         "t": "solid",
         "x": 76.0,
-        "y": 4.4,
+        "y": 4.2,
         "w": 3.0,
         "h": 0.6,
         "skin": "purple",
@@ -29707,7 +30331,7 @@
         "x": 81.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g80_s2_shield"
       },
       {
@@ -29765,7 +30389,7 @@
       {
         "uuid": "lv080_rot_glass_sw",
         "t": "mirror",
-        "x": 101.0,
+        "x": 100.3,
         "y": 2.0,
         "w": 0.75,
         "real": true,
@@ -29806,12 +30430,13 @@
       {
         "uuid": "lv080_exposed_root_cord",
         "t": "signal_node",
-        "x": 104.2,
+        "x": 104.0,
         "y": 2.0,
         "group": "b80_win",
         "mode": "on",
         "label": "ROOT-LINE",
-        "cableToBoss": true
+        "cableToBoss": true,
+        "layer": 0
       },
       {
         "uuid": "lv080_fracture_win_gate",
@@ -29863,9 +30488,68 @@
         "x": 103.0,
         "y": 2.0,
         "w": 0.65,
-        "h": 2.4,
+        "h": 3.8,
         "group": "b80_echo_lock",
         "layer": 0
+      },
+      {
+        "uuid": "lv080_v50_s1_gate_ceil",
+        "t": "solid",
+        "x": 44.8,
+        "y": 6.0,
+        "w": 3.4,
+        "h": 6.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv080_v50_s2_gate_ceil",
+        "t": "solid",
+        "x": 79.8,
+        "y": 6.0,
+        "w": 3.4,
+        "h": 6.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv080_v50_win_gate_ceil",
+        "t": "solid",
+        "x": 122.2,
+        "y": 6.2,
+        "w": 3.6,
+        "h": 5.8,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv080_v50_cord_vault_back",
+        "t": "solid",
+        "x": 105.1,
+        "y": 2.0,
+        "w": 0.6,
+        "h": 3.8,
+        "skin": "steel",
+        "layer": 0
+      },
+      {
+        "uuid": "lv080_v50_cord_vault_ceil",
+        "t": "solid",
+        "x": 102.7,
+        "y": 5.8,
+        "w": 3.2,
+        "h": 5.8,
+        "skin": "steel",
+        "layer": 0
+      },
+      {
+        "uuid": "lv080_v50_arena_east_term",
+        "t": "layer_term",
+        "x": 110.5,
+        "y": 2.0
+      },
+      {
+        "uuid": "lv080_v50_arena_west_term",
+        "t": "layer_term",
+        "x": 101.6,
+        "y": 2.0
       }
     ]
   },
@@ -29901,7 +30585,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -29912,7 +30595,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "一号站台守着食人旗，直接坐车必被连车头一起吞掉；先去月台底下找移动开关。",
@@ -30026,7 +30710,7 @@
         "uuid": "lv081_ghost_moving_platform",
         "t": "rail_plat",
         "x": 16.0,
-        "y": 4.45,
+        "y": 4.15,
         "w": 6.0,
         "dx": 32.0,
         "dy": 0.0,
@@ -30046,7 +30730,7 @@
         "uuid": "lv081_ghost_train_locomotive",
         "t": "rail_plat",
         "x": 28.0,
-        "y": 4.45,
+        "y": 4.15,
         "w": 5.0,
         "dx": 10.0,
         "dy": 0.0,
@@ -30140,7 +30824,7 @@
         "x": 141.2,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g81_hatch_open"
       },
       {
@@ -30172,7 +30856,7 @@
         "x": 68.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g81_clock_pulled"
       },
       {
@@ -30192,43 +30876,34 @@
         "group": "g81_hatch_open"
       },
       {
-        "uuid": "lv081_v49_low_brake_base",
-        "t": "solid",
-        "x": 78.0,
-        "y": -2.0,
-        "w": 9.0,
-        "h": 2.2,
-        "skin": "cyber"
-      },
-      {
         "uuid": "lv081_v49_low_brake_belt",
         "t": "conveyor",
-        "x": 78.0,
-        "y": 0.2,
-        "w": 9.0,
+        "x": 79.2,
+        "y": 2.0,
+        "w": 9.4,
         "h": 0.85,
-        "beltVx": -195.0,
-        "belt_vx": -195.0,
-        "speed": -195.0,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
+        "speed": -245.0,
         "fastTrap": false
       },
       {
         "uuid": "lv081_v49_chrono_node",
         "t": "time_node",
-        "x": 85.2,
-        "y": 3.6,
+        "x": 86.8,
+        "y": 3.3,
         "sliceGroup": "ts81_yard",
         "scope": "tone_high_1x"
       },
       {
         "uuid": "lv081_v49_ghost_car_plat",
         "t": "time_slice_plat",
-        "x": 90.0,
-        "y": 2.8,
-        "w": 5.2,
+        "x": 89.4,
+        "y": 2.3,
+        "w": 6.8,
         "h": 0.75,
-        "dx": 3.2,
-        "dy": 1.2,
+        "dx": 1.6,
+        "dy": 0.9,
         "speed": 1.35,
         "group": "ts81_yard"
       },
@@ -30242,47 +30917,85 @@
       {
         "uuid": "lv081_v49_high_brake_belt",
         "t": "conveyor",
-        "x": 99.5,
-        "y": 4.2,
-        "w": 8.5,
+        "x": 98.2,
+        "y": 3.5,
+        "w": 10.2,
         "h": 0.85,
-        "beltVx": -175.0,
-        "belt_vx": -175.0,
-        "speed": -175.0,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
+        "speed": -245.0,
         "fastTrap": false
       },
       {
         "uuid": "lv081_v49_arrival_boost_belt",
         "t": "conveyor",
-        "x": 111.5,
-        "y": 2.6,
-        "w": 8.0,
+        "x": 108.0,
+        "y": 2.4,
+        "w": 11.6,
         "h": 0.85,
-        "beltVx": 230.0,
-        "belt_vx": 230.0,
-        "speed": 230.0,
+        "beltVx": 260.0,
+        "belt_vx": 260.0,
+        "speed": 260.0,
         "fastTrap": false
       },
       {
         "uuid": "lv081_v49_yard_pit_floor",
         "t": "solid",
-        "x": 87.0,
-        "y": -4.0,
-        "w": 36.2,
+        "x": 78.0,
+        "y": -5.0,
+        "w": 45.2,
         "h": 2.0,
         "skin": "cyber"
       },
       {
         "uuid": "lv081_v49_yard_spring_l",
         "t": "spring",
-        "x": 88.5,
-        "y": -2.0
+        "x": 79.0,
+        "y": -3.0
       },
       {
         "uuid": "lv081_v49_yard_spring_r",
         "t": "spring",
-        "x": 120.5,
-        "y": -2.0
+        "x": 121.0,
+        "y": -3.0
+      },
+      {
+        "uuid": "lv081_v50_yard_pit_spikes_a",
+        "t": "spikes",
+        "x": 81.5,
+        "y": -3.0,
+        "w": 16.0
+      },
+      {
+        "uuid": "lv081_v50_yard_pit_spring_m",
+        "t": "spring",
+        "x": 99.0,
+        "y": -3.0
+      },
+      {
+        "uuid": "lv081_v50_yard_pit_spikes_b",
+        "t": "spikes",
+        "x": 101.5,
+        "y": -3.0,
+        "w": 17.5
+      },
+      {
+        "uuid": "lv081_v50_st2_gate_ceil",
+        "t": "solid",
+        "x": 66.8,
+        "y": 6.0,
+        "w": 3.0,
+        "h": 6.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv081_v50_st3_gate_ceil",
+        "t": "solid",
+        "x": 139.8,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -30318,7 +31031,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -30331,7 +31043,8 @@
       "bossId": "",
       "initSignals": {
         "g82_dove_calm": true
-      }
+      },
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "蓝节点只停踏板不停子弹；和平白鸽身后视线盲区高处藏着一颗金色时间节点。",
@@ -30436,7 +31149,7 @@
         "uuid": "lv082_frozen_bait_plat",
         "t": "rail_plat",
         "x": 20.0,
-        "y": 4.45,
+        "y": 3.7,
         "w": 4.2,
         "dx": 8.0,
         "dy": 0.0,
@@ -30510,9 +31223,9 @@
       {
         "uuid": "lv082_restored_climb_plat_1",
         "t": "rail_plat",
-        "x": 94.0,
+        "x": 93.5,
         "y": 3.6,
-        "w": 3.6,
+        "w": 4.6,
         "dx": 0.0,
         "dy": 3.6,
         "speed": 1.6,
@@ -30585,7 +31298,7 @@
         "uuid": "lv082_v49_saw_step",
         "t": "solid",
         "x": 55.5,
-        "y": 4.4,
+        "y": 3.75,
         "w": 3.4,
         "h": 0.6,
         "skin": "steel"
@@ -30596,7 +31309,7 @@
         "x": 83.2,
         "y": 2.0,
         "w": 0.75,
-        "h": 3.6,
+        "h": 4.0,
         "group": "g82_dove_calm"
       },
       {
@@ -30644,6 +31357,24 @@
         "t": "coin",
         "x": 124.0,
         "y": 8.0
+      },
+      {
+        "uuid": "lv082_v50_dove_gate_ceil",
+        "t": "solid",
+        "x": 82.0,
+        "y": 6.0,
+        "w": 3.2,
+        "h": 6.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv082_v50_top_exit_ceil",
+        "t": "solid",
+        "x": 119.5,
+        "y": 11.6,
+        "w": 11.0,
+        "h": 3.6,
+        "skin": "cyber"
       }
     ]
   },
@@ -30679,7 +31410,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -30690,7 +31420,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "从前往后炸会把升降台压死在地底；排气管可以把第三排的冲击波倒传回第一排底部。",
@@ -30902,7 +31633,7 @@
         "x": 112.0,
         "y": 8.0,
         "w": 0.8,
-        "h": 3.6,
+        "h": 3.8,
         "group": "g83_wall_blasted"
       },
       {
@@ -30979,7 +31710,7 @@
         "uuid": "lv083_v49_sky_step_1",
         "t": "solid",
         "x": 66.0,
-        "y": 10.2,
+        "y": 9.6,
         "w": 4.0,
         "h": 0.6,
         "skin": "steel"
@@ -31001,6 +31732,15 @@
         "w": 3.0,
         "h": 1.2,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv083_v50_blast_exit_ceil",
+        "t": "solid",
+        "x": 107.5,
+        "y": 11.8,
+        "w": 18.0,
+        "h": 3.6,
+        "skin": "cyber"
       }
     ]
   },
@@ -31037,7 +31777,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -31050,7 +31789,8 @@
       "bossId": "",
       "echoMode": "coop",
       "echoDelay": 1.8,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "分岔口那根矮横梁蹲着能过、站着必撞头；二楼尽头的反向弹簧专门用来给残影『卸货』。",
@@ -31121,7 +31861,7 @@
         "id": "lg_084_duck_beam_drops_decoy",
         "trigger_uuid": "lv084_solid_04",
         "event": "on_step",
-        "target_uuid": "lv084_left_keyhole_slot",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g84_upper_open"
       },
@@ -31217,7 +31957,7 @@
         "x": 56.0,
         "y": 6.2,
         "w": 0.75,
-        "h": 3.4,
+        "h": 4.0,
         "group": "g84_upper_open"
       },
       {
@@ -31314,7 +32054,7 @@
         "x": 90.5,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 3.2,
         "group": "g84_true_key_got"
       },
       {
@@ -31383,10 +32123,53 @@
         "y": 3.8,
         "w": 9.5,
         "h": 0.9,
-        "beltVx": 195.0,
-        "belt_vx": 195.0,
-        "speed": 195.0,
+        "beltVx": 265.0,
+        "belt_vx": 265.0,
+        "speed": 265.0,
         "fastTrap": false
+      },
+      {
+        "uuid": "lv084_v50_beam_step",
+        "t": "solid",
+        "x": 24.5,
+        "y": 2.0,
+        "w": 2.0,
+        "h": 1.6,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv084_v50_belt_pit_spikes",
+        "t": "spikes",
+        "x": 98.2,
+        "y": -2.0,
+        "w": 22.0
+      },
+      {
+        "uuid": "lv084_v50_upper_lane_ceil",
+        "t": "solid",
+        "x": 55.0,
+        "y": 10.2,
+        "w": 36.8,
+        "h": 1.6,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv084_v50_true_key_bulkhead",
+        "t": "solid",
+        "x": 90.2,
+        "y": 5.2,
+        "w": 1.6,
+        "h": 6.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv084_v50_exit_gate_ceil",
+        "t": "solid",
+        "x": 146.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -31423,7 +32206,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -31435,7 +32217,8 @@
       "dualLayer": false,
       "bossId": "",
       "timer": 48,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "亮金钟谁吃谁被怪物追成狗，但如果把它推给慢吞吞的打卡闸门，闸门就会飞快打开。",
@@ -31705,6 +32488,15 @@
         "kind": "drone",
         "minX": 94.0,
         "maxX": 102.0
+      },
+      {
+        "uuid": "lv085_v50_beat_gate_ceil",
+        "t": "solid",
+        "x": 112.5,
+        "y": 6.0,
+        "w": 4.0,
+        "h": 6.0,
+        "skin": "cyber"
       }
     ]
   },
@@ -31743,7 +32535,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -31754,7 +32545,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "假弹窗底边连着一根静音脚注线；远端大钟下侧是低音面（蓝字幕），上侧是高音面（金字幕）。",
@@ -31890,7 +32682,7 @@
         "uuid": "lv086_echo_plat_1",
         "t": "time_slice_plat",
         "x": 39.5,
-        "y": 3.8,
+        "y": 3.55,
         "w": 4.2,
         "dx": 4.0,
         "dy": 0.0,
@@ -31954,17 +32746,17 @@
         "uuid": "lv086_solid_14",
         "t": "solid",
         "x": 71.0,
-        "y": 6.4,
-        "w": 4.0,
+        "y": 6.5,
+        "w": 4.6,
         "h": 0.6,
         "skin": "rear_service_step_1"
       },
       {
         "uuid": "lv086_solid_15",
         "t": "solid",
-        "x": 77.0,
+        "x": 76.8,
         "y": 8.4,
-        "w": 5.0,
+        "w": 5.6,
         "h": 0.6,
         "skin": "rear_service_step_2"
       },
@@ -32005,15 +32797,15 @@
       {
         "uuid": "lv086_v43_pit_spring_86",
         "t": "spring",
-        "x": 47.3,
-        "y": -3.0
+        "x": 46.8,
+        "y": -1.2
       },
       {
         "uuid": "lv086_v43_bell_step_86",
         "t": "solid",
-        "x": 44.0,
+        "x": 43.5,
         "y": 2.2,
-        "w": 3.0,
+        "w": 2.8,
         "h": 0.6
       },
       {
@@ -32029,7 +32821,7 @@
         "uuid": "lv086_v44_pit_rspec_1",
         "t": "spring",
         "x": 62.5,
-        "y": -3.0
+        "y": -1.2
       },
       {
         "uuid": "lv086_shaft_right_base",
@@ -32044,7 +32836,7 @@
         "uuid": "lv086_rear_service_step_0",
         "t": "solid",
         "x": 78.5,
-        "y": 4.2,
+        "y": 3.9,
         "w": 3.5,
         "h": 0.6,
         "skin": "steel"
@@ -32055,7 +32847,7 @@
         "x": 35.5,
         "y": 2.0,
         "w": 0.8,
-        "h": 3.8,
+        "h": 4.0,
         "group": "g86_unmuted"
       },
       {
@@ -32065,6 +32857,42 @@
         "y": 1.2,
         "w": 3.5,
         "h": 0.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv086_v50_muffle_gate_ceil",
+        "t": "solid",
+        "x": 34.2,
+        "y": 6.0,
+        "w": 3.4,
+        "h": 6.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv086_v50_penthouse_ceil",
+        "t": "solid",
+        "x": 110.2,
+        "y": 14.8,
+        "w": 16.0,
+        "h": 3.6,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv086_v50_pit_ped_l",
+        "t": "solid",
+        "x": 46.3,
+        "y": -3.0,
+        "w": 1.9,
+        "h": 1.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv086_v50_pit_ped_r",
+        "t": "solid",
+        "x": 62.0,
+        "y": -3.0,
+        "w": 2.0,
+        "h": 1.8,
         "skin": "steel"
       }
     ]
@@ -32101,7 +32929,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -32276,7 +33103,7 @@
       {
         "uuid": "lv087_locked_main_door",
         "t": "signal_gate",
-        "x": 72.0,
+        "x": 77.8,
         "y": 3.0,
         "w": 0.96,
         "h": 3.8,
@@ -32438,6 +33265,24 @@
         "w": 3.0,
         "h": 0.6,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv087_v50_main_door_cap",
+        "t": "solid",
+        "x": 77.55,
+        "y": 6.8,
+        "w": 1.46,
+        "h": 5.2,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv087_v50_side_gate_cap",
+        "t": "solid",
+        "x": 113.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
       }
     ]
   },
@@ -32474,7 +33319,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -32610,7 +33454,7 @@
         "uuid": "lv088_solid_03",
         "t": "solid",
         "x": 14.0,
-        "y": 4.6,
+        "y": 3.6,
         "w": 3.0,
         "h": 0.6,
         "skin": "steel"
@@ -32628,7 +33472,7 @@
         "uuid": "lv088_solid_05",
         "t": "solid",
         "x": 19.5,
-        "y": 5.4,
+        "y": 5.0,
         "w": 4.0,
         "h": 0.6,
         "skin": "steel"
@@ -32764,26 +33608,26 @@
       {
         "uuid": "lv088_solid_27",
         "t": "solid",
-        "x": 128.0,
-        "y": 4.4,
-        "w": 18.0,
-        "h": 1.0,
+        "x": 134.8,
+        "y": 4.3,
+        "w": 11.7,
+        "h": 0.9,
         "skin": "side_exit_ledge"
       },
       {
         "uuid": "lv088_side_escape_gate",
         "t": "signal_gate",
         "x": 138.0,
-        "y": 5.4,
+        "y": 5.2,
         "w": 0.96,
-        "h": 3.8,
+        "h": 4.0,
         "group": "b88_win"
       },
       {
         "uuid": "lv088_side_real_flag",
         "t": "flag",
         "x": 143.5,
-        "y": 5.4,
+        "y": 5.2,
         "fake": false
       },
       {
@@ -32797,18 +33641,18 @@
       {
         "uuid": "lv088_v43_final_escape_step_88",
         "t": "solid",
-        "x": 123.0,
+        "x": 130.6,
         "y": 2.0,
-        "w": 2.0,
-        "h": 2.0
+        "w": 3.2,
+        "h": 1.8
       },
       {
         "uuid": "lv088_anchor_guard_gate",
         "t": "signal_gate",
-        "x": 134.8,
+        "x": 128.5,
         "y": 2.0,
         "w": 0.96,
-        "h": 2.4,
+        "h": 3.8,
         "group": "b88_overshoot"
       },
       {
@@ -32817,7 +33661,16 @@
         "x": 137.4,
         "y": 9.2,
         "w": 8.6,
-        "h": 1.0,
+        "h": 2.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv088_v50_anchor_gate_cap",
+        "t": "solid",
+        "x": 128.25,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
         "skin": "steel"
       }
     ]
@@ -32854,7 +33707,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -33241,6 +34093,24 @@
         "w": 0.96,
         "h": 4.0,
         "group": "g89_echo_pre"
+      },
+      {
+        "uuid": "lv089_v50_purple_gates_cap",
+        "t": "solid",
+        "x": 71.7,
+        "y": 5.8,
+        "w": 3.8,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv089_v50_final_gates_cap",
+        "t": "solid",
+        "x": 132.7,
+        "y": 6.0,
+        "w": 4.6,
+        "h": 5.8,
+        "skin": "steel"
       }
     ]
   },
@@ -33278,7 +34148,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -33529,18 +34398,18 @@
         "uuid": "lv090_solid_23",
         "t": "solid",
         "x": 98.0,
-        "y": 4.4,
-        "w": 5.0,
-        "h": 0.6,
+        "y": 4.3,
+        "w": 5.6,
+        "h": 0.7,
         "skin": "steel"
       },
       {
         "uuid": "lv090_solid_24",
         "t": "solid",
-        "x": 105.5,
-        "y": 6.0,
-        "w": 6.0,
-        "h": 0.6,
+        "x": 105.0,
+        "y": 5.9,
+        "w": 6.5,
+        "h": 0.7,
         "skin": "steel"
       },
       {
@@ -33637,7 +34506,7 @@
         "t": "solid",
         "x": 94.5,
         "y": 2.0,
-        "w": 2.0,
+        "w": 2.5,
         "h": 2.0
       },
       {
@@ -33669,10 +34538,28 @@
       {
         "uuid": "lv090_anchor_vault_roof",
         "t": "solid",
-        "x": 127.0,
+        "x": 126.9,
         "y": 5.8,
-        "w": 6.4,
-        "h": 5.2,
+        "w": 6.5,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv090_v50_past_gate_cap",
+        "t": "solid",
+        "x": 47.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv090_v50_present_gate_cap",
+        "t": "solid",
+        "x": 86.25,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
         "skin": "steel"
       }
     ]
@@ -33710,7 +34597,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -33889,7 +34775,7 @@
         "x": 35.5,
         "y": 6.0,
         "w": 2.0,
-        "h": 4.0,
+        "h": 5.8,
         "skin": "steel"
       },
       {
@@ -33914,7 +34800,7 @@
         "x": 56.0,
         "y": 2.0,
         "w": 2.8,
-        "h": 2.4,
+        "h": 2.2,
         "popupType": "wire_pushable",
         "mode": "wire_pushable",
         "titleText": "CLAUSE_404_WND"
@@ -33924,16 +34810,16 @@
         "t": "electric_arc",
         "x": 63.0,
         "y": 2.0,
-        "w": 3.5,
+        "w": 3.2,
         "h": 1.0,
         "offGroup": "g91_write_open"
       },
       {
         "uuid": "lv091_scanner_ledge",
         "t": "solid",
-        "x": 69.0,
-        "y": 4.4,
-        "w": 5.0,
+        "x": 66.0,
+        "y": 4.2,
+        "w": 7.4,
         "h": 0.8,
         "skin": "steel"
       },
@@ -33941,7 +34827,7 @@
         "uuid": "lv091_write_gate_scanner",
         "t": "root_term",
         "x": 71.0,
-        "y": 5.2,
+        "y": 5.0,
         "group": "g91_write_open",
         "mode": "shoot",
         "color": "#ffaa00"
@@ -34049,7 +34935,7 @@
         "x": 122.5,
         "y": 6.2,
         "w": 2.0,
-        "h": 4.0,
+        "h": 5.6,
         "skin": "steel"
       },
       {
@@ -34064,6 +34950,15 @@
         "x": 133.0,
         "y": 2.0,
         "fake": false
+      },
+      {
+        "uuid": "lv091_v50_gate_write_cap",
+        "t": "solid",
+        "x": 77.75,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
+        "skin": "steel"
       }
     ]
   },
@@ -34100,7 +34995,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -34209,7 +35103,7 @@
         "id": "lg_092_admin_slaps_hand_drops_card",
         "trigger_uuid": "lv092_admin_author_hand",
         "event": "on_hit",
-        "target_uuid": "lv092_prod_db_restore_slot",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g92_card_dropped"
       },
@@ -34258,9 +35152,9 @@
       {
         "uuid": "lv092_shy_db_bridge",
         "t": "shy_brick",
-        "x": 37.0,
+        "x": 36.8,
         "y": 2.0,
-        "w": 12.0,
+        "w": 3.2,
         "mode": "vanish_on_map_projection"
       },
       {
@@ -34284,9 +35178,9 @@
       {
         "uuid": "lv092_solid_09",
         "t": "solid",
-        "x": 51.0,
+        "x": 51.8,
         "y": 2.0,
-        "w": 5.0,
+        "w": 4.8,
         "h": 0.6,
         "skin": "steel"
       },
@@ -34295,7 +35189,7 @@
         "t": "solid",
         "x": 58.0,
         "y": -5.0,
-        "w": 34.0,
+        "w": 34.8,
         "h": 7.0,
         "skin": "cyber"
       },
@@ -34473,7 +35367,7 @@
       {
         "uuid": "lv092_write_verify_gate",
         "t": "signal_gate",
-        "x": 90.5,
+        "x": 91.6,
         "y": 2.0,
         "w": 0.96,
         "h": 3.8,
@@ -34507,8 +35401,8 @@
         "y": 2.4,
         "w": 5.6,
         "h": 0.85,
-        "beltVx": 185,
-        "belt_vx": 185,
+        "beltVx": 250.0,
+        "belt_vx": 250.0,
         "fastTrap": false
       },
       {
@@ -34536,8 +35430,8 @@
         "y": 4.8,
         "w": 6.4,
         "h": 0.85,
-        "beltVx": -195,
-        "belt_vx": -195,
+        "beltVx": -260.0,
+        "belt_vx": -260.0,
         "stopGroup": "g92_belt_stop",
         "stop_group": "g92_belt_stop",
         "fastTrap": false
@@ -34549,8 +35443,8 @@
         "y": 3.2,
         "w": 6.0,
         "h": 0.85,
-        "beltVx": 235,
-        "belt_vx": 235,
+        "beltVx": 265.0,
+        "belt_vx": 265.0,
         "fastTrap": true
       },
       {
@@ -34570,6 +35464,67 @@
         "w": 0.96,
         "h": 3.8,
         "group": "g92_card_dropped"
+      },
+      {
+        "uuid": "lv092_v50_read_gate_cap",
+        "t": "solid",
+        "x": 34.25,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv092_v50_write_gate_cap",
+        "t": "solid",
+        "x": 91.35,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv092_v50_vault_gates_cap",
+        "t": "solid",
+        "x": 137.9,
+        "y": 5.8,
+        "w": 7.0,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv092_v50_exit_gate_cap",
+        "t": "solid",
+        "x": 167.35,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv092_v50_rack_pit_spikes",
+        "t": "spikes",
+        "x": 99.0,
+        "y": -3.0,
+        "w": 17.5
+      },
+      {
+        "uuid": "lv092_v50_db_mid_pier",
+        "t": "solid",
+        "x": 41.2,
+        "y": 2.0,
+        "w": 4.2,
+        "h": 0.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv092_v50_db_east_pier",
+        "t": "solid",
+        "x": 46.8,
+        "y": 2.0,
+        "w": 3.6,
+        "h": 0.6,
+        "skin": "steel"
       }
     ]
   },
@@ -34606,7 +35561,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -34687,7 +35641,7 @@
         "id": "lg_093_purple_void_warps_heart",
         "trigger_uuid": "lv093_purple_noise_floor_1",
         "event": "on_step",
-        "target_uuid": "lv093_safe_layer_heart_arrival",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g93_grid_shorted"
       },
@@ -34952,6 +35906,24 @@
         "x": 51.5,
         "y": -3.0,
         "layer": 0
+      },
+      {
+        "uuid": "lv093_v50_main_grid_cap",
+        "t": "solid",
+        "x": 81.75,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv093_v50_rem_grid_cap",
+        "t": "solid",
+        "x": 113.75,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
+        "skin": "steel"
       }
     ]
   },
@@ -34988,7 +35960,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -35129,7 +36100,7 @@
         "uuid": "lv094_panic_popup_1_close",
         "t": "fake_error",
         "x": 16.5,
-        "y": 5.6,
+        "y": 4.9,
         "w": 2.8,
         "h": 1.8,
         "popupType": "normal_x",
@@ -35141,7 +36112,7 @@
         "uuid": "lv094_panic_popup_2_close",
         "t": "fake_error",
         "x": 22.5,
-        "y": 4.8,
+        "y": 4.4,
         "w": 2.8,
         "h": 1.8,
         "popupType": "normal_x",
@@ -35153,7 +36124,7 @@
         "uuid": "lv094_panic_popup_3_close",
         "t": "fake_error",
         "x": 28.5,
-        "y": 4.4,
+        "y": 4.1,
         "w": 2.8,
         "h": 1.8,
         "popupType": "normal_x",
@@ -35373,6 +36344,42 @@
         "x": 128.0,
         "y": 8.0,
         "fake": false
+      },
+      {
+        "uuid": "lv094_v50_popup2_step",
+        "t": "solid",
+        "x": 19.6,
+        "y": 2.0,
+        "w": 2.2,
+        "h": 1.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv094_v50_popup3_step",
+        "t": "solid",
+        "x": 25.6,
+        "y": 2.0,
+        "w": 2.2,
+        "h": 1.4,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv094_v50_triple_gates_cap",
+        "t": "solid",
+        "x": 40.5,
+        "y": 5.8,
+        "w": 4.8,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv094_v50_top_mesh_gate_cap",
+        "t": "solid",
+        "x": 117.75,
+        "y": 11.8,
+        "w": 1.46,
+        "h": 3.0,
+        "skin": "steel"
       }
     ]
   },
@@ -35409,7 +36416,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -35596,7 +36602,7 @@
         "uuid": "lv095_solid_12",
         "t": "solid",
         "x": 61.0,
-        "y": 5.4,
+        "y": 3.8,
         "w": 4.0,
         "h": 0.6,
         "skin": "steel"
@@ -35725,48 +36731,48 @@
         "uuid": "lv095_sunken_trough_bed",
         "t": "solid",
         "x": 94.0,
-        "y": -3.0,
-        "w": 25.7,
-        "h": 2.35,
+        "y": -4.5,
+        "w": 21.2,
+        "h": 1.5,
         "skin": "cyber"
       },
       {
         "uuid": "lv095_sunken_rev_belt",
         "t": "conveyor",
-        "x": 94.5,
-        "y": -0.65,
-        "w": 6.2,
+        "x": 94.8,
+        "y": 0.8,
+        "w": 4.6,
         "h": 0.85,
-        "beltVx": -155,
-        "belt_vx": -155,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
         "fastTrap": false
       },
       {
         "uuid": "lv095_mid_staging_riser",
         "t": "solid",
-        "x": 101.5,
+        "x": 100.6,
         "y": 1.6,
-        "w": 3.6,
+        "w": 3.8,
         "h": 0.8,
         "skin": "steel"
       },
       {
         "uuid": "lv095_overpass_canary_belt",
         "t": "conveyor",
-        "x": 106.2,
-        "y": 3.8,
+        "x": 105.6,
+        "y": 3.55,
         "w": 7.4,
         "h": 0.85,
-        "beltVx": 225,
-        "belt_vx": 225,
+        "beltVx": 255.0,
+        "belt_vx": 255.0,
         "fastTrap": true
       },
       {
         "uuid": "lv095_canary_trench_arc",
         "t": "electric_arc",
         "x": 108.0,
-        "y": -0.65,
-        "w": 5.0,
+        "y": -3.0,
+        "w": 6.5,
         "h": 0.9,
         "offGroup": "g95_arm_shorted"
       },
@@ -35775,6 +36781,31 @@
         "t": "spring",
         "x": 116.5,
         "y": -0.65
+      },
+      {
+        "uuid": "lv095_v50_trench_spikes",
+        "t": "spikes",
+        "x": 94.3,
+        "y": -3.0,
+        "w": 13.4
+      },
+      {
+        "uuid": "lv095_v50_trench_exit_ledge",
+        "t": "solid",
+        "x": 115.2,
+        "y": -2.65,
+        "w": 4.5,
+        "h": 2.0,
+        "skin": "cyber"
+      },
+      {
+        "uuid": "lv095_v50_exit_gate_cap",
+        "t": "solid",
+        "x": 148.95,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
+        "skin": "steel"
       }
     ]
   },
@@ -35812,7 +36843,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -35906,7 +36936,7 @@
         "id": "lg_096_slot_lights_reader",
         "trigger_uuid": "lv096_v44_exit_chip_slot",
         "event": "on_slot_fill",
-        "target_uuid": "lv096_exit_chip_reader",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g96_exit_open"
       }
@@ -36146,7 +37176,7 @@
         "x": 115.5,
         "y": 6.0,
         "w": 2.0,
-        "h": 4.0,
+        "h": 5.8,
         "skin": "steel"
       },
       {
@@ -36155,6 +37185,15 @@
         "x": 126.0,
         "y": 2.0,
         "fake": false
+      },
+      {
+        "uuid": "lv096_v50_cats_gate_cap",
+        "t": "solid",
+        "x": 86.95,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
       }
     ]
   },
@@ -36191,7 +37230,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -36288,7 +37326,7 @@
         "id": "lg_097_ram_wall_sets_r2_signal",
         "trigger_uuid": "lv097_v44_missile_ram_wall",
         "event": "on_break",
-        "target_uuid": "lv097_v43_exam2_ram_sensor",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g97_r2_ram",
         "once": true
@@ -36325,9 +37363,9 @@
       {
         "uuid": "lv097_exam1_moonwalk_bridge",
         "t": "shy_brick",
-        "x": 15.0,
-        "y": 2.2,
-        "w": 8.0,
+        "x": 14.8,
+        "y": 2.0,
+        "w": 3.2,
         "mode": "shy"
       },
       {
@@ -36366,7 +37404,7 @@
         "uuid": "lv097_solid_10",
         "t": "solid",
         "x": 38.0,
-        "y": 4.8,
+        "y": 5.2,
         "w": 10.0,
         "h": 1.0,
         "skin": "steel"
@@ -36375,7 +37413,7 @@
         "uuid": "lv097_exam2_ride_trap_spikes",
         "t": "spikes",
         "x": 39.0,
-        "y": 4.15,
+        "y": 4.55,
         "w": 8.0,
         "ceil": true
       },
@@ -36439,7 +37477,7 @@
         "t": "solid",
         "x": 86.0,
         "y": -5.0,
-        "w": 9.0,
+        "w": 8.0,
         "h": 7.0,
         "skin": "cyber"
       },
@@ -36455,18 +37493,9 @@
       {
         "uuid": "lv097_exam4_movable_grav_pad",
         "t": "gravity_pad",
-        "x": 92.8,
+        "x": 92.6,
         "y": 2.0,
         "dir": -1
-      },
-      {
-        "uuid": "lv097_solid_23",
-        "t": "solid",
-        "x": 100.8,
-        "y": -7.5,
-        "w": 1.5,
-        "h": 14.1,
-        "skin": "wall_mount_surface"
       },
       {
         "uuid": "lv097_exam_symbol_4",
@@ -36677,13 +37706,6 @@
         "group": "g97_r3_dove"
       },
       {
-        "uuid": "lv097_exam4_baffle_spikes",
-        "t": "spikes",
-        "x": 100.8,
-        "y": 6.6,
-        "w": 1.5
-      },
-      {
         "uuid": "lv097_exam6_echo_gate",
         "t": "signal_gate",
         "x": 158.0,
@@ -36707,7 +37729,59 @@
         "x": 177.0,
         "y": 6.2,
         "w": 5.0,
-        "h": 4.5,
+        "h": 5.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv097_v50_exam2_short_hop_spike",
+        "t": "spikes",
+        "x": 42.6,
+        "y": 2.0,
+        "w": 0.7
+      },
+      {
+        "uuid": "lv097_v50_exam2_gate_cap",
+        "t": "solid",
+        "x": 50.25,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv097_v50_exam3_gate_cap",
+        "t": "solid",
+        "x": 76.25,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv097_v50_exam5_gate_cap",
+        "t": "solid",
+        "x": 127.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv097_v50_exam6_gate_cap",
+        "t": "solid",
+        "x": 157.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv097_v50_exam1_mid_pier",
+        "t": "solid",
+        "x": 19.2,
+        "y": 2.0,
+        "w": 3.6,
+        "h": 0.6,
         "skin": "steel"
       }
     ]
@@ -36746,7 +37820,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -37071,7 +38144,7 @@
         "uuid": "lv098_arena_cable_bridge",
         "t": "signal_bridge",
         "x": 92.0,
-        "y": 4.7,
+        "y": 5.8,
         "w": 5.0,
         "h": 0.65,
         "group": "b98_cables"
@@ -37082,7 +38155,52 @@
         "x": 127.4,
         "y": 6.2,
         "w": 2.2,
-        "h": 4.5,
+        "h": 5.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv098_v50_rec_gate_cap",
+        "t": "solid",
+        "x": 24.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv098_v50_sec_gate_cap",
+        "t": "solid",
+        "x": 33.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv098_v50_arena_mid_step",
+        "t": "solid",
+        "x": 86.2,
+        "y": 4.7,
+        "w": 4.2,
+        "h": 0.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv098_v50_arena_boss_overpass",
+        "t": "solid",
+        "x": 98.8,
+        "y": 6.8,
+        "w": 8.6,
+        "h": 0.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv098_v50_arena_east_descent",
+        "t": "solid",
+        "x": 109.2,
+        "y": 5.6,
+        "w": 3.4,
+        "h": 0.6,
         "skin": "steel"
       }
     ]
@@ -37119,7 +38237,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -37211,7 +38328,7 @@
         "id": "lg_099_sheathe_sentinel_v44",
         "trigger_uuid": "player",
         "event": "on_sheathe",
-        "target_uuid": "lv099_stationary_shield_sentinel",
+        "target_uuid": "world",
         "action": "set_signal",
         "group": "g99_sheathed_pass"
       }
@@ -37255,7 +38372,7 @@
         "uuid": "lv099_solid_05",
         "t": "solid",
         "x": 24.0,
-        "y": 4.6,
+        "y": 3.8,
         "w": 6.0,
         "h": 0.6,
         "skin": "steel"
@@ -37463,7 +38580,25 @@
         "x": 139.5,
         "y": 6.0,
         "w": 2.0,
-        "h": 4.5,
+        "h": 5.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv099_v50_lock3_gate_cap",
+        "t": "solid",
+        "x": 94.55,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv099_v50_key_gate_cap",
+        "t": "solid",
+        "x": 115.25,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
         "skin": "steel"
       }
     ]
@@ -37502,7 +38637,6 @@
       "abilities": [
         "move",
         "jump",
-        "double_jump",
         "shoot",
         "magic_sword",
         "sheathe",
@@ -38032,19 +39166,19 @@
       {
         "uuid": "lv100_v43_white_step_1_100",
         "t": "solid",
-        "x": 208.5,
+        "x": 208.0,
         "y": 2.0,
-        "w": 2.0,
-        "h": 2.0,
+        "w": 2.6,
+        "h": 1.8,
         "layer": 0
       },
       {
         "uuid": "lv100_v43_white_step_2_100",
         "t": "solid",
-        "x": 211.5,
-        "y": 4.4,
-        "w": 3.0,
-        "h": 0.6,
+        "x": 211.4,
+        "y": 4.2,
+        "w": 2.8,
+        "h": 0.7,
         "layer": 0
       },
       {
@@ -38105,20 +39239,65 @@
         "uuid": "lv100_edge_overpass_bridge",
         "t": "signal_bridge",
         "x": 215.0,
-        "y": 6.2,
-        "w": 5.8,
+        "y": 6.0,
+        "w": 6.0,
         "h": 0.65,
         "group": "b100_edge_step"
       },
       {
         "uuid": "lv100_white_vault_ceiling",
         "t": "solid",
-        "x": 222.2,
+        "x": 222.05,
         "y": 6.0,
-        "w": 11.0,
+        "w": 11.2,
         "h": 12.0,
         "skin": "pure_white_floor",
         "layer": 0
+      },
+      {
+        "uuid": "lv100_v50_sanct2_gate_cap",
+        "t": "solid",
+        "x": 54.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv100_v50_sanct5_gate_cap",
+        "t": "solid",
+        "x": 132.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv100_v50_sanct6_gate_cap",
+        "t": "solid",
+        "x": 157.75,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv100_v50_sanct7_gate_cap",
+        "t": "solid",
+        "x": 183.75,
+        "y": 6.0,
+        "w": 1.46,
+        "h": 5.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv100_v50_sanct7_step",
+        "t": "solid",
+        "x": 161.8,
+        "y": 2.0,
+        "w": 2.2,
+        "h": 2.0,
+        "skin": "steel"
       }
     ]
   },
@@ -39783,7 +40962,7 @@
         "t": "solid",
         "x": 78.0,
         "y": 5.3,
-        "w": 6.0,
+        "w": 6.8,
         "h": 0.7,
         "skin": "float_grass",
         "role": "corolla_back_platform"
@@ -40589,9 +41768,9 @@
       {
         "uuid": "lv106_goal_high_deck",
         "t": "solid",
-        "x": 118.2,
+        "x": 116.8,
         "y": 6.5,
-        "w": 6.0,
+        "w": 7.4,
         "h": 0.7,
         "skin": "float_grass"
       },
@@ -40638,31 +41817,22 @@
         "skin": "wood"
       },
       {
-        "uuid": "lv106_sky_tailwind_base",
-        "t": "solid",
-        "x": 63.5,
-        "y": 0.0,
-        "w": 7.5,
-        "h": 1.2,
-        "skin": "stone"
-      },
-      {
         "uuid": "lv106_sky_tailwind_belt",
         "t": "conveyor",
-        "x": 63.5,
-        "y": 1.2,
-        "w": 6.4,
+        "x": 64.0,
+        "y": 1.35,
+        "w": 5.6,
         "h": 0.85,
-        "beltVx": 220,
-        "belt_vx": 220,
+        "beltVx": 260.0,
+        "belt_vx": 260.0,
         "fastTrap": true,
         "role": "tailwind_launch_belt"
       },
       {
         "uuid": "lv106_sky_tailwind_catapult",
         "t": "s3_catapult",
-        "x": 69.5,
-        "y": 1.2,
+        "x": 70.25,
+        "y": 2.0,
         "mode": "forward_vault",
         "role": "canyon_tailwind_catapult"
       },
@@ -40691,32 +41861,32 @@
       {
         "uuid": "lv106_sky_upper_island",
         "t": "solid",
-        "x": 78.5,
+        "x": 77.6,
         "y": 4.2,
-        "w": 10.5,
+        "w": 2.8,
         "h": 0.8,
         "skin": "float_grass"
       },
       {
         "uuid": "lv106_sky_upper_headwind_belt",
         "t": "conveyor",
-        "x": 80.0,
-        "y": 5.0,
-        "w": 5.8,
+        "x": 81.0,
+        "y": 4.35,
+        "w": 5.2,
         "h": 0.85,
-        "beltVx": -115,
-        "belt_vx": -115,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
         "fastTrap": false,
         "role": "upper_headwind_belt"
       },
       {
         "uuid": "lv106_sky_upper_headwind",
         "t": "wind_zone",
-        "x": 80.5,
+        "x": 81.0,
         "y": 5.85,
-        "w": 5.5,
+        "w": 5.2,
         "h": 3.5,
-        "vx": -70,
+        "vx": -25,
         "vy": 0,
         "role": "upper_ridge_headwind"
       },
@@ -40736,6 +41906,24 @@
         "t": "coin",
         "x": 76.0,
         "y": 6.4
+      },
+      {
+        "uuid": "lv106_v50_sky_catapult_pod",
+        "t": "solid",
+        "x": 70.1,
+        "y": 1.0,
+        "w": 1.6,
+        "h": 1.0,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv106_v50_sky_upper_east_pier",
+        "t": "solid",
+        "x": 86.8,
+        "y": 4.2,
+        "w": 2.6,
+        "h": 0.8,
+        "skin": "float_grass"
       }
     ]
   },
@@ -42723,7 +43911,7 @@
         "x": 27.5,
         "y": 2.0,
         "w": 1.45,
-        "h": 5.6,
+        "h": 7.8,
         "pipeGroup": "p111_drain",
         "mode": "block",
         "targetH": 1.4,
@@ -44318,8 +45506,8 @@
         "y": 4.35,
         "w": 8.6,
         "h": 0.85,
-        "beltVx": 230,
-        "belt_vx": 230,
+        "beltVx": 265.0,
+        "belt_vx": 265.0,
         "fastTrap": true,
         "role": "aqueduct_high_boost_belt"
       },
@@ -44384,7 +45572,7 @@
         "x": 60.5,
         "y": 1.0,
         "w": 1.45,
-        "h": 6.2,
+        "h": 7.2,
         "targetH": 1.4,
         "mode": "block",
         "pipeGroup": "p114_weir",
@@ -45910,7 +47098,7 @@
         "t": "solid",
         "x": -2.0,
         "y": 0.0,
-        "w": 14.0,
+        "w": 13.0,
         "h": 2.0,
         "skin": "grass"
       },
@@ -45955,8 +47143,8 @@
       {
         "uuid": "lv118_ceil_jump_cloud_trap",
         "t": "s3_cloud",
-        "x": 16.5,
-        "y": 5.2,
+        "x": 20.6,
+        "y": 5.8,
         "w": 2.4,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -45973,9 +47161,9 @@
       {
         "uuid": "lv118_g_mid",
         "t": "solid",
-        "x": 26.5,
+        "x": 26.8,
         "y": 0.0,
-        "w": 18.0,
+        "w": 15.8,
         "h": 2.0,
         "skin": "grass"
       },
@@ -46065,9 +47253,9 @@
       {
         "uuid": "lv118_g_stream_end",
         "t": "solid",
-        "x": 62.0,
+        "x": 62.8,
         "y": 0.0,
-        "w": 24.0,
+        "w": 23.2,
         "h": 2.0,
         "skin": "grass"
       },
@@ -46239,8 +47427,8 @@
       {
         "uuid": "lv118_ceil1_cloud_b",
         "t": "s3_cloud",
-        "x": 22.8,
-        "y": 5.2,
+        "x": 23.8,
+        "y": 5.8,
         "w": 2.4,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -46262,8 +47450,8 @@
       {
         "uuid": "lv118_ceil2_cloud_trap",
         "t": "s3_cloud",
-        "x": 51.5,
-        "y": 5.0,
+        "x": 53.5,
+        "y": 5.6,
         "w": 2.4,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -48303,7 +49491,7 @@
         "x": 19.5,
         "y": 0.6,
         "w": 2.0,
-        "h": 4.0,
+        "h": 4.6,
         "bulletBreak": true,
         "role": "underground_entry_pillar"
       },
@@ -48554,9 +49742,9 @@
         "y": 1.15,
         "w": 5.4,
         "h": 0.85,
-        "beltVx": -155,
-        "belt_vx": -155,
-        "fastTrap": false,
+        "beltVx": -255.0,
+        "belt_vx": -255.0,
+        "fastTrap": true,
         "role": "tanuki_low_reverse_belt"
       },
       {
@@ -48600,8 +49788,8 @@
         "y": 4.65,
         "w": 6.6,
         "h": 0.85,
-        "beltVx": 225,
-        "belt_vx": 225,
+        "beltVx": 260.0,
+        "belt_vx": 260.0,
         "fastTrap": true,
         "role": "canopy_high_boost_belt"
       },
@@ -48618,9 +49806,9 @@
         "y": 2.65,
         "w": 6.8,
         "h": 0.85,
-        "beltVx": 185,
-        "belt_vx": 185,
-        "fastTrap": false,
+        "beltVx": 245.0,
+        "belt_vx": 245.0,
+        "fastTrap": true,
         "role": "canopy_mid_step_belt"
       },
       {
@@ -48952,14 +50140,14 @@
         "x": 54.6,
         "y": 2.0,
         "w": 2.0,
-        "h": 3.0,
+        "h": 2.4,
         "skin": "stone"
       },
       {
         "uuid": "lv124_cloud_p2_inv",
         "t": "s3_cloud",
         "x": 60.5,
-        "y": 3.4,
+        "y": 3.2,
         "w": 2.4,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -50504,7 +51692,7 @@
         "x": 49.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.2,
+        "h": 5.2,
         "group": "g127_tube_fed"
       },
       {
@@ -50542,6 +51730,16 @@
         "w": 2.4,
         "h": 1.35,
         "mode": "safe"
+      },
+      {
+        "uuid": "lv127_mid_tube_bulkhead",
+        "t": "solid",
+        "x": 48.5,
+        "y": 7.2,
+        "w": 3.0,
+        "h": 4.6,
+        "skin": "stone",
+        "role": "gate_ceiling_bulkhead"
       }
     ]
   },
@@ -51004,11 +52202,11 @@
         "y": 2.15,
         "w": 6.2,
         "h": 0.85,
-        "beltVx": -195,
-        "belt_vx": -195,
+        "beltVx": -265.0,
+        "belt_vx": -265.0,
         "stopGroup": "g128_belt_stop",
         "stop_group": "g128_belt_stop",
-        "fastTrap": false,
+        "fastTrap": true,
         "role": "stoppable_headwind_belt_1"
       },
       {
@@ -51036,11 +52234,11 @@
         "y": 3.35,
         "w": 6.0,
         "h": 0.85,
-        "beltVx": -210,
-        "belt_vx": -210,
+        "beltVx": -280.0,
+        "belt_vx": -280.0,
         "stopGroup": "g128_belt_stop",
         "stop_group": "g128_belt_stop",
-        "fastTrap": false,
+        "fastTrap": true,
         "role": "stoppable_headwind_belt_2"
       },
       {
@@ -51997,6 +53195,24 @@
         "y": 8.2,
         "w": 2.0,
         "h": 7.8,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv130_sundial_gate_cap",
+        "t": "solid",
+        "x": 63.4,
+        "y": 8.5,
+        "w": 4.6,
+        "h": 7.5,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv130_sundial_alcove_wall_r",
+        "t": "solid",
+        "x": 67.8,
+        "y": 4.6,
+        "w": 0.6,
+        "h": 11.4,
         "skin": "stone"
       }
     ]
@@ -53568,7 +54784,7 @@
         "uuid": "lv134_wrong_bank_1",
         "t": "solid",
         "x": 16.6,
-        "y": 4.8,
+        "y": 4.5,
         "w": 3.0,
         "h": 0.7,
         "skin": "float_grass",
@@ -53578,7 +54794,7 @@
         "uuid": "lv134_flower_pirate_1",
         "t": "s3_flower",
         "x": 17.6,
-        "y": 5.5,
+        "y": 5.2,
         "w": 1.05,
         "h": 1.15,
         "mode": "lunge"
@@ -53735,7 +54951,7 @@
         "uuid": "lv134_coin_1",
         "t": "coin",
         "x": 18.0,
-        "y": 6.2
+        "y": 5.9
       },
       {
         "uuid": "lv134_coin_2",
@@ -53772,8 +54988,8 @@
         "y": 3.4,
         "w": 6.0,
         "h": 0.85,
-        "beltVx": -185,
-        "belt_vx": -185,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
         "stopGroup": "g134_viaduct_lock",
         "fastTrap": false,
         "role": "magnetic_viaduct_lock_belt"
@@ -53814,8 +55030,8 @@
         "y": 5.0,
         "w": 5.0,
         "h": 0.85,
-        "beltVx": 225,
-        "belt_vx": 225,
+        "beltVx": 255.0,
+        "belt_vx": 255.0,
         "fastTrap": true,
         "role": "sky_bridge_launch_belt"
       },
@@ -54313,8 +55529,35 @@
         "x": 91.5,
         "y": 2.0,
         "w": 1.0,
-        "h": 5.5,
+        "h": 6.8,
         "group": "g135_peace_3"
+      },
+      {
+        "uuid": "lv135_peace_gate_1_cap",
+        "t": "solid",
+        "x": 21.8,
+        "y": 7.5,
+        "w": 1.8,
+        "h": 8.5,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv135_peace_gate_2_cap",
+        "t": "solid",
+        "x": 62.1,
+        "y": 7.5,
+        "w": 1.8,
+        "h": 8.5,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv135_peace_gate_3_cap",
+        "t": "solid",
+        "x": 91.1,
+        "y": 8.8,
+        "w": 1.8,
+        "h": 7.2,
+        "skin": "stone"
       }
     ]
   },
@@ -55255,12 +56498,12 @@
       {
         "uuid": "lv137_gale_brake_belt_1",
         "t": "conveyor",
-        "x": 71.5,
+        "x": 71.8,
         "y": 2.15,
-        "w": 9.6,
+        "w": 9.3,
         "h": 0.85,
-        "beltVx": 235,
-        "belt_vx": 235,
+        "beltVx": 260.0,
+        "belt_vx": 260.0,
         "stopGroup": "g137_belt_brake",
         "fastTrap": true,
         "role": "tailwind_hazard_belt"
@@ -55310,8 +56553,8 @@
         "y": 3.55,
         "w": 5.2,
         "h": 0.85,
-        "beltVx": -155,
-        "belt_vx": -155,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
         "fastTrap": false,
         "role": "elevated_counterwind_belt"
       },
@@ -55320,19 +56563,19 @@
         "t": "solid",
         "x": 95.0,
         "y": 0.0,
-        "w": 4.2,
+        "w": 3.8,
         "h": 2.0,
         "skin": "stone"
       },
       {
         "uuid": "lv137_calm_low_belt_3",
         "t": "conveyor",
-        "x": 99.2,
-        "y": 1.15,
-        "w": 4.4,
+        "x": 99.1,
+        "y": 1.45,
+        "w": 4.1,
         "h": 0.85,
-        "beltVx": 175,
-        "belt_vx": 175,
+        "beltVx": 250.0,
+        "belt_vx": 250.0,
         "fastTrap": false,
         "role": "calm_channel_exit_belt"
       },
@@ -56359,8 +57602,8 @@
         "y": 2.0,
         "w": 6.2,
         "h": 0.85,
-        "beltVx": -195,
-        "belt_vx": -195,
+        "beltVx": -250.0,
+        "belt_vx": -250.0,
         "layer": 0,
         "role": "surface_blocker_belt"
       },
@@ -56391,8 +57634,8 @@
         "y": 3.6,
         "w": 9.2,
         "h": 0.85,
-        "beltVx": 230,
-        "belt_vx": 230,
+        "beltVx": 255.0,
+        "belt_vx": 255.0,
         "layer": 1,
         "fastTrap": true,
         "role": "inner_elevated_forward_belt"
@@ -56424,8 +57667,8 @@
         "y": 4.8,
         "w": 6.2,
         "h": 0.85,
-        "beltVx": 205,
-        "belt_vx": 205,
+        "beltVx": 245.0,
+        "belt_vx": 245.0,
         "layer": 0,
         "role": "surface_sky_relay_belt"
       },
@@ -57849,21 +59092,21 @@
       {
         "uuid": "lv142_atrium_floor_l",
         "t": "solid",
-        "x": 69.0,
+        "x": 75.6,
         "y": 0.0,
-        "w": 9.0,
+        "w": 2.4,
         "h": 2.0,
         "skin": "stone"
       },
       {
         "uuid": "lv142_atrium_low_belt",
         "t": "conveyor",
-        "x": 70.2,
-        "y": 2.0,
-        "w": 5.2,
+        "x": 69.6,
+        "y": 1.35,
+        "w": 5.4,
         "h": 0.85,
-        "beltVx": -175,
-        "belt_vx": -175,
+        "beltVx": -245.0,
+        "belt_vx": -245.0,
         "stopGroup": "g142_atrium_open",
         "role": "atrium_guard_belt"
       },
@@ -57876,10 +59119,10 @@
       {
         "uuid": "lv142_atrium_gate_low",
         "t": "signal_gate",
-        "x": 77.0,
+        "x": 100.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 4.2,
+        "h": 6.2,
         "group": "g142_atrium_open"
       },
       {
@@ -57889,8 +59132,8 @@
         "y": 6.2,
         "w": 10.4,
         "h": 0.85,
-        "beltVx": 210,
-        "belt_vx": 210,
+        "beltVx": 250.0,
+        "belt_vx": 250.0,
         "fastTrap": true,
         "role": "four_corner_upper_belt"
       },
@@ -57907,20 +59150,20 @@
       {
         "uuid": "lv142_atrium_mid_belt",
         "t": "conveyor",
-        "x": 91.5,
-        "y": 3.4,
-        "w": 6.2,
+        "x": 92.3,
+        "y": 3.6,
+        "w": 6.0,
         "h": 0.85,
-        "beltVx": -145,
-        "belt_vx": -145,
+        "beltVx": -240.0,
+        "belt_vx": -240.0,
         "role": "precision_landing_belt"
       },
       {
         "uuid": "lv142_atrium_bridge_out",
         "t": "solid",
-        "x": 99.0,
+        "x": 98.8,
         "y": 0.0,
-        "w": 4.7,
+        "w": 4.9,
         "h": 2.0,
         "skin": "stone"
       },
@@ -57929,6 +59172,15 @@
         "t": "coin",
         "x": 84.0,
         "y": 7.6
+      },
+      {
+        "uuid": "lv142_atrium_gate_cap",
+        "t": "solid",
+        "x": 99.8,
+        "y": 8.2,
+        "w": 1.8,
+        "h": 9.8,
+        "skin": "stone"
       }
     ]
   },
@@ -58095,15 +59347,15 @@
       {
         "uuid": "lv143_belt_accel_1",
         "t": "conveyor",
-        "x": 7.0,
-        "y": 1.0,
-        "w": 13.0,
-        "h": 1.0,
-        "beltVx": 235,
+        "x": 7.4,
+        "y": 1.15,
+        "w": 12.2,
+        "h": 0.85,
+        "beltVx": 265.0,
         "fastTrap": true,
         "role": "supersonic_accel_belt_1",
-        "belt_vx": 235,
-        "speed": 235
+        "belt_vx": 265.0,
+        "speed": 265
       },
       {
         "uuid": "lv143_hammer_1",
@@ -58176,15 +59428,15 @@
       {
         "uuid": "lv143_belt_rev_2",
         "t": "conveyor",
-        "x": 47.5,
-        "y": 1.0,
-        "w": 13.5,
-        "h": 1.0,
-        "beltVx": -205,
+        "x": 47.9,
+        "y": 1.15,
+        "w": 12.7,
+        "h": 0.85,
+        "beltVx": -245.0,
         "fastTrap": true,
         "role": "reverse_aim_belt_2",
-        "belt_vx": -205,
-        "speed": -205
+        "belt_vx": -245.0,
+        "speed": -245
       },
       {
         "uuid": "lv143_suction_143",
@@ -58259,15 +59511,15 @@
       {
         "uuid": "lv143_belt_split_3a",
         "t": "conveyor",
-        "x": 88.0,
-        "y": 1.0,
-        "w": 4.3,
-        "h": 1.0,
-        "beltVx": 225,
+        "x": 88.2,
+        "y": 1.15,
+        "w": 3.9,
+        "h": 0.85,
+        "beltVx": 255.0,
         "fastTrap": true,
         "role": "split_belt_in",
-        "belt_vx": 225,
-        "speed": 225
+        "belt_vx": 255.0,
+        "speed": 255
       },
       {
         "uuid": "lv143_mid_gear_island",
@@ -58293,15 +59545,15 @@
       {
         "uuid": "lv143_belt_split_fake",
         "t": "conveyor",
-        "x": 94.3,
-        "y": 1.0,
-        "w": 6.5,
-        "h": 1.0,
-        "beltVx": 240,
+        "x": 94.5,
+        "y": 1.15,
+        "w": 5.8,
+        "h": 0.85,
+        "beltVx": 275.0,
         "fastTrap": true,
         "role": "fake_divert_lane",
-        "belt_vx": 240,
-        "speed": 240
+        "belt_vx": 275.0,
+        "speed": 275
       },
       {
         "uuid": "lv143_g_s3_end",
@@ -59065,7 +60317,7 @@
         "t": "solid",
         "x": -8.0,
         "y": 0.0,
-        "w": 44.0,
+        "w": 43.4,
         "h": 2.0,
         "skin": "grass"
       },
@@ -59230,9 +60482,9 @@
       {
         "uuid": "lv145_g_mid_spire",
         "t": "solid",
-        "x": 51.5,
+        "x": 52.2,
         "y": 0.0,
-        "w": 16.5,
+        "w": 15.2,
         "h": 2.0,
         "skin": "grass"
       },
@@ -59363,9 +60615,9 @@
       {
         "uuid": "lv145_g_east_spire_a",
         "t": "solid",
-        "x": 80.5,
+        "x": 81.2,
         "y": 0.0,
-        "w": 12.5,
+        "w": 11.4,
         "h": 2.0,
         "skin": "grass"
       },
@@ -60001,12 +61253,12 @@
       {
         "uuid": "lv146_eco_belt_canopy_1",
         "t": "conveyor",
-        "x": 38.2,
+        "x": 38.5,
         "y": 3.2,
-        "w": 6.8,
+        "w": 6.5,
         "h": 0.85,
-        "beltVx": 190,
-        "belt_vx": 190,
+        "beltVx": 245.0,
+        "belt_vx": 245.0,
         "fastTrap": false,
         "role": "eco_canopy_relay_1"
       },
@@ -60024,28 +61276,28 @@
       {
         "uuid": "lv146_eco_belt_canopy_2",
         "t": "conveyor",
-        "x": 52.0,
+        "x": 51.6,
         "y": 4.8,
         "w": 8.8,
         "h": 0.85,
-        "beltVx": 220,
-        "belt_vx": 220,
+        "beltVx": 260.0,
+        "belt_vx": 260.0,
         "fastTrap": true,
         "role": "eco_canopy_relay_2"
       },
       {
         "uuid": "lv146_eco_habitat_floor",
         "t": "solid",
-        "x": 44.0,
+        "x": 46.8,
         "y": 0.0,
-        "w": 18.0,
+        "w": 3.0,
         "h": 2.0,
         "skin": "grass"
       },
       {
         "uuid": "lv146_eco_polite_below",
         "t": "s3_flower",
-        "x": 51.5,
+        "x": 47.9,
         "y": 2.0,
         "w": 1.05,
         "h": 1.15,
@@ -60087,6 +61339,24 @@
         "y": 2.0,
         "w": 3.8,
         "h": 0.65
+      },
+      {
+        "uuid": "lv146_pacifist_gate_1_cap",
+        "t": "solid",
+        "x": 33.1,
+        "y": 7.5,
+        "w": 1.8,
+        "h": 8.5,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv146_pacifist_gate_2_cap",
+        "t": "solid",
+        "x": 94.9,
+        "y": 7.5,
+        "w": 2.0,
+        "h": 8.5,
+        "skin": "stone"
       }
     ]
   },
@@ -60252,14 +61522,14 @@
       {
         "uuid": "lv147_belt_boost_1",
         "t": "conveyor",
-        "x": 6.5,
-        "y": 1.15,
-        "w": 8.0,
+        "x": 6.9,
+        "y": 1.25,
+        "w": 7.2,
         "h": 0.85,
-        "beltVx": 220,
+        "beltVx": 265,
         "fastTrap": true,
-        "belt_vx": 220,
-        "speed": 220
+        "belt_vx": 265,
+        "speed": 265
       },
       {
         "uuid": "lv147_gold_clock_trap",
@@ -60556,7 +61826,7 @@
         "t": "solid",
         "x": 14.5,
         "y": 2.0,
-        "w": 1.0,
+        "w": 0.75,
         "h": 2.0,
         "skin": "wood"
       },
@@ -60854,9 +62124,9 @@
       {
         "uuid": "lv148_player_trap_spikes",
         "t": "spikes",
-        "x": 23.0,
+        "x": 23.4,
         "y": 2.0,
-        "w": 2.0
+        "w": 1.2
       },
       {
         "uuid": "lv148_bypass_ledge_2",
@@ -61184,6 +62454,24 @@
         "w": 1.0,
         "h": 4.2,
         "group": "g148_l6_calm"
+      },
+      {
+        "uuid": "lv148_l6_sanctum_gate_cap",
+        "t": "solid",
+        "x": 99.8,
+        "y": 11.2,
+        "w": 8.1,
+        "h": 4.8,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv148_l6_sanctum_wall_r",
+        "t": "solid",
+        "x": 107.1,
+        "y": 7.0,
+        "w": 0.8,
+        "h": 4.2,
+        "skin": "stone"
       }
     ]
   },
@@ -61854,8 +63142,8 @@
         "y": 4.6,
         "w": 9.0,
         "h": 0.85,
-        "beltVx": 225,
-        "belt_vx": 225,
+        "beltVx": 255.0,
+        "belt_vx": 255.0,
         "fastTrap": true,
         "role": "sky_viaduct_forward_belt"
       },
@@ -61889,8 +63177,8 @@
         "y": 7.2,
         "w": 11.0,
         "h": 0.85,
-        "beltVx": -195,
-        "belt_vx": -195,
+        "beltVx": -250.0,
+        "belt_vx": -250.0,
         "stopGroup": "g149_zenith_calm",
         "role": "zenith_canopy_runway"
       },
@@ -62464,7 +63752,7 @@
         "t": "solid",
         "x": 148.5,
         "y": 4.6,
-        "w": 6.0,
+        "w": 6.1,
         "h": 0.7,
         "skin": "float_grass",
         "role": "sheathe_backturn_wait_altar"
@@ -62580,7 +63868,7 @@
         "t": "solid",
         "x": 150.8,
         "y": 7.4,
-        "w": 3.8,
+        "w": 3.6,
         "h": 1.0,
         "skin": "stone",
         "role": "throne_calm_wait_canopy"
@@ -62628,6 +63916,15 @@
         "y": 7.8,
         "w": 2.0,
         "h": 8.2,
+        "skin": "stone"
+      },
+      {
+        "uuid": "lv150_throne_visor_cap",
+        "t": "solid",
+        "x": 154.4,
+        "y": 8.1,
+        "w": 3.8,
+        "h": 7.9,
         "skin": "stone"
       }
     ]

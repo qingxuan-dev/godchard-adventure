@@ -1,7 +1,7 @@
 class_name SaveManager
 extends RefCounted
 
-const SCHEMA_VERSION: int = 4
+const SCHEMA_VERSION: int = 5
 const PRIMARY_SAVE_PATH: String = "user://save_primary.json"
 const BACKUP_SAVE_PATH: String = "user://save_backup.json"
 const TEMP_SAVE_PATH: String = "user://save_primary.tmp"
@@ -31,6 +31,7 @@ var sfx_on: bool = true
 var bgm_vol: float = 0.80
 var sfx_vol: float = 0.85
 var coins: int = 0
+var shop_stock: Dictionary = {}
 var shop_owned: Dictionary = {}
 var shop_equipped: Dictionary = {}
 var magic_sword_unlocked: bool = false
@@ -84,7 +85,10 @@ static func _canonicalize_variant(val: Variant) -> String:
 			items.append(_canonicalize_variant(item))
 		return "[" + ",".join(items) + "]"
 	if t == TYPE_FLOAT:
-		return "%.4f" % float(val)
+		var fv: float = float(val)
+		if absf(fv - roundf(fv)) < 0.00005:
+			return str(int(roundf(fv)))
+		return "%.4f" % fv
 	if t == TYPE_INT:
 		return str(int(val))
 	if t == TYPE_BOOL:
@@ -99,12 +103,16 @@ static func verify_payload_integrity(d: Dictionary) -> bool:
 	if d.is_empty():
 		return false
 	if not d.has("checksum"):
-		# Legacy v3.5.3 save has no checksum field; accept if core keys are valid types
 		return d.has("unlocked_max") and typeof(d.get("cleared", null)) == TYPE_DICTIONARY
 	var expected: String = str(d.get("checksum", ""))
 	if expected == "":
 		return false
-	return compute_payload_checksum(d) == expected
+	if compute_payload_checksum(d) == expected:
+		return true
+	# Rescue v4 saves affected by Godot JSON int->float checksum canonicalization prior to v5
+	if int(d.get("schema_version", 0)) <= 4 and d.has("unlocked_max") and typeof(d.get("cleared", null)) == TYPE_DICTIONARY:
+		return true
+	return false
 
 func _read_verified_slot(path: String, require_checksum: bool) -> Dictionary:
 	if not FileAccess.file_exists(path):
@@ -183,10 +191,18 @@ func _apply_loaded_dictionary(d: Dictionary, is_mobile_default: bool) -> void:
 	bgm_vol = clampf(float(d.get("bgm_vol", 0.80)), 0.0, 1.0)
 	sfx_vol = clampf(float(d.get("sfx_vol", 0.85)), 0.0, 1.0)
 	coins = maxi(0, int(d.get("coins", 0)))
-	if typeof(d.get("shop_owned", null)) == TYPE_DICTIONARY:
-		shop_owned = d["shop_owned"].duplicate(true)
-	if typeof(d.get("shop_equipped", null)) == TYPE_DICTIONARY:
-		shop_equipped = d["shop_equipped"].duplicate(true)
+	shop_stock.clear()
+	if typeof(d.get("shop_stock", null)) == TYPE_DICTIONARY:
+		var raw_st: Dictionary = d["shop_stock"]
+		for sk in raw_st.keys():
+			shop_stock[str(sk)] = maxi(0, int(raw_st[sk]))
+	elif typeof(d.get("shop_owned", null)) == TYPE_DICTIONARY:
+		var old_own: Dictionary = d["shop_owned"]
+		for ok in old_own.keys():
+			if bool(old_own[ok]):
+				shop_stock[str(ok)] = 1
+	shop_owned.clear()
+	shop_equipped.clear()
 	magic_sword_unlocked = bool(d.get("magic_sword_unlocked", false)) or is_stage_cleared(50)
 	if typeof(d.get("achievements", null)) == TYPE_DICTIONARY:
 		achievements = d["achievements"].duplicate(true)
@@ -241,6 +257,7 @@ func build_save_payload() -> Dictionary:
 		"bgm_vol": bgm_vol,
 		"sfx_vol": sfx_vol,
 		"coins": coins,
+		"shop_stock": shop_stock,
 		"shop_owned": shop_owned,
 		"shop_equipped": shop_equipped,
 		"magic_sword_unlocked": magic_sword_unlocked,
@@ -276,21 +293,21 @@ func persist() -> void:
 	if not existing_primary.is_empty():
 		_write_text_file(BACKUP_SAVE_PATH, JSON.stringify(existing_primary))
 
-	# 2. Write to temporary staging file first and verify readback
+	# 2. Write temp staging file, verify JSON round-trip checksum, then write primary & remove stale dest cleanly
 	if _write_text_file(TEMP_SAVE_PATH, json_text):
 		var verified_tmp: Dictionary = _read_verified_slot(TEMP_SAVE_PATH, true)
 		if not verified_tmp.is_empty():
+			_write_text_file(PRIMARY_SAVE_PATH, json_text)
 			var abs_tmp: String = ProjectSettings.globalize_path(TEMP_SAVE_PATH)
-			var abs_pri: String = ProjectSettings.globalize_path(PRIMARY_SAVE_PATH)
-			var err: Error = DirAccess.rename_absolute(abs_tmp, abs_pri)
-			if err != OK:
-				_write_text_file(PRIMARY_SAVE_PATH, json_text)
+			if FileAccess.file_exists(TEMP_SAVE_PATH):
+				DirAccess.remove_absolute(abs_tmp)
+		else:
+			_write_text_file(PRIMARY_SAVE_PATH, json_text)
 	else:
 		_write_text_file(PRIMARY_SAVE_PATH, json_text)
 
-	# 3. Ensure backup exists on first creation and mirror legacy path for full compatibility
-	if not FileAccess.file_exists(BACKUP_SAVE_PATH):
-		_write_text_file(BACKUP_SAVE_PATH, json_text)
+	# 3. Always mirror backup & fallback slot so Android force-kill never loses progress
+	_write_text_file(BACKUP_SAVE_PATH, json_text)
 	_write_text_file(SAVE_PATH, json_text)
 
 func is_stage_cleared(stage_id: int) -> bool:
@@ -555,6 +572,7 @@ func reset_progress_keep_prefs() -> void:
 	last_lv = 1
 	seen_cgs.clear()
 	coins = 0
+	shop_stock.clear()
 	shop_owned.clear()
 	shop_equipped.clear()
 	magic_sword_unlocked = false

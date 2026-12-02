@@ -236,7 +236,7 @@ func _ready() -> void:
 	ui.request_retry_stage.connect(_on_retry_stage)
 	ui.request_fresh_restart.connect(_on_fresh_restart)
 	ui.request_return_title.connect(_on_return_title)
-	ui.request_quit_app.connect(func() -> void: get_tree().quit())
+	ui.request_quit_app.connect(_graceful_quit_app)
 	ui.request_toggle_fullscreen.connect(_toggle_fullscreen)
 
 	var all_args: PackedStringArray = OS.get_cmdline_args()
@@ -432,7 +432,7 @@ func _tex(key: String) -> Texture2D:
 			if _is_heavy_backdrop_or_cg(resolved_k):
 				heavy_tex_lru.erase(resolved_k)
 				heavy_tex_lru.append(resolved_k)
-				while heavy_tex_lru.size() > 4:
+				while heavy_tex_lru.size() > 3:
 					var evict_k: String = heavy_tex_lru.pop_front()
 					textures.erase(evict_k)
 			return loaded
@@ -484,7 +484,18 @@ func _on_fresh_restart() -> void:
 	queue_redraw()
 	stage_box.queue_redraw()
 
+func _graceful_quit_app() -> void:
+	if engine != null and engine.has_method("flush_mid_stage_save"):
+		engine.flush_mid_stage_save()
+	if save != null:
+		save.persist()
+	if audio != null and audio.has_method("stop_all"):
+		audio.stop_all()
+	get_tree().quit(0)
+
 func _on_return_title() -> void:
+	if save != null:
+		save.persist()
 	stage_box.visible = false
 	ui.show_title_screen()
 	queue_redraw()
@@ -521,7 +532,7 @@ func _notification(what: int) -> void:
 		if save != null:
 			save.persist()
 		if what == NOTIFICATION_WM_CLOSE_REQUEST:
-			get_tree().quit()
+			_graceful_quit_app()
 		return
 	if what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_WM_SIZE_CHANGED:
 		if is_mobile_platform:
@@ -1611,25 +1622,39 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		_draw_uv_tiled_on(c, _tex("s3_float_grass"), r, 96.0, sh, base_tint)
 	elif st == "conveyor":
 		var stop_c: bool = _is_signal_group_on(str(s.get("stop_group", "")))
-		var bvx_c: float = float(s.get("belt_vx", 165.0))
+		var bvx_c: float = float(s.get("belt_vx", 240.0))
 		var dir_c: float = 1.0 if bvx_c >= 0.0 else -1.0
 		var cv_tex: Texture2D = _tex("plat_conveyor_fast" if dir_c >= 0.0 else "plat_conveyor_reverse")
 		var cv_h: float = maxf(sh, 38.0)
 		if cv_tex != null:
-			_draw_3slice_horiz_on(c, cv_tex, Rect2(sx, sy - 2.0, sw, cv_h + 4.0), 42.0, 32.0, Color(0.6, 0.65, 0.72, alpha_mul) if stop_c else base_tint)
+			_draw_3slice_horiz_on(c, cv_tex, Rect2(sx, sy - 2.0, sw, cv_h + 4.0), 42.0, 32.0, Color(0.52, 0.58, 0.66, alpha_mul) if stop_c else base_tint)
 		else:
 			c.draw_rect(r, Color(0.08, 0.12, 0.22, alpha_mul), true)
+		var rot_ang: float = 0.0 if stop_c else (t_sec * bvx_c * 0.045)
+		var rim_c2: Color = Color("#94a3b8") if stop_c else (Color("#00f5ff") if dir_c >= 0.0 else Color("#fb7185"))
+		for gx_end in [sx + 18.0, sx + sw - 18.0]:
+			if sw >= 48.0:
+				var g_pt: Vector2 = Vector2(gx_end, sy + cv_h * 0.48)
+				var spk_v: Vector2 = Vector2(cos(rot_ang), sin(rot_ang)) * 7.0
+				c.draw_line(g_pt - spk_v, g_pt + spk_v, rim_c2, 2.0)
+				var spk_v2: Vector2 = Vector2(-spk_v.y, spk_v.x)
+				c.draw_line(g_pt - spk_v2, g_pt + spk_v2, rim_c2, 2.0)
 		if not stop_c and sw > 52.0:
 			var span_c: float = maxf(24.0, sw - 56.0)
-			var shift_c: float = fposmod(t_sec * absf(bvx_c) * 0.65, 24.0) * dir_c
-			var ch_col: Color = Color(0.18, 0.98, 0.84, 0.85 * alpha_mul) if dir_c >= 0.0 else Color(1.0, 0.36, 0.32, 0.88 * alpha_mul)
+			var shift_c: float = fposmod(t_sec * absf(bvx_c) * 0.75, 22.0) * dir_c
+			var ch_col: Color = Color(0.18, 0.98, 0.88, 0.92 * alpha_mul) if dir_c >= 0.0 else Color(1.0, 0.38, 0.44, 0.94 * alpha_mul)
+			var chevs: PackedVector2Array = PackedVector2Array()
 			var xx_c: float = 0.0
+			var my_c: float = sy + cv_h * 0.48
 			while xx_c < span_c - 6.0:
 				var ax_c: float = sx + 28.0 + fposmod(xx_c + shift_c, span_c)
-				var my_c: float = sy + sh * 0.44
-				c.draw_line(Vector2(ax_c, my_c - 5.0), Vector2(ax_c + dir_c * 5.0, my_c), ch_col, 2.2)
-				c.draw_line(Vector2(ax_c + dir_c * 5.0, my_c), Vector2(ax_c, my_c + 5.0), ch_col, 2.2)
-				xx_c += 24.0
+				chevs.append(Vector2(ax_c - dir_c * 3.0, my_c - 5.5))
+				chevs.append(Vector2(ax_c + dir_c * 4.5, my_c))
+				chevs.append(Vector2(ax_c + dir_c * 4.5, my_c))
+				chevs.append(Vector2(ax_c - dir_c * 3.0, my_c + 5.5))
+				xx_c += 22.0
+			if chevs.size() >= 2:
+				c.draw_multiline(chevs, ch_col, 2.4)
 	elif st == "rail_plat":
 		c.draw_rect(r.grow(-1.0), Color(0.04, 0.08, 0.20, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("s2_rail_plat"), r, 128.0, sh, base_tint)
@@ -2918,6 +2943,31 @@ func _run_ci_smoke_test() -> void:
 	ui.step_ui(0.016)
 	ui.close_all_modals(true)
 
+	# 5. Mandatory 80-Stage Save Round-Trip Persistence & Consumable Shop Non-Carryover Verification!
+	save.reset_progress_keep_prefs()
+	for lv_s80 in range(1, 81):
+		save.mark_stage_cleared(lv_s80, 0, { "time_elapsed": 25.4 })
+	save.shop_stock["sky_wings"] = 2
+	save.persist()
+	var reloaded_save: SaveManager = SaveManager.new(true)
+	if reloaded_save.get_cleared_count(150) != 80 or reloaded_save.unlocked_max != 81 or int(reloaded_save.shop_stock.get("sky_wings", 0)) != 2:
+		push_error("[SMOKE FAIL] 80-stage save disk reload mismatch! cleared=%d unlocked=%d status=%s" % [reloaded_save.get_cleared_count(150), reloaded_save.unlocked_max, reloaded_save.last_load_status])
+		get_tree().quit(1)
+		return
+	_on_start_stage(51)
+	var p51_t: Dictionary = _eng_get("player", {})
+	var use_w_res: Dictionary = shop.consume_for_current_stage("sky_wings", p51_t, true)
+	if not bool(use_w_res.get("ok", false)) or not bool(p51_t.get("has_flight", false)):
+		push_error("[SMOKE FAIL] Consumable shop use failed on stage 51!")
+		get_tree().quit(1)
+		return
+	_on_start_stage(52)
+	var p52_t: Dictionary = _eng_get("player", {})
+	if bool(p52_t.get("has_flight", false)):
+		push_error("[SMOKE FAIL] Shop consumable leaked into Stage 52 without dying!")
+		get_tree().quit(1)
+		return
+
 	# Restore clean fresh-install state before exiting smoke test
 	save.reset_progress_keep_prefs()
 	for sp_clean in [SaveManager.PRIMARY_SAVE_PATH, SaveManager.BACKUP_SAVE_PATH, SaveManager.TEMP_SAVE_PATH, SaveManager.SAVE_PATH]:
@@ -2928,5 +2978,5 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v4.9.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.0.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
 	get_tree().quit(0)

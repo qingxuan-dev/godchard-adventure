@@ -42,6 +42,7 @@ var shop: ShopSystem
 var engine: Variant
 var audio: ChiptunePlayer
 var textures: Dictionary = {}
+var tex_loader: Callable = Callable()
 var meta: Dictionary = {}
 var font_main: Font = null
 var is_mobile_platform: bool = true
@@ -401,6 +402,10 @@ func _tex(key: String) -> Texture2D:
 		return textures[key]
 	if UI_TEX_ALIASES.has(key) and textures.has(str(UI_TEX_ALIASES[key])):
 		return textures[str(UI_TEX_ALIASES[key])]
+	if tex_loader.is_valid():
+		var loaded_v: Variant = tex_loader.call(key)
+		if loaded_v is Texture2D:
+			return loaded_v as Texture2D
 	return null
 
 func _format_time_sec(sec: float) -> String:
@@ -1624,6 +1629,7 @@ func consume_touch_edges() -> Dictionary:
 		prev_touch_state[k] = touch_state[k]
 		touch_latched_press[k] = false
 		touch_latched_release[k] = false
+		touch_latched_release[k] = false
 
 	return out
 
@@ -2765,120 +2771,123 @@ func _populate_accessibility_tab() -> void:
 
 func _populate_shop_tab() -> void:
 	var top_card: PanelContainer = PanelContainer.new()
-	top_card.mouse_filter = Control.MOUSE_FILTER_PASS
-	top_card.add_theme_stylebox_override("panel", _make_flat_box(Color("#0c193d"), Color("#fde047"), 2, 10, 14, 10))
+	top_card.add_theme_stylebox_override("panel", _make_flat_box(Color("#091538"), Color("#fde047"), 1, 8, 12, 8))
 	var top_hb: HBoxContainer = HBoxContainer.new()
-	top_hb.mouse_filter = Control.MOUSE_FILTER_PASS
 	top_hb.add_theme_constant_override("separation", 10)
 	var c_ic: TextureRect = TextureRect.new()
-	c_ic.custom_minimum_size = Vector2(26.0, 26.0)
+	c_ic.texture = _tex("ui_coin_hud")
+	c_ic.custom_minimum_size = Vector2(24.0, 24.0)
 	c_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	c_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	c_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c_ic.texture = _tex("coin_gold")
 	top_hb.add_child(c_ic)
 	var coin_lb: Label = Label.new()
-	coin_lb.text = _tr("持有金币：%d G" % save.coins, "GOLD COINS: %d G" % save.coins)
-	coin_lb.add_theme_font_size_override("font_size", 16)
+	coin_lb.text = "%d" % save.coins
+	coin_lb.add_theme_font_size_override("font_size", 18)
 	coin_lb.add_theme_color_override("font_color", Color("#fde047"))
-	coin_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_hb.add_child(coin_lb)
 	var rule_lb: Label = Label.new()
+	rule_lb.text = _tr("【一次性消耗品】购买增加库存；在关卡内点击“使用”消耗1个且仅当前单局生效，过关或重开绝不跨关残留。", "[1-Use Consumables] Buy adds +1 stock; Use spends 1 for this attempt only — never persists to next stage.")
 	rule_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	rule_lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	rule_lb.text = _tr("可选辅助神装：每关限用 1 次（不售卖唯一通关能力）", "Optional Assist Gear: Max 1 Use / Stage")
+	rule_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rule_lb.add_theme_font_size_override("font_size", 12)
-	rule_lb.add_theme_color_override("font_color", Color("#67e8f9"))
-	rule_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule_lb.add_theme_color_override("font_color", Color("#cbd5e1"))
 	top_hb.add_child(rule_lb)
 	top_card.add_child(top_hb)
 	opt_body_vbox.add_child(top_card)
 
 	if not shop.is_unlocked():
 		var lock_box: PanelContainer = PanelContainer.new()
-		lock_box.mouse_filter = Control.MOUSE_FILTER_PASS
-		lock_box.add_theme_stylebox_override("panel", _make_flat_box(Color("#1a0b2e"), Color("#fb7185"), 2, 10, 16, 12))
+		lock_box.add_theme_stylebox_override("panel", _make_flat_box(Color("#1e1035"), Color("#c084fc"), 1, 10, 14, 14))
 		var l_lbl: Label = Label.new()
+		l_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		l_lbl.text = _tr(
-			"[锁] 炼金神装商城尚未解锁！通关第 50 关后开启（当前第一篇章进度 %d / 50）。所有关卡均无需商城道具即可无伤解谜通关！" % save.get_cleared_count(50),
-			"[锁] ALCHEMY SHOP LOCKED! Clear Stage 50 to unlock (%d / 50). Every stage is 100%% solvable without shop items!" % save.get_cleared_count(50)
-		)
-		l_lbl.add_theme_color_override("font_color", Color("#fda4af"))
+		l_lbl.text = _tr("🔒 通关第 050 关（第一幕终考）后解锁战术补给商城！", "🔒 Clear Stage 050 to unlock the Tactical Consumable Shop!")
+		l_lbl.add_theme_font_size_override("font_size", 15)
+		l_lbl.add_theme_color_override("font_color", Color("#e9d5ff"))
 		lock_box.add_child(l_lbl)
 		opt_body_vbox.add_child(lock_box)
+		return
 
-	var p_ref: Dictionary = _player_dict()
+	var p_cur: Dictionary = _eng_get("player", {})
+	var can_use_now: bool = in_game and (not p_cur.is_empty()) and (not bool(p_cur.get("dead", false)))
+
 	for it_var in shop.catalog:
 		var it: Dictionary = it_var
-		var item_id: String = str(it.get("id", ""))
-		var price: int = int(it.get("price", 100))
-		var owned: bool = shop.is_owned(item_id)
-		var equipped: bool = shop.is_equipped(item_id)
-		var used_now: bool = in_game and shop.has_used_in_stage(item_id)
+		var iid: String = str(it.get("id", ""))
+		var price: int = maxi(25, int(it.get("price", 80)))
+		var stock: int = shop.get_stock(iid)
+		var used_here: bool = shop.has_used_in_stage(iid)
 
 		var row_pc: PanelContainer = PanelContainer.new()
-		row_pc.mouse_filter = Control.MOUSE_FILTER_PASS
-		var b_col: Color = Color("#4ade80") if (owned and equipped) else (Color("#64748b") if owned else Color("#38bdf8"))
-		row_pc.add_theme_stylebox_override("panel", _make_flat_box(Color("#091332"), b_col, 1, 10, 12, 9))
+		row_pc.add_theme_stylebox_override("panel", _make_flat_box(Color("#081332"), Color("#4ade80") if used_here else Color("#1e3a8a"), 1, 8, 10, 8))
 		var hb: HBoxContainer = HBoxContainer.new()
-		hb.mouse_filter = Control.MOUSE_FILTER_PASS
-		hb.add_theme_constant_override("separation", 12)
+		hb.add_theme_constant_override("separation", 10)
 
 		var ic: TextureRect = TextureRect.new()
+		ic.texture = _tex(str(it.get("icon", "ui_coin_hud")))
 		ic.custom_minimum_size = Vector2(34.0, 34.0)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ic.texture = _tex(str(it.get("icon", "coin_gold")))
 		hb.add_child(ic)
 
 		var mid_vb: VBoxContainer = VBoxContainer.new()
 		mid_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		mid_vb.mouse_filter = Control.MOUSE_FILTER_PASS
-		mid_vb.add_theme_constant_override("separation", 2)
 		var nm_lb: Label = Label.new()
-		nm_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var used_tag: String = _tr("  [本关已触发1次]", "  [USED THIS STAGE]") if used_now else ""
-		nm_lb.text = str(it.get("enName" if save.lang == "en" else "zhName", item_id)) + used_tag
+		var base_nm: String = str(it.get("enName" if save.lang == "en" else "zhName", iid))
+		nm_lb.text = "%s   [%s: %d]" % [base_nm, _tr("库存", "Stock"), stock]
 		nm_lb.add_theme_font_size_override("font_size", 14)
-		nm_lb.add_theme_color_override("font_color", Color("#fde047") if owned else Color("#ecfeff"))
+		nm_lb.add_theme_color_override("font_color", Color("#4ade80") if stock > 0 else Color("#f8fafc"))
 		mid_vb.add_child(nm_lb)
 
 		var ds_lb: Label = Label.new()
-		ds_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		ds_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ds_lb.text = str(it.get("enDesc" if save.lang == "en" else "zhDesc", ""))
-		ds_lb.add_theme_font_size_override("font_size", 12)
+		ds_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ds_lb.add_theme_font_size_override("font_size", 11)
 		ds_lb.add_theme_color_override("font_color", Color("#94a3b8"))
 		mid_vb.add_child(ds_lb)
 		hb.add_child(mid_vb)
 
-		var act_btn: Button = Button.new()
-		act_btn.custom_minimum_size = Vector2(124.0, 36.0)
-		act_btn.mouse_filter = Control.MOUSE_FILTER_PASS
-		act_btn.disabled = not shop.is_unlocked()
-		if not owned:
-			act_btn.text = "%d G %s" % [price, _tr("购买", "BUY")]
-		else:
-			act_btn.text = _tr("已装备 ✓" if equipped else "点击装备", "EQUIPPED ✓" if equipped else "EQUIP")
-		act_btn.pressed.connect(func() -> void:
-			var res: Dictionary = shop.buy_or_toggle(item_id, _player_dict(), in_game)
-			if not bool(res.get("ok", false)):
-				audio.play_named("fake_buzz", 1.0)
-				if str(res.get("reason", "")) == "no_coins":
-					push_toast(_tr("金币不足！需要 %d G" % price, "Not enough coins! Need %d G" % price), "coin_gold", "#fb7185")
-			else:
-				audio.play_named("coin", 1.12)
-				if str(res.get("action", "")) == "already_used_this_stage":
-					push_toast(_tr("每件道具每关限用 1 次，将在下一关生效！", "1 use per stage—activates on next stage!"), "ui_hint", "#fde047")
-				last_hud_sig = ""
-				last_pad_sig = ""
-				refresh_hud()
+		var buy_btn: Button = Button.new()
+		buy_btn.custom_minimum_size = Vector2(106.0, 34.0)
+		buy_btn.text = _tr("购买+1 (%d)" % price, "BUY +1 (%d)" % price)
+		buy_btn.disabled = save.coins < price
+		buy_btn.pressed.connect(func() -> void:
+			var b_res: Dictionary = shop.buy_one(iid)
+			if bool(b_res.get("ok", false)):
+				audio.play_named("coin", 1.08)
 				_refresh_options_contents()
+				refresh_hud()
+			else:
+				audio.play_named("block", 0.95)
 		)
-		hb.add_child(act_btn)
+		hb.add_child(buy_btn)
+
+		var use_btn: Button = Button.new()
+		use_btn.custom_minimum_size = Vector2(114.0, 34.0)
+		if used_here:
+			use_btn.text = _tr("本局已用", "USED NOW")
+			use_btn.disabled = true
+		elif not can_use_now:
+			use_btn.text = _tr("进关可用", "IN-STAGE")
+			use_btn.disabled = true
+		elif stock <= 0:
+			use_btn.text = _tr("无库存", "0 STOCK")
+			use_btn.disabled = true
+		else:
+			use_btn.text = _tr("本局用1个", "USE 1 NOW")
+			use_btn.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 1, 6, 8, 4))
+			use_btn.pressed.connect(func() -> void:
+				var cur_p2: Dictionary = _eng_get("player", {})
+				var u_res: Dictionary = shop.consume_for_current_stage(iid, cur_p2, in_game)
+				if bool(u_res.get("ok", false)):
+					audio.play_named("shield_up", 1.08)
+					_refresh_options_contents()
+					refresh_hud()
+				else:
+					audio.play_named("block", 0.95)
+			)
+		hb.add_child(use_btn)
+
 		row_pc.add_child(hb)
 		opt_body_vbox.add_child(row_pc)
 

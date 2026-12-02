@@ -527,3 +527,11 @@ func play_sfx(freq: float, _dur: float = 0.10) -> void:
 		play_named("melee_slash")
 	else:
 		play_named("die")
+
+func stop_all() -> void:
+	if bgm_player != null:
+		bgm_player.stop()
+	for sp_v in sfx_pool:
+		var sp: AudioStreamPlayer = sp_v
+		if sp != null:
+			sp.stop()

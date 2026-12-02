@@ -202,12 +202,15 @@ func unsubscribe(event_name: String, callback: Callable) -> void:
 			arr.remove_at(i)
 
 func emit_event(event_name: String, payload: Dictionary = {}) -> void:
+	var has_ls: bool = listeners.has(event_name)
 	var evt: Dictionary = {
 		"name": event_name,
-		"payload": payload.duplicate(true),
+		"payload": payload.duplicate(true) if has_ls else payload,
 		"tick_ms": Time.get_ticks_msec()
 	}
 	event_queue.append(evt)
+	while event_queue.size() > 48:
+		event_queue.pop_front()
 	event_history.append(evt)
 	while event_history.size() > max_history:
 		event_history.pop_front()

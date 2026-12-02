@@ -2005,6 +2005,30 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	if bool(player.get("dead", false)):
 		return
 
+	# Active plasma/laser barrier gates zap & kill on contact (unless open or explicitly harmlessWall)!
+	var p_zap_r: Rect2 = Rect2(float(player["x"]) - 1.5, float(player["y"]) + 2.0, float(player["w"]) + 3.0, float(player["h"]) - 4.0)
+	for sg_zap_v in solids:
+		var sg_zap: Dictionary = sg_zap_v
+		var st_z: String = str(sg_zap.get("t", ""))
+		if st_z in ["signal_gate", "timed_gate", "paradox_gate", "beat_gate"] and not bool(sg_zap.get("harmlessWall", false)):
+			if not Sector1And2Mechanics.is_in_active_layer(sg_zap, active_layer):
+				continue
+			var gate_closed: bool = false
+			if st_z == "signal_gate":
+				gate_closed = not Sector1And2Mechanics.is_signal_gate_open(sg_zap, signal_groups)
+			elif st_z == "timed_gate":
+				gate_closed = time_elapsed < float(sg_zap.get("open_time", 5.0))
+			elif st_z == "paradox_gate":
+				gate_closed = (not paradox_unlocked) and (not bool(sg_zap.get("gate_open", false)))
+			elif st_z == "beat_gate":
+				gate_closed = not bool(sg_zap.get("is_open", false))
+			if gate_closed:
+				var gr_z: Rect2 = Rect2(float(sg_zap["x"]), float(sg_zap["y"]), float(sg_zap["w"]), float(sg_zap["h"]))
+				if GridMath.aabb_overlap(p_zap_r, gr_z):
+					kill_player(false, "laser_gate")
+					if bool(player.get("dead", false)):
+						return
+
 	if light_burst_timer > 0.0:
 		light_burst_timer = maxf(0.0, light_burst_timer - dt)
 

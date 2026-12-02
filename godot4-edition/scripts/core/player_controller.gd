@@ -6,9 +6,9 @@ const COYOTE_TIME_ASSIST: float = 0.175
 const JUMP_BUFFER_BASE: float = 0.145
 const JUMP_BUFFER_ASSIST: float = 0.185
 
-const GRAVITY_ACCEL: float = 1580.0
+const GRAVITY_ACCEL: float = 1600.0
 const TERMINAL_FALL_VY: float = 825.0
-const JUMP_VY_NORMAL: float = -620.0
+const JUMP_VY_NORMAL: float = -662.0
 const JUMP_VY_HEAVY: float = -462.0
 const FLIGHT_FLAP_VY: float = -415.0
 const GROUND_POUND_VY: float = 820.0
@@ -49,6 +49,11 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"jumps_left": start_jumps,
 		"max_jumps": start_jumps,
 		"air_jumps_used": 0,
+		"jump_hold_t": 0.0,
+		"jump_air_t": 0.0,
+		"jump_released_early": false,
+		"jump_cut_done": false,
+		"wall_phase_charges": 0,
 		"ground_pounding": false,
 		"sheathed": bool(props.get("startSheathed", false)),
 		"sword_sheathed": bool(props.get("startSheathed", false)),
@@ -495,7 +500,8 @@ static func step_movement_and_actions(
 		p["jumps_left"] = int(p["max_jumps"])
 		p["air_jumps_used"] = 0
 		p["ground_pounding"] = false
-		p["wing_fuel"] = minf(float(p.get("max_wing_fuel", 100.0)), float(p.get("wing_fuel", 100.0)) + 65.0 * dt)
+		if not bool(p.get("from_shop_flight", false)):
+			p["wing_fuel"] = minf(float(p.get("max_wing_fuel", 100.0)), float(p.get("wing_fuel", 100.0)) + 65.0 * dt)
 	else:
 		p["coyote"] = maxf(0.0, float(p["coyote"]) - dt)
 
@@ -517,7 +523,12 @@ static func step_movement_and_actions(
 			eng.jump_buffer_timer = 0.0
 			p["spring_trail_timer"] = 0.0
 			p["vy"] = FLIGHT_FLAP_VY * float(p["grav_dir"])
-			if bool(props.get("wingShadowFuel", false)) or bool(props.get("limitedWingFuel", false)):
+			if bool(p.get("from_shop_flight", false)):
+				p["wing_fuel"] = maxf(0.0, float(p.get("wing_fuel", 75.0)) - 25.0)
+				if float(p["wing_fuel"]) <= 0.5:
+					p["has_flight"] = false
+					p["from_shop_flight"] = false
+			elif bool(props.get("wingShadowFuel", false)) or bool(props.get("limitedWingFuel", false)):
 				var drain: float = clampf(960.0 / maxf(24.0, eng.world_state.shadow_length_px), 6.0, 28.0)
 				p["wing_fuel"] = maxf(0.0, float(p["wing_fuel"]) - drain)
 			p["last_action_tag"] = "fly_flap"
@@ -560,6 +571,10 @@ static func step_movement_and_actions(
 
 			p["coyote"] = 0.0
 			p["on_ground"] = false
+			p["jump_hold_t"] = 0.0
+			p["jump_air_t"] = 0.0
+			p["jump_released_early"] = false
+			p["jump_cut_done"] = false
 			p["on_slope_ramp"] = false
 			p["slope_jump_consumed"] = true
 			var jvy: float = JUMP_VY_HEAVY if (float(p["heavy_curse_timer"]) > 0.0 or int(p.get("carried_coins", 0)) >= 4) else (-652.0 if is_air else JUMP_VY_NORMAL)
@@ -576,11 +591,32 @@ static func step_movement_and_actions(
 			eng.emit_sfx("jump_air" if is_air else "jump")
 			eng.spawn_particles(float(p["x"]) + 14.0, foot_py, Color("#c084fc") if is_air else Color("#00f5ff"), 8, 0.9)
 
-	# Smooth variable-gravity short-hop handled continuously in gravity integration (no abrupt vy kink!)
-	if bool(inp.get("jump_released", false)):
-		p["jump_cut_active"] = true
-	elif bool(p["on_ground"]) or jump_held:
-		p["jump_cut_active"] = false
+	# Precision 3-Tier Variable Jump Height with 4-Frame Minimum Hop Floor:
+	# - Any quick tap (1..5 frames / <=85ms): guaranteed ~1.08-tile short hop (clears 1-tile floor spikes, ducks under 2.2-tile ceiling spikes!)
+	# - Medium press (8..13 frames): ~1.7..2.2-tile hop
+	# - Full hold (>=18 frames): ~2.76-tile full jump
+	if bool(p["on_ground"]):
+		p["jump_hold_t"] = 0.0
+		p["jump_air_t"] = 0.0
+		p["jump_released_early"] = false
+		p["jump_cut_done"] = false
+	else:
+		p["jump_air_t"] = float(p.get("jump_air_t", 0.0)) + dt
+		var rising_rel: float = float(p["vy"]) * float(p["grav_dir"])
+		if rising_rel < 0.0 and float(p.get("spring_trail_timer", 0.0)) <= 0.0 and float(p.get("catapult_vx_timer", 0.0)) <= 0.0 and not bool(p.get("has_flight", false)):
+			if jump_held and not bool(inp.get("jump_released", false)):
+				p["jump_hold_t"] = float(p.get("jump_hold_t", 0.0)) + dt
+			else:
+				p["jump_released_early"] = true
+			if bool(p.get("jump_released_early", false)) and (not bool(p.get("jump_cut_done", false))) and float(p.get("jump_air_t", 0.0)) >= 0.080:
+				p["jump_cut_done"] = true
+				var held_s: float = float(p.get("jump_hold_t", 0.0))
+				if held_s <= 0.095:
+					if rising_rel < -195.0:
+						p["vy"] = -195.0 * float(p["grav_dir"])
+				else:
+					if rising_rel < -160.0:
+						p["vy"] = (rising_rel * 0.50) * float(p["grav_dir"])
 
 	# Combat gating when sword is actively sheathed
 	if bool(inp.get("slash_pressed", false)):
@@ -629,8 +665,8 @@ static func step_movement_and_actions(
 	if bool(p.get("ground_pounding", false)):
 		grav_scale = 1.90
 	elif not bool(p["on_ground"]) and not bool(p["has_flight"]):
-		if rel_vy < -55.0 and (not jump_held) and float(p.get("spring_trail_timer", 0.0)) <= 0.0:
-			grav_scale = 2.02
+		if rel_vy < -40.0 and bool(p.get("jump_cut_done", false)) and float(p.get("spring_trail_timer", 0.0)) <= 0.0 and float(p.get("catapult_vx_timer", 0.0)) <= 0.0:
+			grav_scale = 2.65 if float(p.get("jump_hold_t", 0.0)) <= 0.095 else 2.15
 		elif jump_held and absf(rel_vy) <= 82.0:
 			grav_scale = 0.65
 		elif rel_vy > 35.0:
