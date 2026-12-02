@@ -99,6 +99,10 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"afterimage_timer": 0.0,
 		"catapult_vx": 0.0,
 		"catapult_vx_timer": 0.0,
+		"active_belt_vx": 0.0,
+		"air_belt_vx": 0.0,
+		"on_slope_ramp": false,
+		"slope_jump_consumed": false,
 		"heat_meter": 0.0,
 		"heavy_curse_timer": 0.0,
 		"reverse_curse_timer": 0.0,
@@ -126,20 +130,17 @@ static func toggle_sheathe(eng: RefCounted, p: Dictionary) -> bool:
 		p["melee_anim"] = 0.0
 		p["attack_anim"] = 0.0
 		p["last_action_tag"] = "feint_slash"
-		eng.add_float_text(float(p["x"]), float(p["y"]) - 14.0, "FEINT!", "#fde047")
 
 	var next_sh: bool = not bool(p.get("sheathed", false))
 	p["sheathed"] = next_sh
 	if next_sh:
 		p["last_action_tag"] = "sheathe"
 		eng.emit_sfx("sword_sheathe")
-		eng.emit_toast("破魔剑已归鞘 · 解除攻击敌意姿态！", "SWORD SHEATHED · CALM STANCE!", "icon_sword", "#4ade80")
 		if eng.has_method("fire_logic_event"):
 			eng.fire_logic_event("player", "on_sheathe", {})
 	else:
 		p["last_action_tag"] = "unsheathe"
 		eng.emit_sfx("melee_slash")
-		eng.emit_toast("破魔剑已出鞘 · 恢复战斗姿态！", "SWORD DRAWN · COMBAT READY!", "icon_sword", "#00f5ff")
 	eng.hud_dirty = true
 	return next_sh
 
@@ -250,6 +251,9 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 			if eng.has_method("fire_logic_event"):
 				eng.fire_logic_event(str(ie.get("uuid", "")), "on_activate", {})
 			return true
+		elif iet == "s3_valve" and not bool(ie.get("spun", false)):
+			Sector3Arcadia.activate_valve(eng, ie)
+			return true
 		elif iet == "sign" and eng.has_method("fire_logic_event"):
 			eng.fire_logic_event(str(ie.get("uuid", "")), "on_interact", {})
 
@@ -268,12 +272,34 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 	var px_front: float = (float(p["x"]) + float(p["w"]) + 8.0) if int(p["facing"]) >= 0 else (float(p["x"]) - 34.0)
 	var py_foot: float = float(p["y"]) + float(p["h"]) - 32.0
 
-	# 1. If currently carrying a portable entity, place cleanly when still or toss forward when moving!
+	# Find nearest unfilled receptacle / weight scale within 56px for forgiving auto-snap placement
+	var snap_slot_pos: Vector2 = Vector2(-99999.0, -99999.0)
+	var p_mid: Vector2 = Vector2(float(p["x"]) + float(p["w"]) * 0.5, float(p["y"]) + float(p["h"]) * 0.5)
+	var best_slot_d: float = 58.0
+	for sl_v in eng.entities:
+		var sld: Dictionary = sl_v
+		if str(sld.get("t", "")) in ["battery_slot", "root_slot", "patch_slot", "return_slot", "echo_pad", "echo_rec_pad"] and not bool(sld.get("filled", false)):
+			var sc_pt: Vector2 = Vector2(float(sld["x"]) + float(sld.get("w", 32.0)) * 0.5 - 14.0, float(sld["y"]) + float(sld.get("h", 32.0)) - 30.0)
+			var d_sl: float = p_mid.distance_to(sc_pt)
+			if d_sl < best_slot_d:
+				best_slot_d = d_sl
+				snap_slot_pos = sc_pt
+	for ws_s in eng.solids:
+		var wsd_s: Dictionary = ws_s
+		if str(wsd_s.get("t", "")) == "weight_scale" or str(wsd_s.get("role", "")) == "weight_scale":
+			var wc_pt: Vector2 = Vector2(clampf(p_mid.x - 14.0, float(wsd_s["x"]) + 4.0, float(wsd_s["x"]) + float(wsd_s["w"]) - 32.0), float(wsd_s["y"]) - 30.0)
+			var d_ws: float = p_mid.distance_to(wc_pt)
+			if d_ws < best_slot_d:
+				best_slot_d = d_ws
+				snap_slot_pos = wc_pt
+
+	# 1. If currently carrying a portable entity, place cleanly when still (snapping to nearby slot) or toss forward when moving!
 	if not eng.carrying_item.is_empty():
 		var item: Dictionary = eng.carrying_item
 		item["carried"] = false
-		item["x"] = px_front if moving_horiz else (float(p["x"]) + float(p["facing"]) * 12.0)
-		item["y"] = py_foot
+		var use_snap: bool = (not moving_horiz) and snap_slot_pos.x > -9000.0
+		item["x"] = snap_slot_pos.x if use_snap else (px_front if moving_horiz else (float(p["x"]) + float(p["facing"]) * 12.0))
+		item["y"] = snap_slot_pos.y if use_snap else py_foot
 		item["thrown_vx"] = (float(p["facing"]) * 285.0) if moving_horiz else 0.0
 		item["thrown_vy"] = (-195.0 * float(p["grav_dir"])) if moving_horiz else 0.0
 		eng.carrying_item = {}
@@ -299,7 +325,7 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 					return true
 
 	# 3. Unequip / drop active shield ONLY in stages/zones with weight_scale, magnetic flower, or shield-tool puzzles!
-	var shield_puzzle_near: bool = int(eng.lv_id) in [11, 20, 33, 53]
+	var shield_puzzle_near: bool = eng.has_shield_tool_puzzle() if eng.has_method("has_shield_tool_puzzle") else false
 	if not shield_puzzle_near and bool(p.get("shield", false)):
 		for ws_v in eng.solids:
 			var wsd: Dictionary = ws_v
@@ -332,6 +358,8 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 			"layer": eng.active_layer
 		}
 		eng.entities.append(dropped_shield)
+		if eng.has_method("fire_logic_event"):
+			eng.fire_logic_event("player", "on_shield_drop", {})
 		eng.emit_sfx("shield_parry")
 		eng.emit_toast("已主动卸下能量护盾作为配重/磁吸工具！", "SHIELD DROPPED AS TOOL / WEIGHT!", "icon_shield", "#38bdf8")
 		eng.hud_dirty = true
@@ -435,11 +463,20 @@ static func step_movement_and_actions(
 		accel = (4180.0 if bool(p["on_ground"]) else 3680.0) * ctl_mul
 
 	var jump_held: bool = bool(inp.get("jump_held", false))
-	var target_vx: float = float(move_dir) * max_run_spd
+	if not jump_held:
+		p["slope_jump_consumed"] = false
+	var belt_now: float = float(p.get("active_belt_vx", 0.0))
+	if bool(p["on_ground"]):
+		p["air_belt_vx"] = belt_now * 0.92
+	else:
+		p["air_belt_vx"] = move_toward(float(p.get("air_belt_vx", 0.0)), 0.0, 95.0 * dt)
+	var eff_belt: float = belt_now if bool(p["on_ground"]) else float(p.get("air_belt_vx", 0.0))
+	var apex_boost: float = 1.06 if ((not bool(p["on_ground"])) and absf(float(p["vy"])) <= 82.0) else 1.0
+	var target_vx: float = float(move_dir) * max_run_spd * apex_boost + eff_belt
 	if float(p["vx"]) < target_vx:
-		p["vx"] = minf(target_vx, float(p["vx"]) + accel * dt)
+		p["vx"] = minf(target_vx, float(p["vx"]) + (accel + absf(eff_belt) * 6.0) * dt)
 	elif float(p["vx"]) > target_vx:
-		p["vx"] = maxf(target_vx, float(p["vx"]) - accel * dt)
+		p["vx"] = maxf(target_vx, float(p["vx"]) - (accel + absf(eff_belt) * 6.0) * dt)
 
 	if move_dir != 0:
 		var backwalk_lock: bool = bool(inp.get("lock_facing", false))
@@ -469,6 +506,8 @@ static func step_movement_and_actions(
 	var shoot_triggered: bool = bool(inp.get("shoot_pressed", false))
 	var buf_win: float = JUMP_BUFFER_ASSIST if assist_on else JUMP_BUFFER_BASE
 	if bool(inp.get("jump_pressed", false)):
+		eng.jump_buffer_timer = buf_win
+	elif bool(p["on_ground"]) and bool(p.get("on_slope_ramp", false)) and jump_held and not bool(p.get("slope_jump_consumed", false)):
 		eng.jump_buffer_timer = buf_win
 	elif eng.jump_buffer_timer > 0.0:
 		eng.jump_buffer_timer = maxf(0.0, eng.jump_buffer_timer - dt)
@@ -521,6 +560,8 @@ static func step_movement_and_actions(
 
 			p["coyote"] = 0.0
 			p["on_ground"] = false
+			p["on_slope_ramp"] = false
+			p["slope_jump_consumed"] = true
 			var jvy: float = JUMP_VY_HEAVY if (float(p["heavy_curse_timer"]) > 0.0 or int(p.get("carried_coins", 0)) >= 4) else (-652.0 if is_air else JUMP_VY_NORMAL)
 			var cur_vy_rel: float = float(p["vy"]) * float(p["grav_dir"])
 			if is_air and cur_vy_rel < jvy:
@@ -545,7 +586,6 @@ static func step_movement_and_actions(
 	if bool(inp.get("slash_pressed", false)):
 		if bool(p.get("sheathed", false)):
 			eng.emit_sfx("sword_sheathe")
-			eng.add_float_text(float(p["x"]), float(p["y"]) - 10.0, "SHEATHED", "#4ade80")
 		else:
 			p["attack_count_stage"] = int(p.get("attack_count_stage", 0)) + 1
 			p["last_action_tag"] = "slash"
@@ -556,7 +596,6 @@ static func step_movement_and_actions(
 	if shoot_triggered:
 		if bool(p.get("sheathed", false)):
 			eng.emit_sfx("sword_sheathe")
-			eng.add_float_text(float(p["x"]), float(p["y"]) - 10.0, "SHEATHED", "#4ade80")
 		else:
 			p["attack_count_stage"] = int(p.get("attack_count_stage", 0)) + 1
 			p["last_action_tag"] = "shoot"
@@ -592,8 +631,8 @@ static func step_movement_and_actions(
 	elif not bool(p["on_ground"]) and not bool(p["has_flight"]):
 		if rel_vy < -55.0 and (not jump_held) and float(p.get("spring_trail_timer", 0.0)) <= 0.0:
 			grav_scale = 2.02
-		elif jump_held and absf(rel_vy) <= 68.0:
-			grav_scale = 0.80
+		elif jump_held and absf(rel_vy) <= 82.0:
+			grav_scale = 0.65
 		elif rel_vy > 35.0:
 			grav_scale = 1.32
 	elif bool(p["has_flight"]) and not bool(p.get("wings_folded", false)) and jump_held and rel_vy > 110.0:

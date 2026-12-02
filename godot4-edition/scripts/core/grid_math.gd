@@ -50,7 +50,7 @@ static func collide_aabb_with_slope(
 	var min_x: float = minf(x0, x1)
 	var max_x: float = maxf(x0, x1)
 	var foot_x: float = clampf(box.position.x + box.size.x * 0.5, min_x, max_x)
-	if box.position.x + box.size.x <= min_x + 1.0 or box.position.x >= max_x - 1.0:
+	if box.position.x + box.size.x <= min_x - 2.0 or box.position.x >= max_x + 2.0:
 		return { "hit": false, "surface_y": 0.0, "normal": Vector2.UP, "t": 0.0 }
 	var surf_y: float = sample_slope_y(foot_x, x0, y0, x1, y1)
 	var foot_y: float = box.position.y + box.size.y

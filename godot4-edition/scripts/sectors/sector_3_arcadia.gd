@@ -341,10 +341,12 @@ static func activate_valve(eng: RefCounted, e: Dictionary) -> void:
 		return
 
 	e["spun"] = true
-	var pgrp: String = str(e.get("pipe_group", ""))
+	var pgrp: String = str(e.get("pipe_group", e.get("pipeGroup", "")))
 	if pgrp != "":
 		eng.s3_valves[pgrp] = true
 	eng.emit_sfx("valve_turn")
+	if eng.has_method("fire_logic_event"):
+		eng.fire_logic_event(str(e.get("uuid", "")), "on_activate", { "pipe_group": pgrp })
 	eng.trigger_shake(5.0, 0.18)
 	var cx: float = float(e["x"]) + float(e["w"]) * 0.5
 	var cy: float = float(e["y"]) + float(e["h"]) * 0.5
@@ -443,7 +445,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					eng.spring_impulse_scale(0.72, 1.34)
 					eng.emit_sfx("spring")
 					eng.add_shock_ring(float(s["x"]) + float(s["w"]) * 0.5, float(s["y"]), Color("#38bdf8"), 42.0, 0.25)
-					eng.emit_toast("高压喷泉绿管 · 冲天水柱弹射！", "PRESSURIZED WATER GEYSER!", "s3_pipe_tall", "#38bdf8")
+					pass
 
 			if str(s.get("mode", "")) == "lethal_drop" and not bool(s["lowered"]):
 				if float(p["x"]) >= float(s["x"]) + float(s["w"]) - 2.0 and float(p["x"]) <= float(s["x"]) + float(s["w"]) + 36.0 and float(p["vy"]) > 510.0 and float(p["y"]) > float(s["foot_y"]) - 96.0:
@@ -515,7 +517,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					s["respawn_timer"] = 2.5
 					eng.emit_sfx("cloud_hollow")
 					eng.spawn_particles(float(s["x"]) + float(s["w"]) * 0.5, float(s["y"]) + 12.0, Color("#ffffff"), 14)
-					eng.emit_toast("虚胖棉花假云 · 一踩就散！", "POOF! FAKE COTTON CLOUD!", "s3_cloud_safe", "#93c5fd")
+					pass
 
 		elif st == "s3_drop_block":
 			if bool(s.get("broken", false)):
@@ -901,17 +903,17 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 					p["catapult_vx"] = -455.0
 					p["catapult_vx_timer"] = 0.48
 					p["spring_trail_timer"] = 0.54
-					eng.emit_toast("反向木夹弹射 · 嗖地把你往后高抛！", "REVERSE CATAPULT FLING!", "s3_catapult_trap", "#fb923c")
+					pass
 				elif cm == "high_secret":
 					p["vy"] = -935.0
 					p["spring_trail_timer"] = 0.56
-					eng.emit_toast("强力木夹冲天弹射！", "SKYWARD CATAPULT LAUNCH!", "s3_catapult_trap", "#4ade80")
+					pass
 				else:
 					p["vy"] = -845.0
 					p["catapult_vx"] = 515.0
 					p["catapult_vx_timer"] = 0.88
 					p["spring_trail_timer"] = 0.56
-					eng.emit_toast("飞跃木夹助推 · 横跨大峡谷！", "LONG-JUMP CATAPULT BOOST!", "s3_catapult_trap", "#38bdf8")
+					pass
 		elif et == "s3_bomb_trophy":
 			var fuse: float = float(e.get("fuse", -1.0))
 			if fuse < 0.0 and GridMath.aabb_overlap(p_rect, er):
@@ -938,6 +940,8 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 					if str(sc_d.get("t", "")) in ["wood_crate", "s3_drop_block", "tanuki_log"] and GridMath.aabb_overlap(mouth_r, Rect2(float(sc_d["x"]), float(sc_d["y"]), float(sc_d["w"]), float(sc_d["h"]))):
 						e["stone_plugged"] = true
 						eng.emit_sfx("valve_turn")
+						if eng.has_method("fire_logic_event"):
+							eng.fire_logic_event(str(e.get("uuid", "")), "on_activate", { "pipe_group": pgrp_s })
 						break
 				if not bool(e["stone_plugged"]):
 					var in_beam: bool = (float(p["x"]) + float(p["w"]) > float(e["x"]) - 10.0) and (float(p["x"]) < float(e["x"]) + float(e["w"]) + 10.0) and (float(p["y"]) > float(e["y"])) and (float(p["y"]) < float(e["y"]) + float(e["h"]) + 4.2 * GridMath.TILE)

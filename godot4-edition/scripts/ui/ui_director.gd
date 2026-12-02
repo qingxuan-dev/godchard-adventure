@@ -66,6 +66,8 @@ var cg_after_stage_id: int = 0
 
 var anim_time: float = 0.0
 var clear_medal_anim_t: float = 0.0
+var clear_earned_stars: int = 5
+var clear_star_chime_idx: int = 0
 
 var banner_timer: float = 0.0
 var banner_text: String = ""
@@ -833,7 +835,7 @@ func push_visual_subtitle(
 		"max_life": dur,
 		"tag": tag
 	})
-	while active_subtitles.size() > 3:
+	while active_subtitles.size() > 1:
 		active_subtitles.pop_front()
 	if subtitle_overlay_canvas != null:
 		subtitle_overlay_canvas.queue_redraw()
@@ -888,81 +890,6 @@ func _draw_hud_status_bars() -> void:
 	if hud_bars_canvas != null:
 		hud_bars_canvas.visible = false
 	return
-	var p: Dictionary = _player_dict()
-	if p.is_empty():
-		return
-
-	var bars: Array = []
-	var poison_t: float = float(p.get("poison_timer", 0.0))
-	var poison_max: float = maxf(6.0, float(p.get("poison_max", 8.0)))
-	if poison_t > 0.01:
-		bars.append({
-			"icon": "icon_poison",
-			"label": (_tr("▲毒态 ", "▲TOXIN ") if save.colorblind_mode else _tr("毒态 ", "TOXIN ")) + "%.1fs" % poison_t,
-			"ratio": clampf(poison_t / poison_max, 0.0, 1.0),
-			"sub_tick": -1.0,
-			"col": Color("#a3e635")
-		})
-
-	var cure_t: float = float(p.get("antidote_window", 0.0))
-	var cure_max: float = maxf(4.0, float(p.get("antidote_max", 5.0)))
-	var plant_short_t: float = float(p.get("antidote_short_window", p.get("plant_cure_window", cure_t * 0.5)))
-	if cure_t > 0.01:
-		bars.append({
-			"icon": "item_antidote",
-			"label": (_tr("◆解毒双窗 ", "◆CURE WIN ") if save.colorblind_mode else _tr("解毒窗 ", "CURE ")) + "%.1fs" % cure_t,
-			"ratio": clampf(cure_t / cure_max, 0.0, 1.0),
-			"sub_tick": clampf(plant_short_t / cure_max, 0.15, 0.85),
-			"col": Color("#38bdf8")
-		})
-
-	var has_wings: bool = bool(p.get("has_flight", false))
-	var wing_fuel: float = float(p.get("wing_fuel", p.get("flight_energy", -1.0)))
-	var shadow_len: float = float(_ws_get("shadow_length_px", 64.0))
-	if has_wings:
-		var w_ratio: float = clampf(wing_fuel / 100.0, 0.0, 1.0) if wing_fuel >= 0.0 else clampf(shadow_len / 220.0, 0.12, 1.0)
-		var folded_s: String = _tr("[折翼]", "[FOLD]") if bool(p.get("wings_folded", false)) else ""
-		bars.append({
-			"icon": "icon_wing",
-			"label": _tr("影翼续航%s %.0f%%" % [folded_s, w_ratio * 100.0], "SHADOW WING%s %.0f%%" % [folded_s, w_ratio * 100.0]),
-			"ratio": w_ratio,
-			"sub_tick": -1.0,
-			"col": Color("#67e8f9")
-		})
-
-	var heat_v: float = maxf(float(p.get("heat_meter", 0.0)), float(_ws_get("sun_heat", 0.0)))
-	if heat_v > 1.0 or (_cur_lv_id() in [68, 132, 133, 141, 149, 150] and heat_v > 0.05):
-		var h_ratio: float = clampf(heat_v / 100.0, 0.0, 1.0)
-		bars.append({
-			"icon": "s3_sun_angry",
-			"label": _tr("☀太阳热量 %.0f%%" % (h_ratio * 100.0), "☀SOLAR HEAT %.0f%%" % (h_ratio * 100.0)),
-			"ratio": h_ratio,
-			"sub_tick": 0.75,
-			"col": Color("#fb7185") if h_ratio >= 0.75 else Color("#fb923c")
-		})
-
-	hud_bars_canvas.visible = not bars.is_empty()
-	if bars.is_empty():
-		return
-
-	for i in range(mini(3, bars.size())):
-		var b: Dictionary = bars[i]
-		var bx: float = 4.0 + float(i) * 168.0
-		var by: float = 2.0
-		var bw: float = 160.0
-		var bh: float = 18.0
-		var col: Color = b["col"]
-		hud_bars_canvas.draw_rect(Rect2(bx, by, bw, bh), Color(0.02, 0.05, 0.16, 0.88), true)
-		hud_bars_canvas.draw_rect(Rect2(bx + 22.0, by + 3.0, (bw - 25.0) * float(b["ratio"]), bh - 6.0), Color(col.r, col.g, col.b, 0.55), true)
-		var sub_t: float = float(b["sub_tick"])
-		if sub_t > 0.0:
-			var tx: float = bx + 22.0 + (bw - 25.0) * sub_t
-			hud_bars_canvas.draw_line(Vector2(tx, by + 2.0), Vector2(tx, by + bh - 2.0), Color("#fde047"), 2.0)
-		hud_bars_canvas.draw_rect(Rect2(bx, by, bw, bh), col, false, 1.2)
-		var ic: Texture2D = _tex(str(b["icon"]))
-		if ic != null:
-			hud_bars_canvas.draw_texture_rect(ic, Rect2(bx + 3.0, by + 1.0, 16.0, 16.0), false)
-		hud_bars_canvas.draw_string(font_main, Vector2(bx + 24.0, by + 13.5), str(b["label"]), HORIZONTAL_ALIGNMENT_LEFT, bw - 26.0, 10, Color.WHITE)
 
 func _on_hud_grid_pressed() -> void:
 	audio.play_named("block", 1.04)
@@ -1536,7 +1463,8 @@ func handle_unhandled_gameplay_input(event: InputEvent) -> bool:
 				mouse_pad_role = ""
 				consumed = true
 			_recompute_touch_actions()
-			touch_overlay.queue_redraw()
+			if _touch_visual_dirty:
+				touch_overlay.queue_redraw()
 	elif (not is_mobile_platform) and save.pad_mode == "always" and event is InputEventMouseMotion and mouse_pad_pressed:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
 		mouse_pad_pos = mm.position
@@ -1608,9 +1536,12 @@ func _apply_action_finger(pt: Vector2) -> void:
 	if best_act != "":
 		touch_state[best_act] = true
 
+var _touch_before_buf: Dictionary = {}
+var _touch_visual_dirty: bool = false
+
 func _recompute_touch_actions() -> void:
-	var before_state: Dictionary = touch_state.duplicate()
 	for k in touch_state.keys():
+		_touch_before_buf[k] = touch_state[k]
 		touch_state[k] = false
 	for idx_k in touch_currs.keys():
 		var role: String = str(touch_roles.get(idx_k, "canvas"))
@@ -1634,9 +1565,12 @@ func _recompute_touch_actions() -> void:
 		elif mouse_pad_role == "action":
 			_apply_action_finger(mouse_pad_pos)
 
+	_touch_visual_dirty = false
 	for k_edge in touch_state.keys():
-		var was_on: bool = bool(before_state.get(k_edge, false))
+		var was_on: bool = bool(_touch_before_buf.get(k_edge, false))
 		var now_on: bool = bool(touch_state.get(k_edge, false))
+		if now_on != was_on:
+			_touch_visual_dirty = true
 		if now_on and not was_on:
 			touch_latched_press[k_edge] = true
 		elif (not now_on) and was_on:
@@ -1704,18 +1638,15 @@ func _draw_touch_overlay() -> void:
 		var r: Rect2 = b["rect"]
 		var pressed_now: bool = bool(touch_state.get(act, false))
 		var hl_active: bool = bool(b.get("highlight", false))
-		var draw_r: Rect2 = r.grow(-2.0) if pressed_now else r
-		var bg_c: Color = Color(0.05, 0.24, 0.18, alpha_base * 0.92) if hl_active else Color(0.03, 0.06, 0.18, alpha_base * 0.92)
-		touch_overlay.draw_rect(draw_r.grow(-2.0), bg_c, true)
-		var tint: Color = Color(1.22, 1.22, 1.05, 1.0) if pressed_now else Color(1.0, 1.0, 1.0, alpha_base)
+		var draw_r: Rect2 = r.grow(3.0) if pressed_now else r
+		if pressed_now or hl_active:
+			var glow_c: Color = Color(0.29, 0.87, 0.50, 0.26) if hl_active else Color(0.0, 0.96, 1.0, 0.26)
+			touch_overlay.draw_circle(draw_r.get_center(), minf(draw_r.size.x, draw_r.size.y) * 0.50, glow_c)
+			touch_overlay.draw_arc(draw_r.get_center(), minf(draw_r.size.x, draw_r.size.y) * 0.50, 0.0, TAU, 36, Color(glow_c.r, glow_c.g, glow_c.b, 0.78), 2.2)
+		var tint: Color = Color(1.18, 1.18, 1.06, 1.0) if pressed_now else Color(1.0, 1.0, 1.0, alpha_base)
 		var tex: Texture2D = _tex(str(b["tex"]))
 		if tex != null:
 			touch_overlay.draw_texture_rect(tex, draw_r, false, tint)
-		else:
-			touch_overlay.draw_rect(draw_r, Color(0.05, 0.12, 0.32, alpha_base), true)
-			touch_overlay.draw_rect(draw_r, Color("#00f5ff"), false, 2.0)
-		if pressed_now or hl_active:
-			touch_overlay.draw_rect(draw_r, Color("#4ade80") if hl_active else Color(0.0, 0.96, 1.0, 0.85), false, 2.2)
 		var lbl_s: String = str(b.get("label", ""))
 		if lbl_s != "" and font_main != null:
 			touch_overlay.draw_rect(Rect2(draw_r.position.x + 2.0, draw_r.position.y + draw_r.size.y - 16.0, draw_r.size.x - 4.0, 14.0), Color(0.01, 0.03, 0.10, 0.78 * alpha_base), true)
@@ -3405,46 +3336,91 @@ func _refresh_hint_contents() -> void:
 	btn_hint_resume.text = _tr("继续挑战 (可左右拖拽上方蓝图平移查看)", "CONTINUE CHALLENGE (Drag Blueprint to Pan)")
 	call_deferred("_sync_hint_vbox_layout")
 
-# --- 4E. STAGE CLEAR SUMMARY MODAL (4-Tier Medal Promotion Animation + Time + Deaths) ---
-func _build_clear_modal() -> void:
-	clear_panel = _center_card(612.0, 396.0, Color("#4ade80"))
-	var vb: VBoxContainer = VBoxContainer.new()
-	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", 10)
-	clear_panel.add_child(vb)
+func _make_tex_btn_style(tex_key: String, mod_col: Color = Color.WHITE) -> StyleBox:
+	var t: Texture2D = _tex(tex_key)
+	if t == null:
+		return _make_flat_box(Color("#091938"), Color("#38bdf8"), 2, 8, 12, 6)
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = t
+	sb.texture_margin_left = 22.0
+	sb.texture_margin_right = 22.0
+	sb.texture_margin_top = 14.0
+	sb.texture_margin_bottom = 14.0
+	sb.content_margin_left = 14.0
+	sb.content_margin_right = 14.0
+	sb.content_margin_top = 6.0
+	sb.content_margin_bottom = 6.0
+	sb.modulate_color = mod_col
+	return sb
 
-	var hdr_hb: HBoxContainer = HBoxContainer.new()
-	hdr_hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	hdr_hb.add_theme_constant_override("separation", 8)
-	var chk_ic: TextureRect = TextureRect.new()
-	chk_ic.custom_minimum_size = Vector2(28.0, 28.0)
-	chk_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	chk_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	chk_ic.texture = _tex("badge_clear" if textures.has("badge_clear") else "ui_btn_check")
-	hdr_hb.add_child(chk_ic)
+# --- 4E. ILLUSTRATED PIXEL-ART STAGE CLEAR VICTORY PLAQUE + ANIMATED 5-STAR SHOWCASE ---
+func _build_clear_modal() -> void:
+	clear_panel = PanelContainer.new()
+	clear_panel.anchor_left = 0.5
+	clear_panel.anchor_right = 0.5
+	clear_panel.anchor_top = 0.5
+	clear_panel.anchor_bottom = 0.5
+	clear_panel.offset_left = -332.0
+	clear_panel.offset_right = 332.0
+	clear_panel.offset_top = -206.0
+	clear_panel.offset_bottom = 206.0
+	var empty_sb: StyleBoxEmpty = StyleBoxEmpty.new()
+	clear_panel.add_theme_stylebox_override("panel", empty_sb)
+	clear_panel.visible = false
+	modal_backdrop.add_child(clear_panel)
+
+	var root_c: Control = Control.new()
+	root_c.custom_minimum_size = Vector2(664.0, 412.0)
+	root_c.mouse_filter = Control.MOUSE_FILTER_PASS
+	clear_panel.add_child(root_c)
+
+	var plaque_bg: TextureRect = TextureRect.new()
+	plaque_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	plaque_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	plaque_bg.stretch_mode = TextureRect.STRETCH_SCALE
+	plaque_bg.texture = _tex("ui_clear_plaque")
+	plaque_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_c.add_child(plaque_bg)
+
+	var vb: VBoxContainer = VBoxContainer.new()
+	vb.anchor_left = 0.0
+	vb.anchor_right = 1.0
+	vb.anchor_top = 0.0
+	vb.anchor_bottom = 1.0
+	vb.offset_left = 58.0
+	vb.offset_right = -58.0
+	vb.offset_top = 106.0
+	vb.offset_bottom = -44.0
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	vb.add_theme_constant_override("separation", 6)
+	root_c.add_child(vb)
+
 	clear_title_lbl = Label.new()
-	clear_title_lbl.add_theme_font_size_override("font_size", 22)
-	clear_title_lbl.add_theme_color_override("font_color", Color("#4ade80"))
-	hdr_hb.add_child(clear_title_lbl)
-	vb.add_child(hdr_hb)
+	clear_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	clear_title_lbl.add_theme_font_size_override("font_size", 24)
+	clear_title_lbl.add_theme_color_override("font_color", Color("#fef08a"))
+	clear_title_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
+	clear_title_lbl.add_theme_constant_override("outline_size", 5)
+	vb.add_child(clear_title_lbl)
 
 	clear_sub_lbl = Label.new()
 	clear_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clear_sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	clear_sub_lbl.add_theme_font_size_override("font_size", 14)
-	clear_sub_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
+	clear_sub_lbl.add_theme_color_override("font_color", Color("#a5f3fc"))
+	clear_sub_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
+	clear_sub_lbl.add_theme_constant_override("outline_size", 3)
 	vb.add_child(clear_sub_lbl)
 
 	clear_stars_box = HBoxContainer.new()
-	clear_stars_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	clear_stars_box.add_theme_constant_override("separation", 10)
+	clear_stars_box.visible = false
 	vb.add_child(clear_stars_box)
 
-	# Secondary Medal Showcase below 5-Star Rating
+	# Animated 5-Star Pop-In, Halo & Sparkle Canvas (Replaces bloated 4-medal dots!)
 	clear_medals_canvas = Control.new()
-	clear_medals_canvas.custom_minimum_size = Vector2(540.0, 66.0)
+	clear_medals_canvas.custom_minimum_size = Vector2(520.0, 96.0)
 	clear_medals_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	clear_medals_canvas.draw.connect(_draw_clear_medals_showcase)
+	clear_medals_canvas.draw.connect(_draw_clear_animated_stars)
 	vb.add_child(clear_medals_canvas)
 
 	clear_stats_lbl = Label.new()
@@ -3452,15 +3428,28 @@ func _build_clear_modal() -> void:
 	clear_stats_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	clear_stats_lbl.add_theme_font_size_override("font_size", 13)
 	clear_stats_lbl.add_theme_color_override("font_color", Color("#fde047"))
+	clear_stats_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
+	clear_stats_lbl.add_theme_constant_override("outline_size", 3)
 	vb.add_child(clear_stats_lbl)
 
 	var brow: HBoxContainer = HBoxContainer.new()
 	brow.alignment = BoxContainer.ALIGNMENT_CENTER
-	brow.add_theme_constant_override("separation", 10)
+	brow.add_theme_constant_override("separation", 12)
 	vb.add_child(brow)
 
+	var sub_norm: StyleBox = _make_tex_btn_style("ui_clear_btn_sub", Color.WHITE)
+	var sub_hov: StyleBox = _make_tex_btn_style("ui_clear_btn_sub", Color(1.18, 1.18, 1.22, 1.0))
+	var nxt_norm: StyleBox = _make_tex_btn_style("ui_clear_btn_next", Color.WHITE)
+	var nxt_hov: StyleBox = _make_tex_btn_style("ui_clear_btn_next", Color(1.18, 1.22, 1.12, 1.0))
+
 	btn_clear_replay = Button.new()
-	btn_clear_replay.custom_minimum_size = Vector2(128.0, 40.0)
+	btn_clear_replay.custom_minimum_size = Vector2(142.0, 46.0)
+	btn_clear_replay.add_theme_stylebox_override("normal", sub_norm)
+	btn_clear_replay.add_theme_stylebox_override("hover", sub_hov)
+	btn_clear_replay.add_theme_stylebox_override("pressed", sub_hov)
+	btn_clear_replay.add_theme_color_override("font_color", Color("#e0f2fe"))
+	btn_clear_replay.add_theme_color_override("font_outline_color", Color("#020617"))
+	btn_clear_replay.add_theme_constant_override("outline_size", 3)
 	btn_clear_replay.pressed.connect(func() -> void:
 		audio.play_named("block", 1.05)
 		close_all_modals(false)
@@ -3469,7 +3458,13 @@ func _build_clear_modal() -> void:
 	brow.add_child(btn_clear_replay)
 
 	btn_clear_hall = Button.new()
-	btn_clear_hall.custom_minimum_size = Vector2(128.0, 40.0)
+	btn_clear_hall.custom_minimum_size = Vector2(142.0, 46.0)
+	btn_clear_hall.add_theme_stylebox_override("normal", sub_norm)
+	btn_clear_hall.add_theme_stylebox_override("hover", sub_hov)
+	btn_clear_hall.add_theme_stylebox_override("pressed", sub_hov)
+	btn_clear_hall.add_theme_color_override("font_color", Color("#e0f2fe"))
+	btn_clear_hall.add_theme_color_override("font_outline_color", Color("#020617"))
+	btn_clear_hall.add_theme_constant_override("outline_size", 3)
 	btn_clear_hall.pressed.connect(func() -> void:
 		audio.play_named("block", 1.05)
 		open_level_select_modal()
@@ -3477,44 +3472,80 @@ func _build_clear_modal() -> void:
 	brow.add_child(btn_clear_hall)
 
 	btn_clear_next = Button.new()
-	btn_clear_next.custom_minimum_size = Vector2(196.0, 40.0)
-	btn_clear_next.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 2, 8, 12, 6))
+	btn_clear_next.custom_minimum_size = Vector2(214.0, 46.0)
+	btn_clear_next.add_theme_stylebox_override("normal", nxt_norm)
+	btn_clear_next.add_theme_stylebox_override("hover", nxt_hov)
+	btn_clear_next.add_theme_stylebox_override("pressed", nxt_hov)
+	btn_clear_next.add_theme_color_override("font_color", Color("#fef9c3"))
+	btn_clear_next.add_theme_color_override("font_outline_color", Color("#022c22"))
+	btn_clear_next.add_theme_constant_override("outline_size", 4)
 	btn_clear_next.pressed.connect(func() -> void: _on_clear_primary_action())
 	brow.add_child(btn_clear_next)
 
-func _draw_clear_medals_showcase() -> void:
-	if font_main == null:
-		return
-	var specs: Array = [
-		["copper", _tr("铜章 · 突破", "COPPER")],
-		["silver", _tr("银章 · 稳健", "SILVER")],
-		["gold", _tr("金章 · 精通", "GOLD")],
-		["anti_troll", _tr("反套路徽章", "ANTI-TROLL")]
-	]
+func _draw_clear_animated_stars() -> void:
 	var w: float = maxf(480.0, clear_medals_canvas.size.x)
-	var cell_w: float = w / 4.0
-	for i in range(4):
-		var mk: String = str(specs[i][0])
-		var mlbl: String = str(specs[i][1])
-		var earned: bool = bool(clear_medals_data.get(mk, false))
-		var reveal_delay: float = float(i) * 0.18
-		var local_t: float = clampf((clear_medal_anim_t - reveal_delay) / 0.28, 0.0, 1.0)
-		var pop_scale: float = (1.0 + sin(local_t * PI) * 0.26) if (earned and local_t > 0.0 and local_t < 1.0) else 1.0
-		var show_earned: bool = earned and (clear_medal_anim_t >= reveal_delay)
-		var cx: float = cell_w * (float(i) + 0.5)
-		var cy: float = 28.0
-		if show_earned:
-			clear_medals_canvas.draw_circle(Vector2(cx, cy), 22.0 * pop_scale, Color(1.0, 0.92, 0.35, 0.14))
-		_draw_medal_pip(clear_medals_canvas, Vector2(cx, cy), 16.0 * pop_scale, mk, show_earned)
-		clear_medals_canvas.draw_string(
-			font_main,
-			Vector2(cx - cell_w * 0.46, 64.0),
-			mlbl,
-			HORIZONTAL_ALIGNMENT_CENTER,
-			cell_w * 0.92,
-			11,
-			Color("#fde047") if show_earned else Color("#64748b")
-		)
+	var h: float = maxf(84.0, clear_medals_canvas.size.y)
+	var cy: float = h * 0.50
+	var spacing: float = 78.0
+	var start_x: float = w * 0.5 - spacing * 2.0
+	var tex_gold: Texture2D = _tex("star_gold")
+	var tex_empty: Texture2D = _tex("star_empty")
+
+	for i in range(5):
+		var cx: float = start_x + float(i) * spacing
+		var center: Vector2 = Vector2(cx, cy)
+		var base_sz: float = 56.0
+		# 1) Always draw recessed crystal socket underneath
+		if tex_empty != null:
+			clear_medals_canvas.draw_texture_rect(tex_empty, Rect2(cx - base_sz * 0.5, cy - base_sz * 0.5, base_sz, base_sz), false, Color(1.0, 1.0, 1.0, 0.88))
+
+		if i >= clear_earned_stars:
+			continue
+
+		var delay: float = 0.12 + float(i) * 0.15
+		var elapsed: float = clear_medal_anim_t - delay
+		if elapsed <= 0.0:
+			continue
+
+		# Elastic overshoot bounce curve: 0 -> 1.42 -> 0.94 -> 1.0 + gentle float
+		var pop_p: float = clampf(elapsed / 0.34, 0.0, 1.0)
+		var sc: float = 1.0
+		var rot: float = 0.0
+		if pop_p < 0.55:
+			var k0: float = pop_p / 0.55
+			sc = lerpf(0.15, 1.42, sin(k0 * PI * 0.5))
+			rot = lerpf(-0.42, 0.08, k0)
+		elif pop_p < 0.82:
+			var k1: float = (pop_p - 0.55) / 0.27
+			sc = lerpf(1.42, 0.94, k1)
+			rot = lerpf(0.08, -0.03, k1)
+		else:
+			var k2: float = (pop_p - 0.82) / 0.18
+			sc = lerpf(0.94, 1.0, k2)
+			rot = lerpf(-0.03, 0.0, k2)
+		var idle_pulse: float = 1.0 + sin(clear_medal_anim_t * 3.8 - float(i) * 0.55) * 0.045 if elapsed > 0.36 else 1.0
+		var final_sz: float = base_sz * sc * idle_pulse
+
+		# Expanding golden shockwave ring & 8 flying star-sparks during pop-in!
+		if elapsed < 0.52:
+			var rp: float = elapsed / 0.52
+			var ring_r: float = lerpf(14.0, 48.0, rp)
+			clear_medals_canvas.draw_arc(center, ring_r, 0.0, TAU, 32, Color(1.0, 0.92, 0.38, (1.0 - rp) * 0.85), 2.4)
+			for sp_i in range(8):
+				var ang: float = float(sp_i) * TAU / 8.0 + float(i) * 0.35
+				var dist: float = lerpf(10.0, 44.0, sin(rp * PI * 0.5))
+				var sp_pt: Vector2 = center + Vector2(cos(ang), sin(ang)) * dist
+				var sp_r: float = (1.0 - rp) * 3.4
+				clear_medals_canvas.draw_circle(sp_pt, sp_r, Color(1.0, 0.96, 0.62, 1.0 - rp))
+
+		# Ambient warm golden aura behind earned star
+		var shimmer: float = 0.18 + 0.10 * maxf(0.0, sin(clear_medal_anim_t * 3.2 - float(i) * 0.65))
+		clear_medals_canvas.draw_circle(center, final_sz * 0.54, Color(1.0, 0.84, 0.22, shimmer))
+
+		if tex_gold != null:
+			clear_medals_canvas.draw_set_transform(center, rot, Vector2.ONE)
+			clear_medals_canvas.draw_texture_rect(tex_gold, Rect2(-final_sz * 0.5, -final_sz * 0.5, final_sz, final_sz), false, Color(1.06, 1.04, 0.98, 1.0))
+			clear_medals_canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 func _on_clear_primary_action() -> void:
 	var cur_lv: int = _cur_lv_id()
@@ -3882,23 +3913,14 @@ func open_clear_modal(win_res: Dictionary) -> void:
 		c_txt = str(lv.get("nameEn" if save.lang == "en" else "name", ""))
 	clear_sub_lbl.text = c_txt
 
-	for ch in clear_stars_box.get_children():
-		ch.queue_free()
-	for si in range(5):
-		var sr: TextureRect = TextureRect.new()
-		sr.custom_minimum_size = Vector2(38.0, 38.0)
-		sr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		sr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		sr.texture = _tex("star_gold" if si < stars_n else "star_empty")
-		clear_stars_box.add_child(sr)
-
-	var hint_stat_s: String = _tr("完整提示" if used_full_h else ("轻/中提示" if eff_hint_tier > 0 else "无提示"), "Full Hint" if used_full_h else ("Light/Med" if eff_hint_tier > 0 else "No Hint"))
+	clear_earned_stars = clampi(stars_n, 1, 5)
+	clear_star_chime_idx = 0
 	clear_stats_lbl.text = _tr(
-		"用时：%s  |  失误：%d 次  |  %s  |  IQ %d  |  赏金 +%d G (共 %d G)" % [_format_time_sec(clear_sec), att_d, hint_stat_s, iq_score, reward_g, save.coins],
-		"Time: %s  |  Fails: %d  |  %s  |  IQ %d  |  +%d G (Total %d G)" % [_format_time_sec(clear_sec), att_d, hint_stat_s, iq_score, reward_g, save.coins]
+		"用时 %s   ·   失误 %d 次   ·   赏金 +%d G（累计 %d G）" % [_format_time_sec(clear_sec), att_d, reward_g, save.coins],
+		"Time %s   ·   Fails %d   ·   +%d G (Total %d G)" % [_format_time_sec(clear_sec), att_d, reward_g, save.coins]
 	)
-	btn_clear_replay.text = _tr("↻ 重玩本关", "↻ REPLAY")
-	btn_clear_hall.text = _tr("▦ 选关大厅", "▦ STAGES")
+	btn_clear_replay.text = _tr("重玩本关", "REPLAY")
+	btn_clear_hall.text = _tr("选关大厅", "STAGES")
 
 	var cgs_map: Dictionary = meta.get("milestoneCgs", {})
 	if cgs_map.has(str(lv_id)):
@@ -3962,23 +3984,40 @@ func refresh_language_and_assets() -> void:
 	elif active_modal == "cg":
 		_refresh_cg_slide()
 
-func show_stage_banner(txt: String, col: Color = Color("#00f5ff"), dur: float = 2.8) -> void:
+func _has_active_boss_bar() -> bool:
+	var bs: Dictionary = _eng_get("boss_state", {})
+	return (not bs.is_empty()) and bool(bs.get("active", false))
+
+func show_stage_banner(txt: String, col: Color = Color("#00f5ff"), dur: float = 1.65) -> void:
+	if txt == "":
+		special_banner_panel.visible = false
+		return
+	fx_toast_panel.visible = false
+	toast_timer = 0.0
 	banner_text = txt
 	banner_color = col
-	banner_timer = dur
+	banner_timer = minf(dur, 1.75)
 	special_banner_lbl.text = txt
-	special_banner_panel.add_theme_stylebox_override("panel", _make_flat_box(Color(0.03, 0.06, 0.20, 0.88), col, 1, 14, 14, 4))
+	special_banner_panel.offset_top = 60.0 if _has_active_boss_bar() else 12.0
+	special_banner_panel.offset_bottom = special_banner_panel.offset_top + 30.0
+	special_banner_panel.add_theme_stylebox_override("panel", _make_flat_box(Color(0.03, 0.06, 0.20, 0.86), col, 1, 12, 12, 3))
 	special_banner_panel.visible = true
 
 func push_toast(txt: String, icon_key: String = "ui_hint", color_hex: String = "#00f5ff") -> void:
+	if txt == "":
+		return
+	special_banner_panel.visible = false
+	banner_timer = 0.0
 	toast_text = txt
 	toast_icon_key = icon_key
 	toast_color = Color(color_hex)
-	toast_timer = 2.4
+	toast_timer = 1.45
 	fx_toast_icon.texture = _tex(icon_key)
 	fx_toast_lbl.text = txt
 	fx_toast_lbl.add_theme_color_override("font_color", toast_color)
-	fx_toast_panel.add_theme_stylebox_override("panel", _make_flat_box(Color(0.04, 0.08, 0.24, 0.94), toast_color, 2, 14, 12, 4))
+	fx_toast_panel.offset_top = 60.0 if _has_active_boss_bar() else 12.0
+	fx_toast_panel.offset_bottom = fx_toast_panel.offset_top + 32.0
+	fx_toast_panel.add_theme_stylebox_override("panel", _make_flat_box(Color(0.04, 0.08, 0.24, 0.90), toast_color, 1, 12, 10, 3))
 	fx_toast_panel.visible = true
 
 func push_ach_toast(ach_id: String) -> void:
@@ -4007,8 +4046,11 @@ func step_ui(dt: float) -> void:
 	if active_modal == "hint":
 		hint_blueprint.step_anim(dt)
 	elif active_modal == "clear":
-		if clear_medal_anim_t < 1.5:
-			clear_medal_anim_t += dt
+		clear_medal_anim_t += dt
+		while clear_star_chime_idx < clear_earned_stars and clear_medal_anim_t >= (0.12 + float(clear_star_chime_idx) * 0.15):
+			audio.play_named("coin", 1.00 + float(clear_star_chime_idx) * 0.085)
+			clear_star_chime_idx += 1
+		if clear_medals_canvas != null:
 			clear_medals_canvas.queue_redraw()
 
 	# Subpixel kinetic inertia coasting for SmoothScrollBox (`options`, `hint`, `chapters`)
@@ -4077,7 +4119,7 @@ func step_ui(dt: float) -> void:
 		var need_refresh: bool = bool(_eng_get("hud_dirty", false))
 		if float(_eng_get("timer_left", -1.0)) >= 0.0:
 			need_refresh = true
-		if float(p_chk.get("golden_timer", 0.0)) > 0.0 or float(p_chk.get("poison_timer", 0.0)) > 0.0 or float(p_chk.get("antidote_window", 0.0)) > 0.0 or bool(p_chk.get("has_flight", false)) or float(_ws_get("sun_heat", 0.0)) > 0.5:
+		if float(p_chk.get("golden_timer", 0.0)) > 0.0:
 			need_refresh = true
 		if need_refresh:
 			_eng_set_if_has("hud_dirty", false)

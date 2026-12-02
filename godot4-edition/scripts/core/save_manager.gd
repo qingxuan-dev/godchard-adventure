@@ -24,7 +24,7 @@ var pad_scale: float = 1.0
 var pad_swap: bool = false
 var pad_opacity: float = 0.94
 var sensitivity: float = 1.0
-var vibrate_on: bool = true
+var vibrate_on: bool = false
 var seen_cgs: Dictionary = {}
 var bgm_on: bool = true
 var sfx_on: bool = true
@@ -37,10 +37,11 @@ var magic_sword_unlocked: bool = false
 var achievements: Dictionary = {}
 var shards: Dictionary = {}
 var stats: Dictionary = {}
+var mid_stage_session: Dictionary = {}
 
 # Accessibility & Assist settings (Master GDD 11.3 & 12)
 var colorblind_mode: bool = false
-var visual_captions_on: bool = true
+var visual_captions_on: bool = false
 var screen_flash_scale: float = 1.0
 var screen_shake_scale: float = 1.0
 var assist_mode: bool = false
@@ -174,7 +175,7 @@ func _apply_loaded_dictionary(d: Dictionary, is_mobile_default: bool) -> void:
 	pad_swap = bool(d.get("pad_swap", false))
 	pad_opacity = clampf(float(d.get("pad_opacity", 0.94)), 0.25, 1.0)
 	sensitivity = clampf(float(d.get("sensitivity", 1.0)), 0.5, 1.5)
-	vibrate_on = bool(d.get("vibrate_on", true))
+	vibrate_on = bool(d.get("vibrate_on", false))
 	if typeof(d.get("seen_cgs", null)) == TYPE_DICTIONARY:
 		seen_cgs = d["seen_cgs"].duplicate(true)
 	bgm_on = bool(d.get("bgm_on", true))
@@ -193,9 +194,13 @@ func _apply_loaded_dictionary(d: Dictionary, is_mobile_default: bool) -> void:
 		shards = d["shards"].duplicate(true)
 	if typeof(d.get("stats", null)) == TYPE_DICTIONARY:
 		stats = d["stats"].duplicate(true)
+	if typeof(d.get("mid_stage_session", null)) == TYPE_DICTIONARY:
+		mid_stage_session = d["mid_stage_session"].duplicate(true)
+	else:
+		mid_stage_session = {}
 
 	colorblind_mode = bool(d.get("colorblind_mode", false))
-	visual_captions_on = bool(d.get("visual_captions_on", true))
+	visual_captions_on = bool(d.get("visual_captions_on", false))
 	screen_flash_scale = clampf(float(d.get("screen_flash_scale", 1.0)), 0.0, 1.0)
 	screen_shake_scale = clampf(float(d.get("screen_shake_scale", 1.0)), 0.0, 1.0)
 	assist_mode = bool(d.get("assist_mode", false))
@@ -242,6 +247,7 @@ func build_save_payload() -> Dictionary:
 		"achievements": achievements,
 		"shards": shards,
 		"stats": stats,
+		"mid_stage_session": mid_stage_session,
 		"colorblind_mode": colorblind_mode,
 		"visual_captions_on": visual_captions_on,
 		"screen_flash_scale": screen_flash_scale,
@@ -426,6 +432,9 @@ func mark_stage_cleared(stage_id: int, attempt_deaths: int, extra: Dictionary = 
 		magic_sword_unlocked = true
 	if stage_id >= unlocked_max and stage_id < 150:
 		unlocked_max = stage_id + 1
+	last_lv = mini(150, stage_id + 1)
+	if int(mid_stage_session.get("lv_id", -1)) == stage_id:
+		mid_stage_session = {}
 
 	var clear_time: float = float(extra.get("time_elapsed", 60.0))
 	var hints_tier: int = int(extra.get("hints_used_tier", 0))
@@ -552,4 +561,19 @@ func reset_progress_keep_prefs() -> void:
 	achievements.clear()
 	shards.clear()
 	stats.clear()
+	mid_stage_session.clear()
 	persist()
+
+func save_mid_stage_session(session_dict: Dictionary) -> void:
+	if session_dict.is_empty():
+		return
+	mid_stage_session = session_dict.duplicate(true)
+	var sid: int = int(session_dict.get("lv_id", 0))
+	if sid >= 1 and sid <= 150:
+		last_lv = sid
+	persist()
+
+func clear_mid_stage_session(stage_id: int = -1) -> void:
+	if stage_id < 0 or int(mid_stage_session.get("lv_id", -1)) == stage_id:
+		mid_stage_session = {}
+		persist()

@@ -445,7 +445,16 @@
     "plat_sub_dark_pipes": "assets/plat_sub_dark_pipes.png",
     "plat_ground_top_pipes": "assets/plat_ground_top_pipes.png",
     "plat_ground_top_gears": "assets/plat_ground_top_gears.png",
-    "plat_ground_top_reactor": "assets/plat_ground_top_reactor.png"
+    "plat_ground_top_reactor": "assets/plat_ground_top_reactor.png",
+    "ui_clear_plaque": "assets/ui_clear_plaque.png",
+    "ui_clear_btn_next": "assets/ui_clear_btn_next.png",
+    "ui_clear_btn_sub": "assets/ui_clear_btn_sub.png",
+    "plat_conveyor_fast": "assets/plat_conveyor_fast.png",
+    "plat_conveyor_reverse": "assets/plat_conveyor_reverse.png",
+    "v2_pad_slot": "assets/v2_pad_slot.png",
+    "v2_decoy_btn": "assets/v2_decoy_btn.png",
+    "v2_holo_bridge": "assets/v2_holo_bridge.png",
+    "v2_wrench_proj": "assets/v2_wrench_proj.png"
   },
   "bgmFiles": {
     "title": "audio/bgm_title.ogg",

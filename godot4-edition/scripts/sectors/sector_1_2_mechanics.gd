@@ -179,7 +179,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"w": float(o.get("w", 0.65)) * GridMath.TILE, "h": gh * GridMath.TILE,
 			"group": str(o.get("group", "g1")),
 			"invert": bool(o.get("invert", false)),
-			"req_count": int(o.get("reqCount", 1)),
+			"req_count": int(o.get("reqCount", o.get("req_count", 1))),
 			"layer": layer_val, "broken": false
 		})
 		return true
@@ -191,7 +191,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"x": GridMath.gx_to_px(ox), "y": GridMath.gy_to_py(oy, pfh),
 			"w": float(o.get("w", 0.85)) * GridMath.TILE, "h": pfh * GridMath.TILE,
 			"group": str(o.get("group", "")),
-			"require_spore_key": bool(o.get("requireSporeKey", true)),
+			"require_spore_key": bool(o.get("requireSporeKey", o.get("require_spore_key", true))),
 			"unlocked": false,
 			"layer": layer_val, "broken": false
 		})
@@ -205,11 +205,11 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"uuid": key, "key": key, "t": "weight_scale",
 			"x": wsx, "y": wsy, "base_x": wsx, "base_y": wsy,
 			"w": float(o.get("w", 2.6)) * GridMath.TILE, "h": wsh * GridMath.TILE,
-			"target_weight": int(o.get("targetWeight", 2)),
+			"target_weight": int(o.get("targetWeight", o.get("target_weight", 2))),
 			"max_weight": int(o.get("maxWeight", 5)),
 			"current_weight": 0,
 			"linked_gate_uuid": str(o.get("linkedGateUuid", "")),
-			"unlock_group": str(o.get("unlockGroup", o.get("group", ""))),
+			"unlock_group": str(o.get("unlockGroup", o.get("unlock_group", o.get("group", "")))),
 			"layer": layer_val, "broken": false
 		})
 		return true
@@ -268,7 +268,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"period": float(o.get("period", 3.4)),
 			"duty": float(o.get("duty", 0.56)),
 			"offset": float(o.get("offset", 0.0)),
-			"lock_group": str(o.get("lockGroup", "")),
+			"lock_group": str(o.get("lockGroup", o.get("lock_group", ""))),
 			"clone_activate": bool(o.get("cloneActivate", false)),
 			"local_clock": 0.0,
 			"phase_state": "solid",
@@ -310,7 +310,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"dwell": float(o.get("dwell", 0.45)),
 			"prog": float(o.get("startProg", 0.0)),
 			"dir": 1.0, "wait_timer": 0.0,
-			"req_group": str(o.get("reqGroup", "")),
+			"req_group": str(o.get("reqGroup", o.get("req_group", ""))),
 			"anchor_group": str(o.get("anchorGroup", "")),
 			"layer": layer_val, "broken": false
 		})
@@ -322,8 +322,8 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"uuid": key, "key": key, "t": "conveyor",
 			"x": GridMath.gx_to_px(ox), "y": GridMath.gy_to_py(oy, ch),
 			"w": float(o.get("w", 4.0)) * GridMath.TILE, "h": ch * GridMath.TILE,
-			"belt_vx": float(o.get("beltVx", 135.0)),
-			"stop_group": str(o.get("stopGroup", "")),
+			"belt_vx": float(o.get("beltVx", o.get("belt_vx", 165.0))),
+			"stop_group": str(o.get("stopGroup", o.get("stop_group", ""))),
 			"fast_trap": bool(o.get("fastTrap", false)),
 			"layer": layer_val, "broken": false
 		})
@@ -414,7 +414,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"scoot_dx_px": float(o.get("scootDx", 2.8)) * GridMath.TILE,
 			"trigger_dist_px": float(o.get("triggerDist", 3.1)) * GridMath.TILE,
 			"mode": str(o.get("mode", "flee")),
-			"lock_group": str(o.get("lockGroup", "")),
+			"lock_group": str(o.get("lockGroup", o.get("lock_group", ""))),
 			"triggered": false, "scoot_done": false, "return_timer": 0.0,
 			"layer": layer_val, "broken": false
 		})
@@ -431,7 +431,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"max_drop_px": float(o.get("dropTiles", 3.0)) * GridMath.TILE,
 			"trigger_pad_px": float(o.get("triggerPad", 1.05)) * GridMath.TILE,
 			"rise_back": bool(o.get("riseBack", false)),
-			"unlock_group": str(o.get("unlockGroup", "")),
+			"unlock_group": str(o.get("unlockGroup", o.get("unlock_group", ""))),
 			"state": "idle", "timer": 0.0,
 			"layer": layer_val, "broken": false
 		})
@@ -447,7 +447,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"w": float(o.get("w", 2.7)) * GridMath.TILE, "h": feh * GridMath.TILE,
 			"mode": ptype,
 			"pushable_block": false,
-			"unlock_group": str(o.get("unlockGroup", "")),
+			"unlock_group": str(o.get("unlockGroup", o.get("unlock_group", ""))),
 			"title_text": str(o.get("titleText", "ERR_404")),
 			"hit_flash": 0.0,
 			"layer": layer_val, "broken": already_broken
@@ -474,6 +474,8 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		ent["activated_once"] = false
 		if t == "spotlight" or str(o.get("role", "")) == "spotlight":
 			ent["t"] = "spotlight"
+			if o.has("initiallyOn") and not bool(o["initiallyOn"]):
+				ent["off"] = true
 			ent["off"] = bool(o.get("startOff", false))
 			ent["destructible"] = bool(o.get("destructible", true))
 	elif t == "decoy_btn" or t == "return_slot":
@@ -932,7 +934,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				if float(p.get("heat_meter", 0.0)) > 0.0:
 					p["heat_meter"] = 0.0
 					eng.emit_sfx("coin")
-					eng.emit_toast("冷却成功 · 过热清零！", "COOLED DOWN!", "ach_iceclock", "#67e8f9")
+					pass
 		elif et == "curse_totem" and str(e.get("curse_type", "")) == "auto_fire" and float(e.get("disable_timer", 0.0)) <= 0.0:
 			e["auto_fire_cd"] = float(e.get("auto_fire_cd", 1.35)) - world_dt
 			if float(e["auto_fire_cd"]) <= 0.0:
@@ -1377,7 +1379,7 @@ static func handle_bullet_hit(eng: RefCounted, b: Dictionary) -> bool:
 			eng.emit_sfx("node_on" if is_on else "node_off")
 			eng.unlock_ach("signal_hacker")
 			eng.add_shock_ring(er.get_center().x, er.get_center().y, Color("#00f5ff"), 40.0, 0.26)
-			eng.emit_toast("信号链路已接通！" if is_on else "信号节点已切换！", "SIGNAL NODE TOGGLED!", "s2_node_on", "#4ade80" if is_on else "#00f5ff")
+			pass
 			if eng.has_method("fire_logic_event"):
 				eng.fire_logic_event(str(e.get("uuid", "")), "on_hit", { "active": is_on })
 			return true
@@ -1711,16 +1713,7 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 	var props: Dictionary = eng.lv_data.get("props", {})
 	var p_rect: Rect2 = Rect2(float(p["x"]), float(p["y"]), float(p["w"]), float(p["h"]))
 
-	if bool(p["on_ground"]):
-		for s_var in eng.solids:
-			var s: Dictionary = s_var
-			if str(s.get("t", "")) == "conveyor" and is_in_active_layer(s, eng.active_layer):
-				var stop_g: String = str(s.get("stop_group", ""))
-				if stop_g != "" and bool(eng.signal_groups.get(stop_g, false)):
-					continue
-				if float(p["x"]) + float(p["w"]) > float(s["x"]) + 2.0 and float(p["x"]) < float(s["x"]) + float(s["w"]) - 2.0 and absf((float(p["y"]) + float(p["h"])) - float(s["y"])) <= 10.0:
-					p["x"] = float(p["x"]) + float(s.get("belt_vx", 135.0)) * dt
-					p_rect.position.x = float(p["x"])
+	# Conveyor velocity is coupled pre-move via p['active_belt_vx'] for full wall safety & jump boost!
 
 	for b_var in eng.bullets:
 		var b: Dictionary = b_var
@@ -2289,7 +2282,7 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				eng.save.persist()
 			eng.collected_shard_this_run = true
 			eng.emit_sfx("ach_unlock")
-			if eng.lv_id == 69 and not bool(p.get("shield", false)):
+			if bool(e.get("grantShield", false)) and not bool(p.get("shield", false)):
 				p["shield"] = true
 				eng.hud_dirty = true
 			if eng.save != null and eng.save.shards.size() >= 3:

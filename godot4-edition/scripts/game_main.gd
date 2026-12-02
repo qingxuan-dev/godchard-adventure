@@ -52,6 +52,7 @@ var debug_overlay: DebugOverlay = null
 
 var sky_stars: Array = []
 var sky_traffic: Array = []
+var spot_unit_dirs: PackedVector2Array = PackedVector2Array()
 
 # Hero multi-frame visual tracking state (non-invasive client-side animation timers)
 var hero_land_pose_timer: float = 0.0
@@ -162,6 +163,10 @@ func _check_cloud_safe(o: Dictionary) -> bool:
 	return not bool(o.get("knife", false))
 
 func _ready() -> void:
+	spot_unit_dirs.clear()
+	for si_u in range(49):
+		var ang_u: float = float(si_u) * TAU / 48.0
+		spot_unit_dirs.append(Vector2(cos(ang_u), sin(ang_u)))
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var root_vp: Viewport = get_viewport()
 	if root_vp != null:
@@ -369,14 +374,24 @@ func _try_load_font_file(res_path: String) -> FontFile:
 	ff.data = raw
 	return ff
 
+var heavy_tex_lru: Array[String] = []
+
+func _is_heavy_backdrop_or_cg(key: String) -> bool:
+	var low: String = key.to_lower()
+	return low.begins_with("bg_") or low.begins_with("s3_bg_") or low.begins_with("cg_") or ("skyline" in low)
+
 func _load_all_textures() -> void:
 	textures.clear()
+	heavy_tex_lru.clear()
 	var amap: Dictionary = meta.get("assets", {})
 	for k in amap.keys():
+		var ks: String = str(k)
+		if _is_heavy_backdrop_or_cg(ks):
+			continue
 		var rel: String = "res://" + str(amap[k])
 		var tex: Texture2D = _load_single_texture(rel)
 		if tex != null:
-			textures[str(k)] = tex
+			textures[ks] = tex
 	for alias_k in TEX_ALIASES.keys():
 		var target_k: String = str(TEX_ALIASES[alias_k])
 		if textures.has(target_k) and not textures.has(alias_k):
@@ -401,11 +416,31 @@ func _load_single_texture(res_path: String) -> Texture2D:
 	return null
 
 func _tex(key: String) -> Texture2D:
+	if key == "":
+		return null
 	if textures.has(key):
 		return textures[key]
-	if TEX_ALIASES.has(key) and textures.has(str(TEX_ALIASES[key])):
-		return textures[str(TEX_ALIASES[key])]
+	var resolved_k: String = str(TEX_ALIASES[key]) if TEX_ALIASES.has(key) else key
+	if textures.has(resolved_k):
+		return textures[resolved_k]
+	var amap: Dictionary = meta.get("assets", {})
+	if amap.has(resolved_k):
+		var rel: String = "res://" + str(amap[resolved_k])
+		var loaded: Texture2D = _load_single_texture(rel)
+		if loaded != null:
+			textures[resolved_k] = loaded
+			if _is_heavy_backdrop_or_cg(resolved_k):
+				heavy_tex_lru.erase(resolved_k)
+				heavy_tex_lru.append(resolved_k)
+				while heavy_tex_lru.size() > 4:
+					var evict_k: String = heavy_tex_lru.pop_front()
+					textures.erase(evict_k)
+			return loaded
 	return null
+
+func _safe_draw_tex(c: CanvasItem, tex: Texture2D, rect: Rect2, tile: bool = false, mod: Color = Color.WHITE) -> void:
+	if c != null and tex != null and rect.size.x > 0.5 and rect.size.y > 0.5:
+		c.draw_texture_rect(tex, rect, tile, mod)
 
 # ==============================================================================
 # STAGE FLOW & LAYERED INPUT ARCHITECTURE (`_input` -> GUI -> `_unhandled_input`)
@@ -480,6 +515,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if engine != null and engine.has_method("flush_mid_stage_save"):
+			engine.flush_mid_stage_save()
+		if save != null:
+			save.persist()
+		if what == NOTIFICATION_WM_CLOSE_REQUEST:
+			get_tree().quit()
+		return
 	if what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_WM_SIZE_CHANGED:
 		if is_mobile_platform:
 			DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
@@ -490,6 +533,8 @@ func _notification(what: int) -> void:
 		if stage_box != null:
 			stage_box.queue_redraw()
 	elif what == NOTIFICATION_WM_GO_BACK_REQUEST and ui != null:
+		if engine != null and engine.has_method("flush_mid_stage_save"):
+			engine.flush_mid_stage_save()
 		if ui.standby_mode:
 			ui.standby_mode = false
 			ui.standby_veil.visible = false
@@ -1018,6 +1063,9 @@ func _draw_stage_world() -> void:
 		if typeof(s_var) == TYPE_DICTIONARY:
 			_draw_solid_on(stage_box, s_var as Dictionary, vw, is_zen, cam_off)
 
+	# 2.5 Subtle Force-Field, Pushback Wind, Updraft, Magnetic & Anti-Gravity Streamlines
+	_draw_force_fields_on(stage_box, vw, vh, cam_off)
+
 	# 3. Entities & 15 Chapter Bosses (Including all 30 new v2.0 objects & Boss Phase Armor VFX)
 	var active_boss: Dictionary = {}
 	var entities: Array = _eng_get("entities", [])
@@ -1052,7 +1100,7 @@ func _draw_stage_world() -> void:
 		if bool(ec.get("cat_mirror", false)):
 			var cm_r: Rect2 = Rect2(float(ec["x"]) - 4.0, float(ec["y"]) - 4.0, float(ec.get("w", 28.0)) + 8.0, float(ec.get("h", 42.0)) + 8.0)
 			stage_box.draw_rect(cm_r, Color("#f43f5e"), false, 2.0)
-			stage_box.draw_texture_rect(_tex("cat_nav_taunt"), Rect2(float(ec["x"]) - 6.0, float(ec["y"]), float(ec.get("w", 28.0)) + 12.0, float(ec.get("h", 42.0))), false)
+			_safe_draw_tex(stage_box, _tex("cat_nav_taunt"), Rect2(float(ec["x"]) - 6.0, float(ec["y"]), float(ec.get("w", 28.0)) + 12.0, float(ec.get("h", 42.0))), false)
 		else:
 			var same_l: bool = int(ec.get("layer", 0)) == act_layer
 			var ec_al: float = 0.78 if same_l else 0.34
@@ -1207,6 +1255,87 @@ func _draw_world_links_and_cones(c: Control, vw: float) -> void:
 						var on_g: bool = _is_signal_group_on(g)
 						c.draw_line(p0, p1, Color(0.29, 0.87, 0.50, 0.58) if on_g else Color(0.0, 0.96, 1.0, 0.25), 2.0)
 
+
+func _draw_force_fields_on(c: Control, vw: float, vh: float, cam_off: Vector2) -> void:
+	var t_sec: float = float(_eng_get("time_elapsed", 0.0))
+	var lv_d: Dictionary = _eng_get("lv_data", {})
+	var props: Dictionary = lv_d.get("props", {}) if typeof(lv_d.get("props", null)) == TYPE_DICTIONARY else {}
+	var global_wind: float = float(props.get("windVx", props.get("windForce", 0.0)))
+	var p: Dictionary = _eng_get("player", {})
+	var p_grav: float = float(p.get("grav_dir", 1.0)) if not p.is_empty() else 1.0
+
+	# 1) Global horizontal pushback / tailwind field (subtle full-screen streamlines)
+	if absf(global_wind) > 5.0:
+		var gw_dir: float = 1.0 if global_wind > 0.0 else -1.0
+		var gw_col: Color = Color(1.0, 0.45, 0.55, 0.22) if gw_dir < 0.0 else Color(0.35, 0.92, 1.0, 0.20)
+		for gi in range(14):
+			var gy_line: float = 56.0 + float((gi * 37) % int(maxf(120.0, vh - 110.0)))
+			var gx_base: float = fposmod(float(gi * 131) + t_sec * global_wind * 1.35, vw + 120.0) - 60.0 - cam_off.x
+			c.draw_line(Vector2(gx_base, gy_line), Vector2(gx_base + gw_dir * 46.0, gy_line), gw_col, 1.6)
+			c.draw_line(Vector2(gx_base + gw_dir * 46.0, gy_line), Vector2(gx_base + gw_dir * 38.0, gy_line - 4.0), gw_col, 1.5)
+			c.draw_line(Vector2(gx_base + gw_dir * 46.0, gy_line), Vector2(gx_base + gw_dir * 38.0, gy_line + 4.0), gw_col, 1.5)
+
+	# 2) Active inverted-gravity ambient rising motes so player clearly feels upward gravity field
+	if p_grav < 0.0:
+		var ag_col: Color = Color(0.88, 0.45, 1.0, 0.26)
+		for ai in range(16):
+			var ax: float = fposmod(float(ai * 97), vw) - cam_off.x
+			var ay: float = vh - fposmod(float(ai * 61) + t_sec * 115.0, vh)
+			c.draw_line(Vector2(ax, ay), Vector2(ax, ay - 16.0), ag_col, 1.8)
+			c.draw_circle(Vector2(ax, ay - 16.0), 2.0, Color(0.95, 0.72, 1.0, 0.34))
+
+	# 3) Local force-field entities (`wind_zone`, `heat_vent`, magnetic `flower`, `s3_suction_pipe`, `curse_totem`)
+	var ents: Array = _eng_get("entities", [])
+	for ev in ents:
+		if typeof(ev) != TYPE_DICTIONARY:
+			continue
+		var e: Dictionary = ev
+		var et: String = str(e.get("t", ""))
+		var ex: float = float(e.get("x", 0.0))
+		var ey: float = float(e.get("y", 0.0))
+		var ew: float = float(e.get("w", 48.0))
+		var eh: float = float(e.get("h", 48.0))
+		if ex + ew + cam_off.x < -220.0 or ex + cam_off.x > vw + 220.0:
+			continue
+		if et == "wind_zone":
+			var wvx: float = float(e.get("vx", e.get("windVx", -165.0)))
+			var wvy: float = float(e.get("vy", e.get("windVy", 0.0)))
+			var is_pushback: bool = wvx < -10.0
+			var z_tint: Color = Color(1.0, 0.38, 0.52, 0.11) if is_pushback else Color(0.22, 0.92, 1.0, 0.10)
+			var s_col: Color = Color(1.0, 0.52, 0.64, 0.42) if is_pushback else Color(0.38, 0.95, 1.0, 0.40)
+			c.draw_rect(Rect2(ex, ey, ew, eh), z_tint, true)
+			c.draw_rect(Rect2(ex, ey, ew, eh), Color(s_col.r, s_col.g, s_col.b, 0.24), false, 1.2)
+			var vlen: float = maxf(1.0, Vector2(wvx, wvy).length())
+			var ux: float = wvx / vlen
+			var uy: float = wvy / vlen
+			for si in range(6):
+				var prog: float = fposmod(float(si) * 0.17 + t_sec * 0.85, 1.0)
+				var sx0: float = ex + (prog if ux >= 0.0 else (1.0 - prog)) * maxf(16.0, ew - 16.0)
+				var sy0: float = ey + fposmod(float(si * 29 + 11), maxf(16.0, eh - 12.0))
+				if absf(uy) > 0.5 and absf(ux) < 0.4:
+					sx0 = ex + fposmod(float(si * 31 + 9), maxf(16.0, ew - 12.0))
+					sy0 = ey + (prog if uy >= 0.0 else (1.0 - prog)) * maxf(16.0, eh - 16.0)
+				var p_end: Vector2 = Vector2(sx0 + ux * 26.0, sy0 + uy * 26.0)
+				c.draw_line(Vector2(sx0, sy0), p_end, s_col, 1.8)
+				var nrm: Vector2 = Vector2(-uy, ux)
+				c.draw_line(p_end, p_end - Vector2(ux, uy) * 6.0 + nrm * 4.0, s_col, 1.5)
+				c.draw_line(p_end, p_end - Vector2(ux, uy) * 6.0 - nrm * 4.0, s_col, 1.5)
+		elif et == "heat_vent":
+			var hv_h: float = float(e.get("vent_h", 172.0))
+			var hv_y0: float = ey - hv_h
+			c.draw_rect(Rect2(ex + 4.0, hv_y0, maxf(8.0, ew - 8.0), hv_h), Color(1.0, 0.58, 0.18, 0.09), true)
+			for hi in range(5):
+				var hprog: float = fposmod(float(hi) * 0.21 + t_sec * 1.15, 1.0)
+				var hx: float = ex + 8.0 + float((hi * 19) % int(maxf(12.0, ew - 16.0))) + sin(t_sec * 6.0 + float(hi)) * 3.0
+				var hy: float = ey - hprog * hv_h
+				c.draw_line(Vector2(hx, hy), Vector2(hx, hy - 18.0), Color(1.0, 0.72, 0.24, (1.0 - hprog) * 0.46), 2.0)
+		elif (et == "flower" and str(e.get("sub_type", e.get("subType", ""))) == "magnetic") or (et == "s3_suction_pipe" and not bool(e.get("shut", false))):
+			var mcx: float = ex + ew * 0.5
+			var mcy: float = ey + eh * 0.5
+			var mrad: float = 135.0 if et == "flower" else 165.0
+			var ring_r: float = mrad * (1.0 - fposmod(t_sec * 0.9, 1.0))
+			c.draw_arc(Vector2(mcx, mcy), maxf(8.0, ring_r), 0.0, TAU, 36, Color(0.76, 0.52, 0.98, 0.26), 1.5)
+
 func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off: Vector2) -> void:
 	var sx: float = float(s.get("x", 0.0))
 	var sw: float = float(s.get("w", 40.0))
@@ -1248,7 +1377,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 
 	# v2.0 Weight Scale (`weight_scale` or `solid` + `role == "weight_scale"`) with Live Numeric Gauge!
 	if st == "weight_scale" or role_s == "weight_scale":
-		c.draw_texture_rect(_tex("v2_weight_scale"), Rect2(sx - 4.0, sy - 18.0, sw + 8.0, sh + 22.0), false, base_tint)
+		_safe_draw_tex(c, _tex("v2_weight_scale"), Rect2(sx - 4.0, sy - 18.0, sw + 8.0, sh + 22.0), false, base_tint)
 		var cur_w: int = int(s.get("current_weight", s.get("weight", 0)))
 		var tgt_w: int = int(s.get("targetWeight", s.get("target_weight", 2)))
 		var matched_w: bool = (cur_w == tgt_w)
@@ -1262,7 +1391,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 	# v2.0 Ghost Train (`ghost_train` or `rail_plat` with `role/skin == "ghost_train"`)
 	if st == "ghost_train" or role_s in ["ghost_train", "ghost_train_head"] or str(s.get("skin", "")) in ["ghost_train", "v2_ghost_train"]:
 		var gt_bob: float = sin(t_sec * 6.5 + sx * 0.03) * 2.0
-		c.draw_texture_rect(_tex("v2_ghost_train"), Rect2(sx - 6.0, sy - 16.0 + gt_bob, sw + 12.0, sh + 18.0), false, Color(0.82, 0.98, 1.0, 0.92 * alpha_mul))
+		_safe_draw_tex(c, _tex("v2_ghost_train"), Rect2(sx - 6.0, sy - 16.0 + gt_bob, sw + 12.0, sh + 18.0), false, Color(0.82, 0.98, 1.0, 0.92 * alpha_mul))
 		c.draw_rect(Rect2(sx, sy, sw, 4.0), Color(0.40, 0.95, 1.0, 0.78 * alpha_mul), true)
 		return
 
@@ -1271,7 +1400,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		var door_open: bool = bool(s.get("is_open", s.get("gate_open", false)))
 		if not door_open:
 			var fog_sway: float = sin(t_sec * 4.2) * 2.0
-			c.draw_texture_rect(_tex("v2_poison_fog_door"), Rect2(sx - 4.0 + fog_sway, sy - 4.0, sw + 8.0, sh + 6.0), false, base_tint)
+			_safe_draw_tex(c, _tex("v2_poison_fog_door"), Rect2(sx - 4.0 + fog_sway, sy - 4.0, sw + 8.0, sh + 6.0), false, base_tint)
 		return
 
 	# v2.0 Rotatable Mirror & Classic Mirror (`mirror` / `mirror_rotatable`) + Reflection Preview Line!
@@ -1289,8 +1418,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			c.draw_line(m_center - in_dir * 52.0, m_center, Color(0.0, 0.96, 1.0, 0.28 * alpha_mul), 1.5)
 			c.draw_line(m_center, m_center + out_dir * 124.0, Color(0.99, 0.88, 0.28, 0.42 * alpha_mul), 1.6)
 			c.draw_circle(m_center + out_dir * 148.0, 3.5, Color(0.99, 0.88, 0.28, 0.78 * alpha_mul))
-			if font_main != null:
-				c.draw_string(font_main, Vector2(sx - 12.0, sy - 8.0), "%.0f°" % ang_deg, HORIZONTAL_ALIGNMENT_CENTER, sw + 24.0, 10, Color("#67e8f9"))
+
 		else:
 			c.draw_rect(r, Color(0.06, 0.14, 0.28, alpha_mul), true)
 			_draw_uv_tiled_on(c, _tex("mirror_wall"), r, sw, 40.0, base_tint)
@@ -1327,7 +1455,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		var q_key: String = ("qblock_used" if (used_q and textures.has("qblock_used") and lv_id < 101) else ("s3_qblock" if lv_id >= 101 else "qblock"))
 		c.draw_rect(qr.grow(-2.0), Color(0.04, 0.08, 0.20, alpha_mul), true)
 		var qtint: Color = Color(0.62, 0.65, 0.74, alpha_mul) if used_q else base_tint
-		c.draw_texture_rect(_tex(q_key), qr, false, qtint)
+		_safe_draw_tex(c, _tex(q_key), qr, false, qtint)
 		if not used_q:
 			var glow_q: float = 0.28 + 0.24 * sin(t_sec * 6.0 + sx)
 		return
@@ -1348,7 +1476,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		# Cloud under-shadow clue (v2.0 Lv.002 & Lv.102: solid clouds cast dark bottom shadow, hollow clouds have none, blade clouds glint!)
 		if safe_c and not is_hollow:
 			c.draw_rect(Rect2(sx + 8.0, sy + sh - 3.0, maxf(12.0, sw - 16.0), 4.0), Color(0.05, 0.14, 0.28, 0.45 * alpha_mul), true)
-		c.draw_texture_rect(_tex(ck), r, false, Color(1.0, 1.0, 1.0, c_alpha))
+		_safe_draw_tex(c, _tex(ck), r, false, Color(1.0, 1.0, 1.0, c_alpha))
 		if sub_s == "blade" or bool(s.get("knife", false)):
 			var glint_a: float = 0.35 + 0.55 * absf(sin(t_sec * 5.2 + sx * 0.07))
 			c.draw_line(Vector2(sx + 10.0, sy + sh - 2.0), Vector2(sx + sw - 10.0, sy + sh - 2.0), Color(0.95, 0.98, 1.0, glint_a * alpha_mul), 2.0)
@@ -1381,7 +1509,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 				c.draw_rect(Rect2(px_f, py_f, 3.0, 3.0), Color(0.82, 0.58, 1.0, 0.55 * f_alpha), true)
 
 		if st == "tanuki_log" or str(s.get("skin", "")) == "tanuki_log":
-			c.draw_texture_rect(_tex("s3_mon_tanuki_log"), Rect2(sx - 2.0, sy, sw + 4.0, sh), false, f_tint)
+			_safe_draw_tex(c, _tex("s3_mon_tanuki_log"), Rect2(sx - 2.0, sy, sw + 4.0, sh), false, f_tint)
 			return
 		if st == "wood_crate":
 			c.draw_rect(r.grow(-1.0), Color(0.28, 0.16, 0.08, f_alpha), true)
@@ -1463,7 +1591,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		var v_off: float = sin(t_sec * 55.0) * 3.0 if v_shaking else sin(t_sec * 4.2 + sx * 0.05) * 1.5
 		var vr: Rect2 = Rect2(sx + (v_off if v_shaking else 0.0), sy + (0.0 if v_shaking else v_off), sw, sh)
 		c.draw_rect(vr.grow(-1.0), Color(0.04, 0.08, 0.20, alpha_mul), true)
-		_draw_uv_tiled_on(c, _tex("s3_float_grass" if lv_id >= 101 else "plat_vanish_hover"), vr, 192.0 if lv_id < 101 else 96.0, maxf(sh, 48.0), base_tint)
+		_draw_3slice_horiz_on(c, _tex("s3_float_grass" if lv_id >= 101 else "plat_vanish_hover"), Rect2(vr.position.x, vr.position.y, vr.size.x, maxf(sh, 34.0)), 34.0, 26.0, base_tint)
 	elif st == "s3_tall_pipe":
 		var tp_tex: Texture2D = _tex("s3_pipe_tall")
 		if tp_tex != null:
@@ -1483,27 +1611,25 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		_draw_uv_tiled_on(c, _tex("s3_float_grass"), r, 96.0, sh, base_tint)
 	elif st == "conveyor":
 		var stop_c: bool = _is_signal_group_on(str(s.get("stop_group", "")))
-		var bvx_c: float = float(s.get("belt_vx", 135.0))
+		var bvx_c: float = float(s.get("belt_vx", 165.0))
 		var dir_c: float = 1.0 if bvx_c >= 0.0 else -1.0
-		var fast_c: bool = bool(s.get("fast_trap", false)) or str(s.get("subType", "")) == "vip_fast"
-		c.draw_rect(r, Color(0.035, 0.05, 0.12, alpha_mul), true)
-		c.draw_rect(r.grow(-2.0), Color(0.30, 0.02, 0.10, alpha_mul) if fast_c else Color(0.12, 0.16, 0.23, alpha_mul), true)
-		var rim_col: Color = Color("#f43f5e") if fast_c else (Color("#64748b") if stop_c else Color("#eab308"))
-		rim_col.a = alpha_mul
-		c.draw_rect(Rect2(sx + 2.0, sy + 2.0, maxf(4.0, sw - 4.0), 3.0), rim_col, true)
-		c.draw_rect(Rect2(sx + 2.0, sy + sh - 5.0, maxf(4.0, sw - 4.0), 3.0), rim_col, true)
-		var span_c: float = maxf(20.0, sw - 26.0)
-		var shift_c: float = 0.0 if stop_c else fposmod(t_sec * absf(bvx_c) * 0.5, 20.0) * dir_c
-		var ch_col: Color = Color("#fb7185") if fast_c else (Color("#475569") if stop_c else Color("#22d3ee"))
-		ch_col.a = alpha_mul
-		var xx_c: float = 14.0
-		while xx_c < sw - 16.0:
-			var ax_c: float = sx + 12.0 + fposmod(xx_c - 12.0 + shift_c, span_c)
-			var my_c: float = sy + sh * 0.5
-			c.draw_rect(Rect2(ax_c, my_c - 4.0, 3.0, 2.0), ch_col, true)
-			c.draw_rect(Rect2(ax_c + dir_c * 3.0, my_c - 1.0, 3.0, 2.0), ch_col, true)
-			c.draw_rect(Rect2(ax_c, my_c + 2.0, 3.0, 2.0), ch_col, true)
-			xx_c += 20.0
+		var cv_tex: Texture2D = _tex("plat_conveyor_fast" if dir_c >= 0.0 else "plat_conveyor_reverse")
+		var cv_h: float = maxf(sh, 38.0)
+		if cv_tex != null:
+			_draw_3slice_horiz_on(c, cv_tex, Rect2(sx, sy - 2.0, sw, cv_h + 4.0), 42.0, 32.0, Color(0.6, 0.65, 0.72, alpha_mul) if stop_c else base_tint)
+		else:
+			c.draw_rect(r, Color(0.08, 0.12, 0.22, alpha_mul), true)
+		if not stop_c and sw > 52.0:
+			var span_c: float = maxf(24.0, sw - 56.0)
+			var shift_c: float = fposmod(t_sec * absf(bvx_c) * 0.65, 24.0) * dir_c
+			var ch_col: Color = Color(0.18, 0.98, 0.84, 0.85 * alpha_mul) if dir_c >= 0.0 else Color(1.0, 0.36, 0.32, 0.88 * alpha_mul)
+			var xx_c: float = 0.0
+			while xx_c < span_c - 6.0:
+				var ax_c: float = sx + 28.0 + fposmod(xx_c + shift_c, span_c)
+				var my_c: float = sy + sh * 0.44
+				c.draw_line(Vector2(ax_c, my_c - 5.0), Vector2(ax_c + dir_c * 5.0, my_c), ch_col, 2.2)
+				c.draw_line(Vector2(ax_c + dir_c * 5.0, my_c), Vector2(ax_c, my_c + 5.0), ch_col, 2.2)
+				xx_c += 24.0
 	elif st == "rail_plat":
 		c.draw_rect(r.grow(-1.0), Color(0.04, 0.08, 0.20, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("s2_rail_plat"), r, 128.0, sh, base_tint)
@@ -1523,8 +1649,10 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		_draw_uv_tiled_on(c, _tex("s2_mag_orange" if is_org else "s2_mag_blue"), r, 96.0, sh, base_tint)
 	elif st == "signal_bridge":
 		var br_on: bool = _check_signal_bridge_on(s)
-		c.draw_rect(r, Color(0.0, 0.96, 1.0, 0.72 * alpha_mul) if br_on else Color(0.0, 0.96, 1.0, 0.14), true)
-		c.draw_rect(r, Color("#00f5ff"), false, 1.5)
+		if br_on:
+			_draw_3slice_horiz_on(c, _tex("v2_holo_bridge"), Rect2(sx, sy - 2.0, sw, maxf(sh, 26.0)), 32.0, 24.0, Color(1.0, 1.0, 1.0, 0.94 * alpha_mul))
+		else:
+			c.draw_rect(Rect2(sx + 2.0, sy + sh * 0.35, maxf(4.0, sw - 4.0), maxf(4.0, sh * 0.30)), Color(0.0, 0.96, 1.0, 0.16 * alpha_mul), false, 1.2)
 	elif st in ["signal_gate", "beat_gate", "paradox_gate", "timed_gate"]:
 		var g_open: bool = false
 		if st == "signal_gate":
@@ -1547,11 +1675,11 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		_draw_uv_tiled_on(c, _tex("s2_piston_head"), r, sw, 48.0, base_tint)
 	elif st == "ceiling_crusher":
 		c.draw_rect(r.grow(-1.0), Color(0.08, 0.05, 0.16, alpha_mul), true)
-		c.draw_texture_rect(_tex("s2_ceiling_crusher"), r, false, base_tint)
+		_safe_draw_tex(c, _tex("s2_ceiling_crusher"), r, false, base_tint)
 	elif st == "moving_pit":
 		var mp_locked: bool = _is_signal_group_on(str(s.get("lock_group", "")))
 		var leg_bob: float = sin(t_sec * 36.0) * 3.0 if (bool(s.get("triggered", false)) and not bool(s.get("scoot_done", false))) else 0.0
-		c.draw_texture_rect(_tex("s2_moving_pit"), Rect2(sx, sy - 3.0 + leg_bob, sw, sh + 16.0), false, base_tint)
+		_safe_draw_tex(c, _tex("s2_moving_pit"), Rect2(sx, sy - 3.0 + leg_bob, sw, sh + 16.0), false, base_tint)
 		if mp_locked:
 			c.draw_rect(r.grow(-1.0), Color("#4ade80"), false, 2.0)
 	elif st == "fake_error" or st == "popup_404":
@@ -1566,10 +1694,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		if p_type == "load_bearing":
 			c.draw_rect(r.grow(2.0), Color("#fde047"), false, 2.2)
 		var fe_tint: Color = Color(1.8, 1.8, 1.8, alpha_mul) if fe_flash > 0.0 else base_tint
-		c.draw_texture_rect(_tex("v2_popup_404"), r, false, fe_tint)
-		if font_main != null:
-			var fe_lbl: String = "SAFE_CORE.SYS" if p_type == "load_bearing" else ("PUSH.WIN" if wire_cut else ("BRIDGE.SYS" if p_type == "rogue_walkable" else str(s.get("title_text", "ERR_404"))))
-			c.draw_string(font_main, Vector2(sx + 8.0, sy + 15.0), fe_lbl, HORIZONTAL_ALIGNMENT_LEFT, maxf(16.0, sw - 16.0), 9, Color(1.0, 1.0, 1.0, alpha_mul))
+		_safe_draw_tex(c, _tex("v2_popup_404"), r, false, fe_tint)
 	elif st == "glass_panel":
 		var is_real_gp: bool = bool(s.get("real", true))
 		var rev_fk: bool = bool(s.get("revealed_fake", false)) or (xray_on and not is_real_gp)
@@ -1621,11 +1746,11 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			return
 		var sk_bob: float = sin(t_sec * 4.6 + ex) * 3.5
 		c.draw_circle(Vector2(ex + ew * 0.5, ey + eh * 0.5 + sk_bob), 20.0, Color(0.29, 0.87, 0.50, 0.18 * tint.a))
-		c.draw_texture_rect(_tex("v2_spore_key"), Rect2(ex - 2.0, ey + sk_bob, ew + 4.0, eh + 4.0), false, tint)
+		_safe_draw_tex(c, _tex("v2_spore_key"), Rect2(ex - 2.0, ey + sk_bob, ew + 4.0, eh + 4.0), false, tint)
 		return
 	elif et == "poison_fog_door" or (et == "paradox_gate" and str(e.get("role", "")) == "poison_fog_door"):
 		if not bool(e.get("is_open", false)):
-			c.draw_texture_rect(_tex("v2_poison_fog_door"), Rect2(ex - 4.0, ey - 4.0, ew + 8.0, eh + 6.0), false, tint)
+			_safe_draw_tex(c, _tex("v2_poison_fog_door"), Rect2(ex - 4.0, ey - 4.0, ew + 8.0, eh + 6.0), false, tint)
 		return
 	elif et == "white_flower" or (et == "flower" and sub_s == "white_cure_aggro"):
 		var p_chk: Dictionary = _eng_get("player", {})
@@ -1638,29 +1763,25 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	elif et == "spotlight" or str(e.get("role", "")) == "spotlight":
 		var lamp_off: bool = bool(e.get("off", false)) or bool(e.get("broken", false))
 		var lamp_r: Rect2 = Rect2(ex + 2.0, ey, ew - 4.0, eh * 0.78)
-		c.draw_texture_rect(_tex("v2_spotlight_lamp"), lamp_r, false, Color(tint.r, tint.g, tint.b, tint.a * (0.42 if lamp_off else 1.0)))
+		_safe_draw_tex(c, _tex("v2_spotlight_lamp"), lamp_r, false, Color(tint.r, tint.g, tint.b, tint.a * (0.42 if lamp_off else 1.0)))
 		return
 	elif et == "patch_chip" or (et == "coin" and str(e.get("role", "")) == "signal_chip_item"):
 		if bool(e.get("carried", false)) or bool(e.get("inserted", false)):
 			return
 		var pc_bob: float = sin(t_sec * 4.4 + ex) * 3.0
-		c.draw_texture_rect(_tex("v2_patch_chip"), Rect2(ex, ey + pc_bob, ew, eh), false, tint)
-		if font_main != null:
-			var p_ver: String = str(e.get("patchId", e.get("badgeCode", "HOTFIX")))
-			c.draw_string(font_main, Vector2(ex - 16.0, ey + pc_bob - 3.0), p_ver, HORIZONTAL_ALIGNMENT_CENTER, ew + 32.0, 9, Color("#00f5ff"))
+		_safe_draw_tex(c, _tex("v2_patch_chip"), Rect2(ex, ey + pc_bob, ew, eh), false, tint)
 		return
 	elif et == "wrench_shot":
 		var wr_rot: float = t_sec * 16.0
-		c.draw_arc(Vector2(ex + ew * 0.5, ey + eh * 0.5), maxf(12.0, ew * 0.55), 0.0, TAU, 16, Color(0.99, 0.88, 0.28, 0.75 * tint.a), 2.0)
-		_draw_sprite_on(c, _tex("s3_mon_mole"), Rect2(ex + 2.0, ey + 2.0, ew - 4.0, eh - 4.0), false, false, Color(1.2, 1.2, 0.9, tint.a), wr_rot, cam_off)
+		_draw_sprite_on(c, _tex("v2_wrench_proj"), Rect2(ex - 2.0, ey - 2.0, ew + 4.0, eh + 4.0), false, false, tint, wr_rot, cam_off)
 		return
 	elif et in ["patch_slot", "return_slot", "debt_tag", "control_orb"]:
-		var orb_col: Color = Color("#fde047") if et != "debt_tag" else Color("#fb7185")
-		c.draw_rect(r, Color(0.05, 0.10, 0.26, 0.85 * tint.a), true)
-		c.draw_rect(r, orb_col, false, 1.8)
-		if font_main != null:
-			var tag_lbl: String = str(e.get("label", et.to_upper()))
-			c.draw_string(font_main, Vector2(ex - 14.0, ey + eh * 0.62), tag_lbl, HORIZONTAL_ALIGNMENT_CENTER, ew + 28.0, 9, orb_col)
+		var slot_tint: Color = Color(1.15, 0.72, 0.80, tint.a) if et == "debt_tag" else (Color(0.75, 1.15, 0.85, tint.a) if bool(e.get("filled", false)) else tint)
+		if et in ["debt_tag", "control_orb"]:
+			var bob_o: float = sin(t_sec * 4.5 + ex) * 2.5
+			_safe_draw_tex(c, _tex("s2_time_node" if et == "control_orb" else "v2_patch_chip"), Rect2(ex, ey + bob_o, ew, eh), false, slot_tint)
+		else:
+			_safe_draw_tex(c, _tex("v2_pad_slot"), Rect2(ex - 4.0, ey + eh - 28.0, ew + 8.0, 30.0), false, slot_tint)
 		return
 
 	# --- Core & Upgraded Classic Entities ---
@@ -1678,25 +1799,25 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var f_col: Color = Color(1.0, 1.0, 1.0, 0.48) if (bool(e.get("rule_swap", false)) and bool(_eng_get("rule_phase_b", false))) else tint
 		if sub_s == "magnetic":
 			c.draw_arc(Vector2(ex + ew * 0.5, ey + eh * 0.5), 32.0, 0.0, TAU, 20, Color(0.23, 0.82, 0.98, 0.36 * tint.a), 1.5)
-		c.draw_texture_rect(_tex(fk), r, false, f_col)
+		_safe_draw_tex(c, _tex(fk), r, false, f_col)
 		_draw_colorblind_glyph(c, Vector2(ex + ew * 0.5, ey - 6.0), "hazard", Color("#fb7185"))
 	elif et == "amanita":
-		c.draw_texture_rect(_tex("mushroom_amanita"), r, false, tint)
+		_safe_draw_tex(c, _tex("mushroom_amanita"), r, false, tint)
 	elif et == "poison_item":
-		c.draw_texture_rect(_tex("mushroom_poison"), r, false, tint)
+		_safe_draw_tex(c, _tex("mushroom_poison"), r, false, tint)
 	elif et == "antidote_pad":
-		c.draw_texture_rect(_tex("item_antidote"), Rect2(ex, ey - 6.0, ew, eh + 6.0), false, tint)
+		_safe_draw_tex(c, _tex("item_antidote"), Rect2(ex, ey - 6.0, ew, eh + 6.0), false, tint)
 	elif et == "crafting":
-		c.draw_texture_rect(_tex("crafting_station"), Rect2(ex - 6.0, ey - 6.0, ew + 12.0, eh + 6.0), false, tint)
+		_safe_draw_tex(c, _tex("crafting_station"), Rect2(ex - 6.0, ey - 6.0, ew + 12.0, eh + 6.0), false, tint)
 	elif et == "spring":
 		var sp_anim: float = float(e.get("spring_anim", 0.0))
 		if lv_id >= 101:
 			var sq_s3: float = 1.25 if sp_anim > 0.05 else 1.0
-			c.draw_texture_rect(_tex("s3_shroom_bounce"), Rect2(ex - 2.0, ey - 4.0 * sq_s3, ew + 4.0, (eh + 4.0) * sq_s3), false, tint)
+			_safe_draw_tex(c, _tex("s3_shroom_bounce"), Rect2(ex - 2.0, ey - 4.0 * sq_s3, ew + 4.0, (eh + 4.0) * sq_s3), false, tint)
 		elif sp_anim > 0.80:
-			c.draw_texture_rect(_tex("spring_compressed"), Rect2(ex - 2.0, ey + 4.0, ew + 4.0, eh - 4.0), false, tint)
+			_safe_draw_tex(c, _tex("spring_compressed"), Rect2(ex - 2.0, ey + 4.0, ew + 4.0, eh - 4.0), false, tint)
 		elif sp_anim > 0.05:
-			c.draw_texture_rect(_tex("spring_launch"), Rect2(ex, ey - 6.0 * sp_anim, ew, eh + 6.0 * sp_anim), false, tint)
+			_safe_draw_tex(c, _tex("spring_launch"), Rect2(ex, ey - 6.0 * sp_anim, ew, eh + 6.0 * sp_anim), false, tint)
 			var prog_sp: float = 1.0 - sp_anim
 			var vcol_sp: Color = Color("#fde047") if prog_sp < 0.5 else Color("#00f5ff")
 			vcol_sp.a = clampf(sp_anim * 0.9, 0.0, 1.0) * tint.a
@@ -1706,12 +1827,12 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 				c.draw_line(Vector2(cx_v - 12.0, cy_v + 7.0), Vector2(cx_v, cy_v), vcol_sp, 2.2)
 				c.draw_line(Vector2(cx_v, cy_v), Vector2(cx_v + 12.0, cy_v + 7.0), vcol_sp, 2.2)
 		else:
-			c.draw_texture_rect(_tex("spring"), r, false, tint)
+			_safe_draw_tex(c, _tex("spring"), r, false, tint)
 	elif et == "checkpoint":
 		var act_cp: Dictionary = _eng_get("active_checkpoint", {})
 		var is_on: bool = bool(e.get("active", false)) or ((not act_cp.is_empty()) and absf(float(act_cp.get("x", -999.0)) - GridMath.px_to_gx(ex)) < 0.8)
 		var cpk: String = ("s3_cp_on" if is_on else "s3_cp_off") if lv_id >= 101 else ("checkpoint_on" if is_on else "checkpoint_off")
-		c.draw_texture_rect(_tex(cpk), Rect2(ex - 4.0, ey - 4.0, ew + 8.0, eh + 4.0), false, tint)
+		_safe_draw_tex(c, _tex(cpk), Rect2(ex - 4.0, ey - 4.0, ew + 8.0, eh + 4.0), false, tint)
 		if lv_id >= 101 and bool(e.get("s3_fake", e.get("fake", false))):
 			c.draw_rect(Rect2(ex + 14.0, ey - 5.0, 4.0, 5.0), Color("#e11d48"), true)
 			c.draw_rect(Rect2(ex + 24.0, ey - 5.0, 4.0, 5.0), Color("#e11d48"), true)
@@ -1724,7 +1845,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			return
 		var fl_sway: float = sin(t_sec * (13.5 if is_fk else 3.2) + ex * 0.04) * (2.5 if is_fk else 0.6)
 		var fl_tint: Color = Color(1.0, 1.0, 1.0, 0.48) if (xray_on and is_fk) else tint
-		c.draw_texture_rect(_tex(flk), Rect2(ex - 4.0 + fl_sway, ey, ew + 14.0, eh), false, fl_tint)
+		_safe_draw_tex(c, _tex(flk), Rect2(ex - 4.0 + fl_sway, ey, ew + 14.0, eh), false, fl_tint)
 		if bool(e.get("requireBackEntry", e.get("require_back_entry", false))):
 			var b_side_f: String = str(e.get("back_side", e.get("backSide", "")))
 			var bar_x: float = (ex + ew + 6.0) if b_side_f == "left" else (ex - 4.0)
@@ -1737,40 +1858,45 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var k_rev: bool = (et == "cloud_knife" and (xray_on or fposmod(t_sec, 2.2) < 0.28)) or (xray_on and bool(e.get("knife", false)))
 		var shiver_c: float = sin(t_sec * 65.0) * 3.0 if (et == "cloud_knife" and not safe_now and fposmod(t_sec, 2.2) < 0.24) else 0.0
 		var clk: String = "cloud_safe" if safe_now else ("cloud_knife" if k_rev else ("cloud_poison" if bool(e.get("poison", false)) else ("cloud_dark_safe" if et == "cloud_knife" else "cloud_safe")))
-		c.draw_texture_rect(_tex(clk), Rect2(ex + shiver_c, ey, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex(clk), Rect2(ex + shiver_c, ey, ew, eh), false, tint)
 	elif et == "coin":
 		var ck2: String = "coin_2" if int(t_sec * 5.0) % 2 == 1 else "coin_1"
 		var c_bob: float = 0.0 if bool(e.get("placed_weight", false)) else (sin(t_sec * 4.0 + ex) * 2.5)
-		c.draw_texture_rect(_tex(ck2), Rect2(ex, ey + c_bob, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex(ck2), Rect2(ex, ey + c_bob, ew, eh), false, tint)
 	elif et == "gem":
 		var gc: String = str(e.get("color", "red"))
-		c.draw_texture_rect(_tex("gem_" + gc), Rect2(ex, ey + sin(t_sec * 4.2 + ex) * 3.5, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex("gem_" + gc), Rect2(ex, ey + sin(t_sec * 4.2 + ex) * 3.5, ew, eh), false, tint)
 		if save.colorblind_mode and font_main != null:
 			c.draw_string(font_main, Vector2(ex, ey - 2.0), gc.substr(0, 1).to_upper(), HORIZONTAL_ALIGNMENT_CENTER, ew, 10, Color.WHITE)
 	elif et == "powerup":
 		var pkind: String = str(e.get("kind", ""))
 		var pk2: String = "icon_shield" if pkind == "shield_weight" else ("icon_wing" if pkind == "flight" else "icon_spring")
-		c.draw_texture_rect(_tex(pk2), Rect2(ex, ey + sin(t_sec * 4.5) * 3.0, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex(pk2), Rect2(ex, ey + sin(t_sec * 4.5) * 3.0, ew, eh), false, tint)
 	elif et == "bomb_pickup" or et == "chain_bomb":
 		var b_pl: float = sin(t_sec * 36.0) * 3.5 if float(e.get("fuse", -1.0)) >= 0.0 else sin(t_sec * 5.0) * 1.5
-		c.draw_texture_rect(_tex("bomb"), Rect2(ex - b_pl * 0.5, ey - b_pl * 0.5, ew + b_pl, eh + b_pl), false, tint)
+		_safe_draw_tex(c, _tex("bomb"), Rect2(ex - b_pl * 0.5, ey - b_pl * 0.5, ew + b_pl, eh + b_pl), false, tint)
 	elif et == "clock" or et == "beat_clock":
 		var use_gear: bool = (et == "beat_clock") or bool(e.get("gear", false)) or str(e.get("scope", "")) == "timer_only"
 		var c_rot: float = fposmod(t_sec * 1.8, TAU) * 0.08 if use_gear else sin(t_sec * 9.0) * 0.09
 		_draw_sprite_on(c, _tex("clock_gear" if use_gear else "clock_gold"), Rect2(ex, ey + sin(t_sec * 3.5) * 2.5, ew, eh), false, false, tint, c_rot, cam_off)
 	elif et == "hourglass":
 		var hg_a: float = 0.35 if float(e.get("cooldown", 0.0)) > 0.0 else tint.a
-		c.draw_texture_rect(_tex("time_hourglass"), Rect2(ex - 4.0, ey - 4.0 + sin(t_sec * 4.0) * 3.0, ew + 8.0, eh + 4.0), false, Color(1.0, 1.0, 1.0, hg_a))
+		_safe_draw_tex(c, _tex("time_hourglass"), Rect2(ex - 4.0, ey - 4.0 + sin(t_sec * 4.0) * 3.0, ew + 8.0, eh + 4.0), false, Color(1.0, 1.0, 1.0, hg_a))
 	elif et == "gravity_pad":
 		var g_up: bool = float(e.get("dir", -1.0)) < 0.0
-		var gk: String = "arrow_up_red" if g_up else "ui_pipe_down"
-		var g_bob: float = sin(t_sec * 6.5) * 3.5 * (-1.0 if g_up else 1.0)
-		c.draw_texture_rect(_tex(gk), Rect2(ex + 2.0, ey - 10.0 + g_bob, ew - 4.0, eh + 10.0), false, tint)
+		var gp_tex: Texture2D = _tex("gravity_pad")
+		var g_bob: float = sin(t_sec * 6.0) * 2.5 * (-1.0 if g_up else 1.0)
+		var gp_col: Color = Color(1.0, 0.72, 0.92, tint.a) if g_up else Color(0.68, 0.96, 1.0, tint.a)
+		if gp_tex != null:
+			_draw_sprite_on(c, gp_tex, Rect2(ex - 4.0, ey - 8.0 + g_bob, ew + 8.0, eh + 10.0), false, not g_up, gp_col, 0.0, cam_off)
+		var arr_y: float = ey + eh * 0.5 + g_bob
+		var arr_d: float = -1.0 if g_up else 1.0
+		c.draw_line(Vector2(ex + ew * 0.5, arr_y + arr_d * 8.0), Vector2(ex + ew * 0.5, arr_y - arr_d * 8.0), Color("#fde047"), 2.2)
 	elif et == "poop":
-		c.draw_texture_rect(_tex("poop"), r, false, tint)
+		_safe_draw_tex(c, _tex("poop"), r, false, tint)
 	elif et == "pipe":
 		c.draw_rect(Rect2(ex + 6.0, ey + 4.0, ew - 12.0, eh - 4.0), Color(0.05, 0.24, 0.15, tint.a), true)
-		c.draw_texture_rect(_tex("pipe"), r, false, tint)
+		_safe_draw_tex(c, _tex("pipe"), r, false, tint)
 		var is_loop_p: bool = bool(e.get("loop_pipe", false)) or str(e.get("echo", "")) == "double"
 		var rim_g: float = 0.28 + 0.24 * sin(t_sec * 4.0 + ex)
 		c.draw_rect(Rect2(ex + 8.0, ey + 3.0, ew - 16.0, 3.0), (Color("#c084fc") if (is_loop_p and xray_on) else Color(0.29, 0.87, 0.50, rim_g * tint.a)), true)
@@ -1792,9 +1918,10 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var sk: String = "sign_knife_trap" if (smode == "knife_trap" and textures.has("sign_knife_trap")) else ("s3_wood_sign" if lv_id >= 101 else ("sign_left" if str(e.get("dir", "right")) == "left" else "sign_right"))
 		var fstate_s: int = int(e.get("fall_state", 0))
 		if fstate_s == 2:
-			var ramp_pts: PackedVector2Array = PackedVector2Array([Vector2(ex, ey + eh), Vector2(ex + ew, ey + 2.0), Vector2(ex + ew, ey + eh)]) if smode == "fall_slope" else PackedVector2Array([Vector2(ex, ey + 4.0), Vector2(ex + ew, ey + 4.0), Vector2(ex + ew, ey + eh), Vector2(ex, ey + eh)])
-			c.draw_colored_polygon(ramp_pts, Color(0.11, 0.16, 0.28, 0.96 * tint.a))
-			c.draw_polyline(PackedVector2Array([ramp_pts[0], ramp_pts[1]]), Color(0.18, 0.92, 1.0, 0.95 * tint.a), 2.5)
+			var top_r_y: float = (ey + 2.0) if smode == "fall_slope" else (ey + eh - 10.0)
+			var ramp_tri: PackedVector2Array = PackedVector2Array([Vector2(ex, ey + eh), Vector2(ex + ew, top_r_y), Vector2(ex + ew, ey + eh)])
+			c.draw_colored_polygon(ramp_tri, Color(0.11, 0.16, 0.28, 0.96 * tint.a))
+			c.draw_line(Vector2(ex, ey + eh), Vector2(ex + ew, top_r_y), Color(0.18, 0.92, 1.0, 0.95 * tint.a), 2.5)
 			_draw_sprite_on(c, _tex(sk), Rect2(ex + 12.0, ey - 8.0, 52.0, 28.0), false, false, tint, -0.18 if smode == "fall_slope" else 0.0, cam_off)
 			return
 		# Clue: red shock wire at foot (`wire_shock`) or loose top bolt (`fall_slope`) per v2.0 Lv.003!
@@ -1804,14 +1931,17 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			c.draw_circle(Vector2(ex + ew * 0.5, ey + 4.0), 3.0, Color("#fde047"))
 		_draw_sprite_on(c, _tex(sk), r, false, false, tint, 0.35 if fstate_s == 1 else 0.0, cam_off)
 		var stxt: String = str(e.get("textEn" if save.lang == "en" else "text", ""))
-		if stxt != "" and font_main != null and int(e.get("fall_state", 0)) == 0:
+		var p_sgn: Dictionary = _eng_get("player", {})
+		var dist_sgn: float = 9999.0 if p_sgn.is_empty() else Vector2(float(p_sgn["x"]) + 13.0, float(p_sgn["y"]) + 21.0).distance_to(Vector2(ex + ew * 0.5, ey + eh * 0.5))
+		if stxt != "" and font_main != null and int(e.get("fall_state", 0)) == 0 and dist_sgn <= 175.0:
+			var prox_a: float = clampf((175.0 - dist_sgn) / 45.0, 0.0, 1.0) * tint.a
 			var bob_s: float = sin(t_sec * 3.4 + ex) * 1.5
-			var pill_w: float = maxf(88.0, float(stxt.length()) * 13.0 + 18.0)
+			var pill_w: float = clampf(float(stxt.length()) * 12.5 + 16.0, 68.0, 210.0)
 			var pill_x: float = ex + ew * 0.5 - pill_w * 0.5
 			var pill_y: float = ey - 22.0 + bob_s
-			var bg_s: Color = Color(0.12, 0.07, 0.03, 0.92) if lv_id >= 101 else Color(0.016, 0.039, 0.15, 0.92)
-			var bd_s: Color = Color("#facc15") if lv_id >= 101 else Color("#00f5ff")
-			var tx_s: Color = Color("#fef9c3") if lv_id >= 101 else Color("#00f5ff")
+			var bg_s: Color = Color(0.12, 0.07, 0.03, 0.88 * prox_a) if lv_id >= 101 else Color(0.016, 0.039, 0.15, 0.88 * prox_a)
+			var bd_s: Color = Color(0.98, 0.80, 0.08, prox_a) if lv_id >= 101 else Color(0.0, 0.96, 1.0, prox_a)
+			var tx_s: Color = Color(1.0, 0.98, 0.76, prox_a) if lv_id >= 101 else Color(0.0, 0.96, 1.0, prox_a)
 			c.draw_rect(Rect2(pill_x, pill_y, pill_w, 18.0), bg_s, true)
 			c.draw_rect(Rect2(pill_x, pill_y, pill_w, 18.0), bd_s, false, 1.0)
 			c.draw_string(font_main, Vector2(pill_x, pill_y + 13.0), stxt, HORIZONTAL_ALIGNMENT_CENTER, pill_w, 11, tx_s)
@@ -1819,17 +1949,17 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var p_sat: bool = bool(_eng_get("princess_satisfied", false))
 		var p_bob: float = -absf(sin(t_sec * 7.0)) * 5.0 if p_sat else sin(t_sec * 3.0) * 1.5
 		var p_spr: String = "npc_princess_happy" if (p_sat and textures.has("npc_princess_happy")) else "npc_princess"
-		c.draw_texture_rect(_tex(p_spr), Rect2(ex - 6.0, ey - 6.0 + p_bob, ew + 12.0, eh + 6.0), false, tint)
+		_safe_draw_tex(c, _tex(p_spr), Rect2(ex - 6.0, ey - 6.0 + p_bob, ew + 12.0, eh + 6.0), false, tint)
 		if (bool(e.get("showOrderDots", false)) or xray_on) and not p_sat:
 			var req_p: Array = e.get("req", _eng_get("princess_perm_order", ["red", "green", "blue"]))
 			var col_gems: Array = _eng_get("collected_gems", [])
 			for gi in range(req_p.size()):
 				var g_col: String = str(req_p[gi])
 				var done_g: bool = gi < col_gems.size() and str(col_gems[gi]) == g_col
-				c.draw_texture_rect(_tex("gem_" + g_col), Rect2(ex - 8.0 + float(gi) * 18.0, ey - 22.0, 15.0, 15.0), false, Color(1.0, 1.0, 1.0, 1.0 if done_g else 0.45))
+				_safe_draw_tex(c, _tex("gem_" + g_col), Rect2(ex - 8.0 + float(gi) * 18.0, ey - 22.0, 15.0, 15.0), false, Color(1.0, 1.0, 1.0, 1.0 if done_g else 0.45))
 	elif et == "shop":
-		c.draw_texture_rect(_tex("shop_frame"), Rect2(ex - 10.0, ey - 12.0, ew + 20.0, eh + 12.0), false, tint)
-		c.draw_texture_rect(_tex("npc_merchant"), Rect2(ex + ew * 0.25, ey + 12.0 + sin(t_sec * 3.8) * 1.5, ew * 0.55, eh - 12.0), false, tint)
+		_safe_draw_tex(c, _tex("shop_frame"), Rect2(ex - 10.0, ey - 12.0, ew + 20.0, eh + 12.0), false, tint)
+		_safe_draw_tex(c, _tex("npc_merchant"), Rect2(ex + ew * 0.25, ey + 12.0 + sin(t_sec * 3.8) * 1.5, ew * 0.55, eh - 12.0), false, tint)
 	elif et == "enemy":
 		var ek: String = str(e.get("kind", "follower"))
 		if ek == "boss" or str(e.get("bossKey", e.get("boss_key", ""))) != "":
@@ -1851,99 +1981,83 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			return
 		var n_on: bool = _is_signal_group_on(str(e.get("group", "")))
 		var nk: String = "s2_node_overload" if bool(e.get("fake", false)) else ("s2_node_on" if n_on else "s2_node_off")
-		c.draw_texture_rect(_tex(nk), Rect2(ex, ey + sin(t_sec * 4.0 + ex) * 2.0, ew, eh), false, tint)
-		var n_lbl: String = str(e.get("label", ""))
-		if n_lbl == "" and str(e.get("seqGroup", "")) != "":
-			n_lbl = "#%d" % int(e.get("seqStep", 1))
-		if n_lbl != "" and font_main != null:
-			c.draw_string(font_main, Vector2(ex - 20.0, ey - 4.0), n_lbl, HORIZONTAL_ALIGNMENT_CENTER, ew + 40.0, 10, Color("#4ade80") if n_on else Color("#fde047"))
+		_safe_draw_tex(c, _tex(nk), Rect2(ex, ey + sin(t_sec * 4.0 + ex) * 2.0, ew, eh), false, tint)
+		if str(e.get("seqGroup", "")) != "" and font_main != null:
+			var seq_s: String = "%d" % int(e.get("seqStep", 1))
+			c.draw_string(font_main, Vector2(ex - 10.0, ey - 3.0), seq_s, HORIZONTAL_ALIGNMENT_CENTER, ew + 20.0, 10, Color("#4ade80") if n_on else Color("#fde047"))
 	elif et == "decoy_btn":
-		c.draw_rect(Rect2(ex + 4.0, ey + eh - 10.0, ew - 8.0, 10.0), Color(0.20, 0.25, 0.33, tint.a), true)
 		var db_pr: bool = bool(e.get("pressed", false))
-		c.draw_rect(Rect2(ex + 8.0, ey + (14.0 if db_pr else 8.0), ew - 16.0, eh - (22.0 if db_pr else 16.0)), Color("#881337") if db_pr else Color("#f43f5e"), true)
-		if font_main != null:
-			c.draw_string(font_main, Vector2(ex - 20.0, ey + 4.0), str(e.get("label", "REBOOT")), HORIZONTAL_ALIGNMENT_CENTER, ew + 40.0, 9, Color("#fda4af"))
+		var db_r: Rect2 = Rect2(ex - 2.0, ey + (4.0 if db_pr else 0.0), ew + 4.0, eh - (4.0 if db_pr else 0.0))
+		_safe_draw_tex(c, _tex("v2_decoy_btn"), db_r, false, Color(0.68, 0.55, 0.62, tint.a) if db_pr else tint)
 	elif et == "polarity_node":
 		var pol_g2: Dictionary = _eng_get("polarity_groups", {})
 		var p_org: bool = str(pol_g2.get(str(e.get("group", "m1")), "blue")) == "orange"
-		c.draw_texture_rect(_tex("s2_mag_node_orange" if p_org else "s2_mag_node_blue"), Rect2(ex, ey + sin(t_sec * 4.5) * 2.0, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex("s2_mag_node_orange" if p_org else "s2_mag_node_blue"), Rect2(ex, ey + sin(t_sec * 4.5) * 2.0, ew, eh), false, tint)
 	elif et == "portal":
 		var pid_s: String = str(e.get("pairId", "A")).to_upper()
 		var ptk: String = "s2_portal_c" if (pid_s == "C" or pid_s == "2") else ("s2_portal_b" if (pid_s == "B" or pid_s == "1") else "s2_portal_a")
-		c.draw_texture_rect(_tex(ptk), Rect2(ex, ey + sin(t_sec * 3.5 + ex) * 2.0, ew, eh), false, tint)
-		if font_main != null:
-			var p_lbl: String = "OUT" if str(e.get("role", "")) == "out" else (("<-" + pid_s) if float(e.get("exitDir", 1.0)) < 0.0 else (pid_s + "->"))
-			c.draw_string(font_main, Vector2(ex - 16.0, ey - 4.0), p_lbl, HORIZONTAL_ALIGNMENT_CENTER, ew + 32.0, 10, Color.WHITE)
+		_safe_draw_tex(c, _tex(ptk), Rect2(ex, ey + sin(t_sec * 3.5 + ex) * 2.0, ew, eh), false, tint)
+		if str(e.get("role", "")) != "out":
+			var ex_d: float = -1.0 if float(e.get("exitDir", 1.0)) < 0.0 else 1.0
+			var py_ar: float = ey - 6.0
+			var px_ar: float = ex + ew * 0.5
+			c.draw_line(Vector2(px_ar - ex_d * 5.0, py_ar - 3.5), Vector2(px_ar + ex_d * 4.0, py_ar), Color("#fde047"), 1.8)
+			c.draw_line(Vector2(px_ar + ex_d * 4.0, py_ar), Vector2(px_ar - ex_d * 5.0, py_ar + 3.5), Color("#fde047"), 1.8)
 	elif et == "layer_term":
-		c.draw_texture_rect(_tex("s2_layer_term"), Rect2(ex, ey + sin(t_sec * 3.8) * 2.5, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex("s2_layer_term"), Rect2(ex, ey + sin(t_sec * 3.8) * 2.5, ew, eh), false, tint)
 	elif et in ["battery_slot", "root_slot", "echo_pad", "echo_rec_pad"]:
 		var pad_on: bool = bool(e.get("filled", false)) or bool(e.get("depressed", false))
-		var ry_p: float = ey + eh - 14.0
-		var rim_p: Color = Color("#4ade80") if pad_on else (Color("#38bdf8") if et == "echo_rec_pad" else Color("#facc15"))
-		c.draw_rect(Rect2(ex, ry_p + 6.0, ew, 8.0), Color(0.20, 0.25, 0.33, tint.a), true)
-		var cap_y: float = ry_p + (4.0 if pad_on else 0.0)
-		c.draw_rect(Rect2(ex + 3.0, cap_y, ew - 6.0, 6.0), Color("#15803d") if pad_on else Color("#1e1b4b"), true)
-		c.draw_rect(Rect2(ex + 4.0, cap_y, ew - 8.0, 2.0), rim_p, true)
-		if font_main != null:
-			var sl_lbl: String = str(e.get("reqCode", ""))
-			if sl_lbl == "":
-				sl_lbl = "ECHO" if et == "echo_pad" else ("REC" if et == "echo_rec_pad" else "SLOT")
-			c.draw_string(font_main, Vector2(ex - 16.0, ry_p - 4.0), sl_lbl, HORIZONTAL_ALIGNMENT_CENTER, ew + 32.0, 9, rim_p)
+		var pad_y: float = ey + eh - 26.0 + (2.0 if pad_on else 0.0)
+		var pad_tint: Color = Color(0.65, 1.25, 0.82, tint.a) if pad_on else (Color(0.75, 1.05, 1.25, tint.a) if et == "echo_rec_pad" else tint)
+		_safe_draw_tex(c, _tex("v2_pad_slot"), Rect2(ex - 4.0, pad_y, ew + 8.0, 28.0), false, pad_tint)
 	elif et == "signal_battery" or et == "root_item":
 		if bool(e.get("inserted", false)) or bool(e.get("carried", false)):
 			return
 		var is_patch_item: bool = (sub_s == "patch") or e.has("patchId")
 		var ik: String = "v2_patch_chip" if is_patch_item else ("s2_battery" if et == "signal_battery" else "s2_root_key")
-		c.draw_texture_rect(_tex(ik), Rect2(ex, ey + sin(t_sec * 4.0) * 3.0, ew, eh), false, tint)
-		var bc_s: String = str(e.get("badgeCode", e.get("patchId", "")))
-		if bc_s != "" and font_main != null:
-			c.draw_string(font_main, Vector2(ex - 12.0, ey - 3.0), bc_s, HORIZONTAL_ALIGNMENT_CENTER, ew + 24.0, 9, Color("#fde047"))
+		_safe_draw_tex(c, _tex(ik), Rect2(ex, ey + sin(t_sec * 4.0) * 3.0, ew, eh), false, tint)
 	elif et == "root_term" or et == "perm_terminal":
-		c.draw_texture_rect(_tex("v2_perm_terminal"), r, false, tint)
+		_safe_draw_tex(c, _tex("v2_perm_terminal"), r, false, tint)
 		c.draw_rect(Rect2(ex + 10.0, ey + 8.0, maxf(6.0, ew - 20.0), 5.0), Color("#4ade80") if bool(e.get("activated", false)) else Color("#fde047"), true)
-		if font_main != null:
-			var t_tag: String = "SHEATHE!" if bool(e.get("sheatheRequired", false)) else ("CALM" if str(e.get("mode", "")) == "calm_touch" else str(e.get("perm", str(_ws_get("root_permission", "ROOT")))))
-			if t_tag == "NONE":
-				t_tag = "PERM"
-			c.draw_string(font_main, Vector2(ex - 20.0, ey - 4.0), t_tag, HORIZONTAL_ALIGNMENT_CENTER, ew + 40.0, 9, Color("#4ade80") if bool(e.get("activated", false)) else Color("#00f5ff"))
+		if (bool(e.get("sheatheRequired", false)) or str(e.get("mode", "")) == "calm_touch") and not bool(e.get("activated", false)):
+			_safe_draw_tex(c, _tex("icon_sword"), Rect2(ex + ew * 0.5 - 8.0, ey - 17.0 + sin(t_sec * 4.5) * 2.0, 16.0, 16.0), false, Color(0.55, 1.0, 0.72, 0.90 * tint.a))
 	elif et == "curse_totem":
 		var ct_on: bool = float(e.get("disable_timer", 0.0)) <= 0.0
 		if ct_on and not ghost_e:
 			var ct_r: float = float(e.get("radius_px", 240.0))
 			c.draw_arc(Vector2(ex + ew * 0.5, ey + eh * 0.5), ct_r, 0.0, TAU, 36, Color(0.91, 0.47, 0.98, 0.28), 2.0)
-		c.draw_texture_rect(_tex("s2_curse_totem"), r, false, Color(tint.r, tint.g, tint.b, tint.a * (1.0 if ct_on else 0.42)))
+		_safe_draw_tex(c, _tex("s2_curse_totem"), r, false, Color(tint.r, tint.g, tint.b, tint.a * (1.0 if ct_on else 0.42)))
 	elif et == "fake_save":
 		var pur: bool = bool(e.get("purified", false))
 		var fs_act: bool = bool(e.get("active", false))
-		c.draw_texture_rect(_tex(("checkpoint_on" if fs_act else "checkpoint_off") if pur else "s2_fake_save"), r, false, tint)
+		_safe_draw_tex(c, _tex(("checkpoint_on" if fs_act else "checkpoint_off") if pur else "s2_fake_save"), r, false, tint)
 	elif et == "mimic_flag":
 		var tamed: bool = bool(e.get("tamed", false))
 		var rev_mf: bool = bool(e.get("revealed", false)) or xray_on
 		var mfk: String = "flag_win" if tamed else ("s2_mimic_flag" if rev_mf else "flag_idle")
 		var mf_bob: float = sin(t_sec * 18.0) * 2.5 if (rev_mf and not tamed) else 0.0
-		c.draw_texture_rect(_tex(mfk), Rect2(ex - 4.0, ey + mf_bob, ew + 8.0, eh), false, tint)
+		_safe_draw_tex(c, _tex(mfk), Rect2(ex - 4.0, ey + mf_bob, ew + 8.0, eh), false, tint)
 	elif et == "mimic_chest":
 		var mc_aw: bool = bool(e.get("awake", false))
 		var p_mc: Dictionary = _eng_get("player", {})
 		var mc_sp: String = "s2_mimic_chest" if mc_aw else ("chest_open" if bool(e.get("fed_bomb", false)) else "chest_closed")
 		var mc_flip: bool = (not p_mc.is_empty()) and float(p_mc.get("x", 0.0)) > ex
 		_draw_sprite_on(c, _tex(mc_sp), r, mc_flip, false, tint, 0.0, cam_off)
-		if mc_aw and str(e.get("mode", "")) == "bomb_feed" and font_main != null:
-			c.draw_string(font_main, Vector2(ex - 24.0, ey - 5.0), "FEED BOMB!", HORIZONTAL_ALIGNMENT_CENTER, ew + 48.0, 9, Color("#fb923c"))
+		if mc_aw and str(e.get("mode", "")) == "bomb_feed":
+			_safe_draw_tex(c, _tex("bomb"), Rect2(ex + ew * 0.5 - 9.0, ey - 20.0 + sin(t_sec * 6.0) * 2.5, 18.0, 18.0), false, Color(1.0, 0.92, 0.75, 0.92 * tint.a))
 	elif et == "betray_spring":
 		var bs_cal: bool = bool(e.get("calibrated", false))
 		var bs_rev: bool = bool(e.get("revealed_evil", false)) or xray_on
 		var bs_sp: String = "spring" if bs_cal else ("s2_betray_spring" if bs_rev else "spring")
 		var bs_sq: float = (1.0 - 0.26 * sin(float(e.get("spring_anim", 0.0)) * PI)) if float(e.get("spring_anim", 0.0)) > 0.0 else 1.0
-		c.draw_texture_rect(_tex(bs_sp), Rect2(ex, ey + eh * (1.0 - bs_sq), ew, eh * bs_sq), false, tint)
+		_safe_draw_tex(c, _tex(bs_sp), Rect2(ex, ey + eh * (1.0 - bs_sq), ew, eh * bs_sq), false, tint)
 	elif et == "trojan_heart":
 		if float(e.get("respawn_cd", 0.0)) > 0.0:
 			return
 		var th_bob: float = sin(t_sec * 4.5 + ex) * 3.5
-		c.draw_texture_rect(_tex("s2_trojan_heart"), Rect2(ex, ey + th_bob, ew, eh), false, tint)
-		if font_main != null:
-			var th_lbl: String = "500KG" if str(e.get("mode", "")) == "heavy_curse" else "FREE"
-			c.draw_string(font_main, Vector2(ex - 16.0, ey + th_bob - 4.0), th_lbl, HORIZONTAL_ALIGNMENT_CENTER, ew + 32.0, 9, Color("#f43f5e") if str(e.get("mode", "")) == "shoot_to_buff" else Color("#a3e635"))
+		_safe_draw_tex(c, _tex("s2_trojan_heart"), Rect2(ex, ey + th_bob, ew, eh), false, tint)
+		if str(e.get("mode", "")) == "heavy_curse":
+			c.draw_arc(Vector2(ex + ew * 0.5, ey + eh * 0.5 + th_bob), 18.0, 0.0, TAU, 16, Color(0.64, 0.90, 0.21, 0.48 * tint.a), 1.6)
 	elif et == "troll_hand":
 		if bool(e.get("parried", false)) or _is_signal_group_on(str(e.get("offGroup", ""))):
 			return
@@ -1968,8 +2082,8 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			c.draw_colored_polygon(dv_pts, cone_col)
 		var pd_t: Color = Color(1.35, 0.55, 0.65, tint.a) if pd_mad else tint
 		_draw_sprite_on(c, _tex("v2_peace_dove_nuke"), r, pd_dir > 0.0, false, pd_t, 0.0, cam_off)
-		if font_main != null:
-			c.draw_string(font_main, Vector2(ex - 22.0, ey - 4.0), "LOCKED!" if pd_mad else ("SAFE" if pd_blind else "NO WEAPON"), HORIZONTAL_ALIGNMENT_CENTER, ew + 44.0, 9, Color("#f43f5e") if pd_mad else Color("#4ade80"))
+		if pd_mad:
+			c.draw_circle(Vector2(ex + ew * 0.5, ey - 8.0), 4.0, Color("#f43f5e"))
 	elif et == "forklift":
 		var fk_flip: bool = float(e.get("vx", 0.0)) < 0.0
 		_draw_sprite_on(c, _tex("v2_forklift"), r, fk_flip, false, tint, 0.0, cam_off)
@@ -1984,10 +2098,10 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			c.draw_line(Vector2(sx0_w, sy0_w), Vector2(sx0_w + sdx_w, sy0_w - sdy_w), Color(0.96, 0.25, 0.37, 0.42 * tint.a), 2.0)
 		_draw_sprite_on(c, _tex("s2_saw_blade"), r, false, false, tint, t_sec * 9.0, cam_off)
 	elif et == "time_node":
-		c.draw_texture_rect(_tex("s2_time_node"), Rect2(ex, ey + sin(t_sec * 4.0) * 2.5, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex("s2_time_node"), Rect2(ex, ey + sin(t_sec * 4.0) * 2.5, ew, eh), false, tint)
 	elif et == "mem_shard":
 		var ms_y: float = ey + sin(t_sec * 5.0) * 3.5
-		c.draw_texture_rect(_tex("s2_mem_shard"), Rect2(ex, ms_y, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex("s2_mem_shard"), Rect2(ex, ms_y, ew, eh), false, tint)
 	elif et == "electric_arc":
 		if not _is_signal_group_on(str(e.get("offGroup", ""))):
 			var arc_c: Color = Color("#00f5ff") if (int(t_sec * 20.0) % 2 == 0) else Color("#ff2ab4")
@@ -2007,16 +2121,21 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var is_side_w: bool = absf(wvx_d) >= absf(wvy_d)
 		var w_col: Color = Color(1.0, 0.16, 0.71, 0.52 * tint.a) if is_side_w else Color(0.0, 0.96, 1.0, 0.52 * tint.a)
 		c.draw_rect(r, Color(w_col.r, w_col.g, w_col.b, 0.10 * tint.a), true)
+		var wz_pts: PackedVector2Array = PackedVector2Array()
 		for kw in range(7):
 			if is_side_w:
 				var dir_w: float = 1.0 if wvx_d >= 0.0 else -1.0
 				var px_w: float = ex + fposmod(t_sec * 140.0 * dir_w + float(kw) * 37.0, maxf(16.0, ew))
 				var py_w: float = ey + fposmod(float(kw) * 29.0, maxf(12.0, eh - 8.0)) + 4.0
-				c.draw_line(Vector2(px_w, py_w), Vector2(clampf(px_w - dir_w * 18.0, ex, ex + ew), py_w), w_col, 1.6)
+				wz_pts.append(Vector2(px_w, py_w))
+				wz_pts.append(Vector2(clampf(px_w - dir_w * 18.0, ex, ex + ew), py_w))
 			else:
 				var py_wu: float = ey + eh - fposmod(t_sec * 130.0 + float(kw) * 31.0, maxf(16.0, eh))
 				var px_wu: float = ex + fposmod(float(kw) * 27.0 + 12.0, maxf(12.0, ew - 10.0))
-				c.draw_line(Vector2(px_wu, py_wu), Vector2(px_wu, minf(ey + eh, py_wu + 16.0)), w_col, 1.6)
+				wz_pts.append(Vector2(px_wu, py_wu))
+				wz_pts.append(Vector2(px_wu, minf(ey + eh, py_wu + 16.0)))
+		if wz_pts.size() >= 2:
+			c.draw_multiline(wz_pts, w_col, 1.6)
 	elif et in ["time_bubble", "heat_vent", "cool_pad"]:
 		if et == "heat_vent" and _is_signal_group_on(str(e.get("offGroup", ""))):
 			return
@@ -2083,7 +2202,8 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var v_spun: bool = bool(e.get("spun", false))
 		var v_rot: float = float(e.get("spin_ang", 0.0)) + (t_sec * 3.2 if v_spun else 0.0)
 		var v_tint: Color = Color(tint.r, tint.g, tint.b, tint.a * (0.78 if v_spun else 1.0))
-		_draw_sprite_on(c, _tex("s3_valve_red"), r, false, false, v_tint, v_rot, cam_off)
+		var v_tex_k: String = ("s2_node_on" if v_spun else "clock_gear") if lv_id <= 100 else "s3_valve_red"
+		_draw_sprite_on(c, _tex(v_tex_k), r, false, false, v_tint, v_rot, cam_off)
 	elif et == "s3_sundial":
 		# v2.0 Sundial Tri-Phase Concentric Halo (`日晷三相光环`: Day / Dusk / Night)
 		var sd_bob: float = sin(t_sec * 4.0 + ex) * 3.0
@@ -2094,8 +2214,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		c.draw_arc(sd_center, ew * 0.88, t_sec * 1.4, t_sec * 1.4 + PI * 1.2, 20, Color(sd_col.r, sd_col.g, sd_col.b, 0.35 * tint.a), 1.4)
 		var sd_rot: float = 0.0 if sd_phase_name == "day" else (PI * 0.25 if sd_phase_name == "dusk" else PI * 0.5)
 		_draw_sprite_on(c, _tex("s3_sundial_orb"), Rect2(ex, ey + sd_bob, ew, eh), false, false, tint, sd_rot, cam_off)
-		if font_main != null:
-			c.draw_string(font_main, Vector2(ex - 16.0, ey + sd_bob - 4.0), sd_phase_name.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, ew + 32.0, 9, sd_col)
+
 	elif et == "s3_catapult":
 		var cat_anim: float = float(e.get("anim", 0.0))
 		var cat_sy: float = (1.0 + cat_anim * 0.35) if cat_anim > 0.0 else 1.0
@@ -2103,25 +2222,25 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		_draw_sprite_on(c, _tex("s3_catapult_trap"), Rect2(ex, ey - (cat_sy - 1.0) * 14.0, ew, eh * cat_sy), cat_flip, false, tint, 0.0, cam_off)
 	elif et == "s3_bomb_trophy":
 		var bt_shk: float = sin(t_sec * 55.0) * 4.0 if float(e.get("fuse", -1.0)) >= 0.0 else sin(t_sec * 3.5) * 1.5
-		c.draw_texture_rect(_tex("s3_bomb_trophy"), Rect2(ex + bt_shk, ey, ew, eh), false, tint)
+		_safe_draw_tex(c, _tex("s3_bomb_trophy"), Rect2(ex + bt_shk, ey, ew, eh), false, tint)
 	elif et == "s3_suction_pipe":
 		var pgrp_sp: String = str(e.get("pipe_group", e.get("pipeGroup", "")))
 		var valves_d: Dictionary = _eng_get("s3_valves", {})
 		var shut_sp: bool = pgrp_sp != "" and bool(valves_d.get(pgrp_sp, false))
-		c.draw_texture_rect(_tex("s3_suction_pipe"), r, false, Color(tint.r, tint.g, tint.b, tint.a * (0.52 if shut_sp else 1.0)))
+		_safe_draw_tex(c, _tex("s3_suction_pipe"), r, false, Color(tint.r, tint.g, tint.b, tint.a * (0.52 if shut_sp else 1.0)))
 		if not shut_sp:
 			c.draw_rect(Rect2(ex + 6.0, ey + eh, ew - 12.0, 3.8 * GridMath.TILE), Color(0.96, 0.25, 0.37, 0.16 * tint.a), true)
 	elif et == "s3_mimic_flag":
 		var tm3: bool = bool(e.get("tamed", false))
 		var aw3: bool = bool(e.get("awake", false)) or xray_on
 		var mf3_k: String = "s3_flag_win" if tm3 else ("s3_mimic_flag" if aw3 else "s3_flag_idle")
-		c.draw_texture_rect(_tex(mf3_k), Rect2(ex - 4.0, ey, ew + 10.0, eh), false, tint)
+		_safe_draw_tex(c, _tex(mf3_k), Rect2(ex - 4.0, ey, ew + 10.0, eh), false, tint)
 	elif et == "s3_bush":
 		var b_out: bool = (bool(e.get("revealed", false)) or xray_on) and str(e.get("mode", "safe")) != "safe"
 		if b_out:
-			c.draw_texture_rect(_tex("s3_bush_blade"), Rect2(ex, ey - 14.0, ew, eh + 14.0), false, tint)
+			_safe_draw_tex(c, _tex("s3_bush_blade"), Rect2(ex, ey - 14.0, ew, eh + 14.0), false, tint)
 		else:
-			c.draw_texture_rect(_tex("s3_bush_safe"), r, false, tint)
+			_safe_draw_tex(c, _tex("s3_bush_safe"), r, false, tint)
 	elif et == "s3_flower":
 		var f_ang: bool = bool(e.get("angry", false)) or str(e.get("state", "")) == "predict_windup"
 		var f_sway: float = sin(t_sec * 4.5 + ex * 0.05) * 0.06
@@ -2129,7 +2248,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	elif et == "s3_tanuki":
 		var as_log: bool = bool(e.get("is_log", false)) or str(e.get("state", "")) == "log"
 		if as_log:
-			c.draw_texture_rect(_tex("s3_mon_tanuki_log"), r, false, tint)
+			_safe_draw_tex(c, _tex("s3_mon_tanuki_log"), r, false, tint)
 		else:
 			var t_hop: float = absf(sin(t_sec * 9.0 + ex * 0.04)) * 3.0
 			var t_flip: bool = float(e.get("vx", -60.0)) > 0.0
@@ -2156,7 +2275,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var lb_bob: float = absf(sin(t_sec * (22.0 if sprinting_lb else 8.0))) * 2.0
 		_draw_sprite_on(c, _tex("s3_mon_ladybug"), Rect2(ex, ey - lb_bob, ew, eh), lb_dir > 0.0, false, tint, 0.0, cam_off)
 	elif et == "s3_mole":
-		c.draw_texture_rect(_tex("s3_mon_mole"), r, false, tint)
+		_safe_draw_tex(c, _tex("s3_mon_mole"), r, false, tint)
 		if bool(e.get("holding_wrench", true)):
 			_draw_dashed_arc_hint(c, Vector2(ex + ew * 0.5, ey), 14.0, Color(0.99, 0.88, 0.28, 0.45 * tint.a))
 	elif et == "s3_sun" or et == "sunglasses_sun":
@@ -2243,7 +2362,7 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 		# Render HD fallen pose `hero_death` cleanly before/beside grave!
 		var d_tex: Texture2D = _tex("hero_death")
 		if d_tex != null:
-			_draw_sprite_on(c, d_tex, Rect2(px - 11.0, py + 4.0, pw + 22.0, ph + 6.0), facing < 0, grav_d < 0.0, Color(1.0, 0.85, 0.85, 0.92), 0.0, cam_off)
+			_draw_sprite_on(c, d_tex, Rect2(px - 15.0, py + ph - 32.0, 56.0, 34.0), facing < 0, grav_d < 0.0, Color(1.0, 0.85, 0.85, 0.94), 0.0, cam_off)
 		return
 
 	var on_gnd: bool = bool(p.get("on_ground", false))
@@ -2355,6 +2474,7 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 	var carry_d: Dictionary = _eng_get("carrying_item", {})
 	if not carry_d.is_empty():
 		_draw_hero_carried_mote_vfx(c, Vector2(cx, py + 12.0), facing, str(carry_d.get("t", "")), t_sec)
+	_draw_proximity_interact_chevron(c, Vector2(cx, py + ph * 0.5), not carry_d.is_empty(), t_sec)
 
 func _draw_combat_and_fx_on(c: Control, cam_off: Vector2) -> void:
 	var t_sec: float = float(_eng_get("time_elapsed", 0.0))
@@ -2377,9 +2497,7 @@ func _draw_combat_and_fx_on(c: Control, cam_off: Vector2) -> void:
 		var es_kind: String = str(es.get("kind", ""))
 		# Mole Deflectable Wrench Projectile (`鼹鼠扳手`)
 		if es_kind == "wrench" or bool(es.get("deflectable_wrench", false)):
-			var wr_c: Vector2 = Vector2(float(es["x"]) + ew_s * 0.5, float(es["y"]) + eh_s * 0.5)
-			c.draw_arc(wr_c, maxf(9.0, ew_s * 0.65), 0.0, TAU, 14, Color("#fde047"), 2.2)
-			c.draw_line(wr_c + Vector2(-7.0, 0.0).rotated(t_sec * 18.0), wr_c + Vector2(7.0, 0.0).rotated(t_sec * 18.0), Color("#cbd5e1"), 3.0)
+			_draw_sprite_on(c, _tex("v2_wrench_proj"), Rect2(float(es["x"]) - 4.0, float(es["y"]) - 4.0, ew_s + 8.0, eh_s + 8.0), false, false, Color.WHITE, t_sec * 16.0, cam_off)
 			continue
 		var es_center: Vector2 = Vector2(float(es["x"]) + ew_s * 0.5, float(es["y"]) + eh_s * 0.5)
 		var es_r: float = maxf(ew_s, eh_s) * 0.5
@@ -2467,7 +2585,8 @@ func _draw_hero_cyber_wings_vfx(
 			var tip: Vector2 = root + dir_v * span
 			var p_up: Vector2 = root + dir_v * (span * 0.58) - ortho * 4.2 * scale_s
 			var p_dn: Vector2 = root + dir_v * (span * 0.46) + ortho * 3.4 * scale_s
-			c.draw_colored_polygon(PackedVector2Array([root, p_up, tip, p_dn]), blade_col)
+			c.draw_colored_polygon(PackedVector2Array([root, p_up, tip]), blade_col)
+			c.draw_colored_polygon(PackedVector2Array([root, tip, p_dn]), blade_col)
 			c.draw_line(root, tip, core_col if fi == 0 else rim_col, 1.8 if fi == 0 else 1.2)
 		if not on_gnd and side_i == 0:
 			for pi in range(2):
@@ -2521,45 +2640,88 @@ func _draw_hero_carried_mote_vfx(c: Control, shoulder: Vector2, facing: int, ite
 	c.draw_circle(orb_pos, 2.4, Color.WHITE)
 	c.draw_arc(orb_pos, 10.0, t_sec * 2.6, t_sec * 2.6 + PI * 1.35, 16, m_col, 1.6)
 
-# True 64-Segment Fullscreen Feathered Circular Spotlight Mask (Covers 100% of Ultrawide Screen, Zero Square Corners!)
+
+func _draw_proximity_interact_chevron(c: Control, p_mid: Vector2, is_carrying: bool, t_sec: float) -> void:
+	var best_pt: Vector2 = Vector2(-99999.0, -99999.0)
+	var best_d: float = 54.0
+	var ents_p: Array = _eng_get("entities", [])
+	var act_l: int = int(_eng_get("active_layer", 0))
+	for ev in ents_p:
+		var ed: Dictionary = ev
+		if bool(ed.get("dead", false)):
+			continue
+		var el: int = int(ed.get("layer", -1))
+		if el >= 0 and el != act_l:
+			continue
+		var et_p: String = str(ed.get("t", ""))
+		var valid_i: bool = false
+		if et_p in ["layer_term", "root_term", "perm_terminal", "s3_sundial", "shop"]:
+			valid_i = true
+		elif et_p == "s3_valve" and not bool(ed.get("spun", false)):
+			valid_i = true
+		elif et_p == "pipe" and (ed.has("targetX") or ed.has("target_x") or ed.has("warpTo") or bool(ed.get("can_enter", false)) or str(ed.get("role", "")) != "deco"):
+			valid_i = true
+		elif (not is_carrying) and et_p in ["signal_battery", "root_item", "patch_chip", "spore_key", "debt_tag", "control_orb"] and not bool(ed.get("carried", false)) and not bool(ed.get("inserted", false)):
+			valid_i = true
+		elif is_carrying and et_p in ["battery_slot", "root_slot", "patch_slot", "return_slot"] and not bool(ed.get("filled", false)):
+			valid_i = true
+		if valid_i:
+			var e_top: Vector2 = Vector2(float(ed["x"]) + float(ed.get("w", 36.0)) * 0.5, float(ed["y"]) - 10.0)
+			var d_i: float = p_mid.distance_to(Vector2(e_top.x, float(ed["y"]) + float(ed.get("h", 36.0)) * 0.5))
+			if d_i < best_d:
+				best_d = d_i
+				best_pt = e_top
+	var sols_p: Array = _eng_get("solids", [])
+	for sv in sols_p:
+		var sd: Dictionary = sv
+		if str(sd.get("t", "")) in ["mirror", "mirror_rotatable"] and bool(sd.get("rotatable", false)):
+			var m_top: Vector2 = Vector2(float(sd["x"]) + float(sd.get("w", 40.0)) * 0.5, float(sd["y"]) - 12.0)
+			var d_m: float = p_mid.distance_to(Vector2(m_top.x, float(sd["y"]) + float(sd.get("h", 40.0)) * 0.5))
+			if d_m < best_d:
+				best_d = d_m
+				best_pt = m_top
+	if best_pt.x > -9000.0:
+		var bob_c: float = sin(t_sec * 7.5) * 2.5
+		var cy_c: float = best_pt.y + bob_c
+		var col_c: Color = Color(0.0, 0.96, 1.0, 0.88)
+		c.draw_colored_polygon(PackedVector2Array([
+			Vector2(best_pt.x - 5.5, cy_c - 4.0),
+			Vector2(best_pt.x + 5.5, cy_c - 4.0),
+			Vector2(best_pt.x, cy_c + 3.0)
+		]), col_c)
+
+# Precomputed 48-Segment Pure 3-Vertex Triangle Spotlight Mask (Covers 100% of Ultrawide Screen, Zero Square Corners!)
 func _draw_spotlight_mask(c: Control, vw: float, vh: float, center: Vector2, r: float) -> void:
-	var segs: int = 64
+	var segs: int = 48
+	var safe_r: float = maxf(6.0, r)
 	var max_r: float = sqrt(vw * vw + vh * vh) + 96.0
 	var dark_full: Color = Color(0.008, 0.014, 0.045, 0.975)
-	# 1. Pitch-black exterior from radius r out to full ultrawide screen corners
 	for i in range(segs):
-		var a0: float = float(i) * TAU / float(segs)
-		var a1: float = float(i + 1) * TAU / float(segs)
-		var d0: Vector2 = Vector2(cos(a0), sin(a0))
-		var d1: Vector2 = Vector2(cos(a1), sin(a1))
-		var quad: PackedVector2Array = PackedVector2Array([
-			center + d0 * r,
-			center + d0 * max_r,
-			center + d1 * max_r,
-			center + d1 * r
-		])
-		c.draw_colored_polygon(quad, dark_full)
-	# 2. Six concentric soft-feathered penumbra rings inside [0.70*r .. r] for smooth natural vignette!
-	var feather_alphas: Array[float] = [0.07, 0.16, 0.30, 0.48, 0.68, 0.86]
-	var inner_start: float = r * 0.70
-	var band_w: float = (r - inner_start) / float(feather_alphas.size())
-	for fi in range(feather_alphas.size()):
+		var d0: Vector2 = spot_unit_dirs[i]
+		var d1: Vector2 = spot_unit_dirs[i + 1]
+		var p_in0: Vector2 = center + d0 * safe_r
+		var p_out0: Vector2 = center + d0 * max_r
+		var p_out1: Vector2 = center + d1 * max_r
+		var p_in1: Vector2 = center + d1 * safe_r
+		c.draw_colored_polygon(PackedVector2Array([p_in0, p_out0, p_out1]), dark_full)
+		c.draw_colored_polygon(PackedVector2Array([p_in0, p_out1, p_in1]), dark_full)
+	var feather_alphas: Array[float] = [0.16, 0.46, 0.80]
+	var inner_start: float = safe_r * 0.73
+	var band_w: float = (safe_r - inner_start) / 3.0
+	for fi in range(3):
 		var r0: float = inner_start + float(fi) * band_w
-		var r1: float = r0 + band_w + 0.6
+		var r1: float = r0 + band_w + 0.5
 		var f_col: Color = Color(0.008, 0.014, 0.045, feather_alphas[fi])
 		for i2 in range(segs):
-			var b0: float = float(i2) * TAU / float(segs)
-			var b1: float = float(i2 + 1) * TAU / float(segs)
-			var u0: Vector2 = Vector2(cos(b0), sin(b0))
-			var u1: Vector2 = Vector2(cos(b1), sin(b1))
-			c.draw_colored_polygon(PackedVector2Array([
-				center + u0 * r0,
-				center + u0 * r1,
-				center + u1 * r1,
-				center + u1 * r0
-			]), f_col)
-	# Subtle cyber-lantern inner rim glow
-	c.draw_arc(center, r * 0.72, 0.0, TAU, segs, Color(0.22, 0.92, 1.0, 0.14), 1.5)
+			var u0: Vector2 = spot_unit_dirs[i2]
+			var u1: Vector2 = spot_unit_dirs[i2 + 1]
+			var q_in0: Vector2 = center + u0 * r0
+			var q_out0: Vector2 = center + u0 * r1
+			var q_out1: Vector2 = center + u1 * r1
+			var q_in1: Vector2 = center + u1 * r0
+			c.draw_colored_polygon(PackedVector2Array([q_in0, q_out0, q_out1]), f_col)
+			c.draw_colored_polygon(PackedVector2Array([q_in0, q_out1, q_in1]), f_col)
+	c.draw_arc(center, safe_r * 0.74, 0.0, TAU, 36, Color(0.22, 0.92, 1.0, 0.14), 1.5)
 
 # Sleek Beveled Dark-Cyber Boss Nameplate (Only active on true Boss encounters!)
 func _draw_boss_hud_bar(c: Control, vw: float, bstate: Dictionary, boss_ent: Dictionary) -> void:
@@ -2650,7 +2812,7 @@ func _StartCiSmoke() -> void:
 
 func _run_ci_smoke_test() -> void:
 	print("[SMOKE v4.2] Loaded textures: ", textures.size(), " | BGM streams: ", audio.bgm_streams.size(), " | SFX streams: ", audio.sfx_streams.size(), " | Stages: ", engine.levels_by_id.size())
-	if textures.size() < 420 or audio.bgm_streams.size() < 9 or audio.sfx_streams.size() < 38 or engine.levels_by_id.size() != 150:
+	if textures.size() < 405 or audio.bgm_streams.size() < 9 or audio.sfx_streams.size() < 38 or engine.levels_by_id.size() != 150:
 		push_error("[SMOKE FAIL] Asset or stage count mismatch! tex=%d bgm=%d sfx=%d stages=%d" % [textures.size(), audio.bgm_streams.size(), audio.sfx_streams.size(), engine.levels_by_id.size()])
 		get_tree().quit(1)
 		return
@@ -2766,5 +2928,5 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v4.5.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
+	print("[SMOKE TEST PASS] v4.9.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
 	get_tree().quit(0)

@@ -189,15 +189,17 @@ static func resolve_boss_key(lv_id: int, lv_data: Dictionary, boss_ent: Dictiona
 
 func init_for_stage(eng: RefCounted, lv_id: int, lv_data: Dictionary, cp: Dictionary = {}) -> void:
 	reset_empty()
-	var bkey: String = resolve_boss_key(lv_id, lv_data)
-	if bkey == "":
-		var objs: Array = lv_data.get("objs", [])
-		for o_var in objs:
-			var o: Dictionary = o_var
-			if str(o.get("t", "")) in ["s2_boss", "s3_boss", "enemy_boss"]:
-				bkey = resolve_boss_key(lv_id, lv_data, o)
-				if bkey != "":
-					break
+	var objs: Array = lv_data.get("objs", [])
+	var found_boss_ent: Dictionary = {}
+	for o_var in objs:
+		var o: Dictionary = o_var
+		var ot: String = str(o.get("t", ""))
+		if ot in ["s2_boss", "s3_boss", "enemy_boss"] or (ot in ["enemy", "s2_enemy"] and (str(o.get("kind", "")) == "boss" or str(o.get("bossKey", o.get("boss_key", ""))) != "" or str(o.get("bossKind", o.get("boss_kind", ""))) != "")):
+			found_boss_ent = o
+			break
+	if found_boss_ent.is_empty():
+		return
+	var bkey: String = resolve_boss_key(lv_id, lv_data, found_boss_ent)
 	if bkey == "" or not BOSS_CATALOG.has(bkey):
 		return
 

@@ -104,6 +104,9 @@ var shake_mag: float = 0.0
 var hit_stop_timer: float = 0.0
 var pipe_warp_cd: float = 0.0
 var jump_buffer_timer: float = 0.0
+var auto_save_timer: float = 0.0
+var last_safe_gx: float = -999.0
+var last_safe_gy: float = -999.0
 var shield_flash_timer: float = 0.0
 
 var death_modal_delay: float = -1.0
@@ -114,6 +117,13 @@ var hud_dirty: bool = true
 
 var sfx_queue: Array[String] = []
 var toast_queue: Array = []
+var toast_cooldowns: Dictionary = {}
+var _step_inp_buf: Dictionary = {}
+var _cached_shield_puzzle: bool = false
+var idle_boot_elapsed: float = 0.0
+var idle_boot_done: bool = false
+var auto_fire_cd: float = 0.85
+var stage_kills: int = 0
 var ach_queue: Array[String] = []
 
 func _init(p_levels: Array = [], p_save: SaveManager = null, p_shop: ShopSystem = null) -> void:
@@ -178,6 +188,11 @@ func unlock_ach(ach_id: String) -> void:
 		ach_queue.append(ach_id)
 		emit_sfx("ach_unlock")
 
+func is_sheathe_enabled() -> bool:
+	var pr_s: Dictionary = lv_data.get("props", {}) if typeof(lv_data.get("props", null)) == TYPE_DICTIONARY else {}
+	var ab_s: Array = pr_s.get("abilities", []) if typeof(pr_s.get("abilities", null)) == TYPE_ARRAY else []
+	return is_magic_sword_enabled() or bool(pr_s.get("sheatheEnabled", false)) or bool(pr_s.get("sheatheStage", false)) or ("sheathe" in ab_s)
+
 func is_magic_sword_enabled() -> bool:
 	var abilities: Array = []
 	if typeof(lv_data.get("props", null)) == TYPE_DICTIONARY:
@@ -221,6 +236,12 @@ func start_stage(stage_id: int) -> void:
 	xray_level = false
 	assist_mode = (save != null and save.assist_mode)
 	anti_troll_disqualified = false
+	toast_cooldowns.clear()
+	idle_boot_elapsed = 0.0
+	idle_boot_done = false
+	auto_fire_cd = 0.85
+	stage_kills = 0
+	_cached_shield_puzzle = _compute_has_shield_tool_puzzle()
 	anti_troll_earned = true
 	collected_shard_this_run = false
 	hints_used_tier = 0
@@ -234,9 +255,32 @@ func start_stage(stage_id: int) -> void:
 	consumed_carry_keys = {}
 	purified_save_keys = {}
 	fired_logic_ids = {}
+	last_safe_gx = -999.0
+	last_safe_gy = -999.0
+	auto_save_timer = 0.0
 	pending_win_result = {}
 	pending_death_modal_cause = ""
 	death_modal_delay = -1.0
+	if save != null and typeof(save.mid_stage_session) == TYPE_DICTIONARY and int(save.mid_stage_session.get("lv_id", -1)) == lv_id:
+		var ms: Dictionary = save.mid_stage_session
+		if typeof(ms.get("active_checkpoint", null)) == TYPE_DICTIONARY and not (ms["active_checkpoint"] as Dictionary).is_empty():
+			active_checkpoint = (ms["active_checkpoint"] as Dictionary).duplicate(true)
+		elif float(ms.get("safe_gx", -999.0)) > -900.0:
+			active_checkpoint = {
+				"x": float(ms["safe_gx"]),
+				"y": float(ms["safe_gy"]),
+				"layer": int(ms.get("layer", 0)),
+				"signal_groups": (ms.get("signal_groups", {}) as Dictionary).duplicate(true),
+				"polarity_groups": (ms.get("polarity_groups", {}) as Dictionary).duplicate(true),
+				"s3_valves": (ms.get("s3_valves", {}) as Dictionary).duplicate(true),
+				"s3_sundial_phase": bool(ms.get("s3_sundial_phase", false)),
+				"broken_solid_keys": (ms.get("broken_solid_keys", {}) as Dictionary).duplicate(true),
+				"fired_logic_ids": (ms.get("fired_logic_ids", {}) as Dictionary).duplicate(true),
+				"world_state": (ms.get("world_state", {}) as Dictionary).duplicate(true)
+			}
+		if typeof(ms.get("revealed_invis_keys", null)) == TYPE_DICTIONARY:
+			revealed_invis_keys = (ms["revealed_invis_keys"] as Dictionary).duplicate(true)
+		attempt_deaths = int(ms.get("attempt_deaths", 0))
 	if event_bus != null:
 		event_bus.clear_transient()
 	if shop != null:
@@ -244,6 +288,10 @@ func start_stage(stage_id: int) -> void:
 	reset_attempt()
 
 func manual_fresh_restart() -> void:
+	if save != null and save.has_method("clear_mid_stage_session"):
+		save.clear_mid_stage_session(lv_id)
+	last_safe_gx = -999.0
+	last_safe_gy = -999.0
 	active_checkpoint = {}
 	revealed_invis_keys = {}
 	broken_solid_keys = {}
@@ -480,15 +528,15 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			"skin": str(o.get("skin", "")),
 			"rotatable": bool(o.get("rotatable", false)),
 			"angle": float(o.get("angle", 90.0)),
-			"reflects_bomb": bool(o.get("reflectsBomb", false)),
-			"pound_break": bool(o.get("poundBreak", false)),
-			"bullet_break": bool(o.get("bulletBreak", false)),
-			"require_upgrade": bool(o.get("requireUpgrade", false)),
-			"mirror_break": bool(o.get("mirrorBreak", false)),
-			"move_dx_px": float(o.get("moveDx", 0.0)) * GridMath.TILE,
-			"move_dy_px": float(o.get("moveDy", 0.0)) * GridMath.TILE,
-			"move_speed": float(o.get("moveSpeed", 0.0)),
-			"open_time": float(o.get("openTime", 5.0)),
+			"reflects_bomb": bool(o.get("reflectsBomb", o.get("reflects_bomb", false))),
+			"pound_break": bool(o.get("poundBreak", o.get("pound_break", false))),
+			"bullet_break": bool(o.get("bulletBreak", o.get("bullet_break", false))),
+			"require_upgrade": bool(o.get("requireUpgrade", o.get("require_upgrade", false))),
+			"mirror_break": bool(o.get("mirrorBreak", o.get("mirror_break", false))),
+			"move_dx_px": float(o.get("moveDx", o.get("move_dx", 0.0))) * GridMath.TILE,
+			"move_dy_px": float(o.get("moveDy", o.get("move_dy", 0.0))) * GridMath.TILE,
+			"move_speed": float(o.get("moveSpeed", o.get("move_speed", 0.0))),
+			"open_time": float(o.get("openTime", o.get("open_time", 5.0))),
 			"vanish_timer": -1.0,
 			"respawn_timer": 0.0,
 			"gate_open": false,
@@ -504,7 +552,7 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			"uuid": key, "key": key, "t": "invis",
 			"x": GridMath.gx_to_px(ox), "y": GridMath.gy_to_py(oy, 0.72),
 			"w": float(o.get("w", 1.2)) * GridMath.TILE, "h": 0.72 * GridMath.TILE,
-			"step_reveal": bool(o.get("stepReveal", false)),
+			"step_reveal": bool(o.get("stepReveal", o.get("step_reveal", false))),
 			"s3_kaizo": bool(o.get("s3Kaizo", false)),
 			"loot": str(o.get("loot", "")),
 			"revealed": bool(revealed_invis_keys.get(key, false)),
@@ -523,7 +571,7 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			"revealed": (not is_inv) or bool(revealed_invis_keys.get(key, false)),
 			"used": false,
 			"loot": str(o.get("loot", "random")),
-			"unlock_group": str(o.get("unlockGroup", "")),
+			"unlock_group": str(o.get("unlockGroup", o.get("unlock_group", o.get("group", "")))),
 			"bump_offset": 0.0,
 			"move_dx_px": 0.0, "move_dy_px": 0.0,
 			"layer": layer_val, "broken": false
@@ -741,9 +789,19 @@ func _does_logic_event_match(edge_evt: String, runtime_evt: String) -> bool:
 		return true
 	if runtime_evt == "on_shatter" and (edge_evt in ["on_broken", "on_break", "on_destroy", "on_detonate", "on_alchemy_bomb", "on_fall_impact"]):
 		return true
-	if runtime_evt == "on_slot_filled" and (edge_evt.ends_with("_inserted") or edge_evt.ends_with("_placed") or edge_evt.ends_with("_slotted") or edge_evt in ["on_coin_place", "on_drop_to_pan", "on_push_into_core"]):
+	if runtime_evt in ["on_slot_filled", "on_slot_fill"] and (edge_evt in ["on_slot_fill", "on_slot_filled", "on_coin_place", "on_drop_to_pan", "on_push_into_core", "on_deposit_two_coins", "on_insert_fake_coin", "on_insert_pendulum_shard", "on_shield_placed", "on_red_gem_placed", "on_pollen_placed", "on_place_behind_fan", "on_place_under_cloud"] or edge_evt.ends_with("_inserted") or edge_evt.ends_with("_placed") or edge_evt.ends_with("_slotted")):
+		return true
+	if runtime_evt in ["on_valve", "on_activate"] and edge_evt in ["on_valve", "on_activate", "on_activated", "on_weight_satisfied", "on_deliver_to_princess"]:
+		return true
+	if runtime_evt in ["on_break", "on_shatter", "on_detonate"] and (edge_evt in ["on_break", "on_broken", "on_shatter", "on_destroy", "on_detonate", "on_alchemy_bomb", "on_swallow_bomb_detonate", "on_detonate_after_floor_bomb", "on_alchemy_bomb_feed", "on_missile_impact", "on_unridden_missile_impact", "on_fall_impact"]):
 		return true
 	if runtime_evt == "on_bullet_reflect" and ("reflect" in edge_evt or "ricochet" in edge_evt or "bounce" in edge_evt):
+		return true
+	if runtime_evt == "on_kill" and edge_evt in ["on_kill", "on_defeat"]:
+		return true
+	if runtime_evt == "on_shield_drop" and edge_evt in ["on_shield_drop", "on_shield_placed", "on_shield_hung"]:
+		return true
+	if runtime_evt == "on_buy_map_lens" and edge_evt in ["on_buy_map_lens", "on_insert_fake_coin"]:
 		return true
 	return false
 
@@ -779,7 +837,11 @@ func fire_logic_event(trigger_uuid: String, event_name: String, context: Diction
 			boss_sm.on_puzzle_event(self, str(edge.get("bossEvent", action)), context)
 			continue
 		if targ_uid == "world" or targ_uid == "sundial" or targ_uid == "timer":
-			if action == "shift_sundial":
+			if action == "set_signal":
+				var sg_w: String = str(edge.get("group", ""))
+				if sg_w != "":
+					signal_groups[sg_w] = bool(edge.get("value", true))
+			elif action == "shift_sundial":
 				var np: String = world_state.advance_sundial_phase(1)
 				s3_sundial_phase = (np != WorldState.PHASE_DAY)
 			elif action == "grant_perm" or action == "unlock_admin_privilege":
@@ -900,9 +962,45 @@ func fire_logic_event(trigger_uuid: String, event_name: String, context: Diction
 			target_obj["revealed"] = true
 			target_obj["collidable"] = true
 			target_obj["pushable"] = true
+		elif action.begins_with("raise_") or action.begins_with("rise_") or action.begins_with("lift_") or action.begins_with("ascend_") or action.begins_with("activate_") or action == "extend_platform" or action.begins_with("hold_"):
+			target_obj["revealed"] = true
+			target_obj["active"] = true
+			target_obj["collidable"] = true
+			target_obj["gate_open"] = true
+			target_obj["is_open"] = true
+			var grp_act: String = str(target_obj.get("unlock_group", target_obj.get("group", target_obj.get("req_group", ""))))
+			if grp_act != "":
+				signal_groups[grp_act] = true
+		elif "pause_global_countdown" in action or "stop_timer" in action:
+			timer_rate = 0.0
+		elif action == "add_8s_safe_time" and timer_left >= 0.0:
+			timer_left += 8.0
+		elif action == "dispense_fake_coin" and not player.is_empty():
+			player["has_fake_coin"] = true
+		elif action == "dispense_receipt_with_coord" and not player.is_empty():
+			player["has_receipt"] = true
+			xray_level = true
+		elif action == "grant_shield_spore" and not player.is_empty():
+			player["shield"] = true
+			player["has_spore_key"] = true
+		elif action in ["full_wing_boost", "extend_shadow_fuel_max"] and not player.is_empty():
+			player["has_flight"] = true
+			player["max_wing_fuel"] = 140.0
+			player["wing_fuel"] = 140.0
+		elif action.begins_with("disable_") or action.begins_with("jam_") or action.begins_with("blind_"):
+			target_obj["disabled"] = true
+			target_obj["blinded"] = true
+			target_obj["fake"] = false
+			target_obj["tamed"] = true
+			var off_g_t: String = str(target_obj.get("offGroup", target_obj.get("group", "")))
+			if off_g_t != "":
+				signal_groups[off_g_t] = true
 		else:
 			target_obj["logic_state"] = action
 			target_obj["activated_by_logic"] = true
+			var fb_grp: String = str(target_obj.get("unlock_group", target_obj.get("group", "")))
+			if fb_grp != "" and ("unlock" in action or "open" in action or "clear" in action or "confirm" in action):
+				signal_groups[fb_grp] = true
 
 func save_checkpoint_at(gx: float, gy: float) -> void:
 	active_checkpoint = {
@@ -925,8 +1023,34 @@ func save_checkpoint_at(gx: float, gy: float) -> void:
 		"world_state": world_state.export_checkpoint_snapshot(),
 		"boss_sm": boss_sm.export_checkpoint_snapshot()
 	}
+	last_safe_gx = gx
+	last_safe_gy = gy
+	flush_mid_stage_save()
 	emit_sfx("coin")
-	emit_toast("赛博存档信标已激活！", "CHECKPOINT ACTIVATED!", "checkpoint_on", "#00f5ff")
+	emit_toast("赛博存档信标已激活（已实时落盘）！", "CHECKPOINT SAVED TO DISK!", "checkpoint_on", "#00f5ff")
+
+func flush_mid_stage_save() -> void:
+	if save == null or lv_data.is_empty() or not save.has_method("save_mid_stage_session"):
+		return
+	if not pending_win_result.is_empty():
+		return
+	var session_d: Dictionary = {
+		"lv_id": lv_id,
+		"attempt_deaths": attempt_deaths,
+		"layer": active_layer,
+		"safe_gx": last_safe_gx,
+		"safe_gy": last_safe_gy,
+		"active_checkpoint": active_checkpoint.duplicate(true),
+		"revealed_invis_keys": revealed_invis_keys.duplicate(true),
+		"broken_solid_keys": broken_solid_keys.duplicate(true),
+		"signal_groups": signal_groups.duplicate(true),
+		"polarity_groups": polarity_groups.duplicate(true),
+		"s3_valves": s3_valves.duplicate(true),
+		"s3_sundial_phase": s3_sundial_phase,
+		"fired_logic_ids": fired_logic_ids.duplicate(true),
+		"world_state": world_state.export_checkpoint_snapshot()
+	}
+	save.save_mid_stage_session(session_d)
 
 func spring_impulse_scale(sx: float, sy: float) -> void:
 	if player.is_empty():
@@ -942,8 +1066,7 @@ func trigger_shake(mag: float, dur: float = 0.2) -> void:
 	shake_mag = maxf(shake_mag, scaled_mag)
 	shake_dur = maxf(0.05, dur)
 	shake_timer = maxf(shake_timer, dur)
-	if save != null and save.vibrate_on and scaled_mag >= 5.0:
-		Input.vibrate_handheld(24)
+	# Vibration disabled inside frequent screen shakes to prevent Android Binder ANR/force-close
 
 func trigger_hit_stop(sec: float = 0.024) -> void:
 	hit_stop_timer = maxf(hit_stop_timer, sec)
@@ -951,6 +1074,8 @@ func trigger_hit_stop(sec: float = 0.024) -> void:
 func spawn_particles(x: float, y: float, col: Color, count: int = 12, speed_mul: float = 1.0, grav_mul: float = 1.0) -> void:
 	if particles.size() > 260:
 		return
+	while particles.size() + count > 96 and not particles.is_empty():
+		particles.pop_front()
 	for _i in range(count):
 		var ang: float = randf() * TAU
 		var spd: float = (45.0 + randf() * 195.0) * speed_mul
@@ -965,7 +1090,10 @@ func spawn_particles(x: float, y: float, col: Color, count: int = 12, speed_mul:
 			"size": 2.5 + randf() * 4.0
 		})
 
+# Capped shock rings
 func add_shock_ring(x: float, y: float, col: Color, max_r: float = 38.0, dur: float = 0.28) -> void:
+	while shock_rings.size() >= 12:
+		shock_rings.pop_front()
 	shock_rings.append({
 		"x": x, "y": y, "color": col, "max_r": max_r, "life": dur, "max_life": dur
 	})
@@ -973,6 +1101,8 @@ func add_shock_ring(x: float, y: float, col: Color, max_r: float = 38.0, dur: fl
 func add_afterimage(col: Color) -> void:
 	if player.is_empty() or afterimages.size() > 28:
 		return
+	while afterimages.size() >= 14:
+		afterimages.pop_front()
 	afterimages.append({
 		"x": float(player["x"]), "y": float(player["y"]),
 		"w": float(player["w"]), "h": float(player["h"]),
@@ -1616,8 +1746,11 @@ func step_frame(raw_dt: float, inp: Dictionary) -> void:
 	var sub_steps: int = clampi(int(ceil(raw_dt / (1.0 / 120.0))), 1, 4)
 	var sub_dt: float = raw_dt / float(sub_steps)
 	for step_i in range(sub_steps):
-		var step_inp: Dictionary = inp.duplicate()
+		var step_inp: Dictionary = inp
 		if step_i > 0:
+			for k_in in inp.keys():
+				_step_inp_buf[k_in] = inp[k_in]
+			step_inp = _step_inp_buf
 			step_inp["jump_pressed"] = false
 			step_inp["jump_released"] = false
 			step_inp["shoot_pressed"] = false
@@ -1689,6 +1822,30 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	time_elapsed += dt
 	if pipe_warp_cd > 0.0:
 		pipe_warp_cd = maxf(0.0, pipe_warp_cd - dt)
+	var boot_req: float = float(props.get("idleBootTimer", -1.0))
+	if boot_req > 0.0 and not idle_boot_done:
+		var any_btn: bool = bool(inp.get("left", false)) or bool(inp.get("right", false)) or bool(inp.get("down", false)) or bool(inp.get("jump_held", false)) or bool(inp.get("shoot_pressed", false)) or bool(inp.get("slash_pressed", false))
+		if any_btn:
+			idle_boot_elapsed = 0.0
+		else:
+			idle_boot_elapsed += dt
+			if idle_boot_elapsed >= boot_req:
+				idle_boot_done = true
+				signal_groups["g51_reboot_held"] = true
+				signal_groups["g51_real_exit"] = true
+				for sg_b in solids:
+					var sgb: Dictionary = sg_b
+					if str(sgb.get("t", "")) == "signal_gate":
+						var g_nm: String = str(sgb.get("group", ""))
+						if g_nm != "":
+							signal_groups[g_nm] = not bool(sgb.get("invert", false))
+				emit_sfx("real_win")
+				emit_toast("开机自检通过 · 安全通道已开启！", "BOOT SELF-TEST PASSED!", "s2_node_on", "#4ade80")
+	if bool(props.get("autoFireCurse", false)) and not bool(player.get("sheathed", false)):
+		auto_fire_cd -= dt
+		if auto_fire_cd <= 0.0:
+			auto_fire_cd = 1.05
+			inp["shoot_pressed"] = true
 
 	if bool(inp.get("layer_pressed", false)):
 		Sector1And2Mechanics.try_shift_dual_layer(self, false)
@@ -1781,21 +1938,21 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			kill_player(true, "poison")
 			return
 
-	# Anti-softlock alchemy supply auto-regen
-	var needs_bomb_wall: bool = false
-	for s_bw_var in solids:
-		var s_bw: Dictionary = s_bw_var
-		if str(s_bw.get("t", "")) == "destructible" and not bool(s_bw.get("broken", false)) and not bool(s_bw.get("bullet_break", false)):
-			needs_bomb_wall = true
-			break
-	var chain_fusing: bool = false
-	for e_cf_var in entities:
-		var e_cf: Dictionary = e_cf_var
-		if str(e_cf.get("t", "")) == "chain_bomb" and float(e_cf.get("fuse", -1.0)) >= 0.0:
-			chain_fusing = true
-			break
-	if needs_bomb_wall and int(player["bombs"]) <= 0 and bombs.is_empty() and float(player["poison_timer"]) <= 0.0 and float(player["antidote_window"]) <= 0.0 and not chain_fusing:
-		if consumed_alchemy_pool.size() > 0:
+	# Anti-softlock alchemy supply auto-regen (gated cleanly so zero O(N) scan runs when pool is empty!)
+	if not consumed_alchemy_pool.is_empty() and int(player["bombs"]) <= 0 and bombs.is_empty() and float(player["poison_timer"]) <= 0.0 and float(player["antidote_window"]) <= 0.0:
+		var needs_bomb_wall: bool = false
+		for s_bw_var in solids:
+			var s_bw: Dictionary = s_bw_var
+			if str(s_bw.get("t", "")) == "destructible" and not bool(s_bw.get("broken", false)) and not bool(s_bw.get("bullet_break", false)):
+				needs_bomb_wall = true
+				break
+		var chain_fusing: bool = false
+		for e_cf_var in entities:
+			var e_cf: Dictionary = e_cf_var
+			if str(e_cf.get("t", "")) == "chain_bomb" and float(e_cf.get("fuse", -1.0)) >= 0.0:
+				chain_fusing = true
+				break
+		if needs_bomb_wall and not chain_fusing:
 			alchemy_regen_timer += dt
 			if alchemy_regen_timer >= 1.45:
 				alchemy_regen_timer = 0.0
@@ -1829,6 +1986,21 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					player["in_curse_mirror"] = true
 
 	# Delegate player movement, coyote/buffer, double-jump inertia reversal, 3rd-jump ground pound, sheathe, item place/throw, and shooting to PlayerController!
+	var belt_vx_cur: float = 0.0
+	if bool(player["on_ground"]):
+		var g_pos: bool = float(player["grav_dir"]) > 0.0
+		for sc_v in solids:
+			var sc_d: Dictionary = sc_v
+			if str(sc_d.get("t", "")) == "conveyor" and Sector1And2Mechanics.is_in_active_layer(sc_d, active_layer) and not bool(sc_d.get("broken", false)):
+				var stp_g: String = str(sc_d.get("stop_group", ""))
+				if stp_g != "" and bool(signal_groups.get(stp_g, false)):
+					continue
+				if float(player["x"]) + float(player["w"]) > float(sc_d["x"]) + 2.0 and float(player["x"]) < float(sc_d["x"]) + float(sc_d["w"]) - 2.0:
+					var touch_y: bool = (absf((float(player["y"]) + float(player["h"])) - float(sc_d["y"])) <= 10.0) if g_pos else (absf(float(player["y"]) - (float(sc_d["y"]) + float(sc_d["h"]))) <= 10.0)
+					if touch_y:
+						belt_vx_cur = float(sc_d.get("belt_vx", 165.0))
+						break
+	player["active_belt_vx"] = belt_vx_cur
 	PlayerController.step_movement_and_actions(self, player, dt, inp, props, loop_mul)
 	if bool(player.get("dead", false)):
 		return
@@ -1879,7 +2051,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			var ph: float = 0.5 - 0.5 * cos(move_time * mspd)
 			s_m["x"] = float(s_m["base_x"]) + ph * mdx
 			s_m["y"] = float(s_m["base_y"]) - ph * mdy
-			if float(player["grav_dir"]) > 0.0 and bool(player["on_ground"]) and float(player["x"]) + float(player["w"]) > prev_sx + 2.0 and float(player["x"]) < prev_sx + float(s_m["w"]) - 2.0 and absf((float(player["y"]) + float(player["h"])) - prev_sy) <= 9.0:
+			if bool(player["on_ground"]) and float(player["x"]) + float(player["w"]) > prev_sx + 2.0 and float(player["x"]) < prev_sx + float(s_m["w"]) - 2.0 and ((float(player["grav_dir"]) > 0.0 and absf((float(player["y"]) + float(player["h"])) - prev_sy) <= 9.0) or (float(player["grav_dir"]) < 0.0 and absf(float(player["y"]) - (prev_sy + float(s_m["h"]))) <= 9.0)):
 				player["x"] = float(player["x"]) + (float(s_m["x"]) - prev_sx)
 				player["y"] = float(player["y"]) + (float(s_m["y"]) - prev_sy)
 				unlock_ach("shuttle_rider")
@@ -1924,7 +2096,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					if float(player["vy"]) < 0.0:
 						player["vy"] = 0.0
 					nudged_gap = true
-			# Smooth ground & landing lip step-up (<= 12.5px) — works BOTH while walking on ground AND descending!
+			# Smooth ground & ceiling lip step-up/down (<= 12.5px) — full symmetry for BOTH normal & inverted gravity!
 			if (not nudged_gap) and float(player["grav_dir"]) > 0.0 and over_ledge > 0.0 and over_ledge <= 12.5 and float(player["vy"]) >= -65.0:
 				var lift_y: float = sr_x.position.y - p_rect_x.size.y - 0.25
 				var lift_r: Rect2 = Rect2(p_rect_x.position.x, lift_y, p_rect_x.size.x, p_rect_x.size.y)
@@ -1932,9 +2104,16 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					player["y"] = lift_y
 					p_rect_x.position.y = lift_y
 					nudged_gap = true
+			elif (not nudged_gap) and float(player["grav_dir"]) < 0.0 and over_lintel > 0.0 and over_lintel <= 12.5 and float(player["vy"]) <= 65.0:
+				var drop_y_c: float = sr_x.position.y + sr_x.size.y + 0.25
+				var drop_r_c: Rect2 = Rect2(p_rect_x.position.x, drop_y_c, p_rect_x.size.x, p_rect_x.size.y)
+				if not _rect_hits_any_active_solid(drop_r_c, active_solids, s_x):
+					player["y"] = drop_y_c
+					p_rect_x.position.y = drop_y_c
+					nudged_gap = true
 			if nudged_gap:
 				continue
-			# Swept X face check + full 4-way MTV depenetration (impossible to stay stuck when vx == 0!)
+			# Swept X face check + symmetric floor/ceiling MTV depenetration (NEVER ejects off ceiling when grav_dir < 0!)
 			var pw_cur: float = p_rect_x.size.x
 			var ph_cur: float = p_rect_x.size.y
 			if prev_x + pw_cur <= sr_x.position.x + 2.0:
@@ -1949,9 +2128,16 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 				var pen_l: float = (p_rect_x.position.x + pw_cur) - sr_x.position.x
 				var pen_r: float = (sr_x.position.x + sr_x.size.x) - p_rect_x.position.x
 				var pen_t: float = (p_rect_x.position.y + ph_cur) - sr_x.position.y
+				var pen_b: float = (sr_x.position.y + sr_x.size.y) - p_rect_x.position.y
 				if float(player["grav_dir"]) > 0.0 and pen_t > 0.0 and pen_t <= 22.0 and not _rect_hits_any_active_solid(Rect2(p_rect_x.position.x, sr_x.position.y - ph_cur - 0.5, pw_cur, ph_cur), active_solids, s_x):
 					player["y"] = sr_x.position.y - ph_cur
 					player["vy"] = minf(0.0, float(player["vy"]))
+					player["on_ground"] = true
+					p_rect_x.position.y = float(player["y"])
+					continue
+				if float(player["grav_dir"]) < 0.0 and pen_b > 0.0 and pen_b <= 22.0 and not _rect_hits_any_active_solid(Rect2(p_rect_x.position.x, sr_x.position.y + sr_x.size.y + 0.5, pw_cur, ph_cur), active_solids, s_x):
+					player["y"] = sr_x.position.y + sr_x.size.y
+					player["vy"] = maxf(0.0, float(player["vy"]))
 					player["on_ground"] = true
 					p_rect_x.position.y = float(player["y"])
 					continue
@@ -1967,27 +2153,32 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	var pre_land_vy: float = float(player["vy"])
 	player["y"] = prev_y + float(player["vy"]) * dt
 	player["on_ground"] = false
+	player["on_slope_ramp"] = false
 	var p_rect_y: Rect2 = Rect2(float(player["x"]), float(player["y"]), float(player["w"]), float(player["h"]))
 	var landed_solid_ref: Dictionary = {}
 	var y_sweep_margin: float = maxf(18.0, absf(pre_land_vy) * dt + 8.0)
 
 	for s_y_var in active_solids:
 		var s_y: Dictionary = s_y_var
-		if bool(s_y.get("slope_ramp", false)) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -25.0:
-			var sl_res: Dictionary = GridMath.collide_aabb_with_slope(
-				p_rect_y,
-				float(s_y.get("x0", s_y["x"])),
-				float(s_y.get("y0", float(s_y["y"]) + float(s_y["h"]))),
-				float(s_y.get("x1", float(s_y["x"]) + float(s_y["w"]))),
-				float(s_y.get("y1", s_y["y"])),
-				16.0
-			)
-			if bool(sl_res.get("hit", false)):
-				player["y"] = float(sl_res["surface_y"]) - float(player["h"])
-				player["vy"] = 0.0
-				player["on_ground"] = true
-				p_rect_y.position.y = float(player["y"])
-				landed_solid_ref = s_y
+		if bool(s_y.get("slope_ramp", false)):
+			if float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -25.0:
+				var sl_res: Dictionary = GridMath.collide_aabb_with_slope(
+					p_rect_y,
+					float(s_y.get("x0", s_y["x"])),
+					float(s_y.get("y0", float(s_y["y"]) + float(s_y["h"]))),
+					float(s_y.get("x1", float(s_y["x"]) + float(s_y["w"]))),
+					float(s_y.get("y1", s_y["y"])),
+					16.0
+				)
+				if bool(sl_res.get("hit", false)):
+					player["y"] = float(sl_res["surface_y"]) - float(player["h"])
+					player["vy"] = 0.0
+					player["on_ground"] = true
+					player["on_slope_ramp"] = true
+					player["coyote"] = PlayerController.COYOTE_TIME_BASE
+					player["jumps_left"] = int(player["max_jumps"])
+					p_rect_y.position.y = float(player["y"])
+					landed_solid_ref = s_y
 			continue
 
 		var sr_y: Rect2 = Rect2(float(s_y["x"]), float(s_y["y"]), float(s_y["w"]), float(s_y["h"]))
@@ -1996,8 +2187,9 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		var st_y: String = str(s_y.get("t", ""))
 
 		if (st_y == "invis" or st_y == "qblock") and not bool(s_y.get("revealed", false)):
-			var hit_below: bool = float(player["grav_dir"]) > 0.0 and float(player["vy"]) < 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin
-			var step_top: bool = float(player["grav_dir"]) > 0.0 and bool(s_y.get("step_reveal", false)) and float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin
+			var g_pos_y: bool = float(player["grav_dir"]) > 0.0
+			var hit_below: bool = (g_pos_y and float(player["vy"]) < 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin) or ((not g_pos_y) and float(player["vy"]) > 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin)
+			var step_top: bool = bool(s_y.get("step_reveal", false)) and ((g_pos_y and float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin) or ((not g_pos_y) and float(player["vy"]) <= 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin))
 			if hit_below:
 				s_y["revealed"] = true
 				s_y["bump_offset"] = -7.0
@@ -2109,10 +2301,51 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 				p_rect_y.position.y = float(player["y"])
 				landed_solid_ref = s_y
 				world_state.record_surface_material(str(s_y.get("skin", st_y)))
+				if st_y == "vanish" and float(s_y.get("vanish_timer", -1.0)) < 0.0:
+					s_y["vanish_timer"] = 0.48
 			elif float(player["vy"]) > 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin:
-				player["y"] = float(s_y["y"]) - float(player["h"])
-				player["vy"] = -30.0
-				p_rect_y.position.y = float(player["y"])
+				var inv_corner_ok: bool = false
+				if st_y == "solid" or (st_y == "qblock" and bool(s_y.get("used", false))):
+					var inv_over_r: float = (float(s_y["x"]) + float(s_y["w"])) - float(player["x"])
+					var inv_over_l: float = (float(player["x"]) + float(player["w"])) - float(s_y["x"])
+					if inv_over_r > 0.0 and inv_over_r <= 11.5:
+						var inv_nr_x: float = float(s_y["x"]) + float(s_y["w"]) + 0.5
+						if not _rect_hits_any_active_solid(Rect2(inv_nr_x, float(player["y"]), float(player["w"]), float(player["h"])), active_solids, s_y):
+							player["x"] = inv_nr_x
+							p_rect_y.position.x = inv_nr_x
+							inv_corner_ok = true
+					elif inv_over_l > 0.0 and inv_over_l <= 11.5:
+						var inv_nl_x: float = float(s_y["x"]) - float(player["w"]) - 0.5
+						if not _rect_hits_any_active_solid(Rect2(inv_nl_x, float(player["y"]), float(player["w"]), float(player["h"])), active_solids, s_y):
+							player["x"] = inv_nl_x
+							p_rect_y.position.x = inv_nl_x
+							inv_corner_ok = true
+				if not inv_corner_ok:
+					player["y"] = float(s_y["y"]) - float(player["h"])
+					player["vy"] = -30.0
+					p_rect_y.position.y = float(player["y"])
+			else:
+				var inv_pen_b: float = (sr_y.position.y + sr_y.size.y) - p_rect_y.position.y
+				var inv_pen_t: float = (p_rect_y.position.y + p_rect_y.size.y) - sr_y.position.y
+				var inv_pen_l: float = (p_rect_y.position.x + p_rect_y.size.x) - sr_y.position.x
+				var inv_pen_r: float = (sr_y.position.x + sr_y.size.x) - p_rect_y.position.x
+				var inv_min: float = minf(minf(inv_pen_b, inv_pen_t), minf(inv_pen_l, inv_pen_r))
+				if inv_pen_b <= 22.0 or inv_min == inv_pen_b:
+					player["y"] = sr_y.position.y + sr_y.size.y
+					player["vy"] = 0.0
+					player["on_ground"] = true
+					p_rect_y.position.y = float(player["y"])
+					landed_solid_ref = s_y
+				elif inv_min == inv_pen_t:
+					player["y"] = sr_y.position.y - float(player["h"])
+					player["vy"] = minf(0.0, float(player["vy"]))
+					p_rect_y.position.y = float(player["y"])
+				elif inv_pen_l <= inv_pen_r:
+					player["x"] = sr_y.position.x - float(player["w"])
+					p_rect_y.position.x = float(player["x"])
+				else:
+					player["x"] = sr_y.position.x + sr_y.size.x
+					p_rect_y.position.x = float(player["x"])
 
 	if bool(player["on_ground"]) and bool(player.get("ground_pounding", false)):
 		PlayerController.on_ground_pound_land(self, player, landed_solid_ref)
@@ -2213,6 +2446,13 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		return
 
 	update_camera(dt)
+	if bool(player["on_ground"]) and float(player["grav_dir"]) > 0.0 and not landed_solid_ref.is_empty() and str(landed_solid_ref.get("t", "")) == "solid" and float(landed_solid_ref.get("move_dx_px", 0.0)) == 0.0 and float(landed_solid_ref.get("move_dy_px", 0.0)) == 0.0:
+		last_safe_gx = GridMath.px_to_gx(float(player["x"]) - 11.0)
+		last_safe_gy = GridMath.py_to_gy(float(player["y"]) + float(player["h"]), 0.0)
+		auto_save_timer += dt
+		if auto_save_timer >= 3.5:
+			auto_save_timer = 0.0
+			flush_mid_stage_save()
 
 func _rect_hits_any_active_solid(test_r: Rect2, active_solids: Array, ignore_s: Dictionary) -> bool:
 	for s_chk_v in active_solids:
@@ -2257,7 +2497,7 @@ func _collect_active_solids() -> Array:
 				"uuid": str(e.get("uuid", e["key"])),
 				"key": str(e["key"]),
 				"t": "sign_landed",
-				"slope_ramp": is_slope,
+				"slope_ramp": true,
 				"x": float(e["x"]),
 				"y": float(e["y"]),
 				"w": lw,
@@ -2265,7 +2505,7 @@ func _collect_active_solids() -> Array:
 				"x0": float(e["x"]),
 				"y0": float(e["y"]) + lh,
 				"x1": float(e["x"]) + lw,
-				"y1": float(e["y"]) + 2.0,
+				"y1": (float(e["y"]) + 2.0) if is_slope else (float(e["y"]) + lh - 10.0),
 				"revealed": true
 			})
 	return out
@@ -2353,6 +2593,7 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 					b["y"] = float(b["y"]) + (8.0 if float(b.get("vy", 0.0)) > 20.0 else (-8.0 if float(b.get("vy", 0.0)) < -20.0 else 0.0))
 					emit_sfx("mirror_ping")
 					unlock_ach("mirror_bounce")
+					fire_logic_event(str(s.get("uuid", "")), "on_bullet_reflect", {})
 				elif bool(b.get("wrench_parried", false)) and int(b.get("bounce_count", 0)) < 2:
 					b["vy"] = -absf(float(b.get("vy", -280.0))) * 0.85
 					b["bounce_count"] = int(b.get("bounce_count", 0)) + 1
@@ -2462,14 +2703,18 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 				elif ek == "flying":
 					e["hp"] = int(e.get("hp", 2)) - (2 if bool(b.get("upgraded", false)) else 1)
 					if int(e["hp"]) <= 0:
+						stage_kills += 1
 						emit_sfx("enemy_kill")
+						fire_logic_event(str(e.get("uuid", "")), "on_kill", {})
 						entities.remove_at(j)
 					else:
 						emit_sfx("block")
 				elif ek != "boss" and lv_id < 50:
 					e["hp"] = int(e.get("hp", 5)) - (2 if bool(b.get("upgraded", false)) else 1)
 					if int(e["hp"]) <= 0:
+						stage_kills += 1
 						emit_sfx("enemy_kill")
+						fire_logic_event(str(e.get("uuid", "")), "on_kill", {})
 						entities.remove_at(j)
 					else:
 						emit_sfx("block")
@@ -2920,15 +3165,19 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 				add_afterimage(Color("#facc15"))
 				emit_sfx("spring")
 		elif et == "gravity_pad":
-			var new_gvec: Vector2 = world_state.apply_gravity_pad(e)
-			var gdir: float = -1.0 if new_gvec.y < 0.0 else float(e.get("dir", -1.0))
-			if absf(float(player["grav_dir"]) - gdir) > 0.1:
-				player["grav_dir"] = gdir
-				player["vy"] = gdir * 90.0
-				spring_impulse_scale(0.80, 1.24)
-				if gdir < 0.0:
-					unlock_ach("grav_walker")
-				emit_sfx("spring")
+			if time_elapsed - float(e.get("last_trig_t", -9.0)) >= 0.30:
+				var new_gvec: Vector2 = world_state.apply_gravity_pad(e)
+				var gdir: float = -1.0 if new_gvec.y < 0.0 else 1.0
+				if absf(float(player["grav_dir"]) - gdir) > 0.1:
+					e["last_trig_t"] = time_elapsed
+					player["grav_dir"] = gdir
+					player["on_ground"] = false
+					player["vy"] = gdir * 165.0
+					spring_impulse_scale(0.80, 1.24)
+					add_shock_ring(float(e["x"]) + float(e["w"]) * 0.5, float(e["y"]) + float(e["h"]) * 0.5, Color("#fb7185") if gdir < 0.0 else Color("#00f5ff"), 40.0, 0.28)
+					if gdir < 0.0:
+						unlock_ach("grav_walker")
+					emit_sfx("spring")
 		elif et == "checkpoint":
 			if bool(e.get("s3_fake", false)):
 				if not bool(e.get("ambushed", false)):
@@ -2993,7 +3242,7 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 				continue
 			if save != null:
 				save.add_coins(1)
-			if bool(e.get("weighted", false)) or bool(props.get("weightedCoins", false)):
+			if bool(e.get("weighted", false)) or bool(e.get("placeable", false)) or bool(props.get("weightedCoins", false)):
 				player["carried_coins"] = int(player.get("carried_coins", 0)) + 1
 			emit_sfx("coin")
 			entities.remove_at(i)
@@ -3033,9 +3282,15 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 			if pipe_warp_cd <= 0.0 and (bool(inp.get("down_pressed", false)) or bool(inp.get("down", false))):
 				pipe_warp_cd = 0.45
 				inp["down_pressed"] = false
-				var rg_pipe: String = str(e.get("rerouteGroup", ""))
-				var dest_x_val: float = float(e.get("altDestX", e.get("destX", 2.0))) if (rg_pipe != "" and bool(signal_groups.get(rg_pipe, false))) else float(e.get("destX", 2.0))
-				var dest_y_val: float = float(e.get("altDestY", e.get("destY", 2.0))) if (rg_pipe != "" and bool(signal_groups.get(rg_pipe, false))) else float(e.get("destY", 2.0))
+				if bool(e.get("exitPipe", false)) or str(e.get("role", "")) == "goal_pipe":
+					trigger_level_win()
+					return
+				var rg_pipe: String = str(e.get("rerouteGroup", e.get("reroute_group", "")))
+				var base_dx: float = float(e.get("destX", e.get("dest_x", e.get("targetX", e.get("target_x", 2.0)))))
+				var base_dy: float = float(e.get("destY", e.get("dest_y", e.get("targetY", e.get("target_y", 2.0)))))
+				var dest_x_val: float = float(e.get("altDestX", e.get("alt_dest_x", base_dx))) if (rg_pipe != "" and bool(signal_groups.get(rg_pipe, false))) else base_dx
+				var dest_y_val: float = float(e.get("altDestY", e.get("alt_dest_y", base_dy))) if (rg_pipe != "" and bool(signal_groups.get(rg_pipe, false))) else base_dy
+				fire_logic_event(str(e.get("uuid", "")), "on_enter", {})
 				var is_loop: bool = bool(e.get("loopPipe", false)) and not (rg_pipe != "" and bool(signal_groups.get(rg_pipe, false)))
 				emit_sfx("pipe_echo_double" if is_loop else "pipe_echo_single")
 				unlock_ach("pipe_traveler")
@@ -3064,6 +3319,7 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 					var st_res: Dictionary = shop.buy_stage_stall_item(e, player, world_state)
 					if str(st_res.get("effect", "")) == "map_lens_activated":
 						xray_level = true
+						fire_logic_event(str(e.get("uuid", "")), "on_buy_map_lens", {})
 						emit_sfx("coin")
 						emit_toast("已购入【地图透镜】 · 墙后隐藏电线与机关已显形！", "MAP LENS ACTIVE · WIRES REVEALED!", "ui_hint", "#00f5ff")
 					elif str(st_res.get("effect", "")) == "useless_receipt":
@@ -3123,6 +3379,9 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 			elif bool(e.get("require_healthy", e.get("requireHealthy", false))) and float(player.get("poison_timer", 0.0)) > 0.0:
 				emit_sfx("block")
 				emit_toast("剧毒未清 · 请先触碰白花/解毒台恢复健康再碰真旗！", "CURE TOXIN FIRST BEFORE TOUCHING GOAL FLAG!", "v2_flower_white", "#4ade80")
+			elif bool(props.get("pacifistAuditInFinalZone", false)) and stage_kills > 0:
+				emit_sfx("block")
+				emit_toast("圣域试炼要求零杀生 · 请重开勿伤生灵！", "PACIFIST TRIAL FAILED · RETRY WITHOUT KILLS!", "s3_flag_idle", "#fb7185")
 			elif bool(e.get("lockedByPrincess", false)) and not princess_satisfied:
 				emit_sfx("block")
 				emit_toast("需先集齐宝石献给公主解封！", "DELIVER GEMS TO PRINCESS FIRST!", "npc_princess", "#f472b6")
@@ -3367,3 +3626,22 @@ func update_camera(dt: float) -> void:
 			target_y = minf(max_under_y - 492.0, py_cur - 340.0)
 	var ky: float = 1.0 if dt >= 1.0 else (1.0 - exp(-dt * 10.5))
 	cam_y = lerpf(cam_y, target_y, ky)
+
+
+func _compute_has_shield_tool_puzzle() -> bool:
+	var props_c: Dictionary = lv_data.get("props", {}) if typeof(lv_data.get("props", null)) == TYPE_DICTIONARY else {}
+	var ab_c: Array = props_c.get("abilities", []) if typeof(props_c.get("abilities", null)) == TYPE_ARRAY else []
+	if "shield_throw" in ab_c or bool(props_c.get("shieldToolPuzzle", false)):
+		return true
+	for s_v in solids:
+		var sd: Dictionary = s_v
+		if str(sd.get("t", "")) == "weight_scale" or str(sd.get("role", "")) == "weight_scale":
+			return true
+	for e_v in entities:
+		var ed: Dictionary = e_v
+		if str(ed.get("sub_type", ed.get("subType", ""))) == "magnetic" or str(ed.get("t", "")) == "return_slot":
+			return true
+	return false
+
+func has_shield_tool_puzzle() -> bool:
+	return _cached_shield_puzzle
