@@ -1,0 +1,44 @@
+name: Build & Release Godchard Adventure v5.1.0
+
+on:
+  push:
+    paths:
+      - '.github/workflows/build_apk_v51_release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-v51-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17 for Android APK signing
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Download & overlay verified v5.1.0 delta onto godot4-edition
+        run: |
+          python3 -m pip install -q gdown
+          gdown --fuzzy "https://drive.google.com/file/d/1WI-GHzp6O8cpEjNXkzWbQlrCqYcZACgh/view?usp=drivesdk" -O /tmp/v51_p1.bin
+          gdown --fuzzy "https://drive.google.com/file/d/1_HVB4QQAgI3eVvCugJBYZvMuYdBrY6qw/view?usp=drivesdk" -O /tmp/v51_p2.bin
+          gdown --fuzzy "https://drive.google.com/file/d/1Tylc86NIIES9QM3HD-kFKV_p8_5qTtLL/view?usp=drivesdk" -O /tmp/v51_p3.bin
+          cat /tmp/v51_p1.bin /tmp/v51_p2.bin /tmp/v51_p3.bin > /tmp/godchard_v51_delta.zip
+          echo "a35169e4cf6c7aacc2cfb081c5bc6b8abae2b70e0257861ee4a7fb5bb2a4735d  /tmp/godchard_v51_delta.zip" | sha256sum -c -
+          unzip -oq /tmp/godchard_v51_delta.zip -d godot4-edition/
+          chmod +x godot4-edition/ci_compile_godot4_v4.sh
+
+      - name: Run Godot 4.2.2 smoke test, compile all platforms & publish v5.1.0 (cleaning v5.0.0)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_ROOT: ${{ github.workspace }}
+        run: |
+          bash godot4-edition/ci_compile_godot4_v4.sh
