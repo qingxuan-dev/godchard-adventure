@@ -9,7 +9,7 @@ set -euo pipefail
 PROJ_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="${REPO_ROOT:-$PWD}"
 WORK_DIR="${TMPDIR:-/tmp}/godchard_v51_build"
-DIST_DIR="${PROJ_DIR}/dist"
+DIST_DIR="${WORK_DIR}/dist"
 rm -rf "$WORK_DIR"
 mkdir -p "$WORK_DIR" "$DIST_DIR"
 
