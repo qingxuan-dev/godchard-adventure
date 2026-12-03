@@ -1,17 +1,19 @@
-name: Build & Release Godchard Adventure v5.1.0
+name: Build and Release Godchard v5.1.1
 
 on:
+  workflow_dispatch:
   push:
+    branches: [ main ]
     paths:
       - '.github/workflows/build_apk_v51_release.yml'
-  workflow_dispatch:
+      - 'godot4-edition/upgrade_v511.py'
 
 permissions:
   contents: write
 
 jobs:
-  build-v51-release:
-    runs-on: ubuntu-latest
+  build-release:
+    runs-on: ubuntu-22.04
     timeout-minutes: 35
     steps:
       - name: Checkout repository
@@ -19,15 +21,29 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up JDK 17 for Android APK signing
+      - name: Setup JDK 17 for Android APK signing
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Run Godot 4.2.2 smoke test, compile all platforms & publish v5.1.0 (cleaning v5.0.0)
+      - name: Apply v5.1.1 patches, run Xvfb OpenGL smoke test, compile and publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO_ROOT: ${{ github.workspace }}
         run: |
-          bash godot4-edition/ci_compile_godot4_v4.sh
+          if [ -f godot4-edition/upgrade_v511.py ]; then
+            python3 godot4-edition/upgrade_v511.py
+          fi
+          rm -rf /tmp/godchard_v511_src
+          cp -r godot4-edition /tmp/godchard_v511_src
+          rm -f /tmp/godchard_v511_src/upgrade_v511.py
+          chmod +x /tmp/godchard_v511_src/ci_compile_godot4_v4.sh
+          bash /tmp/godchard_v511_src/ci_compile_godot4_v4.sh
+
+      - name: Upload v5.1.1 release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: GodchardAdventure-v5.1.1-Bundles
+          path: /tmp/godchard_v51_build/dist/*
