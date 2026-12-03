@@ -28,11 +28,11 @@ jobs:
       - name: Download & overlay verified v5.1.0 delta onto godot4-edition
         run: |
           python3 -m pip install -q -U gdown
-          gdown 1WI-GHzp6O8cpEjNXkzWbQlrCqYcZACgh -O /tmp/v51_p1.bin
-          gdown 1_HVB4QQAgI3eVvCugJBYZvMuYdBrY6qw -O /tmp/v51_p2.bin
-          gdown 1Tylc86NIIES9QM3HD-kFKV_p8_5qTtLL -O /tmp/v51_p3.bin
+          gdown 106KeYY0H1UDhlu8iz5nbZzh6r-vU_yxA -O /tmp/v51_p1.bin
+          gdown 1WVzfwibk1pT-K0NUbQXZpKsrw7uQ4H-G -O /tmp/v51_p2.bin
+          gdown 1D2oZyYVDM8nR6WaRI7-n7XjagOaBm5m9 -O /tmp/v51_p3.bin
           cat /tmp/v51_p1.bin /tmp/v51_p2.bin /tmp/v51_p3.bin > /tmp/godchard_v51_delta.zip
-          echo "a35169e4cf6c7aacc2cfb081c5bc6b8abae2b70e0257861ee4a7fb5bb2a4735d  /tmp/godchard_v51_delta.zip" | sha256sum -c -
+          echo "f5b2c49dbaf8534f26e981a703daf866223dae657166e91bd3f74dbc04d5b2da  /tmp/godchard_v51_delta.zip" | sha256sum -c -
           unzip -oq /tmp/godchard_v51_delta.zip -d godot4-edition/
           chmod +x godot4-edition/ci_compile_godot4_v4.sh
 
