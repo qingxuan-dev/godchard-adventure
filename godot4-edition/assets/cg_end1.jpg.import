@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv4_3e4a1408cb78"
-path="res://.godot/imported/cg_end1.jpg-3e4a1408cb78.ctex"
+uid="uid://hd51_cg_end1"
+path="res://.godot/imported/cg_end1.jpg-hd51_cg_end1.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,13 +11,13 @@ metadata={
 [deps]
 
 source_file="res://assets/cg_end1.jpg"
-dest_files=["res://.godot/imported/cg_end1.jpg-3e4a1408cb78.ctex"]
+dest_files=["res://.godot/imported/cg_end1.jpg-hd51_cg_end1.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
-compress/lossy_quality=0.7
+compress/mode=1
+compress/high_quality=true
+compress/lossy_quality=0.92
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv4_ec435a55ff03"
-path="res://.godot/imported/cg_lv50_post.jpg-ec435a55ff03.ctex"
+uid="uid://hd51_cg_lv50_post"
+path="res://.godot/imported/cg_lv50_post.jpg-hd51_cg_lv50_post.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,13 +11,13 @@ metadata={
 [deps]
 
 source_file="res://assets/cg_lv50_post.jpg"
-dest_files=["res://.godot/imported/cg_lv50_post.jpg-ec435a55ff03.ctex"]
+dest_files=["res://.godot/imported/cg_lv50_post.jpg-hd51_cg_lv50_post.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
-compress/lossy_quality=0.7
+compress/mode=1
+compress/high_quality=true
+compress/lossy_quality=0.92
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

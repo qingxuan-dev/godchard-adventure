@@ -3,8 +3,8 @@ config_version=5
 [application]
 
 config/name="哥查德的大冒险"
-config/version="5.0.0"
-config/description="GODCHARD ADVENTURE · v5.0.0 全150关精修正式版（像素净边、碰撞对齐、全屏真圆羽化暗场、动态能量羽翼/毒雾/护盾特效与零卡位丝滑手感）"
+config/version="5.1.0"
+config/description="GODCHARD ADVENTURE · v5.1.0 全150关高清序章CG与防死关精修正式版（像素净边、碰撞对齐、全屏真圆羽化暗场、动态能量羽翼/毒雾/护盾特效与零卡位丝滑手感）"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://icon.png"

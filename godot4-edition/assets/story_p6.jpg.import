@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://gv4_b5ad71afe5ec"
-path="res://.godot/imported/story_p6.jpg-b5ad71afe5ec.ctex"
+uid="uid://hd51_story_p6"
+path="res://.godot/imported/story_p6.jpg-hd51_story_p6.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,13 +11,13 @@ metadata={
 [deps]
 
 source_file="res://assets/story_p6.jpg"
-dest_files=["res://.godot/imported/story_p6.jpg-b5ad71afe5ec.ctex"]
+dest_files=["res://.godot/imported/story_p6.jpg-hd51_story_p6.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
-compress/lossy_quality=0.7
+compress/mode=1
+compress/high_quality=true
+compress/lossy_quality=0.92
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0

@@ -1,5 +1,5 @@
 {
-  "version": "4.2.0",
+  "version": "5.1.0",
   "assets": {
     "ach_alchemy": "assets/ach_alchemy.png",
     "ach_blades": "assets/ach_blades.png",
@@ -9778,42 +9778,66 @@
         "zhEp": "第 01/06 幕 · 月夜守护者",
         "zhCap": "新哥查德之巅，魔剑士哥查德守护着维持世界常识的【250 逻辑核心】。",
         "enEp": "PANEL 01/06 · THE GUARDIAN",
-        "enCap": "Atop Neo-Godchard, spellsword Godchard guarded the 250-IQ Logic Core."
+        "enCap": "Atop Neo-Godchard, spellsword Godchard guarded the 250-IQ Logic Core.",
+        "id": "story_p1",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (1/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (1/6) · NIGHT OF THE CORE HEIST"
       },
       {
         "img": "story_p2",
         "zhEp": "第 02/06 幕 · 怪盗墨镜猫",
         "zhCap": "墨镜赛博猫破空盗走核心，只在基座留下一个嘲讽拉满的弹簧小丑盒！",
         "enEp": "PANEL 02/06 · THE CYBER HEIST",
-        "enCap": "The Shades Cyber-Cat snatched the Core, leaving only a mocking jack-in-the-box!"
+        "enCap": "The Shades Cyber-Cat snatched the Core, leaving only a mocking jack-in-the-box!",
+        "id": "story_p2",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (2/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (2/6) · NIGHT OF THE CORE HEIST"
       },
       {
         "img": "story_p3",
         "zhEp": "第 03/06 幕 · 常识大篡改",
         "zhCap": "恶猫按下篡改键：鲜花变剧毒骷髅、白云藏菜刀、路牌全成了坑人陷阱！",
         "enEp": "PANEL 03/06 · CORRUPTED CODE",
-        "enCap": "One button press turned flowers lethal, armed the clouds, and rigged every sign!"
+        "enCap": "One button press turned flowers lethal, armed the clouds, and rigged every sign!",
+        "id": "story_p3",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (3/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (3/6) · NIGHT OF THE CORE HEIST"
       },
       {
         "img": "story_p4",
         "zhEp": "第 04/06 幕 · 假旗与智商税",
         "zhCap": "连终点旗都是陷阱！每次阵亡痛扣 50 智商，全息恶猫在夜空放声狂笑。",
         "enEp": "PANEL 04/06 · -50 IQ TAX",
-        "enCap": "Even victory flags are traps! Every death drains 50 IQ while the holo-cat laughs."
+        "enCap": "Even victory flags are traps! Every death drains 50 IQ while the holo-cat laughs.",
+        "id": "story_p4",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (4/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (4/6) · NIGHT OF THE CORE HEIST"
       },
       {
         "img": "story_p5",
         "zhEp": "第 05/06 幕 · 反直觉炼金术",
         "zhCap": "唯有打破常规——以毒攻毒造炸弹、脚踏飞弹破镜墙，才能杀出重围！",
         "enEp": "PANEL 05/06 · REBEL ALCHEMY",
-        "enCap": "Only fighting madness with madness—surfing missiles & brewing poison bombs—works!"
+        "enCap": "Only fighting madness with madness—surfing missiles & brewing poison bombs—works!",
+        "id": "story_p5",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (5/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (5/6) · NIGHT OF THE CORE HEIST"
       },
       {
         "img": "story_p6",
         "zhEp": "第 06/06 幕 · 决战五十层之巅",
         "zhCap": "剑指第 50 层光柱王座！闯过全部关卡，把逻辑核心与满星智商夺回来！",
         "enEp": "PANEL 06/06 · FLOOR 50 CRUSADE",
-        "enCap": "Blade aimed at Floor 50—conquer every stage and take back the Logic Core!"
+        "enCap": "Blade aimed at Floor 50—conquer every stage and take back the Logic Core!",
+        "id": "story_p6",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (6/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (6/6) · NIGHT OF THE CORE HEIST"
       }
     ],
     "chapter": [
@@ -10492,6 +10516,74 @@
         "enEp": "GRAND FINALE 05/05 · 150-STAGE GOLDEN CROWN",
         "zhCap": "壮丽的金色夕阳洒满飞瀑峡谷与远方浮岛，哥查德立于繁花悬崖之巅披风猎猎，身旁的墨镜赛博猫高举闪耀的黄金星冠——向突破全部 150 关反套路试炼的真正勇者致敬！",
         "enCap": "Glorious golden sunset rays illuminate cascading waterfalls and distant sky islands as Godchard stands atop the flower cliff beside his Cyber-Cat raising the radiant golden star-crown—congratulations on clearing all 150 stages!"
+      }
+    ],
+    "0": [
+      {
+        "img": "story_p1",
+        "zhEp": "第 01/06 幕 · 月夜守护者",
+        "zhCap": "新哥查德之巅，魔剑士哥查德守护着维持世界常识的【250 逻辑核心】。",
+        "enEp": "PANEL 01/06 · THE GUARDIAN",
+        "enCap": "Atop Neo-Godchard, spellsword Godchard guarded the 250-IQ Logic Core.",
+        "id": "story_p1",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (1/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (1/6) · NIGHT OF THE CORE HEIST"
+      },
+      {
+        "img": "story_p2",
+        "zhEp": "第 02/06 幕 · 怪盗墨镜猫",
+        "zhCap": "墨镜赛博猫破空盗走核心，只在基座留下一个嘲讽拉满的弹簧小丑盒！",
+        "enEp": "PANEL 02/06 · THE CYBER HEIST",
+        "enCap": "The Shades Cyber-Cat snatched the Core, leaving only a mocking jack-in-the-box!",
+        "id": "story_p2",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (2/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (2/6) · NIGHT OF THE CORE HEIST"
+      },
+      {
+        "img": "story_p3",
+        "zhEp": "第 03/06 幕 · 常识大篡改",
+        "zhCap": "恶猫按下篡改键：鲜花变剧毒骷髅、白云藏菜刀、路牌全成了坑人陷阱！",
+        "enEp": "PANEL 03/06 · CORRUPTED CODE",
+        "enCap": "One button press turned flowers lethal, armed the clouds, and rigged every sign!",
+        "id": "story_p3",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (3/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (3/6) · NIGHT OF THE CORE HEIST"
+      },
+      {
+        "img": "story_p4",
+        "zhEp": "第 04/06 幕 · 假旗与智商税",
+        "zhCap": "连终点旗都是陷阱！每次阵亡痛扣 50 智商，全息恶猫在夜空放声狂笑。",
+        "enEp": "PANEL 04/06 · -50 IQ TAX",
+        "enCap": "Even victory flags are traps! Every death drains 50 IQ while the holo-cat laughs.",
+        "id": "story_p4",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (4/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (4/6) · NIGHT OF THE CORE HEIST"
+      },
+      {
+        "img": "story_p5",
+        "zhEp": "第 05/06 幕 · 反直觉炼金术",
+        "zhCap": "唯有打破常规——以毒攻毒造炸弹、脚踏飞弹破镜墙，才能杀出重围！",
+        "enEp": "PANEL 05/06 · REBEL ALCHEMY",
+        "enCap": "Only fighting madness with madness—surfing missiles & brewing poison bombs—works!",
+        "id": "story_p5",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (5/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (5/6) · NIGHT OF THE CORE HEIST"
+      },
+      {
+        "img": "story_p6",
+        "zhEp": "第 06/06 幕 · 决战五十层之巅",
+        "zhCap": "剑指第 50 层光柱王座！闯过全部关卡，把逻辑核心与满星智商夺回来！",
+        "enEp": "PANEL 06/06 · FLOOR 50 CRUSADE",
+        "enCap": "Blade aimed at Floor 50—conquer every stage and take back the Logic Core!",
+        "id": "story_p6",
+        "reqLv": 0,
+        "zhBadge": "序章开场 CG (6/6) · 逻辑核心失窃之夜",
+        "enBadge": "PROLOGUE CG (6/6) · NIGHT OF THE CORE HEIST"
       }
     ]
   },

@@ -336,6 +336,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"x": GridMath.gx_to_px(ox), "y": GridMath.gy_to_py(oy, gph),
 			"w": float(o.get("w", 2.0)) * GridMath.TILE, "h": gph * GridMath.TILE,
 			"real": bool(o.get("real", true)),
+			"ram_breakable": bool(o.get("ramBreakable", false)) or (int(lv.get("id", 0)) in [8, 28, 40]),
 			"gaze_vanish": bool(o.get("gazeVanish", false)),
 			"schrodinger_ghost": false,
 			"tested": false, "revealed_fake": false,
@@ -1269,6 +1270,13 @@ static func handle_bullet_hit(eng: RefCounted, b: Dictionary) -> bool:
 			var probe_rect: Rect2 = Rect2(float(b["x"]), float(b["y"]), float(b["w"]), float(b["h"]) + 26.0)
 			if GridMath.aabb_overlap(probe_rect, Rect2(float(gs["x"]), float(gs["y"]), float(gs["w"]), float(gs["h"]))):
 				if bool(gs.get("real", true)):
+					if bool(gs.get("ram_breakable", false)) and bool(b.get("reflected", false)):
+						gs["broken"] = true
+						eng.broken_solid_keys[str(gs["key"])] = true
+						eng.emit_sfx("fake_wall_shatter")
+						if eng.has_method("fire_logic_event"):
+							eng.fire_logic_event(str(gs.get("uuid", "")), "on_break", {})
+						return true
 					gs["tested"] = true
 					eng.emit_sfx("block")
 				else:
@@ -2040,8 +2048,14 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				if GridMath.aabb_overlap(mc_rect.grow(10.0), bmr_c):
 					eng.bombs.remove_at(bm_idx)
 					e["swallowed_bomb"] = true
+					var mc_ug: String = str(e.get("unlockGroup", e.get("unlock_group", "")))
+					if mc_ug != "":
+						eng.signal_groups[mc_ug] = true
+					if eng.has_method("fire_logic_event"):
+						eng.fire_logic_event(str(e.get("uuid", "")), "on_swallow_bomb_detonate", {})
+						eng.fire_logic_event(str(e.get("uuid", "")), "on_activate", {})
 					eng.emit_sfx("coin")
-					eng.emit_toast("宝箱怪已吞下炸弹 · 引至目标墙后触发吐弹爆破！", "MIMIC SWALLOWED BOMB!", "s2_mimic_chest", "#fde047")
+					eng.emit_toast("宝箱怪已吞下炸弹 · 管道机关已激活！", "MIMIC SWALLOWED BOMB!", "s2_mimic_chest", "#fde047")
 					break
 
 			if not bool(e.get("awake", false)) and is_in_active_layer(e, eng.active_layer) and p_rect.get_center().distance_to(mc_rect.get_center()) < 2.5 * GridMath.TILE:

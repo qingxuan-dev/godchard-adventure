@@ -224,6 +224,7 @@ func _ready() -> void:
 
 	ui = UIDirector.new()
 	ui.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ui.tex_loader = Callable(self, "_tex")
 	ui_layer.add_child(ui)
 	ui.setup(save, shop, engine, audio, textures, meta, font_main, is_mobile_platform)
 	ui.sync_safe_area_and_layout()
@@ -375,10 +376,15 @@ func _try_load_font_file(res_path: String) -> FontFile:
 	return ff
 
 var heavy_tex_lru: Array[String] = []
+var ci_smoke_running: bool = false
 
 func _is_heavy_backdrop_or_cg(key: String) -> bool:
 	var low: String = key.to_lower()
-	return low.begins_with("bg_") or low.begins_with("s3_bg_") or low.begins_with("cg_") or ("skyline" in low)
+	return low.begins_with("bg_") or low.begins_with("s3_bg_") or low.begins_with("cg_") or low.begins_with("story_p")
+
+func _is_cg_only_tex(key: String) -> bool:
+	var low: String = key.to_lower()
+	return low.begins_with("cg_") or low.begins_with("story_p")
 
 func _load_all_textures() -> void:
 	textures.clear()
@@ -429,12 +435,13 @@ func _tex(key: String) -> Texture2D:
 		var loaded: Texture2D = _load_single_texture(rel)
 		if loaded != null:
 			textures[resolved_k] = loaded
-			if _is_heavy_backdrop_or_cg(resolved_k):
+			if _is_cg_only_tex(resolved_k):
 				heavy_tex_lru.erase(resolved_k)
 				heavy_tex_lru.append(resolved_k)
-				while heavy_tex_lru.size() > 3:
+				while heavy_tex_lru.size() > 12:
 					var evict_k: String = heavy_tex_lru.pop_front()
-					textures.erase(evict_k)
+					if evict_k != resolved_k:
+						textures.erase(evict_k)
 			return loaded
 	return null
 
@@ -448,6 +455,12 @@ func _safe_draw_tex(c: CanvasItem, tex: Texture2D, rect: Rect2, tile: bool = fal
 func _on_start_stage(stage_id: int) -> void:
 	if not save.is_stage_unlocked(stage_id):
 		return
+	# Stage 001 Prologue CG auto-presentation on first entry!
+	if stage_id == 1 and not ci_smoke_running and not bool(save.seen_cgs.get("story_p1", false)):
+		var pro_slides: Array = meta.get("milestoneCgs", {}).get("0", meta.get("loreDatasets", {}).get("intro", []))
+		if not pro_slides.is_empty():
+			ui.open_cg_modal(pro_slides, 0, 1)
+			return
 	shop.reset_for_new_stage()
 	_eng_set_if_has("assist_mode", save.assist_mode)
 	engine.start_stage(stage_id)
@@ -1183,6 +1196,7 @@ func _draw_player_shadow_and_layer_preview(c: Control) -> void:
 				var pcol: Color = Color(0.29, 0.87, 0.50, 0.32) if safe_l else Color(0.98, 0.25, 0.37, 0.38)
 
 func _draw_world_links_and_cones(c: Control, vw: float) -> void:
+	var t_sec: float = float(_eng_get("time_elapsed", 0.0))
 	var cam_x: float = float(_eng_get("cam_x", 0.0))
 	var solids: Array = _eng_get("solids", [])
 	var entities: Array = _eng_get("entities", [])
@@ -1237,21 +1251,29 @@ func _draw_world_links_and_cones(c: Control, vw: float) -> void:
 				c.draw_colored_polygon(outer_pts, Color(1.0, 0.90, 0.42, 0.09))
 				c.draw_colored_polygon(inner_pts, Color(1.0, 0.96, 0.68, 0.11))
 
-		# v2.0 Clock Scope Color Tether Lines (Lv.008 & Lv.028: "钟摆影响到的对象会有同色细线")
+		# v5.1 Clock Scope Color Tether Lines (Always visible so Lv.008 / Lv.028 / Lv.040 clock links read immediately!)
 		if et == "clock" or et == "beat_clock":
 			var scope_s: String = str(e.get("scope", ""))
 			var clk_grp: String = str(e.get("group", ""))
-			if (scope_s != "" or clk_grp != "") and absf(ex - cam_x) < vw + 240.0:
+			if (scope_s != "" or clk_grp != "") and absf(ex - cam_x) < vw + 320.0:
+				var is_on_clk: bool = bool(e.get("clock_active", false))
 				var sc_col: Color = Color("#fb923c") if scope_s == "enemy_speed" else (Color("#38bdf8") if scope_s == "mech_freeze" else Color("#fde047"))
 				var c_origin: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5)
-				if map_lens_on:
-					c.draw_arc(c_origin, 26.0, 0.0, TAU, 20, Color(sc_col.r, sc_col.g, sc_col.b, 0.38), 1.4)
-				if map_lens_on:
-					for s2_v in solids:
-						var s2d: Dictionary = s2_v
-						if clk_grp != "" and str(s2d.get("group", "")) == clk_grp:
-							var sp1: Vector2 = Vector2(float(s2d["x"]) + float(s2d["w"]) * 0.5, float(s2d["y"]) + float(s2d["h"]) * 0.5)
-							c.draw_line(c_origin, sp1, Color(sc_col.r, sc_col.g, sc_col.b, 0.35), 1.5)
+				var ring_a: float = 0.88 if is_on_clk else 0.42
+				c.draw_arc(c_origin, 25.0 + (2.5 * sin(t_sec * 6.0) if is_on_clk else 0.0), 0.0, TAU, 24, Color(sc_col.r, sc_col.g, sc_col.b, ring_a), 2.2 if is_on_clk else 1.4)
+				for s2_v in solids:
+					var s2d: Dictionary = s2_v
+					var sg_m: String = str(s2d.get("wireGroup", s2d.get("group", "")))
+					if clk_grp != "" and sg_m == clk_grp:
+						var sp1: Vector2 = Vector2(float(s2d["x"]) + float(s2d["w"]) * 0.5, float(s2d["y"]) + float(s2d["h"]) * 0.5)
+						c.draw_line(c_origin, sp1, Color(sc_col.r, sc_col.g, sc_col.b, 0.65 if is_on_clk else 0.34), 2.0 if is_on_clk else 1.4)
+				for e2_v in entities:
+					var e2d: Dictionary = e2_v
+					if e2d != e and str(e2d.get("t", "")) == "enemy":
+						var eg_m: String = str(e2d.get("wireGroup", e2d.get("group", "")))
+						if (clk_grp != "" and eg_m == clk_grp) or (scope_s == "enemy_speed" and bool(e2d.get("ramsGlass", false))):
+							var ep1: Vector2 = Vector2(float(e2d["x"]) + float(e2d["w"]) * 0.5, float(e2d["y"]) + float(e2d["h"]) * 0.5)
+							c.draw_line(c_origin, ep1, Color(sc_col.r, sc_col.g, sc_col.b, 0.68 if is_on_clk else 0.36), 2.0 if is_on_clk else 1.4)
 
 	if not nodes_by_grp.is_empty():
 		for s_var in solids:
@@ -1588,6 +1610,9 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 				c.draw_rect(Rect2(px_dot, sy + 2.0, 10.0, 2.0), dot_c, true)
 				c.draw_rect(Rect2(px_dot + 6.0, sy + 2.0, 3.0, 2.0), Color(1.0, 1.0, 1.0, f_alpha), true)
 
+		if st == "fake_plat" and not bool(s.get("shattered", false)):
+			var flick: float = 0.22 + 0.26 * maxf(0.0, sin(t_sec * 4.6 + sx * 0.04))
+			c.draw_line(Vector2(sx + 6.0, sy + sh * 0.5), Vector2(sx + sw - 6.0, sy + sh * 0.5), Color(0.84, 0.45, 1.0, flick * f_alpha), 1.4)
 		if xray_on and (st == "fake_wall" or st == "fake_plat"):
 			c.draw_rect(r, Color("#c084fc"), false, 2.0)
 		return
@@ -1728,9 +1753,14 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			c.draw_rect(r, Color(0.96, 0.25, 0.37, 0.18 * alpha_mul), true)
 			c.draw_rect(r.grow(-1.0), Color(1.0, 0.16, 0.71, 0.55 * alpha_mul), false, 1.5)
 		else:
-			c.draw_rect(r, Color(0.13, 0.83, 0.93, (0.54 if tested_gp else 0.38) * alpha_mul), true)
+			c.draw_rect(r, Color(0.16, 0.80, 0.96, (0.44 if tested_gp else 0.28) * alpha_mul), true)
+			c.draw_line(Vector2(sx + 5.0, sy + sh - 5.0), Vector2(sx + sw - 5.0, sy + 5.0), Color(0.92, 0.98, 1.0, 0.65 * alpha_mul), 1.8)
+			c.draw_line(Vector2(sx + 5.0, sy + sh * 0.55), Vector2(sx + sw * 0.55, sy + 5.0), Color(0.92, 0.98, 1.0, 0.48 * alpha_mul), 1.2)
+			if bool(s.get("ram_breakable", false)):
+				c.draw_line(Vector2(sx + sw * 0.3, sy + sh * 0.35), Vector2(sx + sw * 0.7, sy + sh * 0.52), Color("#fb923c"), 1.6)
+				c.draw_line(Vector2(sx + sw * 0.7, sy + sh * 0.52), Vector2(sx + sw * 0.4, sy + sh * 0.72), Color("#fb923c"), 1.6)
 			c.draw_rect(Rect2(sx, sy, sw, 3.0), Color(0.88, 0.95, 1.0, 0.90 * alpha_mul), true)
-			c.draw_rect(r, Color("#fde047") if tested_gp else Color(1.0, 1.0, 1.0, 0.82 * alpha_mul), false, 1.5)
+			c.draw_rect(r, Color("#fde047") if tested_gp else Color(0.75, 0.95, 1.0, 0.82 * alpha_mul), false, 1.5)
 	elif st in ["time_slice_plat", "null_block"]:
 		var col_on: bool = _check_solid_collidable(s)
 		var gold_immortal: bool = bool(s.get("gold_safe", false)) or str(s.get("subType", "")) == "gold_immortal"
@@ -1932,12 +1962,17 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	elif et == "missile":
 		var m_flip: bool = _is_missile_flipped(e)
 		var m_bob: float = sin(t_sec * 24.0 + ex * 0.05) * 1.2
-		var m_type: String = str(e.get("missileType", e.get("subType", "normal")))
-		var m_tint: Color = Color(0.68, 0.94, 1.15, tint.a) if m_type == "cooled_rideable" else (Color(1.25, 0.62, 0.68, tint.a) if m_type == "homing_bait" else tint)
-		# Tail exhaust glow (blue cooled rideable tail vs orange hot warhead)
+		var m_type: String = str(e.get("missile_type", e.get("missileType", e.get("subType", "cooled_rideable"))))
+		var is_cool: bool = m_type in ["cooled_rideable", "rideable"]
+		var m_tint: Color = Color(0.62, 0.96, 1.22, tint.a) if is_cool else (Color(1.28, 0.52, 0.58, tint.a) if m_type in ["homing_bait", "cracked"] else tint)
 		var tail_x: float = (ex - 8.0) if not m_flip else (ex + ew + 8.0)
-		c.draw_circle(Vector2(tail_x, ey + eh * 0.5), 6.0, Color("#38bdf8") if m_type == "cooled_rideable" else Color("#fb923c"))
+		c.draw_circle(Vector2(tail_x, ey + eh * 0.5), 7.5 if is_cool else 6.0, Color("#00f5ff") if is_cool else Color("#fb923c"))
 		_draw_sprite_on(c, _tex("missile"), Rect2(ex, ey + m_bob, ew, eh), m_flip, false, m_tint, 0.0, cam_off)
+		if is_cool:
+			# Glowing cyan safe-footing deck bar on rideable missiles
+			c.draw_rect(Rect2(ex + 8.0, ey + m_bob - 2.0, ew - 16.0, 3.0), Color(0.0, 0.96, 1.0, 0.92 * tint.a), true)
+		elif m_type == "cracked":
+			c.draw_line(Vector2(ex + ew * 0.35, ey + m_bob + 2.0), Vector2(ex + ew * 0.55, ey + m_bob + eh - 2.0), Color("#ef4444"), 2.2)
 	elif et == "sign":
 		var smode: String = str(e.get("mode", ""))
 		var sk: String = "sign_knife_trap" if (smode == "knife_trap" and textures.has("sign_knife_trap")) else ("s3_wood_sign" if lv_id >= 101 else ("sign_left" if str(e.get("dir", "right")) == "left" else "sign_right"))
@@ -2836,7 +2871,8 @@ func _StartCiSmoke() -> void:
 	await _run_ci_smoke_test()
 
 func _run_ci_smoke_test() -> void:
-	print("[SMOKE v4.2] Loaded textures: ", textures.size(), " | BGM streams: ", audio.bgm_streams.size(), " | SFX streams: ", audio.sfx_streams.size(), " | Stages: ", engine.levels_by_id.size())
+	ci_smoke_running = true
+	print("[SMOKE v5.1] Loaded textures: ", textures.size(), " | BGM streams: ", audio.bgm_streams.size(), " | SFX streams: ", audio.sfx_streams.size(), " | Stages: ", engine.levels_by_id.size())
 	if textures.size() < 405 or audio.bgm_streams.size() < 9 or audio.sfx_streams.size() < 38 or engine.levels_by_id.size() != 150:
 		push_error("[SMOKE FAIL] Asset or stage count mismatch! tex=%d bgm=%d sfx=%d stages=%d" % [textures.size(), audio.bgm_streams.size(), audio.sfx_streams.size(), engine.levels_by_id.size()])
 		get_tree().quit(1)
@@ -2968,6 +3004,47 @@ func _run_ci_smoke_test() -> void:
 		get_tree().quit(1)
 		return
 
+	# 6. Regression Test for Stage 8 >=5 Deaths Hint Unlock Recursion Crash & HD Prologue/Chapter CGs!
+	save.deaths_by_lv["8"] = 6
+	save.persist()
+	_on_start_stage(8)
+	ui._sync_hint_button_lock_visual()
+	ui._on_hud_hint_pressed()
+	ui.close_all_modals(true)
+
+	var amap_cg: Dictionary = meta.get("assets", {})
+	var hd_cg_count: int = 0
+	for ak_v in amap_cg.keys():
+		var ak: String = str(ak_v)
+		if ak.begins_with("cg_") or ak.begins_with("story_p"):
+			var ctex: Texture2D = _tex(ak)
+			if ctex == null or ctex.get_width() < 1280 or ctex.get_height() < 720:
+				push_error("[SMOKE FAIL] CG texture missing or below 1280x720 HD: " + ak)
+				get_tree().quit(1)
+				return
+			hd_cg_count += 1
+	print("[SMOKE v5.1] Verified HD 1280x720 CG textures: ", hd_cg_count)
+
+	textures.erase("story_p1")
+	heavy_tex_lru.erase("story_p1")
+	ci_smoke_running = false
+	save.seen_cgs.clear()
+	_on_start_stage(1)
+	if ui.active_modal != "cg" or ui.cg_before_stage_id != 1:
+		push_error("[SMOKE FAIL] Stage 1 did not auto-open Prologue CG theater on fresh start!")
+		get_tree().quit(1)
+		return
+	if ui.cg_art_rect == null or ui.cg_art_rect.texture == null or ui.cg_art_rect.texture.get_width() < 1280 or ui.cg_art_rect.texture.get_height() < 720:
+		push_error("[SMOKE FAIL] Stage 1 Prologue CG cold-cache texture failed to bind in UIDirector!")
+		get_tree().quit(1)
+		return
+	ui._on_skip_cg_pressed()
+	if int(_eng_get("lv_id", 0)) != 1 or not bool(save.seen_cgs.get("story_p1", false)):
+		push_error("[SMOKE FAIL] Prologue CG skip did not transition into Stage 1!")
+		get_tree().quit(1)
+		return
+	ci_smoke_running = true
+
 	# Restore clean fresh-install state before exiting smoke test
 	save.reset_progress_keep_prefs()
 	for sp_clean in [SaveManager.PRIMARY_SAVE_PATH, SaveManager.BACKUP_SAVE_PATH, SaveManager.TEMP_SAVE_PATH, SaveManager.SAVE_PATH]:
@@ -2978,5 +3055,5 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.0.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.1.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
 	get_tree().quit(0)

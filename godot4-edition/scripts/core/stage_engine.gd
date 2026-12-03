@@ -699,6 +699,8 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			ent["jolt_x"] = 0.0
 			ent["is_phasing"] = false
 			ent["tracks_shadow"] = bool(o.get("tracksShadow", false)) or (ekind == "shadow_follower")
+			ent["rams_glass"] = bool(o.get("ramsGlass", false))
+			ent["essential_puzzle"] = bool(o.get("essentialPuzzle", false)) or bool(o.get("ramsGlass", false)) or (lv_id in [8, 16, 20, 28, 40])
 			if ekind == "boss":
 				ent["x"] = (float(player["x"]) - 7.5 * GridMath.TILE) if not active_checkpoint.is_empty() else GridMath.gx_to_px(ox)
 				ent["y"] = GridMath.gy_to_py(oy, 2.4)
@@ -805,9 +807,16 @@ func _does_logic_event_match(edge_evt: String, runtime_evt: String) -> bool:
 		return true
 	return false
 
+var _logic_recursion_depth: int = 0
+
 func fire_logic_event(trigger_uuid: String, event_name: String, context: Dictionary = {}) -> void:
-	if trigger_uuid == "":
+	if trigger_uuid == "" or _logic_recursion_depth >= 8:
 		return
+	_logic_recursion_depth += 1
+	_fire_logic_event_inner(trigger_uuid, event_name, context)
+	_logic_recursion_depth -= 1
+
+func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: Dictionary = {}) -> void:
 	if event_bus != null:
 		event_bus.emit_event("logic_trigger", { "uuid": trigger_uuid, "event": event_name, "context": context })
 
@@ -1952,6 +1961,8 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			if str(e_cf.get("t", "")) == "chain_bomb" and float(e_cf.get("fuse", -1.0)) >= 0.0:
 				chain_fusing = true
 				break
+			if str(e_cf.get("t", "")) == "mimic_chest" and str(e_cf.get("mode", "")) == "bomb_feed" and not bool(e_cf.get("swallowed_bomb", false)):
+				needs_bomb_wall = true
 		if needs_bomb_wall and not chain_fusing:
 			alchemy_regen_timer += dt
 			if alchemy_regen_timer >= 1.45:
@@ -2173,6 +2184,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			p_rect_x.position.x = float(player["x"])
 
 	player["was_on_ground"] = bool(player["on_ground"])
+	player["on_missile"] = false
 	var prev_y: float = float(player["y"])
 	var pre_land_vy: float = float(player["vy"])
 	player["y"] = prev_y + float(player["vy"]) * dt
@@ -2392,7 +2404,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 				if float(s_v["respawn_timer"]) <= 0.0 and not GridMath.aabb_overlap(p_rect, sr_v):
 					s_v["broken"] = false
 					s_v["vanish_timer"] = -1.0
-		if (st_v == "fake_wall" or st_v == "fake_plat") and not bool(s_v.get("shattered", false)) and GridMath.aabb_overlap(p_rect, sr_v):
+		if not bool(player.get("on_missile", false)) and (st_v == "fake_wall" or st_v == "fake_plat") and not bool(s_v.get("shattered", false)) and GridMath.aabb_overlap(p_rect, sr_v):
 			shatter_fake_wall(s_v, int(player["facing"]))
 		if st_v == "cloud_plat" and bool(s_v.get("rule_swap", false)) and rule_phase_b and GridMath.aabb_overlap(p_rect, sr_v):
 			kill_player(true, "cloud_knife")
@@ -2670,16 +2682,22 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 				entities.remove_at(j)
 				break
 			elif et == "clock":
+				if float(e.get("hit_cd", 0.0)) > 0.0:
+					removed = true
+					break
 				e["hp"] = int(e.get("hp", 1)) - 1
 				removed = true
 				if int(e["hp"]) <= 0:
 					var c_scope: String = str(e.get("scope", ""))
 					var eff: String = str(e.get("effect", ""))
+					var reusable_scope: bool = c_scope in ["enemy_speed", "mech_freeze", "rewind_plat", "time_loan"]
+					var next_clk_on: bool = (not bool(e.get("clock_active", false))) if reusable_scope else true
+					e["clock_active"] = next_clk_on
 					if c_scope != "":
-						world_state.apply_clock_scope(c_scope, true, float(e.get("factor", 1.8)), str(e.get("group", "")))
+						world_state.apply_clock_scope(c_scope, next_clk_on, float(e.get("factor", 1.8)), str(e.get("group", "")))
 						emit_sfx("clock_low" if c_scope in ["mech_freeze", "rewind_plat"] else ("clock_high" if c_scope in ["enemy_speed", "time_loan"] else "clock_gear"))
 						if c_scope == "mech_freeze":
-							plat_freeze_timer = 5.5
+							plat_freeze_timer = 5.5 if next_clk_on else 0.0
 						elif c_scope == "timer_only":
 							timer_rate = 0.0
 					elif e.has("s3AddSec") and timer_left >= 0.0:
@@ -2714,16 +2732,23 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 						unlock_ach("light_keeper")
 					else:
 						emit_sfx("boom")
-					fire_logic_event(str(e.get("uuid", "")), "on_hit", {})
-					entities.remove_at(j)
+					fire_logic_event(str(e.get("uuid", "")), "on_hit", { "active": next_clk_on })
+					if reusable_scope:
+						e["hp"] = 1
+						e["hit_cd"] = 0.45
+					else:
+						entities.remove_at(j)
 				break
 			elif et == "enemy":
 				if bool(e.get("is_phasing", false)):
 					continue
 				removed = true
 				var ek: String = str(e.get("kind", "follower"))
-				if bool(e.get("tracks_shadow", false)):
+				if bool(e.get("tracks_shadow", false)) or bool(e.get("essential_puzzle", false)) or bool(e.get("rams_glass", false)):
 					emit_sfx("armor_clang")
+					if bool(e.get("rams_glass", false)) or lv_id in [8, 28, 40]:
+						e["aggro_boost_timer"] = 4.0
+						emit_toast("装甲怪已激怒提速 · 跳上高台引它撞碎玻璃！", "ARMORED FOE ENRAGED · LURE IT INTO THE GLASS!", "clock_gear", "#fb923c")
 				elif ek == "flying":
 					e["hp"] = int(e.get("hp", 2)) - (2 if bool(b.get("upgraded", false)) else 1)
 					if int(e["hp"]) <= 0:
@@ -2761,7 +2786,8 @@ func explode_at(cx: float, cy: float, radius: float, trap_self: bool) -> void:
 		return
 	for s_var in solids:
 		var s: Dictionary = s_var
-		if str(s.get("t", "")) == "destructible" and not bool(s.get("broken", false)):
+		var st_ex: String = str(s.get("t", ""))
+		if (st_ex == "destructible" or (st_ex == "glass_panel" and bool(s.get("ram_breakable", false)))) and not bool(s.get("broken", false)):
 			var sc: Vector2 = Rect2(float(s["x"]), float(s["y"]), float(s["w"]), float(s["h"])).get_center()
 			if sc.distance_to(Vector2(cx, cy)) <= radius + maxf(float(s["w"]), float(s["h"])) * 0.55:
 				s["broken"] = true
@@ -2841,6 +2867,8 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 					return
 				continue
 
+		if et == "clock" and float(e.get("hit_cd", 0.0)) > 0.0:
+			e["hit_cd"] = maxf(0.0, float(e["hit_cd"]) - dt)
 		if et == "launcher":
 			if not world_frozen:
 				e["cd"] = float(e.get("cd", 0.35)) - world_dt
@@ -2922,15 +2950,16 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 					spawn_particles(nose_x, float(e["y"]) + float(e["h"]) * 0.5, Color("#fb923c"), 12, 0.85)
 					entities.remove_at(i)
 					continue
-			var rider_box: Rect2 = Rect2(float(e["x"]) + 2.0, float(e["y"]) - 10.0, float(e["w"]) - 4.0, 20.0)
-			var nose_box: Rect2 = Rect2((float(e["x"]) + float(e["w"]) - 13.0) if float(e["dir"]) > 0.0 else float(e["x"]), float(e["y"]) + 5.0, 13.0, float(e["h"]) - 10.0)
-			var foot_box: Rect2 = Rect2(float(player["x"]), float(player["y"]) + float(player["h"]) - 8.0, float(player["w"]), 14.0)
+			var rider_box: Rect2 = Rect2(float(e["x"]) + 1.0, float(e["y"]) - 14.0, float(e["w"]) - 2.0, 24.0)
+			var nose_box: Rect2 = Rect2((float(e["x"]) + float(e["w"]) - 12.0) if float(e["dir"]) > 0.0 else float(e["x"]), float(e["y"]) + 6.0, 12.0, float(e["h"]) - 11.0)
+			var foot_box: Rect2 = Rect2(float(player["x"]), float(player["y"]) + float(player["h"]) - 10.0, float(player["w"]), 16.0)
 			var can_ride: bool = (mtype_m != "cracked") or (float(e.get("ride_timer", 0.0)) < 0.65)
-			if can_ride and float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -30.0 and prev_y + float(player["h"]) <= float(e["y"]) + 16.0 and GridMath.aabb_overlap(foot_box, rider_box):
+			if can_ride and float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -65.0 and prev_y + float(player["h"]) <= float(e["y"]) + 20.0 and GridMath.aabb_overlap(foot_box, rider_box):
 				e["ride_timer"] = float(e.get("ride_timer", 0.0)) + dt
 				player["y"] = float(e["y"]) - float(player["h"])
 				player["vy"] = 0.0
 				player["on_ground"] = true
+				player["on_missile"] = true
 				player["coyote"] = PlayerController.COYOTE_TIME_BASE
 				player["jumps_left"] = int(player["max_jumps"])
 				var cand_rx: float = float(player["x"]) + mdx
@@ -3449,6 +3478,10 @@ func _step_s1_enemy(e: Dictionary, idx: int, dt: float, world_dt: float, active_
 				e["leap_cd"] = 1.95
 				e["on_ground_enemy"] = false
 
+		var aggro_bst: float = float(e.get("aggro_boost_timer", 0.0))
+		if aggro_bst > 0.0:
+			e["aggro_boost_timer"] = maxf(0.0, aggro_bst - dt)
+			spd *= 1.68
 		var eff_dir: float = float(e["dash_dir"]) if str(e.get("dash_state", "")) == "dash" else dir
 		e["vx"] = eff_dir * spd
 		e["vy"] = float(e.get("vy", 0.0)) + 1200.0 * world_dt
@@ -3462,11 +3495,12 @@ func _step_s1_enemy(e: Dictionary, idx: int, dt: float, world_dt: float, active_
 			if (stx == "invis" or stx == "qblock") and not bool(sx.get("revealed", false)):
 				continue
 			if GridMath.aabb_overlap(er_x, Rect2(float(sx["x"]), float(sx["y"]), float(sx["w"]), float(sx["h"]))):
-				if stx == "glass_panel" and world_state.enemy_time_scale > 1.2:
-					# Lv008: Accelerated patrol enemy shatters glass wall!
+				if stx == "glass_panel" and (world_state.enemy_time_scale > 1.2 or aggro_bst > 0.0):
+					# Accelerated or enraged patrol enemy shatters glass wall!
 					sx["broken"] = true
 					broken_solid_keys[str(sx["key"])] = true
 					emit_sfx("fake_wall_shatter")
+					fire_logic_event(str(sx.get("uuid", "")), "on_break", {})
 					continue
 				e["x"] = (float(sx["x"]) - float(e["w"])) if float(e["vx"]) > 0.0 else (float(sx["x"]) + float(sx["w"]))
 				er_x.position.x = float(e["x"])

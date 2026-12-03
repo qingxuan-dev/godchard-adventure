@@ -542,6 +542,15 @@
         "w": 2.0,
         "h": 1.8,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv051_v51_step_17",
+        "t": "solid",
+        "x": 47.6,
+        "y": 2.0,
+        "w": 1.8,
+        "h": 1.8,
+        "skin": "steel"
       }
     ]
   },
@@ -732,8 +741,8 @@
       {
         "uuid": "lv052_duct_return_spring",
         "t": "betray_spring",
-        "x": 18.0,
-        "y": -3.0,
+        "x": 16.2,
+        "y": -2.0,
         "mode": "calibrate",
         "calibGroup": "g52_ret",
         "launchVx": 0,
@@ -778,7 +787,7 @@
         "t": "shy_brick",
         "x": 33.4,
         "y": 2.4,
-        "w": 4.4,
+        "w": 5.0,
         "mode": "shy",
         "linkedEye": "g52_eye"
       },
@@ -955,8 +964,8 @@
       {
         "uuid": "lv052_v44_pit_rspec_1",
         "t": "spring",
-        "x": 56.5,
-        "y": -3.0
+        "x": 57.15,
+        "y": -1.6
       },
       {
         "uuid": "lv052_solid_20_east",
@@ -1018,6 +1027,63 @@
         "y": -5.0,
         "w": 7.2,
         "h": 4.0
+      },
+      {
+        "uuid": "lv052_v51_ret_ped_l",
+        "t": "solid",
+        "x": 16.0,
+        "y": -3.0,
+        "w": 1.4,
+        "h": 1.0,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv052_v51_ret_ped_r",
+        "t": "solid",
+        "x": 56.9,
+        "y": -3.0,
+        "w": 1.2,
+        "h": 1.4,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv052_v51_step_28b",
+        "t": "solid",
+        "x": 122.6,
+        "y": -1.0,
+        "w": 2.0,
+        "h": 1.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv052_v51_end_pit_spring",
+        "t": "spring",
+        "x": 133.5,
+        "y": 0.6
+      },
+      {
+        "uuid": "lv052_v51_end_ped",
+        "t": "solid",
+        "x": 132.8,
+        "y": -1.0,
+        "w": 2.0,
+        "h": 1.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv052_v51_far_east_ped",
+        "t": "solid",
+        "x": 149.5,
+        "y": -1.0,
+        "w": 2.2,
+        "h": 1.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv052_v51_far_east_spring",
+        "t": "spring",
+        "x": 150.2,
+        "y": 0.6
       }
     ]
   },
@@ -1463,6 +1529,13 @@
         "w": 4.0,
         "h": 1.2,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv053_v51_stairs_sync_node",
+        "t": "polarity_node",
+        "x": 83.2,
+        "y": 4.2,
+        "group": "m53_stairs"
       }
     ]
   },
@@ -2226,8 +2299,8 @@
       {
         "uuid": "lv055_belt_ctrl_popup",
         "t": "fake_error",
-        "x": 20.8,
-        "y": 4.0,
+        "x": 20.6,
+        "y": 3.4,
         "w": 2.0,
         "h": 1.8,
         "popupType": "normal_x",
@@ -2238,8 +2311,8 @@
       {
         "uuid": "lv055_belt_halt_x",
         "t": "signal_node",
-        "x": 21.5,
-        "y": 5.5,
+        "x": 21.3,
+        "y": 4.75,
         "group": "g55_belt_halt",
         "mode": "on",
         "label": "HALT-X"
@@ -2740,7 +2813,7 @@
     },
     "hintSteps": [
       "① 踩碎中段易碎砖落入地底暗道，收集沿途线索并顺右侧阶梯攀上镜像高台拿取记忆碎片。",
-      "② 继续向右来到双人协作门前，先击中左侧节点（P-LEFT），再跃过门顶踏板落到门右侧。",
+      "② 继续向右来到双人协作门前，先击中左侧节点（P-LEFT）开启前门，穿过前门来到右侧区域。",
       "③ 击中右侧节点（P-RIGHT）凑齐双路信号（2/2），开启中央协作闸门。",
       "④ 确认避开自身残影干扰，稳步向右触碰终点真旗。"
     ],
@@ -3523,6 +3596,17 @@
         "w": 4.0,
         "h": 1.2,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv058_v51_ret_portal",
+        "t": "portal",
+        "x": 62.8,
+        "y": 2.0,
+        "pairId": "insul58_ret",
+        "role": "in",
+        "destX": 6.5,
+        "destY": 2.0,
+        "exitDir": 1
       }
     ]
   },
@@ -3736,9 +3820,9 @@
         "x": 83.5,
         "y": 2.0,
         "w": 2.4,
-        "h": 2.6,
+        "h": 2.2,
         "popupType": "normal_x",
-        "mode": "parry_break",
+        "mode": "close_x",
         "titleText": "CONSOLE_LOCK",
         "unlockGroup": "g59_lock_broken"
       },
@@ -3838,7 +3922,7 @@
         "uuid": "lv059_mid_phase_plat",
         "t": "phase_plat",
         "x": 41.6,
-        "y": 4.2,
+        "y": 3.5,
         "w": 2.8,
         "h": 0.7,
         "period": 2.6,
@@ -4206,9 +4290,9 @@
       {
         "uuid": "lv060_solid_21",
         "t": "solid",
-        "x": 90.0,
-        "y": 6.1,
-        "w": 6.0,
+        "x": 88.8,
+        "y": 5.8,
+        "w": 6.2,
         "h": 0.6,
         "skin": "steel"
       },
@@ -4246,8 +4330,8 @@
       {
         "uuid": "lv060_cable_green_stabilizer",
         "t": "signal_node",
-        "x": 92.5,
-        "y": 8.45,
+        "x": 91.9,
+        "y": 8.65,
         "group": "b60_green_keep",
         "mode": "decoy_do_not_cut",
         "fake": true,
@@ -4269,7 +4353,7 @@
         "uuid": "lv060_boss_signal_storm",
         "t": "s2_boss",
         "x": 102.0,
-        "y": 2.6,
+        "y": 2.95,
         "bossKind": "signal_storm",
         "bossKey": "lv060_signal",
         "w": 3.0,
@@ -4391,6 +4475,24 @@
         "w": 7.5,
         "h": 1.2,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv060_v51_overboss_plat",
+        "t": "solid",
+        "x": 98.0,
+        "y": 5.9,
+        "w": 3.4,
+        "h": 0.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv060_v51_overarc_plat",
+        "t": "solid",
+        "x": 104.2,
+        "y": 5.3,
+        "w": 3.2,
+        "h": 0.6,
+        "skin": "steel"
       }
     ]
   },
@@ -4451,7 +4553,7 @@
       ]
     },
     "hintSteps": [
-      "① 开局切勿踏上高速VIP传送带，先顶开起点问号砖取得强化标记枪，令VIP碎纸机紧急停摆。",
+      "① 开局切勿盲目踏上高速VIP履带，先顶开问号砖拿取强化火力，再经木箱与检修高台跃上顶层猫道点亮急停开关（SHRED-JAM），令VIP碎纸带与下层逆行履带同步停摆。",
       "② 沿停稳的流水线推进并跃上工具间高台，点亮反向齿轮节点（REV-GEAR）并顺路拿取记忆碎片。",
       "③ 反向齿轮信号自动锁停末段高速危险履带并同步开启安全出口门。",
       "④ 注意避开中后段周期下砸的活塞铁锤，稳步穿过安全门触碰真旗。"
@@ -4628,7 +4730,7 @@
       {
         "uuid": "lv061_obj_shard_01",
         "t": "mem_shard",
-        "x": 64.5,
+        "x": 63.8,
         "y": 5.8,
         "shardId": "shard_061_1",
         "collectibleRef": "lv061_col_shard_01",
@@ -4637,9 +4739,9 @@
       {
         "uuid": "lv061_solid_15",
         "t": "solid",
-        "x": 63.0,
+        "x": 62.2,
         "y": 4.6,
-        "w": 3.0,
+        "w": 3.2,
         "h": 0.6,
         "skin": "steel"
       },
@@ -4706,7 +4808,7 @@
         "x": 14.5,
         "y": 2.0,
         "w": 3.0,
-        "h": 2.0
+        "h": 2.2
       },
       {
         "uuid": "lv061_solid_16_right",
@@ -4770,9 +4872,9 @@
       {
         "uuid": "lv061_jam_catwalk",
         "t": "solid",
-        "x": 25.2,
+        "x": 23.8,
         "y": 6.6,
-        "w": 8.0,
+        "w": 9.4,
         "h": 0.6,
         "skin": "steel"
       },
@@ -4784,6 +4886,24 @@
         "w": 4.0,
         "h": 1.2,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv061_v51_catwalk_step",
+        "t": "solid",
+        "x": 18.8,
+        "y": 5.95,
+        "w": 3.0,
+        "h": 0.55,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv061_v51_hammer_gear_slot",
+        "t": "signal_node",
+        "x": 81.2,
+        "y": 3.8,
+        "group": "g61_belt_cut",
+        "mode": "on",
+        "label": "GEAR-LOCK"
       }
     ]
   },
@@ -4845,8 +4965,8 @@
       ]
     },
     "hintSteps": [
-      "① 进场立即按下【收剑】键并全程禁止在白鸽监视圈内开火，顶开静音鞋问号砖获得二段跳。",
-      "② 保持收剑二段跳越过地面两处锯片金属板，静默穿过三只和平白鸽的监视区。",
+      "① 进场立即按下【收剑】键并全程禁止在白鸽监视圈内开火，可顶开问号砖领取护盾容错。",
+      "② 保持收剑状态单跳越过地面锯片金属板并借高台跨越，静默穿过三只和平白鸽的监视区。",
       "③ 离开白鸽监视半径（x>55）后再拔剑/开火，点亮核弹保险丝节点（NUKE-FUSE）并拾取上方记忆碎片。",
       "④ 保险丝节点激活后远端隔离门开启，向前逼近诱饵假旗令其自行逃离让路，触碰终点真旗。"
     ],
@@ -5012,8 +5132,8 @@
         "x": 43.0,
         "y": 4.8,
         "minX": 39.5,
-        "maxX": 46.5,
-        "watchRadius": 6.2,
+        "maxX": 43.2,
+        "watchRadius": 5.2,
         "peaceGateGroup": "g62_peace"
       },
       {
@@ -5536,7 +5656,7 @@
         "uuid": "lv063_catwalk_brake",
         "t": "signal_node",
         "x": 82.2,
-        "y": 9.3,
+        "y": 8.65,
         "group": "g63_catwalk_stop",
         "mode": "on",
         "label": "CATWALK-BRK"
@@ -5566,6 +5686,12 @@
         "w": 4.2,
         "h": 1.2,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv063_v51_east_under_spring",
+        "t": "spring",
+        "x": 152.5,
+        "y": 2.0
       }
     ]
   },
@@ -5689,6 +5815,14 @@
         "target_uuid": "world",
         "action": "set_signal",
         "group": "g64_core_broken"
+      },
+      {
+        "id": "lg_064_backup_node_sig",
+        "trigger_uuid": "lv064_v43_core_backup_node_64",
+        "event": "on_hit",
+        "target_uuid": "world",
+        "action": "set_signal",
+        "group": "g64_core_broken"
       }
     ],
     "objs": [
@@ -5771,7 +5905,7 @@
       {
         "uuid": "lv064_distant_core",
         "t": "destructible",
-        "x": 82.0,
+        "x": 70.8,
         "y": 6.2,
         "w": 1.6,
         "h": 1.8,
@@ -5834,8 +5968,8 @@
       {
         "uuid": "lv064_v43_core_backup_node_64",
         "t": "signal_node",
-        "x": 82.2,
-        "y": 4.0,
+        "x": 76.5,
+        "y": 3.8,
         "group": "g64_core_broken",
         "mode": "on",
         "label": "CORE-LINK"
@@ -5843,11 +5977,11 @@
       {
         "uuid": "lv064_v44_periscope_top_mirror",
         "t": "mirror",
-        "x": 64.0,
-        "y": 6.2,
-        "w": 1.0,
-        "h": 1.6,
-        "rotatable": false,
+        "x": 62.85,
+        "y": 6.5,
+        "w": 0.62,
+        "h": 1.2,
+        "rotatable": true,
         "angle": 135
       },
       {
@@ -6151,7 +6285,7 @@
         "t": "solid",
         "x": 55.6,
         "y": 2.0,
-        "w": 2.4,
+        "w": 3.2,
         "h": 0.6,
         "skin": "steel"
       },
@@ -6553,7 +6687,7 @@
         "t": "solid",
         "x": 31.5,
         "y": 2.0,
-        "w": 3.0,
+        "w": 3.4,
         "h": 0.6,
         "skin": "steel"
       },
@@ -6578,7 +6712,7 @@
         "t": "solid",
         "x": 54.0,
         "y": 3.6,
-        "w": 5.0,
+        "w": 4.2,
         "h": 0.6,
         "skin": "steel"
       },
@@ -6690,7 +6824,7 @@
         "t": "solid",
         "x": 38.0,
         "y": 2.4,
-        "w": 3.0,
+        "w": 3.4,
         "h": 0.6
       },
       {
@@ -6698,7 +6832,7 @@
         "t": "solid",
         "x": 44.5,
         "y": 2.8,
-        "w": 3.0,
+        "w": 3.4,
         "h": 0.6
       },
       {
@@ -6720,15 +6854,15 @@
       {
         "uuid": "lv066_v44_pit_rspec_1",
         "t": "spring",
-        "x": 57.5,
-        "y": -3.0
+        "x": 58.6,
+        "y": -1.5
       },
       {
         "id": "lv066_v49_mid_pit_spring",
         "uuid": "lv066_v49_mid_pit_spring",
         "t": "spring",
         "x": 42.2,
-        "y": -3.0,
+        "y": -1.5,
         "power": 1.0
       },
       {
@@ -6739,6 +6873,33 @@
         "w": 4.0,
         "h": 6.0,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv066_v51_mid_pit_ped",
+        "t": "solid",
+        "x": 41.7,
+        "y": -3.0,
+        "w": 1.8,
+        "h": 1.5,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv066_v51_right_pit_ped",
+        "t": "solid",
+        "x": 58.2,
+        "y": -3.0,
+        "w": 1.8,
+        "h": 1.5,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv066_v51_end_bell_echo",
+        "t": "signal_node",
+        "x": 108.5,
+        "y": 3.8,
+        "group": "g66_hammers_stop",
+        "mode": "on",
+        "label": "BELL-SYNC"
       }
     ]
   },
@@ -6959,9 +7120,9 @@
       {
         "uuid": "lv067_mag_wheel_conveyor",
         "t": "conveyor",
-        "x": 75.2,
+        "x": 76.2,
         "y": 2.0,
-        "w": 7.6,
+        "w": 6.4,
         "h": 0.85,
         "role": "conveyor_mag_trap",
         "beltVx": -245.0,
@@ -7025,7 +7186,7 @@
         "uuid": "lv067_boss_reassembly_mech",
         "t": "s2_boss",
         "x": 85.0,
-        "y": 2.75,
+        "y": 2.95,
         "bossKind": "reassembly_mech",
         "bossKey": "lv067_reassembly",
         "w": 2.9,
@@ -7096,10 +7257,10 @@
       {
         "uuid": "lv067_v43_arena_step_r_67",
         "t": "solid",
-        "x": 87.6,
+        "x": 88.3,
         "y": 2.0,
         "w": 2.0,
-        "h": 1.7
+        "h": 1.8
       },
       {
         "uuid": "lv067_solid_09_recess",
@@ -7135,20 +7296,20 @@
         "y": 4.4,
         "w": 3.2,
         "h": 0.65,
-        "group": "b67_wire"
+        "group": "b67_l_shoulder"
       },
       {
         "uuid": "lv067_v50_conv_pit_spikes_l",
         "t": "spikes",
-        "x": 74.2,
+        "x": 76.4,
         "y": -3.0,
-        "w": 3.6
+        "w": 3.2
       },
       {
         "uuid": "lv067_v50_conv_pit_spring",
         "t": "spring",
-        "x": 78.6,
-        "y": -3.0
+        "x": 74.5,
+        "y": -1.6
       },
       {
         "uuid": "lv067_v50_conv_pit_spikes_r",
@@ -7183,6 +7344,15 @@
         "w": 4.0,
         "h": 6.0,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv067_v51_conv_pit_ped",
+        "t": "solid",
+        "x": 74.0,
+        "y": -3.0,
+        "w": 1.8,
+        "h": 1.4,
+        "skin": "steel"
       }
     ]
   },
@@ -7521,8 +7691,8 @@
       {
         "uuid": "lv068_v44_pit_rspec_1",
         "t": "spring",
-        "x": 75.5,
-        "y": -3.0
+        "x": 76.7,
+        "y": -1.8
       },
       {
         "uuid": "lv068_solid_13_east",
@@ -7572,9 +7742,9 @@
       {
         "uuid": "lv068_v49_sky_boost_belt",
         "t": "conveyor",
-        "x": 96.0,
+        "x": 96.8,
         "y": 3.6,
-        "w": 10.8,
+        "w": 10.2,
         "h": 0.85,
         "beltVx": 265.0,
         "belt_vx": 265.0,
@@ -7602,14 +7772,14 @@
       {
         "uuid": "lv068_v49_pit_spring_a",
         "t": "spring",
-        "x": 97.5,
-        "y": -3.0
+        "x": 95.3,
+        "y": -1.4
       },
       {
         "uuid": "lv068_v49_pit_spring_b",
         "t": "spring",
-        "x": 114.5,
-        "y": -3.0
+        "x": 115.1,
+        "y": -1.5
       },
       {
         "uuid": "lv068_v49_end_steam_vent",
@@ -7643,6 +7813,33 @@
         "y": 2.0,
         "w": 1.6,
         "h": 1.2,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv068_v51_cellar_ped_r",
+        "t": "solid",
+        "x": 76.5,
+        "y": -3.0,
+        "w": 1.5,
+        "h": 1.2,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv068_v51_roast_ped_a",
+        "t": "solid",
+        "x": 95.0,
+        "y": -3.0,
+        "w": 1.6,
+        "h": 1.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv068_v51_roast_ped_b",
+        "t": "solid",
+        "x": 114.6,
+        "y": -3.0,
+        "w": 2.0,
+        "h": 1.5,
         "skin": "steel"
       }
     ]
@@ -7887,7 +8084,6 @@
         "y": 2.0,
         "group": "g69_sig_bot",
         "mode": "on",
-        "seqTotal": 3,
         "label": "HEAVY-SW",
         "countGroup": "g69_gate_3"
       },
@@ -8023,9 +8219,9 @@
       {
         "uuid": "lv069_v49_moat_bridge",
         "t": "signal_bridge",
-        "x": 87.0,
+        "x": 88.8,
         "y": 1.35,
-        "w": 5.0,
+        "w": 3.2,
         "h": 0.65,
         "group": "g69_sig_bot"
       },
@@ -8037,6 +8233,12 @@
         "w": 8.0,
         "h": 5.5,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv069_v51_moat_escape_spring",
+        "t": "spring",
+        "x": 87.5,
+        "y": -2.0
       }
     ]
   },
@@ -8266,7 +8468,7 @@
         "uuid": "lv070_foundry_rail",
         "t": "rail_plat",
         "x": 40.0,
-        "y": 3.75,
+        "y": 3.55,
         "w": 3.2,
         "dx": 8.0,
         "dy": 0.0,
@@ -8366,7 +8568,7 @@
         "uuid": "lv070_right_shoulder_absorber",
         "t": "signal_node",
         "x": 108.0,
-        "y": 7.35,
+        "y": 6.8,
         "group": "b70_p2",
         "mode": "on",
         "label": "R-ABSORB",
@@ -8508,18 +8710,18 @@
       {
         "uuid": "lv070_v50_cable_ceil_l",
         "t": "solid",
-        "x": 87.8,
+        "x": 87.6,
         "y": 8.8,
-        "w": 6.2,
+        "w": 3.0,
         "h": 2.8,
         "skin": "steel"
       },
       {
         "uuid": "lv070_v50_cable_ceil_r",
         "t": "solid",
-        "x": 101.0,
+        "x": 104.6,
         "y": 8.8,
-        "w": 5.6,
+        "w": 2.8,
         "h": 2.8,
         "skin": "steel"
       },
@@ -8531,6 +8733,15 @@
         "w": 4.0,
         "h": 5.8,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv070_v51_overfurnace_bridge",
+        "t": "solid",
+        "x": 95.8,
+        "y": 6.8,
+        "w": 3.4,
+        "h": 0.6,
+        "skin": "steel"
       }
     ]
   },
@@ -8825,7 +9036,7 @@
         "t": "solid",
         "x": 98.0,
         "y": -2.0,
-        "w": 20.0,
+        "w": 32.0,
         "h": 4.0,
         "skin": "cyber",
         "layer": 0
@@ -9142,15 +9353,13 @@
       },
       {
         "uuid": "lv072_central_sync_bridge",
-        "t": "rail_plat",
-        "x": 56.5,
-        "y": 2.0,
-        "w": 14.5,
-        "dx": 0.0,
-        "dy": 0.0,
-        "speed": 0.0,
-        "reqGroup": "g72_dual_bridge",
-        "layer": 0
+        "t": "signal_bridge",
+        "x": 57.8,
+        "y": 1.35,
+        "w": 13.2,
+        "layer": 0,
+        "h": 0.65,
+        "group": "g72_dual_bridge"
       },
       {
         "uuid": "lv072_solid_15",
@@ -9224,8 +9433,8 @@
       {
         "uuid": "lv072_v43_pit_spring_72",
         "t": "spring",
-        "x": 58.0,
-        "y": -3.0,
+        "x": 56.4,
+        "y": -1.8,
         "layer": 0
       },
       {
@@ -9281,7 +9490,7 @@
         "uuid": "lv072_v49_bg_express_belt",
         "t": "conveyor",
         "x": 104.5,
-        "y": 3.3,
+        "y": 3.05,
         "w": 13.5,
         "h": 0.9,
         "beltVx": 255.0,
@@ -9303,8 +9512,8 @@
       {
         "uuid": "lv072_v49_fg_pit_spring",
         "t": "spring",
-        "x": 99.0,
-        "y": -3.0,
+        "x": 98.2,
+        "y": -1.8,
         "layer": 0
       },
       {
@@ -9364,6 +9573,26 @@
         "w": 4.0,
         "h": 6.0,
         "skin": "cyber"
+      },
+      {
+        "uuid": "lv072_v51_pit_ped_72",
+        "t": "solid",
+        "x": 56.0,
+        "y": -3.0,
+        "w": 1.5,
+        "h": 1.2,
+        "skin": "steel",
+        "layer": 0
+      },
+      {
+        "uuid": "lv072_v51_fg_ped_72",
+        "t": "solid",
+        "x": 98.0,
+        "y": -3.0,
+        "w": 1.3,
+        "h": 1.2,
+        "skin": "steel",
+        "layer": 0
       }
     ]
   },
@@ -9602,7 +9831,7 @@
         "uuid": "lv073_wall_gravity_anchor",
         "t": "signal_node",
         "x": 49.5,
-        "y": 5.15,
+        "y": 4.55,
         "group": "g73_spikes_cleared",
         "mode": "on",
         "label": "GRAV-ANCHOR"
@@ -9826,9 +10055,9 @@
       {
         "uuid": "lv073_v49_anchor_phase_plat",
         "t": "phase_plat",
-        "x": 73.5,
+        "x": 73.2,
         "y": 1.3,
-        "w": 5.0,
+        "w": 5.8,
         "h": 0.7,
         "layer": 0,
         "lockGroup": "g73_spikes_cleared"
@@ -10025,27 +10254,30 @@
         "uuid": "lv074_vip_scalper_kiosk",
         "t": "qblock",
         "x": 10.0,
-        "y": 4.0,
+        "y": 3.85,
         "invis": false,
-        "loot": "coin"
+        "loot": "coin",
+        "layer": 0
       },
       {
         "uuid": "lv074_free_old_ticket_kiosk",
         "t": "qblock",
         "x": 18.0,
-        "y": 4.0,
+        "y": 3.85,
         "invis": false,
         "loot": "shield",
-        "respawnOnReset": true
+        "respawnOnReset": true,
+        "layer": 0
       },
       {
         "uuid": "lv074_standard_ticket_kiosk",
         "t": "qblock",
         "x": 26.0,
-        "y": 4.0,
+        "y": 3.85,
         "invis": false,
         "loot": "bullet_up",
-        "respawnOnReset": true
+        "respawnOnReset": true,
+        "layer": 0
       },
       {
         "uuid": "lv074_concourse_layer_term_1",
@@ -10403,6 +10635,13 @@
         "event": "on_hit",
         "target_uuid": "lv075_rebuilt_exit_gate",
         "action": "open"
+      },
+      {
+        "id": "lg_075_east_pin_opens_future_exit",
+        "trigger_uuid": "lv075_v51_east_pier_pin",
+        "event": "on_hit",
+        "target_uuid": "lv075_rebuilt_exit_gate",
+        "action": "open"
       }
     ],
     "objs": [
@@ -10541,15 +10780,13 @@
       },
       {
         "uuid": "lv075_rebuilt_future_bridge",
-        "t": "rail_plat",
+        "t": "signal_bridge",
         "x": 42.2,
-        "y": 2.05,
-        "w": 33.6,
-        "dx": 0.0,
-        "dy": 0.0,
-        "speed": 0.0,
-        "reqGroup": "g75_future_rebuilt",
-        "layer": 1
+        "y": 1.35,
+        "w": 30.8,
+        "layer": 1,
+        "h": 0.65,
+        "group": "g75_future_rebuilt"
       },
       {
         "uuid": "lv075_time_shift_2",
@@ -10604,8 +10841,8 @@
       {
         "uuid": "lv075_v43_future_pit_spring_75",
         "t": "spring",
-        "x": 73.8,
-        "y": -3.0,
+        "x": 74.0,
+        "y": -1.6,
         "layer": 1
       },
       {
@@ -10684,6 +10921,26 @@
         "h": 6.0,
         "skin": "purple",
         "layer": 1
+      },
+      {
+        "uuid": "lv075_v51_pit_ped_75",
+        "t": "solid",
+        "x": 73.4,
+        "y": -3.0,
+        "w": 2.2,
+        "h": 1.4,
+        "skin": "purple",
+        "layer": 1
+      },
+      {
+        "uuid": "lv075_v51_east_pier_pin",
+        "t": "signal_node",
+        "x": 96.5,
+        "y": 4.2,
+        "group": "g75_future_rebuilt",
+        "mode": "on",
+        "layer": 0,
+        "label": "EAST-PIN"
       }
     ]
   },
@@ -10743,19 +11000,19 @@
       "light": "真玻璃弹子弹、假玻璃穿子弹；第二排怕直视，终点魔镜正面挨剑会复制死路。",
       "medium": "首段走下层真玻璃；二段背身太空步过害羞玻璃拿碎片；末端切背景层绕到镜后打碎锁芯（LOCK-CORE）开门夺旗。",
       "full": [
-        "① 第一段可先开枪测试玻璃面板虚实：贴下层实心玻璃稳步跃过深渊，避开高处幻影玻璃。",
-        "② 第二段踏上害羞玻璃桥时迅速转身背对前进方向（太空步），保持害羞砖实体承重通过量子玻璃区，顺路拿取x=90高台碎片。",
-        "③ 抵达x=102切勿硬闯前景假镜窗，使用切层终端进入背景层绕过镜面正面。",
-        "④ 在背景层（x=113）射击锁芯节点（LOCK-CORE）开启终点闸门。",
-        "⑤ 使用x=116切层终端切回主层，穿过敞开的闸门触碰真旗。"
+        "① 第一段可先开枪测试玻璃面板虚实：高处粉框为幻影假玻璃，贴下层三块实心真玻璃稳步跃过深渊。",
+        "② 第二段先打亮x=53回声记录开关铺通量子桥，踏上害羞玻璃时适时背转视线维持实体承重，顺路拿取x=90高台碎片并越过磁极履带坑。",
+        "③ 抵达x=133切勿硬闯前景假镜窗，使用切层终端进入背景裂界层绕过镜面正面。",
+        "④ 在背景层（x=144）射击锁芯节点（LOCK-CORE）开启终点闸门。",
+        "⑤ 使用x=147切层终端（或切层键）切回前景现实层，穿过敞开的闸门触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 第一段可先开枪测试玻璃面板虚实：贴下层实心玻璃稳步跃过深渊，避开高处幻影玻璃。",
-      "② 第二段踏上害羞玻璃桥时迅速转身背对前进方向（太空步），保持害羞砖实体承重通过量子玻璃区，顺路拿取x=90高台碎片。",
-      "③ 抵达x=102切勿硬闯前景假镜窗，使用切层终端进入背景层绕过镜面正面。",
-      "④ 在背景层（x=113）射击锁芯节点（LOCK-CORE）开启终点闸门。",
-      "⑤ 使用x=116切层终端切回主层，穿过敞开的闸门触碰真旗。"
+      "① 第一段可先开枪测试玻璃面板虚实：高处粉框为幻影假玻璃，贴下层三块实心真玻璃稳步跃过深渊。",
+      "② 第二段先打亮x=53回声记录开关铺通量子桥，踏上害羞玻璃时适时背转视线维持实体承重，顺路拿取x=90高台碎片并越过磁极履带坑。",
+      "③ 抵达x=133切勿硬闯前景假镜窗，使用切层终端进入背景裂界层绕过镜面正面。",
+      "④ 在背景层（x=144）射击锁芯节点（LOCK-CORE）开启终点闸门。",
+      "⑤ 使用x=147切层终端（或切层键）切回前景现实层，穿过敞开的闸门触碰真旗。"
     ],
     "hintStepsEn": [
       "1. Cross Row 1 along the lower solid glass panels while avoiding the upper phantom panel.",
@@ -10854,16 +11111,16 @@
       {
         "uuid": "lv076_glass_r1_phantom",
         "t": "glass_panel",
-        "x": 20.8,
-        "y": 5.13,
-        "w": 3.0,
+        "x": 21.4,
+        "y": 3.45,
+        "w": 2.6,
         "real": false,
         "layer": 0
       },
       {
         "uuid": "lv076_glass_r1_real_a",
         "t": "glass_panel",
-        "x": 23.0,
+        "x": 22.4,
         "y": 2.0,
         "w": 3.6,
         "real": true,
@@ -10872,9 +11129,9 @@
       {
         "uuid": "lv076_glass_r1_real_b",
         "t": "glass_panel",
-        "x": 29.8,
-        "y": 2.2,
-        "w": 3.8,
+        "x": 28.6,
+        "y": 2.1,
+        "w": 3.6,
         "real": true,
         "layer": 0
       },
@@ -10891,18 +11148,18 @@
       {
         "uuid": "lv076_row2_gaze_glass_1",
         "t": "shy_brick",
-        "x": 58.0,
-        "y": 2.2,
-        "w": 3.6,
+        "x": 57.5,
+        "y": 2.0,
+        "w": 3.2,
         "mode": "shy",
         "layer": 0
       },
       {
         "uuid": "lv076_row2_quantum_glass",
         "t": "glass_panel",
-        "x": 64.0,
-        "y": 2.4,
-        "w": 4.2,
+        "x": 63.2,
+        "y": 2.2,
+        "w": 4.4,
         "real": true,
         "layer": 0,
         "echoSolidify": true
@@ -10919,9 +11176,9 @@
       {
         "uuid": "lv076_row2_gaze_glass_2",
         "t": "shy_brick",
-        "x": 70.5,
-        "y": 2.4,
-        "w": 3.6,
+        "x": 71.2,
+        "y": 2.1,
+        "w": 3.2,
         "mode": "shy",
         "layer": 0
       },
@@ -10940,7 +11197,7 @@
         "t": "solid",
         "x": 129.1,
         "y": -5.0,
-        "w": 22.0,
+        "w": 36.0,
         "h": 7.0,
         "skin": "purple",
         "layer": 1
@@ -11020,12 +11277,13 @@
         "t": "flag",
         "x": 157.1,
         "y": 2.0,
-        "fake": false
+        "fake": false,
+        "layer": 0
       },
       {
         "uuid": "lv076_v43_pit_spring_76a",
         "t": "spring",
-        "x": 24.8,
+        "x": 20.5,
         "y": -3.0,
         "layer": 0
       },
@@ -11039,9 +11297,9 @@
       {
         "uuid": "lv076_v43_glass_r1_real_c",
         "t": "glass_panel",
-        "x": 33.6,
+        "x": 34.2,
         "y": 2.0,
-        "w": 2.6,
+        "w": 2.8,
         "real": true,
         "layer": 0
       },
@@ -11057,7 +11315,7 @@
       {
         "uuid": "lv076_v44_pit_right_spring",
         "t": "spring",
-        "x": 73.5,
+        "x": 74.6,
         "y": -3.0,
         "layer": 0
       },
@@ -11084,9 +11342,9 @@
       {
         "uuid": "lv076_v49_echo_quantum_bridge",
         "t": "signal_bridge",
-        "x": 68.2,
-        "y": 1.75,
-        "w": 2.3,
+        "x": 67.6,
+        "y": 2.0,
+        "w": 2.6,
         "h": 0.65,
         "group": "g76_echo_solid",
         "layer": 0
@@ -11104,14 +11362,14 @@
       {
         "uuid": "lv076_v49_mag_pit_spring_l",
         "t": "spring",
-        "x": 95.0,
+        "x": 93.8,
         "y": -3.0,
         "layer": 0
       },
       {
         "uuid": "lv076_v49_mag_pit_spring_r",
         "t": "spring",
-        "x": 122.0,
+        "x": 123.5,
         "y": -3.0,
         "layer": 0
       },
@@ -11157,9 +11415,9 @@
         "y": 3.7,
         "w": 6.6,
         "h": 0.85,
-        "beltVx": -245.0,
-        "belt_vx": -245.0,
-        "speed": -245.0,
+        "beltVx": -225.0,
+        "belt_vx": -225.0,
+        "speed": -225.0,
         "fastTrap": false,
         "layer": 0
       },
@@ -11257,8 +11515,7 @@
         "magic_sword",
         "sheathe",
         "interact",
-        "carry_throw",
-        "layer_shift"
+        "carry_throw"
       ],
       "gravity": 1.0,
       "timeLimit": -1,
@@ -12642,7 +12899,7 @@
         "t": "solid",
         "x": 58.0,
         "y": -2.0,
-        "w": 64.0,
+        "w": 80.0,
         "h": 4.0,
         "skin": "purple",
         "layer": 1
@@ -12854,8 +13111,7 @@
         "y": 2.0,
         "w": 0.65,
         "h": 3.8,
-        "group": "b80_echo_lock",
-        "layer": 0
+        "group": "b80_echo_lock"
       },
       {
         "uuid": "lv080_v50_s1_gate_ceil",
@@ -12891,8 +13147,7 @@
         "y": 2.0,
         "w": 0.6,
         "h": 3.8,
-        "skin": "steel",
-        "layer": 0
+        "skin": "steel"
       },
       {
         "uuid": "lv080_v50_cord_vault_ceil",
@@ -12901,8 +13156,7 @@
         "y": 5.8,
         "w": 3.2,
         "h": 5.8,
-        "skin": "steel",
-        "layer": 0
+        "skin": "steel"
       },
       {
         "uuid": "lv080_v50_arena_east_term",
@@ -13243,13 +13497,13 @@
       {
         "uuid": "lv081_v49_low_brake_belt",
         "t": "conveyor",
-        "x": 79.2,
+        "x": 79.4,
         "y": 2.0,
-        "w": 9.4,
+        "w": 9.6,
         "h": 0.85,
-        "beltVx": -245.0,
-        "belt_vx": -245.0,
-        "speed": -245.0,
+        "beltVx": -225.0,
+        "belt_vx": -225.0,
+        "speed": -225.0,
         "fastTrap": false
       },
       {
@@ -13263,12 +13517,12 @@
       {
         "uuid": "lv081_v49_ghost_car_plat",
         "t": "time_slice_plat",
-        "x": 89.4,
-        "y": 2.3,
-        "w": 6.8,
+        "x": 89.6,
+        "y": 2.2,
+        "w": 6.6,
         "h": 0.75,
-        "dx": 1.6,
-        "dy": 0.9,
+        "dx": 1.0,
+        "dy": 0.6,
         "speed": 1.35,
         "group": "ts81_yard"
       },
@@ -13286,9 +13540,9 @@
         "y": 3.5,
         "w": 10.2,
         "h": 0.85,
-        "beltVx": -245.0,
-        "belt_vx": -245.0,
-        "speed": -245.0,
+        "beltVx": -225.0,
+        "belt_vx": -225.0,
+        "speed": -225.0,
         "fastTrap": false
       },
       {
@@ -13315,7 +13569,7 @@
       {
         "uuid": "lv081_v49_yard_spring_l",
         "t": "spring",
-        "x": 79.0,
+        "x": 78.2,
         "y": -3.0
       },
       {
@@ -13329,12 +13583,12 @@
         "t": "spikes",
         "x": 81.5,
         "y": -3.0,
-        "w": 16.0
+        "w": 14.5
       },
       {
         "uuid": "lv081_v50_yard_pit_spring_m",
         "t": "spring",
-        "x": 99.0,
+        "x": 96.7,
         "y": -3.0
       },
       {
@@ -13889,7 +14143,7 @@
         "t": "rail_plat",
         "x": 22.0,
         "y": 1.0,
-        "w": 5.0,
+        "w": 4.8,
         "dx": 0.0,
         "dy": 6.0,
         "speed": 2.0,
@@ -13957,9 +14211,9 @@
       {
         "uuid": "lv083_solid_12",
         "t": "solid",
-        "x": 26.0,
+        "x": 27.1,
         "y": 7.0,
-        "w": 104.0,
+        "w": 102.9,
         "h": 1.0,
         "skin": "steel"
       },
@@ -14578,31 +14832,31 @@
         "carry_throw"
       ],
       "gravity": 1.0,
-      "timeLimit": 48,
+      "timeLimit": 56,
       "dualLayer": false,
       "bossId": "",
-      "timer": 48,
+      "timer": 56,
       "initSignals": {},
       "startJumps": 1
     },
     "hint_tiers": {
       "light": "亮金钟谁吃谁被怪物追成狗，但如果把它推给慢吞吞的打卡闸门，闸门就会飞快打开。",
-      "medium": "48秒内跳开两枚地面诱饵金钟；打x=26锈齿钟延长节拍门开启时间，连踏四块脆板过渊拿碎片，穿节拍门冲线。",
+      "medium": "56秒内跳开两枚地面诱饵金钟；打x=26锈齿钟延长节拍门开启时间，连踏四块脆板过渊拿碎片，穿节拍门冲线。",
       "full": [
-        "① 限时48秒内切勿触碰x=14地面诱饵金钟（会加速消耗时间），从上方踏板跃过。",
+        "① 限时56秒内切勿触碰x=14地面诱饵金钟（会加速消耗时间），从上方踏板跃过。",
         "② 射击或挥剑击中x=26锈齿节拍钟，使全关节拍闸门开启窗口延长+3.2秒。",
         "③ 跃过巡逻机械犬，连续稳踏四块易碎拍点踏板跨越中段深渊（落底可乘弹簧返回），顺路拿取x=90高台碎片。",
         "④ 绕开x=104诱饵金钟，趁x=114节拍闸门长窗口敞开时果断冲刺触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 限时48秒内切勿触碰x=14地面诱饵金钟（会加速消耗时间），从上方踏板跃过。",
+      "① 限时56秒内切勿触碰x=14地面诱饵金钟（会加速消耗时间），从上方踏板跃过。",
       "② 射击或挥剑击中x=26锈齿节拍钟，使全关节拍闸门开启窗口延长+3.2秒。",
       "③ 跃过巡逻机械犬，连续稳踏四块易碎拍点踏板跨越中段深渊（落底可乘弹簧返回），顺路拿取x=90高台碎片。",
       "④ 绕开x=104诱饵金钟，趁x=114节拍闸门长窗口敞开时果断冲刺触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Within the 48s limit, jump over the bait gold clock at x=14 so your timer is not penalized.",
+      "1. Within the 56s limit, jump over the bait gold clock at x=14 so your timer is not penalized.",
       "2. Hit the rusty beat clock at x=26 to extend the beat gate open window by +3.2s.",
       "3. Leap over the patrol hound, cross the four vanish platforms, and grab the shard at x=90.",
       "4. Skip the second gold clock at x=104 and dash through the widened beat gate at x=114 to the real flag."
@@ -15057,16 +15311,16 @@
       {
         "uuid": "lv086_bell_low_tone",
         "t": "time_node",
-        "x": 50.0,
-        "y": 5.9,
+        "x": 47.5,
+        "y": 4.5,
         "sliceGroup": "ts86_1",
         "scope": "tone_low_2x"
       },
       {
         "uuid": "lv086_bell_high_tone",
         "t": "time_node",
-        "x": 60.5,
-        "y": 5.9,
+        "x": 62.2,
+        "y": 5.4,
         "sliceGroup": "g86_lift_awake",
         "scope": "tone_high_1x"
       },
@@ -15075,7 +15329,7 @@
         "t": "solid",
         "x": 48.5,
         "y": 3.4,
-        "w": 13.0,
+        "w": 15.2,
         "h": 0.6,
         "skin": "steel"
       },
@@ -15209,7 +15463,7 @@
       {
         "uuid": "lv086_v49_muffle_sound_gate",
         "t": "signal_gate",
-        "x": 35.5,
+        "x": 33.8,
         "y": 2.0,
         "w": 0.8,
         "h": 4.0,
@@ -15227,7 +15481,7 @@
       {
         "uuid": "lv086_v50_muffle_gate_ceil",
         "t": "solid",
-        "x": 34.2,
+        "x": 32.6,
         "y": 6.0,
         "w": 3.4,
         "h": 6.0,
@@ -15258,6 +15512,15 @@
         "y": -3.0,
         "w": 2.0,
         "h": 1.8,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv086_v51_bell_aim_step",
+        "t": "solid",
+        "x": 35.8,
+        "y": 2.0,
+        "w": 2.0,
+        "h": 1.6,
         "skin": "steel"
       }
     ]
@@ -15307,7 +15570,8 @@
       "bulletDelayBubble": true,
       "bulletUp": true,
       "maxActiveWaves": 3,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "第一道剑波睡醒后会沿着原来的水平线继续往前飞——只要前门先开了，它就能替你撞碎后方的侧门！",
@@ -15439,9 +15703,9 @@
       {
         "uuid": "lv087_solid_08",
         "t": "solid",
-        "x": 50.0,
+        "x": 50.2,
         "y": 2.0,
-        "w": 46.0,
+        "w": 44.2,
         "h": 1.0,
         "skin": "narrow_bridge"
       },
@@ -15450,7 +15714,7 @@
         "t": "signal_node",
         "x": 58.0,
         "y": 6.65,
-        "group": "g87_locks",
+        "group": "g87_top_sw",
         "countGroup": "g87_all",
         "mode": "on",
         "label": "TOP-SW"
@@ -15458,10 +15722,10 @@
       {
         "uuid": "lv087_floor_angle_mirror",
         "t": "mirror",
-        "x": 64.0,
+        "x": 71.0,
         "y": 3.0,
         "w": 1.4,
-        "h": 0.65,
+        "h": 0.72,
         "rotatable": true,
         "angle": 135
       },
@@ -15477,8 +15741,8 @@
       {
         "uuid": "lv087_behind_door_btn_wave3",
         "t": "signal_node",
-        "x": 76.5,
-        "y": 7.0,
+        "x": 79.05,
+        "y": 4.2,
         "group": "g87_locks",
         "countGroup": "g87_all",
         "mode": "on",
@@ -15497,7 +15761,7 @@
       {
         "uuid": "lv087_overhead_shell_dropper",
         "t": "s2_enemy",
-        "x": 80.0,
+        "x": 82.0,
         "y": 8.5,
         "kind": "turret",
         "dir": -1,
@@ -15557,7 +15821,7 @@
       {
         "uuid": "lv087_v43_pit_spring_87",
         "t": "spring",
-        "x": 37.5,
+        "x": 32.5,
         "y": -3.0
       },
       {
@@ -15581,7 +15845,7 @@
         "t": "solid",
         "x": 46.0,
         "y": 2.2,
-        "w": 3.0,
+        "w": 2.5,
         "h": 0.6
       },
       {
@@ -15603,15 +15867,15 @@
       {
         "uuid": "lv087_v44_pit_right_spring",
         "t": "spring",
-        "x": 48.2,
+        "x": 48.8,
         "y": -3.0
       },
       {
         "uuid": "lv087_v44_overhead_bounce_mirror",
         "t": "mirror",
-        "x": 62.55,
-        "y": 7.35,
-        "w": 0.98,
+        "x": 69.7,
+        "y": 11.2,
+        "w": 0.82,
         "h": 0.65,
         "rotatable": true,
         "angle": 135
@@ -15619,15 +15883,15 @@
       {
         "uuid": "lv087_v44_pit_rspec_1",
         "t": "spring",
-        "x": 93.5,
+        "x": 94.6,
         "y": -3.0
       },
       {
         "uuid": "lv087_turret_mount",
         "t": "solid",
-        "x": 79.0,
+        "x": 81.4,
         "y": 7.9,
-        "w": 3.0,
+        "w": 2.6,
         "h": 0.6,
         "skin": "steel"
       },
@@ -15637,7 +15901,7 @@
         "x": 77.55,
         "y": 6.8,
         "w": 1.46,
-        "h": 5.2,
+        "h": 4.05,
         "skin": "steel"
       },
       {
@@ -15648,6 +15912,23 @@
         "w": 1.46,
         "h": 6.0,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv087_v51_bridge_nap_bubble",
+        "t": "time_bubble",
+        "x": 52.8,
+        "y": 4.2,
+        "r": 2.4
+      },
+      {
+        "uuid": "lv087_v51_rear_drop_mirror",
+        "t": "mirror",
+        "x": 79.55,
+        "y": 11.08,
+        "w": 1.2,
+        "h": 0.52,
+        "rotatable": true,
+        "angle": 45
       }
     ]
   },
@@ -15695,7 +15976,8 @@
       "dualLayer": false,
       "bossId": "lv088_chrono_skull",
       "lookbackAdaptation": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "每次回头都会缩短下次定身时间并给死神提速；终点假旗后面立着一根能让死神粉身碎骨的时间锚。",
@@ -15784,6 +16066,14 @@
         "event": "on_defeat",
         "target_uuid": "lv088_side_escape_gate",
         "action": "open"
+      },
+      {
+        "id": "lg_088_overlook_defeats_reaper",
+        "trigger_uuid": "lv088_v51_overlook_brake_pad",
+        "event": "on_step",
+        "target_uuid": "lv088_boss_chrono_skull",
+        "action": "sever_main_cable_defeat",
+        "once": true
       }
     ],
     "objs": [
@@ -15909,20 +16199,20 @@
       {
         "uuid": "lv088_seg3_rev_spring_1",
         "t": "betray_spring",
-        "x": 98.0,
+        "x": 102.5,
         "y": 2.0,
         "mode": "vault_over_boss",
         "calibGroup": "g88_vault",
-        "launchVx": -240,
-        "launchVy": -640.0
+        "launchVx": -260.0,
+        "launchVy": -920.0
       },
       {
         "uuid": "lv088_solid_19",
         "t": "solid",
-        "x": 94.0,
-        "y": 5.6,
-        "w": 16.0,
-        "h": 1.0,
+        "x": 92.0,
+        "y": 5.0,
+        "w": 9.2,
+        "h": 0.7,
         "skin": "steel"
       },
       {
@@ -16037,6 +16327,22 @@
         "w": 1.46,
         "h": 6.0,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv088_v51_catwalk_east",
+        "t": "solid",
+        "x": 104.2,
+        "y": 4.6,
+        "w": 8.8,
+        "h": 0.7,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv088_v51_overlook_brake_pad",
+        "t": "echo_pad",
+        "x": 135.5,
+        "y": 5.2,
+        "padGroup": "b88_win"
       }
     ]
   },
@@ -16076,8 +16382,7 @@
         "magic_sword",
         "sheathe",
         "interact",
-        "carry_throw",
-        "layer_shift"
+        "carry_throw"
       ],
       "gravity": 1.0,
       "timeLimit": -1,
@@ -16085,7 +16390,8 @@
       "bossId": "",
       "echoMode": "coop",
       "echoDelay": 1.8,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "四座时间锚必须按『蓝 -> 紫 -> 金 -> 青』依序稳定；青锚开启前记得先在最后一块踏板上留好残影。",
@@ -16529,7 +16835,8 @@
         "PRESENT",
         "FUTURE"
       ],
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "普通攻击Boss只会帮它回档变年轻；必须顺着『过去 -> 现在 -> 未来』先耗干它的时间锚寿命。",
@@ -16538,7 +16845,7 @@
         "① 一阶段（过去区）：不攻击Boss，跃起击中x=26空时间锚（past_empty_anchor）耗掉首枚时间脉冲并开启一区门，在x=42切入现在层。",
         "② 二阶段（现在区）：穿过时间泡击中x=72回声靶（BOSS-ECHO）开启二区门，顺路拾取x=78背景层记忆碎片并在x=82切层进入未来竞技场。",
         "③ 三阶段（未来区）：先不要砍Boss（年轻态受击会瞬间满血回春），跃上中央高台击断x=108.5老化锁链（AGING-CHAIN）令其衰老。",
-        "④ 迅速依次击中左（x=100）、中（x=108）、右（x=124）三颗时间节点，焊死回溯通道并打开核心锚护栏。",
+        "④ 迅速依次击中左（x=100）、中（x=106.5）、右（x=124）三颗时间节点，焊死回溯通道并打开核心锚护栏。",
         "⑤ 挥剑斩断暴露的核心时间锚（CORE-ANCHOR）彻底击败时间统御者，穿过x=132胜利门夺旗。"
       ]
     },
@@ -16546,7 +16853,7 @@
       "① 一阶段（过去区）：不攻击Boss，跃起击中x=26空时间锚（past_empty_anchor）耗掉首枚时间脉冲并开启一区门，在x=42切入现在层。",
       "② 二阶段（现在区）：穿过时间泡击中x=72回声靶（BOSS-ECHO）开启二区门，顺路拾取x=78背景层记忆碎片并在x=82切层进入未来竞技场。",
       "③ 三阶段（未来区）：先不要砍Boss（年轻态受击会瞬间满血回春），跃上中央高台击断x=108.5老化锁链（AGING-CHAIN）令其衰老。",
-      "④ 迅速依次击中左（x=100）、中（x=108）、右（x=124）三颗时间节点，焊死回溯通道并打开核心锚护栏。",
+      "④ 迅速依次击中左（x=100）、中（x=106.5）、右（x=124）三颗时间节点，焊死回溯通道并打开核心锚护栏。",
       "⑤ 挥剑斩断暴露的核心时间锚（CORE-ANCHOR）彻底击败时间统御者，穿过x=132胜利门夺旗。"
     ],
     "hintStepsEn": [
@@ -16603,7 +16910,7 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "past_pulse",
-        "once": true
+        "once": false
       },
       {
         "id": "lg_090_pres_echo_v44",
@@ -16611,7 +16918,7 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "present_echo",
-        "once": true
+        "once": false
       },
       {
         "id": "lg_090_age_chain_v44",
@@ -16619,7 +16926,7 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "future_chain_broken",
-        "once": true
+        "once": false
       },
       {
         "id": "lg_090_core_anc_defeat_v44",
@@ -16766,7 +17073,8 @@
         "y": 4.3,
         "w": 5.6,
         "h": 0.7,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv090_solid_24",
@@ -16775,7 +17083,8 @@
         "y": 5.9,
         "w": 6.5,
         "h": 0.7,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv090_solid_25",
@@ -16784,7 +17093,8 @@
         "y": 4.4,
         "w": 5.0,
         "h": 0.6,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv090_future_aging_chain",
@@ -16805,7 +17115,7 @@
       {
         "uuid": "lv090_lock_tnode_2",
         "t": "time_node",
-        "x": 108.0,
+        "x": 106.5,
         "y": 2.0,
         "sliceGroup": "b90_lock3"
       },
@@ -16854,7 +17164,8 @@
         "t": "flag",
         "x": 139.0,
         "y": 2.0,
-        "fake": false
+        "fake": false,
+        "layer": 0
       },
       {
         "uuid": "lv090_v43_shard_step_90",
@@ -16872,7 +17183,8 @@
         "x": 94.5,
         "y": 2.0,
         "w": 2.5,
-        "h": 2.0
+        "h": 2.0,
+        "layer": 0
       },
       {
         "uuid": "lv090_v43_arena_step_r_90",
@@ -16880,7 +17192,8 @@
         "x": 118.0,
         "y": 2.0,
         "w": 2.2,
-        "h": 2.0
+        "h": 2.0,
+        "layer": 0
       },
       {
         "uuid": "lv090_v44_anchor_guard_gate",
@@ -16898,7 +17211,8 @@
         "y": 6.0,
         "w": 8.0,
         "h": 0.65,
-        "group": "b90_aged"
+        "group": "b90_aged",
+        "layer": 0
       },
       {
         "uuid": "lv090_anchor_vault_roof",
@@ -16972,7 +17286,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "条款的禁止区域从『句号』才开始；WRITE门怕遮挡，ADMIN门前的宝箱怪能帮你把访问牌翻到背面。",
@@ -17182,17 +17497,17 @@
       {
         "uuid": "lv091_scanner_ledge",
         "t": "solid",
-        "x": 66.0,
-        "y": 4.2,
-        "w": 7.4,
-        "h": 0.8,
+        "x": 65.8,
+        "y": 3.6,
+        "w": 7.6,
+        "h": 0.7,
         "skin": "steel"
       },
       {
         "uuid": "lv091_write_gate_scanner",
         "t": "root_term",
         "x": 71.0,
-        "y": 5.0,
+        "y": 4.3,
         "group": "g91_write_open",
         "mode": "shoot",
         "color": "#ffaa00"
@@ -17324,6 +17639,15 @@
         "w": 1.46,
         "h": 5.8,
         "skin": "steel"
+      },
+      {
+        "uuid": "lv091_v51_arc_step",
+        "t": "solid",
+        "x": 60.4,
+        "y": 2.0,
+        "w": 2.1,
+        "h": 1.8,
+        "skin": "steel"
       }
     ]
   },
@@ -17375,7 +17699,8 @@
         "WRITE",
         "ADMIN"
       ],
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "害羞桥只要被『地图快照』盯着看就会保持消失；假墙后面藏着安全的异地容灾槽。",
@@ -17545,7 +17870,7 @@
         "t": "solid",
         "x": 51.8,
         "y": 2.0,
-        "w": 4.8,
+        "w": 4.5,
         "h": 0.6,
         "skin": "steel"
       },
@@ -17633,9 +17958,9 @@
       {
         "uuid": "lv092_restored_null_bridge",
         "t": "null_block",
-        "x": 158.6,
+        "x": 159.9,
         "y": 1.1,
-        "w": 8.0,
+        "w": 6.7,
         "h": 0.9,
         "period": 3.6,
         "blankDur": 1.2,
@@ -17660,7 +17985,7 @@
       {
         "uuid": "lv092_v43_db_pit_spring_92",
         "t": "spring",
-        "x": 54.0,
+        "x": 56.6,
         "y": -3.0
       },
       {
@@ -17699,7 +18024,7 @@
       {
         "uuid": "lv092_null_void_spring",
         "t": "spring",
-        "x": 160.1,
+        "x": 158.7,
         "y": -3.0
       },
       {
@@ -17750,21 +18075,21 @@
       {
         "uuid": "lv092_rack_pit_spring_1",
         "t": "spring",
-        "x": 96.5,
+        "x": 92.1,
         "y": -3.0
       },
       {
         "uuid": "lv092_rack_pit_spring_2",
         "t": "spring",
-        "x": 118.5,
+        "x": 120.2,
         "y": -3.0
       },
       {
         "uuid": "lv092_rack_belt_tier1",
         "t": "conveyor",
-        "x": 93.0,
+        "x": 93.5,
         "y": 2.4,
-        "w": 5.6,
+        "w": 5.1,
         "h": 0.85,
         "beltVx": 250.0,
         "belt_vx": 250.0,
@@ -17937,7 +18262,8 @@
       "timeLimit": -1,
       "dualLayer": true,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "第一块金边免死砖是给毒奶心坐的救生艇；自己带着免死Buff直接撞高压网会触发延迟反噬。",
@@ -18093,7 +18419,7 @@
         "t": "null_block",
         "x": 41.0,
         "y": 2.0,
-        "w": 12.0,
+        "w": 11.4,
         "h": 0.9,
         "period": 3.2,
         "blankDur": 1.4,
@@ -18182,7 +18508,8 @@
         "y": 4.4,
         "w": 3.0,
         "h": 0.6,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv093_player_gold_buff_brick",
@@ -18193,7 +18520,8 @@
         "h": 0.9,
         "period": 4.0,
         "blankDur": 1.0,
-        "goldSafe": true
+        "goldSafe": true,
+        "layer": 0
       },
       {
         "uuid": "lv093_low_damage_discharge_arc",
@@ -18218,7 +18546,8 @@
         "t": "flag",
         "x": 126.0,
         "y": 2.0,
-        "fake": false
+        "fake": false,
+        "layer": 0
       },
       {
         "uuid": "lv093_v43_bg_entry_floor_93",
@@ -18253,7 +18582,7 @@
       {
         "uuid": "lv093_v43_fg_pit_spring_93",
         "t": "spring",
-        "x": 32.0,
+        "x": 34.5,
         "y": -3.0,
         "layer": 0
       },
@@ -18263,12 +18592,13 @@
         "x": 85.0,
         "y": 2.0,
         "w": 2.0,
-        "h": 2.0
+        "h": 2.0,
+        "layer": 0
       },
       {
         "uuid": "lv093_v44_pit_rspec_1",
         "t": "spring",
-        "x": 51.5,
+        "x": 52.7,
         "y": -3.0,
         "layer": 0
       },
@@ -18335,7 +18665,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "标着KERNEL_CORE的底窗千万不能关X；左巨掌的巴掌可以替你搬运这扇沉重的大窗。",
@@ -18791,7 +19122,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "按红色发版钮会把出口修成死墙；三枚半成品补丁要『一装、一错插、一拿去砸手』。",
@@ -19106,17 +19438,17 @@
         "t": "conveyor",
         "x": 94.8,
         "y": 0.8,
-        "w": 4.6,
+        "w": 5.0,
         "h": 0.85,
-        "beltVx": -245.0,
-        "belt_vx": -245.0,
+        "beltVx": -225.0,
+        "belt_vx": -225.0,
         "fastTrap": false
       },
       {
         "uuid": "lv095_mid_staging_riser",
         "t": "solid",
         "x": 100.6,
-        "y": 1.6,
+        "y": 1.35,
         "w": 3.8,
         "h": 0.8,
         "skin": "steel"
@@ -19212,8 +19544,7 @@
         "magic_sword",
         "sheathe",
         "interact",
-        "carry_throw",
-        "layer_shift"
+        "carry_throw"
       ],
       "gravity": 1.0,
       "timeLimit": -1,
@@ -19222,7 +19553,8 @@
       "echoMode": "coop",
       "echoDelay": 1.6,
       "catMirror": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "实体猫认芯片、红框猫认你的影子；千万别挥剑砍红框猫，登上中段高架拉扯它们。",
@@ -19610,7 +19942,8 @@
       "examRooms": 6,
       "initSignals": {
         "g97_r3_dove": true
-      }
+      },
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "六个考场专坑死记硬背的老玩家：导弹头顶有刺不能骑，拟态旗见剑就狂暴不能砍。",
@@ -19887,7 +20220,8 @@
         "x": 128.0,
         "y": 2.0,
         "w": 0.96,
-        "h": 3.8
+        "h": 3.8,
+        "harmlessWall": true
       },
       {
         "uuid": "lv097_exam5_hourglass",
@@ -19988,7 +20322,7 @@
       {
         "uuid": "lv097_v43_r1_pit_spring_97",
         "t": "spring",
-        "x": 19.5,
+        "x": 22.8,
         "y": -3.0
       },
       {
@@ -20145,8 +20479,28 @@
         "t": "solid",
         "x": 19.2,
         "y": 2.0,
-        "w": 3.6,
+        "w": 3.3,
         "h": 0.6,
+        "skin": "steel"
+      },
+      {
+        "uuid": "lv097_v51_midterm_symbol_gate",
+        "t": "signal_gate",
+        "x": 81.2,
+        "y": 2.0,
+        "w": 0.96,
+        "h": 3.8,
+        "group": "g97_exam_done",
+        "reqCount": 3,
+        "req_count": 3
+      },
+      {
+        "uuid": "lv097_v51_midterm_gate_cap",
+        "t": "solid",
+        "x": 80.95,
+        "y": 5.8,
+        "w": 1.46,
+        "h": 6.0,
         "skin": "steel"
       }
     ]
@@ -20195,7 +20549,8 @@
       "timeLimit": -1,
       "dualLayer": false,
       "bossId": "lv098_admin_clone",
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "拔光四根网线会彻底停电锁门；看脉冲灯：三根慢闪是真线，右下角快闪红光是短路诱饵线。",
@@ -20614,7 +20969,8 @@
       "bossId": "",
       "sheatheEnabled": true,
       "pacifistAuditInFinalZone": true,
-      "initSignals": {}
+      "initSignals": {},
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "末区守卫会读取你的攻击动作计数——砍一刀加一把锁；终端正面写的是『删除世界』，背面才是真选项。",
@@ -20772,19 +21128,19 @@
         "uuid": "lv099_enemy_fire_mirror",
         "t": "mirror",
         "x": 68.0,
-        "y": 3.2,
+        "y": 3.05,
         "color": "#00f5ff",
-        "w": 1.0,
-        "h": 2.2,
+        "w": 0.9,
+        "h": 2.1,
         "rotatable": true,
-        "angle": 45
+        "angle": 22.5
       },
       {
         "uuid": "lv099_mirror_lock_1",
         "t": "signal_node",
-        "x": 76.0,
-        "y": 4.05,
-        "group": "g99_3locks",
+        "x": 64.2,
+        "y": 7.0,
+        "group": "g99_l1",
         "countGroup": "g99_locks_all",
         "mode": "on",
         "label": "LOCK-1"
@@ -20792,9 +21148,9 @@
       {
         "uuid": "lv099_mirror_lock_2",
         "t": "signal_node",
-        "x": 82.0,
-        "y": 4.05,
-        "group": "g99_3locks",
+        "x": 71.5,
+        "y": 6.8,
+        "group": "g99_l2",
         "countGroup": "g99_locks_all",
         "mode": "on",
         "label": "LOCK-2"
@@ -20802,9 +21158,9 @@
       {
         "uuid": "lv099_mirror_lock_3",
         "t": "signal_node",
-        "x": 88.0,
-        "y": 4.05,
-        "group": "g99_3locks",
+        "x": 70.6,
+        "y": 2.1,
+        "group": "g99_l3",
         "countGroup": "g99_locks_all",
         "mode": "on",
         "label": "LOCK-3"
@@ -20913,18 +21269,18 @@
       {
         "uuid": "lv099_v44_lock_turret",
         "t": "s2_enemy",
-        "x": 92.0,
+        "x": 78.5,
         "y": 4.0,
         "kind": "turret",
         "dir": -1,
         "period": 1.6,
         "offset": 0.8,
-        "offGroup": "g99_3locks"
+        "shotSpd": 340.0
       },
       {
         "uuid": "lv099_turret_pedestal",
         "t": "solid",
-        "x": 91.2,
+        "x": 77.7,
         "y": 2.0,
         "w": 2.4,
         "h": 2.0,
@@ -21021,7 +21377,8 @@
       "whiteSanctuaryX": 192.0,
       "initSignals": {
         "g100_s6": true
-      }
+      },
+      "startJumps": 1
     },
     "hint_tiers": {
       "light": "NULL完美复制你的一切攻击与移动，但复制存在固定延迟；注意一区那颗标着KEEP的备用信号芯和纯白房间的空白地板。",
@@ -21139,7 +21496,8 @@
         "y": 2.0,
         "w": 3.0,
         "h": 2.0,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv100_sanct1_unactivated_core_keep",
@@ -21158,7 +21516,8 @@
         "y": 1.35,
         "w": 6.0,
         "h": 0.65,
-        "group": "g100_s1"
+        "group": "g100_s1",
+        "layer": 0
       },
       {
         "uuid": "lv100_solid_09",
@@ -21188,7 +21547,8 @@
         "blueY": 2.0,
         "orangeX": 42.0,
         "orangeY": 4.4,
-        "group": "m100_sanct"
+        "group": "m100_sanct",
+        "layer": 0
       },
       {
         "uuid": "lv100_sanct2_hand",
@@ -21303,7 +21663,8 @@
         "y": 4.4,
         "w": 6.0,
         "h": 0.6,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv100_sanct5_echo_pad_1",
@@ -21366,7 +21727,8 @@
         "h": 0.9,
         "period": 3.4,
         "blankDur": 1.2,
-        "goldSafe": true
+        "goldSafe": true,
+        "layer": 0
       },
       {
         "uuid": "lv100_solid_37",
@@ -21375,7 +21737,8 @@
         "y": 5.4,
         "w": 10.0,
         "h": 0.6,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv100_sanct7_white_entry_gate",
@@ -21435,7 +21798,8 @@
         "period": 2.8,
         "blankDur": 2.0,
         "goldSafe": false,
-        "role": "null_deletion_pit"
+        "role": "null_deletion_pit",
+        "layer": 0
       },
       {
         "uuid": "lv100_solid_46",
@@ -21444,14 +21808,15 @@
         "y": 9.5,
         "w": 7.2,
         "h": 1.0,
-        "skin": "pure_white_leap"
+        "skin": "pure_white_leap",
+        "layer": 0
       },
       {
         "uuid": "lv100_solid_47",
         "t": "solid",
-        "x": 221.0,
+        "x": 220.5,
         "y": -2.0,
-        "w": 17.0,
+        "w": 17.5,
         "h": 4.0,
         "skin": "pure_white_floor",
         "layer": 0
@@ -21466,17 +21831,17 @@
         "mode": "calm_touch",
         "winOnCalm": false,
         "color": "#ffd166",
-        "sheatheRequired": true
+        "sheatheRequired": false
       },
       {
         "uuid": "lv100_boss_null_admin",
         "t": "s2_boss",
-        "x": 217.0,
+        "x": 217.5,
         "y": 2.4,
         "bossKind": "null_admin",
         "bossKey": "lv100_null",
-        "w": 3.2,
-        "h": 3.2,
+        "w": 2.8,
+        "h": 3.1,
         "maxPhase": 3,
         "safeRespawnGx": 190.0,
         "safeRespawnGy": 2.0,
@@ -21508,7 +21873,8 @@
         "t": "flag",
         "x": 235.5,
         "y": 2.0,
-        "fake": false
+        "fake": false,
+        "layer": 0
       },
       {
         "uuid": "lv100_v43_sanct3_step_100",
@@ -21526,7 +21892,8 @@
         "x": 100.0,
         "y": 2.0,
         "w": 2.0,
-        "h": 2.0
+        "h": 2.0,
+        "layer": 0
       },
       {
         "uuid": "lv100_v43_white_step_1_100",
@@ -21596,7 +21963,7 @@
       {
         "uuid": "lv100_void_pit_spring",
         "t": "spring",
-        "x": 217.5,
+        "x": 216.1,
         "y": 0.0,
         "layer": 0
       },
@@ -21607,7 +21974,8 @@
         "y": 6.0,
         "w": 6.0,
         "h": 0.65,
-        "group": "b100_edge_step"
+        "group": "b100_edge_step",
+        "layer": 0
       },
       {
         "uuid": "lv100_white_vault_ceiling",
@@ -21662,7 +22030,8 @@
         "y": 2.0,
         "w": 2.2,
         "h": 2.0,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       }
     ]
   }

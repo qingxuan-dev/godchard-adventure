@@ -64,6 +64,7 @@ var max_hint_tier_this_attempt: int = 0
 var cg_slides: Array = []
 var cg_index: int = 0
 var cg_after_stage_id: int = 0
+var cg_before_stage_id: int = 0
 
 var anim_time: float = 0.0
 var clear_medal_anim_t: float = 0.0
@@ -931,7 +932,7 @@ func _sync_hint_button_lock_visual() -> void:
 	var unlocked_h: bool = max_d >= 5
 	var is_en: bool = (save.lang == "en")
 	if unlocked_h:
-		_sync_hint_button_lock_visual()
+		_set_btn_badge(btn_hud_hint, "提示" if not is_en else "HINT")
 		btn_hud_hint.add_theme_stylebox_override("normal", _make_flat_box(Color(0.03, 0.07, 0.22, 0.94), Color("#fde047"), 2, 9, 4, 4))
 		btn_hud_hint.modulate = Color.WHITE
 	else:
@@ -1866,15 +1867,26 @@ func _build_hall_modal() -> void:
 	hall_chapters_clip.add_child(hall_chapters_vbox)
 
 func _open_chapter_cg_or_gallery(ch_idx: int) -> void:
-	var cg_lv: int = ch_idx * 10
 	var cgs_map: Dictionary = meta.get("milestoneCgs", {})
+	if ch_idx == 1 and not save.is_stage_cleared(10):
+		var pro_slides: Array = cgs_map.get("0", meta.get("loreDatasets", {}).get("intro", []))
+		if not pro_slides.is_empty():
+			audio.play_named("coin", 1.08)
+			open_cg_modal(pro_slides, 0, 0)
+			return
+	var cg_lv: int = ch_idx * 10
 	var slides: Array = cgs_map.get(str(cg_lv), [])
 	if not slides.is_empty() and (save.is_stage_cleared(cg_lv) or bool(save.seen_cgs.get(str((slides[0] as Dictionary).get("id", "")), false))):
 		audio.play_named("coin", 1.08)
-		open_cg_modal(slides, 0)
+		open_cg_modal(slides, 0, 0)
 	else:
-		audio.play_named("block", 1.04)
-		open_options_modal("lore")
+		var pro_fallback: Array = cgs_map.get("0", meta.get("loreDatasets", {}).get("intro", []))
+		if ch_idx == 1 and not pro_fallback.is_empty():
+			audio.play_named("coin", 1.08)
+			open_cg_modal(pro_fallback, 0, 0)
+		else:
+			audio.play_named("block", 1.04)
+			open_options_modal("lore")
 
 func _on_select_sector(sec: int) -> void:
 	if sec == 2 and not save.is_stage_cleared(50) and not save.is_stage_unlocked(51):
@@ -1914,8 +1926,12 @@ func _refresh_hall_contents() -> void:
 
 	hall_mode_toggle_btn.text = _tr("▦ 10关面板" if hall_view_mode == "chapters" else "❖ 15章卡片", "▦ 10-STAGE GRID" if hall_view_mode == "chapters" else "❖ 15 CHAPTERS")
 	var cur_cg_lv: int = selected_chapter * 10
-	hall_cg_shortcut_btn.text = _tr("▶ 本章CG", "▶ CH CG")
-	hall_cg_shortcut_btn.visible = false
+	if selected_chapter == 1 and not save.is_stage_cleared(10):
+		hall_cg_shortcut_btn.text = _tr("▶ 序章CG", "▶ PROLOGUE")
+		hall_cg_shortcut_btn.visible = (hall_view_mode == "stages")
+	else:
+		hall_cg_shortcut_btn.text = _tr("▶ 本章CG", "▶ CH CG")
+		hall_cg_shortcut_btn.visible = (hall_view_mode == "stages") and (selected_chapter == 1 or save.is_stage_cleared(cur_cg_lv))
 	hall_mode_toggle_btn.visible = (hall_view_mode == "chapters")
 	hall_home_btn.text = _tr("主页", "HOME")
 	hall_home_btn.visible = in_game
@@ -3021,9 +3037,10 @@ func _populate_lore_tab() -> void:
 		vb_i.add_theme_constant_override("separation", 6)
 
 		var thumb: TextureRect = TextureRect.new()
-		thumb.custom_minimum_size = Vector2(360.0, 134.0)
+		thumb.custom_minimum_size = Vector2(352.0, 198.0)
 		thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		thumb.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if unlocked_cg else CanvasItem.TEXTURE_FILTER_NEAREST
 		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		thumb.texture = _tex(str(item.get("img", ""))) if unlocked_cg else _tex("ui_level_plate")
 		if not unlocked_cg:
@@ -3044,7 +3061,12 @@ func _populate_lore_tab() -> void:
 			var cap_idx: int = idx
 			view_b.pressed.connect(func() -> void:
 				audio.play_named("coin", 1.06)
-				open_cg_modal([items[cap_idx]], 0)
+				if lore_cat == "intro":
+					open_cg_modal(items, 0, 0)
+					cg_index = clampi(cap_idx, 0, maxi(0, cg_slides.size() - 1))
+					_refresh_cg_slide()
+				else:
+					open_cg_modal([items[cap_idx]], 0, 0)
 			)
 			vb_i.add_child(view_b)
 		card.add_child(vb_i)
@@ -3574,68 +3596,71 @@ func _on_clear_primary_action() -> void:
 
 # --- 4F. SKIPPABLE CG STORY THEATER MODAL (Master GDD 8.2: Skip Still Unlocks Gallery!) ---
 func _build_cg_modal() -> void:
-	cg_panel = _center_card(852.0, 496.0, Color("#fde047"))
+	cg_panel = _center_card(908.0, 524.0, Color("#fde047"))
 	var vb: VBoxContainer = VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
+	vb.add_theme_constant_override("separation", 5)
 	cg_panel.add_child(vb)
 
 	var top_hb: HBoxContainer = HBoxContainer.new()
 	top_hb.add_theme_constant_override("separation", 10)
 	cg_badge_lbl = Label.new()
-	cg_badge_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cg_badge_lbl.add_theme_font_size_override("font_size", 14)
+	cg_badge_lbl.add_theme_font_size_override("font_size", 13)
 	cg_badge_lbl.add_theme_color_override("font_color", Color("#fde047"))
 	top_hb.add_child(cg_badge_lbl)
 
+	cg_ep_lbl = Label.new()
+	cg_ep_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cg_ep_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cg_ep_lbl.clip_text = true
+	cg_ep_lbl.add_theme_font_size_override("font_size", 14)
+	cg_ep_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
+	top_hb.add_child(cg_ep_lbl)
+
 	cg_page_lbl = Label.new()
-	cg_page_lbl.add_theme_font_size_override("font_size", 14)
+	cg_page_lbl.add_theme_font_size_override("font_size", 13)
 	cg_page_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 	top_hb.add_child(cg_page_lbl)
 
 	btn_cg_skip = Button.new()
-	btn_cg_skip.custom_minimum_size = Vector2(138.0, 30.0)
+	btn_cg_skip.custom_minimum_size = Vector2(132.0, 28.0)
 	btn_cg_skip.pressed.connect(_on_skip_cg_pressed)
 	top_hb.add_child(btn_cg_skip)
 	vb.add_child(top_hb)
 
 	var art_frame: PanelContainer = PanelContainer.new()
 	art_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	art_frame.add_theme_stylebox_override("panel", _make_flat_box(Color("#020617"), Color("#38bdf8"), 2, 8, 4, 4))
+	art_frame.add_theme_stylebox_override("panel", _make_flat_box(Color("#020617"), Color("#38bdf8"), 2, 8, 4, 3))
 	cg_art_rect = TextureRect.new()
-	cg_art_rect.custom_minimum_size = Vector2(780.0, 286.0)
+	cg_art_rect.custom_minimum_size = Vector2(712.0, 400.0)
 	cg_art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cg_art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	cg_art_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	art_frame.add_child(cg_art_rect)
 	vb.add_child(art_frame)
 
-	cg_ep_lbl = Label.new()
-	cg_ep_lbl.add_theme_font_size_override("font_size", 16)
-	cg_ep_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
-	vb.add_child(cg_ep_lbl)
-
+	var bot_hb: HBoxContainer = HBoxContainer.new()
+	bot_hb.add_theme_constant_override("separation", 10)
 	cg_cap_lbl = Label.new()
+	cg_cap_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cg_cap_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	cg_cap_lbl.custom_minimum_size = Vector2(780.0, 44.0)
-	cg_cap_lbl.add_theme_font_size_override("font_size", 13)
-	cg_cap_lbl.add_theme_color_override("font_color", Color("#cbd5e1"))
-	vb.add_child(cg_cap_lbl)
+	cg_cap_lbl.custom_minimum_size = Vector2(540.0, 38.0)
+	cg_cap_lbl.add_theme_font_size_override("font_size", 12)
+	cg_cap_lbl.add_theme_color_override("font_color", Color("#e2e8f0"))
+	bot_hb.add_child(cg_cap_lbl)
 
-	var brow: HBoxContainer = HBoxContainer.new()
-	brow.alignment = BoxContainer.ALIGNMENT_END
-	brow.add_theme_constant_override("separation", 10)
 	btn_cg_prev = Button.new()
-	btn_cg_prev.custom_minimum_size = Vector2(116.0, 38.0)
+	btn_cg_prev.custom_minimum_size = Vector2(96.0, 34.0)
 	btn_cg_prev.pressed.connect(func() -> void:
 		if cg_index > 0:
 			cg_index -= 1
 			audio.play_named("block", 1.05)
 			_refresh_cg_slide()
 	)
-	brow.add_child(btn_cg_prev)
+	bot_hb.add_child(btn_cg_prev)
 
 	btn_cg_next = Button.new()
-	btn_cg_next.custom_minimum_size = Vector2(176.0, 38.0)
-	btn_cg_next.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 2, 8, 14, 5))
+	btn_cg_next.custom_minimum_size = Vector2(164.0, 34.0)
+	btn_cg_next.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 2, 8, 12, 4))
 	btn_cg_next.pressed.connect(func() -> void:
 		if cg_index + 1 < cg_slides.size():
 			cg_index += 1
@@ -3644,8 +3669,8 @@ func _build_cg_modal() -> void:
 		else:
 			_finish_cg_theater()
 	)
-	brow.add_child(btn_cg_next)
-	vb.add_child(brow)
+	bot_hb.add_child(btn_cg_next)
+	vb.add_child(bot_hb)
 
 func _unlock_all_current_cg_slides() -> void:
 	var dirty: bool = false
@@ -3668,9 +3693,14 @@ func _on_skip_cg_pressed() -> void:
 func _finish_cg_theater() -> void:
 	_unlock_all_current_cg_slides()
 	audio.play_named("coin", 1.14)
+	var before_lv: int = cg_before_stage_id
 	var after_lv: int = cg_after_stage_id
+	cg_before_stage_id = 0
+	cg_after_stage_id = 0
 	close_all_modals(false)
-	if after_lv > 0 and after_lv < 150:
+	if before_lv > 0:
+		request_start_stage.emit(before_lv)
+	elif after_lv > 0 and after_lv < 150:
 		request_start_stage.emit(after_lv + 1)
 	elif after_lv == 150:
 		open_level_select_modal()
@@ -3696,6 +3726,8 @@ func _refresh_cg_slide() -> void:
 	btn_cg_prev.text = _tr("◀ 上一幕", "◀ PREV")
 	if cg_index + 1 < cg_slides.size():
 		btn_cg_next.text = _tr("下一幕 ▶", "NEXT PANEL ▶")
+	elif cg_before_stage_id > 0:
+		btn_cg_next.text = _tr("进入第 %03d 关 ▶" % cg_before_stage_id, "START LV.%03d ▶" % cg_before_stage_id)
 	elif cg_after_stage_id > 0 and cg_after_stage_id < 150:
 		btn_cg_next.text = _tr("前往第 %03d 关 ▶" % (cg_after_stage_id + 1), "STAGE %03d ▶" % (cg_after_stage_id + 1))
 	else:
@@ -3942,10 +3974,11 @@ func open_clear_modal(win_res: Dictionary) -> void:
 
 	clear_medals_canvas.queue_redraw()
 
-func open_cg_modal(slides: Array, after_stage: int = 0) -> void:
+func open_cg_modal(slides: Array, after_stage: int = 0, before_stage: int = 0) -> void:
 	cg_slides = slides
 	cg_index = 0
 	cg_after_stage_id = after_stage
+	cg_before_stage_id = before_stage
 	_open_exclusive("cg", cg_panel)
 	_refresh_cg_slide()
 
