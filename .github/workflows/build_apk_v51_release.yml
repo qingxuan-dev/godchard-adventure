@@ -25,17 +25,6 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Download & overlay verified v5.1.0 delta onto godot4-edition
-        run: |
-          python3 -m pip install -q -U gdown
-          gdown 1Qm3iQKOrS4DDnEz5lhOls52YkNU1sjYa -O /tmp/v51_p1.bin
-          gdown 1vW7-H9OqS-5cHW_3_KLCJi2HJM6kixbc -O /tmp/v51_p2.bin
-          gdown 101xOwk0abxlmkVax5zB3QjTksMxDE1ry -O /tmp/v51_p3.bin
-          cat /tmp/v51_p1.bin /tmp/v51_p2.bin /tmp/v51_p3.bin > /tmp/godchard_v51_delta.zip
-          echo "00b2e3689ba22f3038ade6fb454bcf016bdcc85784ae23caeece1397ae485093  /tmp/godchard_v51_delta.zip" | sha256sum -c -
-          unzip -oq /tmp/godchard_v51_delta.zip -d godot4-edition/
-          chmod +x godot4-edition/ci_compile_godot4_v4.sh
-
       - name: Run Godot 4.2.2 smoke test, compile all platforms & publish v5.1.0 (cleaning v5.0.0)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
