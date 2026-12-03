@@ -438,7 +438,7 @@ func _tex(key: String) -> Texture2D:
 			if _is_cg_only_tex(resolved_k):
 				heavy_tex_lru.erase(resolved_k)
 				heavy_tex_lru.append(resolved_k)
-				while heavy_tex_lru.size() > 12:
+				while heavy_tex_lru.size() > 3:
 					var evict_k: String = heavy_tex_lru.pop_front()
 					if evict_k != resolved_k:
 						textures.erase(evict_k)
@@ -871,6 +871,31 @@ func _draw_sprite_on(
 	c.draw_texture_rect(tex, Rect2(-r.size * 0.5, r.size), false, tint)
 	c.draw_set_transform(base_off, 0.0, Vector2.ONE)
 
+func _draw_safe_arc_on(c: Control, center: Vector2, radius: float, start_ang: float, end_ang: float, _pts: int, col: Color, width: float = 1.6) -> void:
+	if radius <= 0.5 or is_nan(radius) or is_inf(radius):
+		return
+	var prev_p: Vector2 = center + Vector2(cos(start_ang), sin(start_ang)) * radius
+	for si in range(1, 13):
+		var ang_i: float = start_ang + (end_ang - start_ang) * (float(si) / 12.0)
+		var cur_p: Vector2 = center + Vector2(cos(ang_i), sin(ang_i)) * radius
+		c.draw_line(prev_p, cur_p, col, maxf(1.0, width))
+		prev_p = cur_p
+
+func _draw_safe_ring_pts_on(c: Control, pts: PackedVector2Array, col: Color, width: float = 1.4) -> void:
+	if pts.size() < 2:
+		return
+	for pi in range(pts.size() - 1):
+		c.draw_line(pts[pi], pts[pi + 1], col, maxf(1.0, width))
+
+func _draw_box_frame_on(c: Control, r: Rect2, col: Color, bw: float = 1.6) -> void:
+	if r.size.x <= 1.0 or r.size.y <= 1.0:
+		return
+	var t: float = clampf(bw, 1.0, minf(r.size.x, r.size.y) * 0.45)
+	c.draw_rect(Rect2(r.position.x, r.position.y, r.size.x, t), col, true)
+	c.draw_rect(Rect2(r.position.x, r.position.y + r.size.y - t, r.size.x, t), col, true)
+	c.draw_rect(Rect2(r.position.x, r.position.y + t, t, maxf(0.0, r.size.y - t * 2.0)), col, true)
+	c.draw_rect(Rect2(r.position.x + r.size.x - t, r.position.y + t, t, maxf(0.0, r.size.y - t * 2.0)), col, true)
+
 func _draw_uv_tiled_on(
 	c: Control,
 	tex: Texture2D,
@@ -879,7 +904,7 @@ func _draw_uv_tiled_on(
 	seg_h: float,
 	tint: Color = Color.WHITE
 ) -> void:
-	if dst_r.size.x <= 0.5 or dst_r.size.y <= 0.5:
+	if dst_r.size.x <= 0.5 or dst_r.size.y <= 0.5 or is_nan(dst_r.size.x) or is_nan(dst_r.size.y) or is_inf(dst_r.size.x) or is_inf(dst_r.size.y):
 		return
 	if tex == null:
 		c.draw_rect(dst_r, tint, true)
@@ -1035,7 +1060,7 @@ func _draw_colorblind_glyph(c: Control, pos: Vector2, kind: String, col: Color) 
 			pos + Vector2(-5.5, 4.5)
 		])
 		c.draw_colored_polygon(pts, col)
-		c.draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color.BLACK, 1.2)
+		_draw_safe_ring_pts_on(c, PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color.BLACK, 1.2)
 	elif kind == "safe":
 		# High-contrast Diamond ◆
 		var pts2: PackedVector2Array = PackedVector2Array([
@@ -1260,7 +1285,7 @@ func _draw_world_links_and_cones(c: Control, vw: float) -> void:
 				var sc_col: Color = Color("#fb923c") if scope_s == "enemy_speed" else (Color("#38bdf8") if scope_s == "mech_freeze" else Color("#fde047"))
 				var c_origin: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5)
 				var ring_a: float = 0.88 if is_on_clk else 0.42
-				c.draw_arc(c_origin, 25.0 + (2.5 * sin(t_sec * 6.0) if is_on_clk else 0.0), 0.0, TAU, 24, Color(sc_col.r, sc_col.g, sc_col.b, ring_a), 2.2 if is_on_clk else 1.4)
+				_draw_safe_arc_on(c, c_origin, 25.0 + (2.5 * sin(t_sec * 6.0) if is_on_clk else 0.0), 0.0, TAU, 24, Color(sc_col.r, sc_col.g, sc_col.b, ring_a), 2.2 if is_on_clk else 1.4)
 				for s2_v in solids:
 					var s2d: Dictionary = s2_v
 					var sg_m: String = str(s2d.get("wireGroup", s2d.get("group", "")))
@@ -1269,7 +1294,7 @@ func _draw_world_links_and_cones(c: Control, vw: float) -> void:
 						c.draw_line(c_origin, sp1, Color(sc_col.r, sc_col.g, sc_col.b, 0.65 if is_on_clk else 0.34), 2.0 if is_on_clk else 1.4)
 				for e2_v in entities:
 					var e2d: Dictionary = e2_v
-					if e2d != e and str(e2d.get("t", "")) == "enemy":
+					if not is_same(e2d, e) and str(e2d.get("t", "")) == "enemy":
 						var eg_m: String = str(e2d.get("wireGroup", e2d.get("group", "")))
 						if (clk_grp != "" and eg_m == clk_grp) or (scope_s == "enemy_speed" and bool(e2d.get("ramsGlass", false))):
 							var ep1: Vector2 = Vector2(float(e2d["x"]) + float(e2d["w"]) * 0.5, float(e2d["y"]) + float(e2d["h"]) * 0.5)
@@ -1367,7 +1392,7 @@ func _draw_force_fields_on(c: Control, vw: float, vh: float, cam_off: Vector2) -
 			var mcy: float = ey + eh * 0.5
 			var mrad: float = 135.0 if et == "flower" else 165.0
 			var ring_r: float = mrad * (1.0 - fposmod(t_sec * 0.9, 1.0))
-			c.draw_arc(Vector2(mcx, mcy), maxf(8.0, ring_r), 0.0, TAU, 36, Color(0.76, 0.52, 0.98, 0.26), 1.5)
+			_draw_safe_arc_on(c, Vector2(mcx, mcy), maxf(8.0, ring_r), 0.0, TAU, 36, Color(0.76, 0.52, 0.98, 0.26), 1.5)
 
 func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off: Vector2) -> void:
 	var sx: float = float(s.get("x", 0.0))
@@ -1760,7 +1785,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 				c.draw_line(Vector2(sx + sw * 0.3, sy + sh * 0.35), Vector2(sx + sw * 0.7, sy + sh * 0.52), Color("#fb923c"), 1.6)
 				c.draw_line(Vector2(sx + sw * 0.7, sy + sh * 0.52), Vector2(sx + sw * 0.4, sy + sh * 0.72), Color("#fb923c"), 1.6)
 			c.draw_rect(Rect2(sx, sy, sw, 3.0), Color(0.88, 0.95, 1.0, 0.90 * alpha_mul), true)
-			c.draw_rect(r, Color("#fde047") if tested_gp else Color(0.75, 0.95, 1.0, 0.82 * alpha_mul), false, 1.5)
+			_draw_box_frame_on(c, r, Color("#fde047") if tested_gp else Color(0.75, 0.95, 1.0, 0.82 * alpha_mul), 1.6)
 	elif st in ["time_slice_plat", "null_block"]:
 		var col_on: bool = _check_solid_collidable(s)
 		var gold_immortal: bool = bool(s.get("gold_safe", false)) or str(s.get("subType", "")) == "gold_immortal"
@@ -1853,7 +1878,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var fk: String = "flower_chomp" if (not world_frozen and sin(t_sec * 5.2 + ex * 0.08) > 0.2) else "flower_skull"
 		var f_col: Color = Color(1.0, 1.0, 1.0, 0.48) if (bool(e.get("rule_swap", false)) and bool(_eng_get("rule_phase_b", false))) else tint
 		if sub_s == "magnetic":
-			c.draw_arc(Vector2(ex + ew * 0.5, ey + eh * 0.5), 32.0, 0.0, TAU, 20, Color(0.23, 0.82, 0.98, 0.36 * tint.a), 1.5)
+			_draw_safe_arc_on(c, Vector2(ex + ew * 0.5, ey + eh * 0.5), 32.0, 0.0, TAU, 20, Color(0.23, 0.82, 0.98, 0.36 * tint.a), 1.5)
 		_safe_draw_tex(c, _tex(fk), r, false, f_col)
 		_draw_colorblind_glyph(c, Vector2(ex + ew * 0.5, ey - 6.0), "hazard", Color("#fb7185"))
 	elif et == "amanita":
@@ -1933,7 +1958,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	elif et == "clock" or et == "beat_clock":
 		var use_gear: bool = (et == "beat_clock") or bool(e.get("gear", false)) or str(e.get("scope", "")) == "timer_only"
 		var c_rot: float = fposmod(t_sec * 1.8, TAU) * 0.08 if use_gear else sin(t_sec * 9.0) * 0.09
-		_draw_sprite_on(c, _tex("clock_gear" if use_gear else "clock_gold"), Rect2(ex, ey + sin(t_sec * 3.5) * 2.5, ew, eh), false, false, tint, c_rot, cam_off)
+		_safe_draw_tex(c, _tex("clock_gear" if use_gear else "clock_gold"), Rect2(ex, ey + sin(t_sec * 3.5) * 2.5, ew, eh), false, tint)
 	elif et == "hourglass":
 		var hg_a: float = 0.35 if float(e.get("cooldown", 0.0)) > 0.0 else tint.a
 		_safe_draw_tex(c, _tex("time_hourglass"), Rect2(ex - 4.0, ey - 4.0 + sin(t_sec * 4.0) * 3.0, ew + 8.0, eh + 4.0), false, Color(1.0, 1.0, 1.0, hg_a))
@@ -2085,7 +2110,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var ct_on: bool = float(e.get("disable_timer", 0.0)) <= 0.0
 		if ct_on and not ghost_e:
 			var ct_r: float = float(e.get("radius_px", 240.0))
-			c.draw_arc(Vector2(ex + ew * 0.5, ey + eh * 0.5), ct_r, 0.0, TAU, 36, Color(0.91, 0.47, 0.98, 0.28), 2.0)
+			_draw_safe_arc_on(c, Vector2(ex + ew * 0.5, ey + eh * 0.5), ct_r, 0.0, TAU, 36, Color(0.91, 0.47, 0.98, 0.28), 2.0)
 		_safe_draw_tex(c, _tex("s2_curse_totem"), r, false, Color(tint.r, tint.g, tint.b, tint.a * (1.0 if ct_on else 0.42)))
 	elif et == "fake_save":
 		var pur: bool = bool(e.get("purified", false))
@@ -2117,7 +2142,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var th_bob: float = sin(t_sec * 4.5 + ex) * 3.5
 		_safe_draw_tex(c, _tex("s2_trojan_heart"), Rect2(ex, ey + th_bob, ew, eh), false, tint)
 		if str(e.get("mode", "")) == "heavy_curse":
-			c.draw_arc(Vector2(ex + ew * 0.5, ey + eh * 0.5 + th_bob), 18.0, 0.0, TAU, 16, Color(0.64, 0.90, 0.21, 0.48 * tint.a), 1.6)
+			_draw_safe_arc_on(c, Vector2(ex + ew * 0.5, ey + eh * 0.5 + th_bob), 18.0, 0.0, TAU, 16, Color(0.64, 0.90, 0.21, 0.48 * tint.a), 1.6)
 	elif et == "troll_hand":
 		if bool(e.get("parried", false)) or _is_signal_group_on(str(e.get("offGroup", ""))):
 			return
@@ -2209,7 +2234,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			var tb_r: float = float(e.get("radius_px", ew * 0.5))
 			var tb_c: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5)
 			c.draw_circle(tb_c, tb_r, Color(0.0, 0.96, 1.0, 0.10 * tint.a))
-			c.draw_arc(tb_c, tb_r, 0.0, TAU, 36, Color(0.40, 0.91, 0.98, 0.62 * tint.a), 2.0)
+			_draw_safe_arc_on(c, tb_c, tb_r, 0.0, TAU, 36, Color(0.40, 0.91, 0.98, 0.62 * tint.a), 2.0)
 			return
 		c.draw_rect(r, zc, true)
 	elif et == "s2_enemy":
@@ -2270,8 +2295,8 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		var sd_phase_name: String = str(_ws_get("sundial_phase_name", "dusk" if bool(_eng_get("s3_sundial_phase", false)) else "day"))
 		var sd_col: Color = Color("#fde047") if sd_phase_name == "day" else (Color("#fb923c") if sd_phase_name == "dusk" else Color("#818cf8"))
 		var sd_center: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5 + sd_bob)
-		c.draw_arc(sd_center, ew * 0.68, 0.0, TAU, 28, Color(sd_col.r, sd_col.g, sd_col.b, 0.55 * tint.a), 2.0)
-		c.draw_arc(sd_center, ew * 0.88, t_sec * 1.4, t_sec * 1.4 + PI * 1.2, 20, Color(sd_col.r, sd_col.g, sd_col.b, 0.35 * tint.a), 1.4)
+		_draw_safe_arc_on(c, sd_center, ew * 0.68, 0.0, TAU, 28, Color(sd_col.r, sd_col.g, sd_col.b, 0.55 * tint.a), 2.0)
+		_draw_safe_arc_on(c, sd_center, ew * 0.88, t_sec * 1.4, t_sec * 1.4 + PI * 1.2, 20, Color(sd_col.r, sd_col.g, sd_col.b, 0.35 * tint.a), 1.4)
 		var sd_rot: float = 0.0 if sd_phase_name == "day" else (PI * 0.25 if sd_phase_name == "dusk" else PI * 0.5)
 		_draw_sprite_on(c, _tex("s3_sundial_orb"), Rect2(ex, ey + sd_bob, ew, eh), false, false, tint, sd_rot, cam_off)
 
@@ -2314,7 +2339,7 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 			var t_flip: bool = float(e.get("vx", -60.0)) > 0.0
 			_draw_sprite_on(c, _tex("s3_mon_tanuki"), Rect2(ex, ey - t_hop, ew, eh), t_flip, false, tint, 0.0, cam_off)
 			if not bool(e.get("is_clone", false)) and bool(e.get("cloned", false)):
-				c.draw_arc(Vector2(ex + ew * 0.5, ey - t_hop - 4.0), 6.0, 0.0, TAU, 16, Color("#fde047"), 1.5)
+				_draw_safe_arc_on(c, Vector2(ex + ew * 0.5, ey - t_hop - 4.0), 6.0, 0.0, TAU, 16, Color("#fde047"), 1.5)
 	elif et == "s3_manju":
 		var mj_hop: float = 0.0 if bool(e.get("waiting_drop", false)) else absf(sin(t_sec * 10.0 + ex * 0.05)) * 3.0
 		var spk_m: bool = bool(e.get("spiked", false))
@@ -2395,10 +2420,10 @@ func _draw_boss_entity_and_armor_vfx(c: Control, e: Dictionary, r: Rect2, tint: 
 		var arc_span: float = (TAU / float(seg_n)) * 0.72
 		for si in range(seg_n):
 			var a0: float = t_sec * 1.6 + float(si) * (TAU / float(seg_n))
-			c.draw_arc(b_center, ring_r, a0, a0 + arc_span, 12, Color(seg_col.r, seg_col.g, seg_col.b, 0.85 * b_al), 3.0)
+			_draw_safe_arc_on(c, b_center, ring_r, a0, a0 + arc_span, 12, Color(seg_col.r, seg_col.g, seg_col.b, 0.85 * b_al), 3.0)
 	elif core_open:
 		var vuln_pulse: float = 0.45 + 0.45 * absf(sin(t_sec * 8.0))
-		c.draw_arc(b_center, ring_r * 0.92, 0.0, TAU, 24, Color(0.98, 0.25, 0.37, vuln_pulse * b_al), 2.2)
+		_draw_safe_arc_on(c, b_center, ring_r * 0.92, 0.0, TAU, 24, Color(0.98, 0.25, 0.37, vuln_pulse * b_al), 2.2)
 
 	var b_flip: bool = float(e.get("vx", -1.0)) > 0.0 and bkey in ["lv038_mechaskull", "lv110_cloud_ram", "lv130_kitsune_tanuki"]
 	_draw_sprite_on(c, _tex(spr_k), r, b_flip, false, b_tint, 0.0, cam_off)
@@ -2494,17 +2519,17 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 	if float(p.get("golden_timer", 0.0)) > 0.0:
 		var pulse_r: float = 26.0 + sin(t_sec * 12.0) * 3.5
 		c.draw_circle(Vector2(cx, py + ph * 0.5), pulse_r, Color(0.99, 0.88, 0.22, 0.24))
-		c.draw_arc(Vector2(cx, py + ph * 0.5), pulse_r + 2.5, 0.0, TAU, 28, Color("#fde047"), 2.0)
+		_draw_safe_arc_on(c, Vector2(cx, py + ph * 0.5), pulse_r + 2.5, 0.0, TAU, 28, Color("#fde047"), 2.0)
 
 	# Calm Sheathed Zen Lotus Ring (`收剑姿态特效`)
 	if is_sheathed:
 		var sh_r: float = 20.0 + sin(t_sec * 4.2) * 2.0
-		c.draw_arc(Vector2(cx, py + ph - 5.0), sh_r, 0.0, TAU, 24, Color(0.29, 0.87, 0.50, 0.65), 1.8)
+		_draw_safe_arc_on(c, Vector2(cx, py + ph - 5.0), sh_r, 0.0, TAU, 24, Color(0.29, 0.87, 0.50, 0.65), 1.8)
 
 	# Antidote Sacred Emerald Aura
 	if float(p.get("antidote_window", 0.0)) > 0.0:
 		var ant_r: float = 24.0 + sin(t_sec * 9.0) * 2.5
-		c.draw_arc(Vector2(cx, py + ph * 0.5), ant_r, t_sec * 3.0, t_sec * 3.0 + TAU * 0.78, 20, Color(0.29, 0.87, 0.50, 0.75), 2.0)
+		_draw_safe_arc_on(c, Vector2(cx, py + ph * 0.5), ant_r, t_sec * 3.0, t_sec * 3.0 + TAU * 0.78, 20, Color(0.29, 0.87, 0.50, 0.75), 2.0)
 
 	var h_tint: Color = Color.WHITE
 	if float(p.get("golden_timer", 0.0)) > 0.0:
@@ -2587,7 +2612,7 @@ func _draw_combat_and_fx_on(c: Control, cam_off: Vector2) -> void:
 		var prog: float = 1.0 - clampf(float(sr["life"]) / maxf(0.05, float(sr["max_life"])), 0.0, 1.0)
 		var rad: float = lerpf(6.0, float(sr["max_r"]), prog)
 		var scol: Color = sr.get("color", Color("#00f5ff"))
-		c.draw_arc(Vector2(float(sr["x"]), float(sr["y"])), rad, 0.0, TAU, 24, Color(scol.r, scol.g, scol.b, 1.0 - prog), 2.5)
+		_draw_safe_arc_on(c, Vector2(float(sr["x"]), float(sr["y"])), rad, 0.0, TAU, 24, Color(scol.r, scol.g, scol.b, 1.0 - prog), 2.5)
 
 	var particles: Array = _eng_get("particles", [])
 	for pt_var in particles:
@@ -2670,13 +2695,13 @@ func _draw_hero_hex_shield_vfx(c: Control, center: Vector2, cached_hit: bool, t_
 		c.draw_line(p0, p1, Color(rim_c.r, rim_c.g, rim_c.b, 0.82), 1.8)
 		c.draw_circle(p0, 2.4, Color(1.0, 1.0, 1.0, 0.88))
 	# Inner specular energy arc
-	c.draw_arc(center, rad * 0.76, -rot0 * 1.6, -rot0 * 1.6 + PI * 0.85, 16, Color(1.0, 1.0, 1.0, 0.45), 1.4)
+	_draw_safe_arc_on(c, center, rad * 0.76, -rot0 * 1.6, -rot0 * 1.6 + PI * 0.85, 16, Color(1.0, 1.0, 1.0, 0.45), 1.4)
 
 func _draw_hero_poison_vfx(c: Control, center: Vector2, head_y: float, rem_t: float, t_sec: float) -> void:
 	# Pulsing bio-toxin miasma aura + rising procedural bubbles + sleek mini arc gauge (ZERO icon sticker!)
 	var pulse_a: float = 0.22 + 0.12 * sin(t_sec * 8.0)
 	c.draw_circle(center, 22.0, Color(0.66, 0.22, 0.94, pulse_a * 0.55))
-	c.draw_arc(center, 22.5, 0.0, TAU, 24, Color(0.52, 0.94, 0.42, pulse_a + 0.22), 1.5)
+	_draw_safe_arc_on(c, center, 22.5, 0.0, TAU, 24, Color(0.52, 0.94, 0.42, pulse_a + 0.22), 1.5)
 	for bi in range(6):
 		var ph_b: float = fposmod(t_sec * (0.95 + float(bi % 3) * 0.22) + float(bi) * 0.19, 1.0)
 		var bx_b: float = center.x + sin(t_sec * 4.5 + float(bi) * 1.7) * 14.0
@@ -2684,12 +2709,12 @@ func _draw_hero_poison_vfx(c: Control, center: Vector2, head_y: float, rem_t: fl
 		var br_b: float = (3.4 - ph_b * 1.8)
 		var b_col: Color = Color("#a855f7") if (bi % 2 == 0) else Color("#4ade80")
 		c.draw_circle(Vector2(bx_b, by_b), br_b, Color(b_col.r, b_col.g, b_col.b, (1.0 - ph_b) * 0.78))
-		c.draw_arc(Vector2(bx_b, by_b), br_b, 0.0, TAU, 10, Color(0.92, 1.0, 0.92, (1.0 - ph_b) * 0.85), 1.0)
+		_draw_safe_arc_on(c, Vector2(bx_b, by_b), br_b, 0.0, TAU, 10, Color(0.92, 1.0, 0.92, (1.0 - ph_b) * 0.85), 1.0)
 	# Sleek 8px circular countdown ring above head
 	var ratio_p: float = clampf(rem_t / 12.0, 0.0, 1.0)
 	var ring_c: Vector2 = Vector2(center.x, head_y - 12.0)
-	c.draw_arc(ring_c, 6.5, 0.0, TAU, 18, Color(0.08, 0.04, 0.16, 0.75), 2.4)
-	c.draw_arc(ring_c, 6.5, -PI * 0.5, -PI * 0.5 + TAU * ratio_p, 18, Color("#c084fc") if ratio_p > 0.3 else Color("#fb7185"), 2.4)
+	_draw_safe_arc_on(c, ring_c, 6.5, 0.0, TAU, 18, Color(0.08, 0.04, 0.16, 0.75), 2.4)
+	_draw_safe_arc_on(c, ring_c, 6.5, -PI * 0.5, -PI * 0.5 + TAU * ratio_p, 18, Color("#c084fc") if ratio_p > 0.3 else Color("#fb7185"), 2.4)
 
 func _draw_hero_carried_mote_vfx(c: Control, shoulder: Vector2, facing: int, item_t: String, t_sec: float) -> void:
 	var orb_pos: Vector2 = shoulder + Vector2(-float(facing) * 22.0, -6.0 + sin(t_sec * 5.2) * 3.5)
@@ -2698,7 +2723,7 @@ func _draw_hero_carried_mote_vfx(c: Control, shoulder: Vector2, facing: int, ite
 	c.draw_circle(orb_pos, 9.5, Color(0.03, 0.08, 0.20, 0.82))
 	c.draw_circle(orb_pos, 5.2 + sin(t_sec * 8.0) * 0.8, Color(m_col.r, m_col.g, m_col.b, 0.88))
 	c.draw_circle(orb_pos, 2.4, Color.WHITE)
-	c.draw_arc(orb_pos, 10.0, t_sec * 2.6, t_sec * 2.6 + PI * 1.35, 16, m_col, 1.6)
+	_draw_safe_arc_on(c, orb_pos, 10.0, t_sec * 2.6, t_sec * 2.6 + PI * 1.35, 16, m_col, 1.6)
 
 
 func _draw_proximity_interact_chevron(c: Control, p_mid: Vector2, is_carrying: bool, t_sec: float) -> void:
@@ -2781,7 +2806,7 @@ func _draw_spotlight_mask(c: Control, vw: float, vh: float, center: Vector2, r: 
 			var q_in1: Vector2 = center + u1 * r0
 			c.draw_colored_polygon(PackedVector2Array([q_in0, q_out0, q_out1]), f_col)
 			c.draw_colored_polygon(PackedVector2Array([q_in0, q_out1, q_in1]), f_col)
-	c.draw_arc(center, safe_r * 0.74, 0.0, TAU, 36, Color(0.22, 0.92, 1.0, 0.14), 1.5)
+	_draw_safe_arc_on(c, center, safe_r * 0.74, 0.0, TAU, 36, Color(0.22, 0.92, 1.0, 0.14), 1.5)
 
 # Sleek Beveled Dark-Cyber Boss Nameplate (Only active on true Boss encounters!)
 func _draw_boss_hud_bar(c: Control, vw: float, bstate: Dictionary, boss_ent: Dictionary) -> void:
@@ -2813,7 +2838,7 @@ func _draw_boss_hud_bar(c: Control, vw: float, bstate: Dictionary, boss_ent: Dic
 	c.draw_colored_polygon(frame_pts, Color(0.025, 0.045, 0.125, 0.90))
 	var border_ring: PackedVector2Array = frame_pts.duplicate()
 	border_ring.append(frame_pts[0])
-	c.draw_polyline(border_ring, Color(0.0, 0.90, 1.0, 0.72), 1.5)
+	_draw_safe_ring_pts_on(c, border_ring, Color(0.0, 0.90, 1.0, 0.72), 1.5)
 
 	if font_main != null:
 		var tag_sh: String = (" · [收剑]" if save.lang != "en" else " · [SHEATHE]") if sheathe_req else ""
@@ -3006,8 +3031,14 @@ func _run_ci_smoke_test() -> void:
 
 	# 6. Regression Test for Stage 8 >=5 Deaths Hint Unlock Recursion Crash & HD Prologue/Chapter CGs!
 	save.deaths_by_lv["8"] = 6
+	save.mid_stage_session = { "lv_id": 8, "safe_gx": 2.4, "signal_groups": null, "world_state": null }
 	save.persist()
 	_on_start_stage(8)
+	for rf_i in range(12):
+		engine.step_frame(0.016, { "shoot_pressed": rf_i == 1, "right": rf_i < 5 })
+		queue_redraw()
+		stage_box.queue_redraw()
+		await get_tree().process_frame
 	ui._sync_hint_button_lock_visual()
 	ui._on_hud_hint_pressed()
 	ui.close_all_modals(true)
@@ -3055,5 +3086,5 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.1.0 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.1.1 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
 	get_tree().quit(0)

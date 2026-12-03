@@ -476,7 +476,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					# Lv102: Swooping thunder cloud solidifies hollow fake_clouds upon collision!
 					for oth_c_var in eng.solids:
 						var oth_c: Dictionary = oth_c_var
-						if oth_c != s and str(oth_c.get("t", "")) == "s3_cloud" and str(oth_c.get("mode", "")) == "fake_cloud":
+						if not is_same(oth_c, s) and str(oth_c.get("t", "")) == "s3_cloud" and str(oth_c.get("mode", "")) == "fake_cloud":
 							if GridMath.aabb_overlap(Rect2(float(s["x"]), float(s["y"]), float(s["w"]), float(s["h"])), Rect2(float(oth_c["x"]), float(oth_c["y"]), float(oth_c["w"]), float(oth_c["h"]))):
 								oth_c["broken"] = false
 								oth_c["thunder_frozen_timer"] = 3.8

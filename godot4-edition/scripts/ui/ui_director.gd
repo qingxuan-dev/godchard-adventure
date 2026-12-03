@@ -398,6 +398,16 @@ func setup(
 func _tr(zh_txt: String, en_txt: String) -> String:
 	return en_txt if save.lang == "en" else zh_txt
 
+func _ui_safe_ring(c: Control, center: Vector2, radius: float, col: Color, width: float = 1.6) -> void:
+	if c == null or radius <= 0.5:
+		return
+	var prev_p: Vector2 = center + Vector2(radius, 0.0)
+	for si in range(1, 13):
+		var ang_i: float = TAU * (float(si) / 12.0)
+		var cur_p: Vector2 = center + Vector2(cos(ang_i), sin(ang_i)) * radius
+		c.draw_line(prev_p, cur_p, col, maxf(1.0, width))
+		prev_p = cur_p
+
 func _tex(key: String) -> Texture2D:
 	if textures.has(key):
 		return textures[key]
@@ -603,6 +613,14 @@ func _build_title_view() -> void:
 		open_exit_modal()
 	)
 	menu_vbox.add_child(btn_exit_img)
+	var ver_lbl: Label = Label.new()
+	ver_lbl.position = Vector2(56.0, 378.0)
+	ver_lbl.size = Vector2(252.0, 22.0)
+	ver_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ver_lbl.text = "v5.1.1 · HD 150-STAGE EDITION"
+	ver_lbl.add_theme_font_size_override("font_size", 11)
+	ver_lbl.add_theme_color_override("font_color", Color(0.40, 0.91, 0.98, 0.82))
+	left_col.add_child(ver_lbl)
 
 func _make_arcade_img_btn(tex_key: String, min_sz: Vector2) -> TextureButton:
 	var tb: TextureButton = TextureButton.new()
@@ -1649,7 +1667,7 @@ func _draw_touch_overlay() -> void:
 		if pressed_now or hl_active:
 			var glow_c: Color = Color(0.29, 0.87, 0.50, 0.26) if hl_active else Color(0.0, 0.96, 1.0, 0.26)
 			touch_overlay.draw_circle(draw_r.get_center(), minf(draw_r.size.x, draw_r.size.y) * 0.50, glow_c)
-			touch_overlay.draw_arc(draw_r.get_center(), minf(draw_r.size.x, draw_r.size.y) * 0.50, 0.0, TAU, 36, Color(glow_c.r, glow_c.g, glow_c.b, 0.78), 2.2)
+			_ui_safe_ring(touch_overlay, draw_r.get_center(), minf(draw_r.size.x, draw_r.size.y) * 0.50, Color(glow_c.r, glow_c.g, glow_c.b, 0.78), 2.2)
 		var tint: Color = Color(1.18, 1.18, 1.06, 1.0) if pressed_now else Color(1.0, 1.0, 1.0, alpha_base)
 		var tex: Texture2D = _tex(str(b["tex"]))
 		if tex != null:
@@ -1734,7 +1752,7 @@ func _draw_medal_pip(c: Control, center: Vector2, rad: float, tier_key: String, 
 			fill_c = Color("#7e22ce")
 			rim_c = Color("#00f5ff")
 	c.draw_circle(center, rad, fill_c)
-	c.draw_arc(center, rad, 0.0, TAU, 16, rim_c, 1.6 if earned else 1.0)
+	_ui_safe_ring(c, center, rad, rim_c, 1.6 if earned else 1.0)
 	if earned and tier_key == "anti_troll":
 		c.draw_circle(center, rad * 0.42, Color("#fde047"))
 
@@ -2784,6 +2802,19 @@ func _populate_accessibility_tab() -> void:
 		_refresh_options_contents()
 	)
 	r_ast.add_child(b_ast)
+	var r_jmp: HBoxContainer = _make_setting_row("ui_grid", _tr("换包/重装进度一键恢复", "Quick Progress Restore"))
+	for tgt_lv in [8, 50, 80]:
+		var b_ul: Button = Button.new()
+		b_ul.mouse_filter = Control.MOUSE_FILTER_PASS
+		b_ul.text = _tr("解锁%03d关" % tgt_lv, "LV.%03d" % tgt_lv)
+		var cap_tgt: int = tgt_lv
+		b_ul.pressed.connect(func() -> void:
+			if save != null and save.has_method("unlock_up_to_stage"): save.unlock_up_to_stage(cap_tgt)
+			audio.play_named("coin", 1.1)
+			push_toast(_tr("已解锁至第 %03d 关！" % cap_tgt, "Unlocked LV.%03d!" % cap_tgt), "ui_grid", "#4ade80")
+			_refresh_options_contents()
+		)
+		r_jmp.add_child(b_ul)
 
 func _populate_shop_tab() -> void:
 	var top_card: PanelContainer = PanelContainer.new()
@@ -2817,7 +2848,7 @@ func _populate_shop_tab() -> void:
 		var l_lbl: Label = Label.new()
 		l_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		l_lbl.text = _tr("🔒 通关第 050 关（第一幕终考）后解锁战术补给商城！", "🔒 Clear Stage 050 to unlock the Tactical Consumable Shop!")
+		l_lbl.text = _tr("◆ 通关第 050 关（第一幕终考）后解锁战术补给商城！", "◆ Clear Stage 050 to unlock the Tactical Consumable Shop!")
 		l_lbl.add_theme_font_size_override("font_size", 15)
 		l_lbl.add_theme_color_override("font_color", Color("#e9d5ff"))
 		lock_box.add_child(l_lbl)
@@ -3135,6 +3166,16 @@ func _build_death_modal() -> void:
 		_on_hud_hint_pressed()
 	)
 	btn_row.add_child(btn_death_hint)
+
+	var btn_death_fresh: Button = Button.new()
+	btn_death_fresh.custom_minimum_size = Vector2(108.0, 40.0)
+	btn_death_fresh.text = "↺ 起点重开"
+	btn_death_fresh.pressed.connect(func() -> void:
+		audio.play_named("block", 1.06)
+		close_all_modals(true)
+		request_fresh_restart.emit()
+	)
+	btn_row.add_child(btn_death_fresh)
 
 	btn_death_hall = Button.new()
 	btn_death_hall.custom_minimum_size = Vector2(130.0, 40.0)
@@ -3561,7 +3602,7 @@ func _draw_clear_animated_stars() -> void:
 		if elapsed < 0.52:
 			var rp: float = elapsed / 0.52
 			var ring_r: float = lerpf(14.0, 48.0, rp)
-			clear_medals_canvas.draw_arc(center, ring_r, 0.0, TAU, 32, Color(1.0, 0.92, 0.38, (1.0 - rp) * 0.85), 2.4)
+			_ui_safe_ring(clear_medals_canvas, center, ring_r, Color(1.0, 0.92, 0.38, (1.0 - rp) * 0.85), 2.4)
 			for sp_i in range(8):
 				var ang: float = float(sp_i) * TAU / 8.0 + float(i) * 0.35
 				var dist: float = lerpf(10.0, 44.0, sin(rp * PI * 0.5))
@@ -3899,7 +3940,7 @@ func open_death_modal(cause_key: String) -> void:
 			"★ 5 Fails Reached — Stage Hint Unlocked! Tap [VIEW HINT] below."
 		)
 		death_obs_tip_lbl.add_theme_color_override("font_color", Color("#fde047"))
-		btn_death_hint.text = _tr("💡 查看本关提示", "💡 VIEW HINT")
+		btn_death_hint.text = _tr("★ 查看本关提示", "★ VIEW HINT")
 		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#3b2a08"), Color("#fde047"), 2, 8, 12, 6))
 	else:
 		var rem_d: int = maxi(1, 5 - max_d)
@@ -3908,7 +3949,7 @@ func open_death_modal(cause_key: String) -> void:
 			"◈ Hint Unlock: %d / 5 Deaths (%d more to unlock stage hint)" % [max_d, rem_d]
 		)
 		death_obs_tip_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
-		btn_death_hint.text = _tr("🔒 提示 (%d/5解锁)" % max_d, "🔒 HINT (%d/5)" % max_d)
+		btn_death_hint.text = _tr("◆ 提示 (%d/5解锁)" % max_d, "◆ HINT (%d/5)" % max_d)
 		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#0f172a"), Color("#475569"), 1, 8, 12, 6))
 	death_stat_lbl.text = _tr("本局失误：%d 次  |  本关累计最高：%d 次" % [att_d, max_d], "Attempt Fails: %d  |  Stage Max: %d" % [att_d, max_d])
 	btn_death_retry.text = _tr("↻ 立即重来 (R)", "↻ RETRY (R)")

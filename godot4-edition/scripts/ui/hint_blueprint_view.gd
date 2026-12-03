@@ -229,6 +229,16 @@ func _is_real_goal_bp(o: Dictionary) -> bool:
 		return str(o.get("mode", "")) == "sword_tame"
 	return false
 
+func _safe_arc(center: Vector2, radius: float, col: Color, width: float = 1.4) -> void:
+	if radius <= 0.5:
+		return
+	var prev_p: Vector2 = center + Vector2(radius, 0.0)
+	for si in range(1, 13):
+		var ang_i: float = TAU * (float(si) / 12.0)
+		var cur_p: Vector2 = center + Vector2(cos(ang_i), sin(ang_i)) * radius
+		draw_line(prev_p, cur_p, col, maxf(1.0, width))
+		prev_p = cur_p
+
 func _draw() -> void:
 	var w: float = maxf(200.0, size.x)
 	var h: float = maxf(110.0, size.y)
@@ -395,7 +405,7 @@ func _draw() -> void:
 		var shown_rings: int = 0
 		for op in observe_rings:
 			if op.x >= 8.0 and op.x <= w - 8.0 and op.y >= 14.0 and op.y <= h - 10.0:
-				draw_arc(op, pulse_r, 0.0, TAU, 20, Color(0.99, 0.88, 0.28, 0.62), 1.4)
+				_safe_arc(op, pulse_r, Color(0.99, 0.88, 0.28, 0.62), 1.4)
 				shown_rings += 1
 				if shown_rings >= 8:
 					break
@@ -439,7 +449,7 @@ func _draw() -> void:
 			if font != null and ri - 1 < CIRCLED_NUMS.size():
 				var badge_pos: Vector2 = p1 + Vector2(-6.0, -6.0)
 				draw_circle(p1, 7.5, Color(0.03, 0.07, 0.22, 0.92))
-				draw_arc(p1, 7.5, 0.0, TAU, 16, Color("#fde047"), 1.3)
+				_safe_arc(p1, 7.5, Color("#fde047"), 1.3)
 				draw_string(font, badge_pos + Vector2(0.0, 10.0), CIRCLED_NUMS[ri - 1], HORIZONTAL_ALIGNMENT_CENTER, 13.0, 10, Color("#fde047"))
 
 	# Top-left radar mode header tag

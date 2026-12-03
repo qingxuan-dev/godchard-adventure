@@ -110,31 +110,31 @@ static func get_local_time_scale(px: float, py: float, entities: Array) -> float
 static func init_attempt_state(eng: RefCounted, _lv: Dictionary, props: Dictionary, cp: Dictionary) -> void:
 	eng.active_layer = int(cp.get("layer", int(props.get("startLayer", 0)))) if not cp.is_empty() else int(props.get("startLayer", 0))
 	eng.signal_groups = {}
-	var init_sig: Dictionary = props.get("initSignals", {})
+	var init_sig: Dictionary = props["initSignals"] if typeof(props.get("initSignals", null)) == TYPE_DICTIONARY else {}
 	for k in init_sig.keys():
 		eng.signal_groups[str(k)] = init_sig[k]
-	if not cp.is_empty() and cp.has("signal_groups"):
+	if not cp.is_empty() and typeof(cp.get("signal_groups", null)) == TYPE_DICTIONARY:
 		var cp_sig: Dictionary = cp["signal_groups"]
 		for k2 in cp_sig.keys():
 			eng.signal_groups[str(k2)] = cp_sig[k2]
 
 	eng.polarity_groups = {}
-	var init_pol: Dictionary = props.get("initPolarity", {})
+	var init_pol: Dictionary = props["initPolarity"] if typeof(props.get("initPolarity", null)) == TYPE_DICTIONARY else {}
 	for kp in init_pol.keys():
 		eng.polarity_groups[str(kp)] = str(init_pol[kp])
-	if not cp.is_empty() and cp.has("polarity_groups"):
+	if not cp.is_empty() and typeof(cp.get("polarity_groups", null)) == TYPE_DICTIONARY:
 		var cp_pol: Dictionary = cp["polarity_groups"]
 		for kp2 in cp_pol.keys():
 			eng.polarity_groups[str(kp2)] = str(cp_pol[kp2])
 
 	eng.seq_progress = {}
-	if not cp.is_empty() and cp.has("seq_progress"):
+	if not cp.is_empty() and typeof(cp.get("seq_progress", null)) == TYPE_DICTIONARY:
 		var cp_seq: Dictionary = cp["seq_progress"]
 		for ks in cp_seq.keys():
 			eng.seq_progress[str(ks)] = int(cp_seq[ks])
 
 	eng.purified_save_keys = {}
-	if not cp.is_empty() and cp.has("purified_save_keys"):
+	if not cp.is_empty() and typeof(cp.get("purified_save_keys", null)) == TYPE_DICTIONARY:
 		var cp_ps: Dictionary = cp["purified_save_keys"]
 		for kps in cp_ps.keys():
 			eng.purified_save_keys[str(kps)] = bool(cp_ps[kps])
@@ -340,7 +340,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"gaze_vanish": bool(o.get("gazeVanish", false)),
 			"schrodinger_ghost": false,
 			"tested": false, "revealed_fake": false,
-			"layer": layer_val, "broken": false
+			"layer": layer_val, "broken": bool(eng.broken_solid_keys.get(key, false))
 		})
 		return true
 
@@ -1587,7 +1587,7 @@ static func apply_monster_damage(eng: RefCounted, e: Dictionary, idx: int, dmg: 
 			eng.signal_groups[okg] = true
 		if eng.has_method("fire_logic_event"):
 			eng.fire_logic_event(str(e.get("uuid", "")), "on_kill", {})
-		if idx >= 0 and idx < eng.entities.size() and eng.entities[idx] == e:
+		if idx >= 0 and idx < eng.entities.size() and is_same(eng.entities[idx], e):
 			eng.entities.remove_at(idx)
 		else:
 			eng.entities.erase(e)

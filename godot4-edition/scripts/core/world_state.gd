@@ -91,8 +91,8 @@ func reset_for_attempt(props: Dictionary = {}, cp: Dictionary = {}) -> void:
 	safe_mode_active = false
 	reward_debt = 0
 
-	if not cp.is_empty():
-		restore_checkpoint_snapshot(cp.get("world_state", {}))
+	if not cp.is_empty() and typeof(cp.get("world_state", null)) == TYPE_DICTIONARY:
+		restore_checkpoint_snapshot(cp["world_state"])
 
 func get_grav_dir_scalar() -> float:
 	if gravity_vec.y < -0.1:
@@ -149,7 +149,8 @@ func apply_clock_scope(scope: String, active: bool, factor: float = 1.0, group_i
 	if scope == "enemy_speed":
 		enemy_time_scale = factor if active else 1.0
 	elif scope == "mech_freeze":
-		mech_time_scale = 0.0 if active else 1.0
+		if group_id == "":
+			mech_time_scale = 0.0 if active else 1.0
 	elif scope == "timer_only":
 		timer_rate = 0.0 if active else factor
 	elif scope == "rewind_plat":
@@ -234,7 +235,7 @@ func preview_layer_shift(
 			lip_ok = true
 			for ts2_var in target_solids:
 				var ts2: Dictionary = ts2_var
-				if ts2 != hs0:
+				if not is_same(ts2, hs0):
 					var sr2: Rect2 = Rect2(float(ts2["x"]), float(ts2["y"]), float(ts2["w"]), float(ts2["h"]))
 					if GridMath.aabb_overlap(nudged_box, sr2):
 						lip_ok = false
@@ -437,7 +438,10 @@ func export_checkpoint_snapshot() -> Dictionary:
 		"reward_debt": reward_debt
 	}
 
-func restore_checkpoint_snapshot(snap: Dictionary) -> void:
+func restore_checkpoint_snapshot(snap_v: Variant) -> void:
+	if typeof(snap_v) != TYPE_DICTIONARY:
+		return
+	var snap: Dictionary = snap_v
 	if snap.is_empty():
 		return
 	gravity_vec = Vector2(float(snap.get("gravity_x", 0.0)), float(snap.get("gravity_y", 1.0)))

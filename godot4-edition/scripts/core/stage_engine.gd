@@ -221,12 +221,16 @@ func get_max_deaths() -> int:
 		return attempt_deaths
 	return save.get_stage_max_deaths(lv_id, attempt_deaths, total_lv_deaths)
 
+func _safe_dup_dict(v: Variant) -> Dictionary:
+	if typeof(v) == TYPE_DICTIONARY:
+		return (v as Dictionary).duplicate(true)
+	return {}
+
 func start_stage(stage_id: int) -> void:
 	lv_id = clampi(stage_id, 1, 150)
 	lv_data = levels_by_id.get(lv_id, levels_by_id.get(1, {}))
 	if save != null:
 		save.last_lv = lv_id
-		save.persist()
 		total_lv_deaths = int(save.deaths_by_lv.get(str(lv_id), 0))
 	else:
 		total_lv_deaths = 0
@@ -264,22 +268,22 @@ func start_stage(stage_id: int) -> void:
 	if save != null and typeof(save.mid_stage_session) == TYPE_DICTIONARY and int(save.mid_stage_session.get("lv_id", -1)) == lv_id:
 		var ms: Dictionary = save.mid_stage_session
 		if typeof(ms.get("active_checkpoint", null)) == TYPE_DICTIONARY and not (ms["active_checkpoint"] as Dictionary).is_empty():
-			active_checkpoint = (ms["active_checkpoint"] as Dictionary).duplicate(true)
-		elif float(ms.get("safe_gx", -999.0)) > -900.0:
+			active_checkpoint = _safe_dup_dict(ms.get("active_checkpoint", {}))
+		elif float(ms.get("safe_gx", -999.0)) > -900.0 and float(ms.get("safe_gy", -999.0)) > -900.0:
+			var bounds_ms: Dictionary = _safe_dup_dict(lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 }))
 			active_checkpoint = {
-				"x": float(ms["safe_gx"]),
-				"y": float(ms["safe_gy"]),
+				"x": clampf(float(ms.get("safe_gx", 2.0)), float(bounds_ms.get("minX", -2.0)) + 0.5, float(bounds_ms.get("maxX", 60.0)) - 1.0),
+				"y": clampf(float(ms.get("safe_gy", 2.0)), -2.0, 24.0),
 				"layer": int(ms.get("layer", 0)),
-				"signal_groups": (ms.get("signal_groups", {}) as Dictionary).duplicate(true),
-				"polarity_groups": (ms.get("polarity_groups", {}) as Dictionary).duplicate(true),
-				"s3_valves": (ms.get("s3_valves", {}) as Dictionary).duplicate(true),
+				"signal_groups": _safe_dup_dict(ms.get("signal_groups", {})),
+				"polarity_groups": _safe_dup_dict(ms.get("polarity_groups", {})),
+				"s3_valves": _safe_dup_dict(ms.get("s3_valves", {})),
 				"s3_sundial_phase": bool(ms.get("s3_sundial_phase", false)),
-				"broken_solid_keys": (ms.get("broken_solid_keys", {}) as Dictionary).duplicate(true),
-				"fired_logic_ids": (ms.get("fired_logic_ids", {}) as Dictionary).duplicate(true),
-				"world_state": (ms.get("world_state", {}) as Dictionary).duplicate(true)
+				"broken_solid_keys": _safe_dup_dict(ms.get("broken_solid_keys", {})),
+				"fired_logic_ids": _safe_dup_dict(ms.get("fired_logic_ids", {})),
+				"world_state": _safe_dup_dict(ms.get("world_state", {}))
 			}
-		if typeof(ms.get("revealed_invis_keys", null)) == TYPE_DICTIONARY:
-			revealed_invis_keys = (ms["revealed_invis_keys"] as Dictionary).duplicate(true)
+		revealed_invis_keys = _safe_dup_dict(ms.get("revealed_invis_keys", {}))
 		attempt_deaths = int(ms.get("attempt_deaths", 0))
 	if event_bus != null:
 		event_bus.clear_transient()
@@ -362,10 +366,10 @@ func reset_attempt() -> void:
 	pending_death_modal_cause = ""
 	pending_win_result = {}
 
-	filled_slot_keys = active_checkpoint.get("filled_slot_keys", {}).duplicate(true) if not active_checkpoint.is_empty() else {}
-	consumed_carry_keys = active_checkpoint.get("consumed_carry_keys", {}).duplicate(true) if not active_checkpoint.is_empty() else {}
-	broken_solid_keys = active_checkpoint.get("broken_solid_keys", {}).duplicate(true) if not active_checkpoint.is_empty() else {}
-	fired_logic_ids = active_checkpoint.get("fired_logic_ids", {}).duplicate(true) if not active_checkpoint.is_empty() else {}
+	filled_slot_keys = _safe_dup_dict(active_checkpoint.get("filled_slot_keys", {})) if not active_checkpoint.is_empty() else {}
+	consumed_carry_keys = _safe_dup_dict(active_checkpoint.get("consumed_carry_keys", {})) if not active_checkpoint.is_empty() else {}
+	broken_solid_keys = _safe_dup_dict(active_checkpoint.get("broken_solid_keys", {})) if not active_checkpoint.is_empty() else {}
+	fired_logic_ids = _safe_dup_dict(active_checkpoint.get("fired_logic_ids", {})) if not active_checkpoint.is_empty() else {}
 
 	world_state.reset_for_attempt(props, active_checkpoint)
 
@@ -526,6 +530,9 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			"w": float(o.get("w", 1.0)) * GridMath.TILE,
 			"h": oh * GridMath.TILE,
 			"skin": str(o.get("skin", "")),
+			"wireGroup": str(o.get("wireGroup", "")),
+			"group": str(o.get("group", "")),
+			"move_t": 0.0,
 			"rotatable": bool(o.get("rotatable", false)),
 			"angle": float(o.get("angle", 90.0)),
 			"reflects_bomb": bool(o.get("reflectsBomb", o.get("reflects_bomb", false))),
@@ -2083,7 +2090,11 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			var mspd: float = float(s_m.get("move_speed", 1.7))
 			if mspd <= 0.0:
 				mspd = 1.7
-			var ph: float = 0.5 - 0.5 * cos(move_time * mspd)
+			var wg_s: String = str(s_m.get("wireGroup", s_m.get("group", "")))
+			var wg_frozen: bool = wg_s != "" and world_state != null and world_state.clock_scopes.has(wg_s) and str((world_state.clock_scopes[wg_s] as Dictionary).get("scope", "")) == "mech_freeze" and bool((world_state.clock_scopes[wg_s] as Dictionary).get("active", false))
+			if not wg_frozen:
+				s_m["move_t"] = float(s_m.get("move_t", 0.0)) + mech_dt * (1.0 if world_state.mech_time_scale >= 0.0 else -1.0)
+			var ph: float = 0.5 - 0.5 * cos(float(s_m.get("move_t", 0.0)) * mspd)
 			s_m["x"] = float(s_m["base_x"]) + ph * mdx
 			s_m["y"] = float(s_m["base_y"]) - ph * mdy
 			if bool(player["on_ground"]) and float(player["x"]) + float(player["w"]) > prev_sx + 2.0 and float(player["x"]) < prev_sx + float(s_m["w"]) - 2.0 and ((float(player["grav_dir"]) > 0.0 and absf((float(player["y"]) + float(player["h"])) - prev_sy) <= 9.0) or (float(player["grav_dir"]) < 0.0 and absf(float(player["y"]) - (prev_sy + float(s_m["h"]))) <= 9.0)):
@@ -2467,7 +2478,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	if bool(player.get("dead", false)):
 		return
 
-	_step_core_entities(dt, enemy_dt, prev_y, active_solids, inp)
+	_step_core_entities(dt, world_dt, enemy_dt, prev_y, active_solids, inp)
 	if bool(player.get("dead", false)) or not pending_win_result.is_empty():
 		return
 
@@ -2485,15 +2496,11 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	if bool(player["on_ground"]) and float(player["grav_dir"]) > 0.0 and not landed_solid_ref.is_empty() and str(landed_solid_ref.get("t", "")) == "solid" and float(landed_solid_ref.get("move_dx_px", 0.0)) == 0.0 and float(landed_solid_ref.get("move_dy_px", 0.0)) == 0.0:
 		last_safe_gx = GridMath.px_to_gx(float(player["x"]) - 11.0)
 		last_safe_gy = GridMath.py_to_gy(float(player["y"]) + float(player["h"]), 0.0)
-		auto_save_timer += dt
-		if auto_save_timer >= 3.5:
-			auto_save_timer = 0.0
-			flush_mid_stage_save()
 
 func _rect_hits_any_active_solid(test_r: Rect2, active_solids: Array, ignore_s: Dictionary) -> bool:
 	for s_chk_v in active_solids:
 		var s_chk: Dictionary = s_chk_v
-		if s_chk == ignore_s or bool(s_chk.get("slope_ramp", false)):
+		if is_same(s_chk, ignore_s) or bool(s_chk.get("slope_ramp", false)):
 			continue
 		var st_c: String = str(s_chk.get("t", ""))
 		if (st_c == "invis" or st_c == "qblock") and not bool(s_chk.get("revealed", false)):
@@ -2614,6 +2621,10 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 				continue
 			if GridMath.aabb_overlap(b_rect, Rect2(float(s["x"]), float(s["y"]), float(s["w"]), float(s["h"]))):
 				if st == "mirror":
+					var m_key_cur: String = str(s.get("key", s.get("uuid", "")))
+					if m_key_cur != "" and str(b.get("last_mirror_key", "")) == m_key_cur:
+						break
+					b["last_mirror_key"] = m_key_cur
 					if bool(s.get("rotatable", false)):
 						var new_vel: Vector2 = GridMath.reflect_by_mirror_angle(Vector2(float(b.get("vx", 0.0)), float(b.get("vy", 0.0))), float(s.get("angle", 45.0)), 1.12)
 						b["vx"] = new_vel.x
@@ -2630,6 +2641,7 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 					emit_sfx("mirror_ping")
 					unlock_ach("mirror_bounce")
 					fire_logic_event(str(s.get("uuid", "")), "on_bullet_reflect", {})
+					break
 				elif bool(b.get("wrench_parried", false)) and int(b.get("bounce_count", 0)) < 2:
 					b["vy"] = -absf(float(b.get("vy", -280.0))) * 0.85
 					b["bounce_count"] = int(b.get("bounce_count", 0)) + 1
@@ -2696,7 +2708,7 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 					if c_scope != "":
 						world_state.apply_clock_scope(c_scope, next_clk_on, float(e.get("factor", 1.8)), str(e.get("group", "")))
 						emit_sfx("clock_low" if c_scope in ["mech_freeze", "rewind_plat"] else ("clock_high" if c_scope in ["enemy_speed", "time_loan"] else "clock_gear"))
-						if c_scope == "mech_freeze":
+						if c_scope == "mech_freeze" and str(e.get("group", "")) == "":
 							plat_freeze_timer = 5.5 if next_clk_on else 0.0
 						elif c_scope == "timer_only":
 							timer_rate = 0.0
@@ -2844,7 +2856,7 @@ func _step_bombs(dt: float, active_solids: Array) -> void:
 			bombs.remove_at(i)
 			explode_at(bx, by, 118.0, false)
 
-func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solids: Array, inp: Dictionary) -> void:
+func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: float, active_solids: Array, inp: Dictionary) -> void:
 	var p_rect: Rect2 = Rect2(float(player["x"]), float(player["y"]), float(player["w"]), float(player["h"]))
 	var props: Dictionary = lv_data.get("props", {}) if typeof(lv_data.get("props", null)) == TYPE_DICTIONARY else {}
 	var bounds_d: Dictionary = lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 })
@@ -3063,8 +3075,8 @@ func _step_core_entities(dt: float, world_dt: float, prev_y: float, active_solid
 			continue
 
 		if et == "enemy":
-			_step_s1_enemy(e, i, dt, world_dt, active_solids)
-			if i < entities.size() and entities[i] == e:
+			_step_s1_enemy(e, i, dt, enemy_dt, active_solids)
+			if i < entities.size() and is_same(entities[i], e):
 				if GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 6.0, float(e["y"]) + 6.0, float(e["w"]) - 12.0, float(e["h"]) - 12.0)):
 					kill_player(false, "enemy")
 					return

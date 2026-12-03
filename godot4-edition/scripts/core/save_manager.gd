@@ -211,7 +211,11 @@ func _apply_loaded_dictionary(d: Dictionary, is_mobile_default: bool) -> void:
 	if typeof(d.get("stats", null)) == TYPE_DICTIONARY:
 		stats = d["stats"].duplicate(true)
 	if typeof(d.get("mid_stage_session", null)) == TYPE_DICTIONARY:
-		mid_stage_session = d["mid_stage_session"].duplicate(true)
+		var raw_ms: Dictionary = d["mid_stage_session"]
+		mid_stage_session = {}
+		for mk in raw_ms.keys():
+			if raw_ms[mk] != null:
+				mid_stage_session[str(mk)] = raw_ms[mk].duplicate(true) if typeof(raw_ms[mk]) in [TYPE_DICTIONARY, TYPE_ARRAY] else raw_ms[mk]
 	else:
 		mid_stage_session = {}
 
@@ -287,28 +291,24 @@ func _write_text_file(path: String, content: String) -> bool:
 func persist() -> void:
 	var payload: Dictionary = build_save_payload()
 	var json_text: String = JSON.stringify(payload)
-
-	# 1. Rotate verified primary to backup slot before replacing primary
-	var existing_primary: Dictionary = _read_verified_slot(PRIMARY_SAVE_PATH, true)
-	if not existing_primary.is_empty():
-		_write_text_file(BACKUP_SAVE_PATH, JSON.stringify(existing_primary))
-
-	# 2. Write temp staging file, verify JSON round-trip checksum, then write primary & remove stale dest cleanly
-	if _write_text_file(TEMP_SAVE_PATH, json_text):
-		var verified_tmp: Dictionary = _read_verified_slot(TEMP_SAVE_PATH, true)
-		if not verified_tmp.is_empty():
-			_write_text_file(PRIMARY_SAVE_PATH, json_text)
-			var abs_tmp: String = ProjectSettings.globalize_path(TEMP_SAVE_PATH)
-			if FileAccess.file_exists(TEMP_SAVE_PATH):
-				DirAccess.remove_absolute(abs_tmp)
-		else:
-			_write_text_file(PRIMARY_SAVE_PATH, json_text)
-	else:
-		_write_text_file(PRIMARY_SAVE_PATH, json_text)
-
-	# 3. Always mirror backup & fallback slot so Android force-kill never loses progress
+	_write_text_file(PRIMARY_SAVE_PATH, json_text)
 	_write_text_file(BACKUP_SAVE_PATH, json_text)
-	_write_text_file(SAVE_PATH, json_text)
+
+func unlock_up_to_stage(target_stage: int) -> void:
+	var capped: int = clampi(target_stage, 1, 150)
+	for lv_i in range(1, capped):
+		var ks: String = str(lv_i)
+		cleared[ks] = true
+		if int(best_stars.get(ks, 0)) < 3:
+			best_stars[ks] = 3
+		if not medals_by_lv.has(ks) or typeof(medals_by_lv[ks]) != TYPE_DICTIONARY:
+			medals_by_lv[ks] = { "copper": true, "silver": true, "gold": false, "anti_troll": false }
+	unlocked_max = maxi(unlocked_max, capped)
+	last_lv = capped
+	if capped > 50:
+		magic_sword_unlocked = true
+	mid_stage_session = {}
+	persist()
 
 func is_stage_cleared(stage_id: int) -> bool:
 	return bool(cleared.get(str(stage_id), false))
