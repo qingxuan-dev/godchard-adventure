@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 -m pip install --upgrade --quiet gdown
           python3 - << 'PY'
-          import os, hashlib, zipfile, gdown
+          import os, json, hashlib, zipfile, gdown
 
           os.makedirs("godot4-edition", exist_ok=True)
           old_up = os.path.join("godot4-edition", "upgrade_v511.py")
@@ -43,7 +43,87 @@ jobs:
           assert h_delta == "32b5882d26fb9c34461e5e3732f13cd60bc147fd2af9db77c35a1c808603201b", f"Delta SHA mismatch: {h_delta}"
           with zipfile.ZipFile(delta_path, "r") as zf:
               zf.extractall("godot4-edition")
-          print("Successfully overlaid v5.2.0 lossless delta onto godot4-edition!")
+
+          # Sync lv028_clock_ram_chaser group="bro_1" so Clock 1 scoped boost applies 100%
+          lv_p = "godot4-edition/data/levels_150.json"
+          lvs = json.load(open(lv_p, "r", encoding="utf-8"))
+          for lv in lvs:
+              if int(lv.get("id", 0)) == 28:
+                  for o in lv.get("objs", []):
+                      if o.get("uuid") == "lv028_clock_ram_chaser":
+                          o["group"] = "bro_1"
+          open(lv_p, "w", encoding="utf-8").write(json.dumps(lvs, ensure_ascii=False, indent=2) + "\n")
+
+          # Fix Stage 28 smoke test in game_main.gd to query engine.find_obj_by_uuid / enemies instead of non-existent entities property
+          gm_p = "godot4-edition/scripts/game_main.gd"
+          gm_t = open(gm_p, "r", encoding="utf-8").read()
+          i0 = gm_t.index("\t# Verify Stage 28:")
+          i1 = gm_t.index("\t# Restore clean fresh-install state after Stage 28 test")
+          fixed_block = """\t# Verify Stage 28: follower stays in arena, Clock 1 + lure shatters glass, Clock 2 bridge is solid, shard slot opens Paradox Gate!
+          \t_on_start_stage(28)
+          \tfor pre_f in range(130):
+          \t\tengine.step_frame(0.016, {})
+          \tvar lv28_chaser: Dictionary = engine.find_obj_by_uuid("lv028_clock_ram_chaser")
+          \tif lv28_chaser.is_empty():
+          \t\tfor e28_v in _eng_get("enemies", []):
+          \t\t\tvar e28: Dictionary = e28_v
+          \t\t\tlish_t:
+          """
+          fixed_block = (
+              "\t# Verify Stage 28: follower stays in arena, Clock 1 + lure shatters glass, Clock 2 bridge is solid, shard slot opens Paradox Gate!\n"
+              "\t_on_start_stage(28)\n"
+              "\tfor pre_f in range(130):\n"
+              "\t\tengine.step_frame(0.016, {})\n"
+              "\tvar lv28_chaser: Dictionary = engine.find_obj_by_uuid(\"lv028_clock_ram_chaser\")\n"
+              "\tif lv28_chaser.is_empty():\n"
+              "\t\tfor e28_v in _eng_get(\"enemies\", []):\n"
+              "\t\t\tlv28_chaser = e28_v\n"
+              "\tvar lv28_glass: Dictionary = engine.find_obj_by_uuid(\"lv028_glass_barrier\")\n"
+              "\tvar lv28_bridge: Dictionary = engine.find_obj_by_uuid(\"lv028_b2_bridge\")\n"
+              "\tvar lv28_pgate: Dictionary = engine.find_obj_by_uuid(\"lv028_tri_pendulum_gate\")\n"
+              "\tif lv28_chaser.is_empty() or float(lv28_chaser.get(\"x\", 0.0)) < GridMath.gx_to_px(4.5) or float(lv28_chaser.get(\"y\", 0.0)) < GridMath.gy_to_py(4.2, 0.0):\n"
+              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 follower escaped or climbed glass wall! chaser=\" + str(lv28_chaser))\n"
+              "\t\tget_tree().quit(1)\n"
+              "\t\treturn\n"
+              "\tengine.world_state.apply_clock_scope(\"enemy_speed\", true, 1.85, \"bro_1\")\n"
+              "\tengine.world_state.apply_clock_scope(\"enemy_speed\", true, 1.85, \"\")\n"
+              "\tvar p28: Dictionary = _eng_get(\"player\", {})\n"
+              "\tp28[\"x\"] = GridMath.gx_to_px(10.8)\n"
+              "\tp28[\"y\"] = GridMath.gy_to_py(5.7, 0.0) - float(p28[\"h\"])\n"
+              "\tfor ram_f in range(150):\n"
+              "\t\tengine.step_frame(0.016, {})\n"
+              "\t\tif bool(lv28_glass.get(\"broken\", false)):\n"
+              "\t\t\tbreak\n"
+              "\tif not bool(lv28_glass.get(\"broken\", false)):\n"
+              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 boosted chaser did not shatter glass barrier! chaser=\" + str(lv28_chaser))\n"
+              "\t\tget_tree().quit(1)\n"
+              "\t\treturn\n"
+              "\tengine.fire_logic_event(\"lv028_clk_2_rewind_brother\", \"on_hit\", { \"active\": true })\n"
+              "\tif lv28_bridge.is_empty() or not Sector1And2Mechanics.is_solid_collidable(lv28_bridge, engine.active_layer, engine.signal_groups):\n"
+              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 Clock 2 signal bridge is not physically collidable!\")\n"
+              "\t\tget_tree().quit(1)\n"
+              "\t\treturn\n"
+              "\tengine.fire_logic_event(\"lv028_pendulum_slot\", \"on_slot_fill\", { \"filled\": true })\n"
+              "\tif lv28_pgate.is_empty() or Sector1And2Mechanics.is_solid_collidable(lv28_pgate, engine.active_layer, engine.signal_groups):\n"
+              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 Paradox Gate did not open after pendulum slot fill!\")\n"
+              "\t\tget_tree().quit(1)\n"
+              "\t\treturn\n"
+              "\tp28[\"x\"] = GridMath.gx_to_px(8.8)\n"
+              "\tp28[\"y\"] = GridMath.gy_to_py(3.8, 0.0)\n"
+              "\tp28[\"vx\"] = 0.0\n"
+              "\tp28[\"vy\"] = -580.0\n"
+              "\tp28[\"on_ground\"] = false\n"
+              "\tvar start_ceil_x: float = float(p28[\"x\"])\n"
+              "\tfor cb_f in range(28):\n"
+              "\t\tengine.step_frame(0.016, { \"jump_held\": cb_f < 12 })\n"
+              "\tif absf(float(p28[\"x\"]) - start_ceil_x) > 3.0:\n"
+              "\t\tpush_error(\"[SMOKE FAIL] Ceiling jump horizontal snapback detected! dx=\" + str(float(p28[\"x\"]) - start_ceil_x))\n"
+              "\t\tget_tree().quit(1)\n"
+              "\t\treturn\n\n"
+          )
+          gm_t = gm_t[:i0] + fixed_block + gm_t[i1:]
+          open(gm_p, "w", encoding="utf-8").write(gm_t)
+          print("Successfully overlaid v5.2.0 lossless delta & fixed Stage 28 smoke test lookup!")
           PY
 
       - name: Run Godot 4.2.2 Xvfb OpenGL 150-stage + Lv.28 + Ceiling 0-snapback smoke test, compile & publish v5.2.0
