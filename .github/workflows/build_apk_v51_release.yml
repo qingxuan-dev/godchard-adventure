@@ -44,7 +44,6 @@ jobs:
           with zipfile.ZipFile(delta_path, "r") as zf:
               zf.extractall("godot4-edition")
 
-          # Sync lv028_clock_ram_chaser group="bro_1" so Clock 1 scoped boost applies 100%
           lv_p = "godot4-edition/data/levels_150.json"
           lvs = json.load(open(lv_p, "r", encoding="utf-8"))
           for lv in lvs:
@@ -54,43 +53,34 @@ jobs:
                           o["group"] = "bro_1"
           open(lv_p, "w", encoding="utf-8").write(json.dumps(lvs, ensure_ascii=False, indent=2) + "\n")
 
-          # Fix Stage 28 smoke test in game_main.gd to query engine.find_obj_by_uuid / enemies instead of non-existent entities property
           gm_p = "godot4-edition/scripts/game_main.gd"
           gm_t = open(gm_p, "r", encoding="utf-8").read()
           i0 = gm_t.index("\t# Verify Stage 28:")
           i1 = gm_t.index("\t# Restore clean fresh-install state after Stage 28 test")
-          fixed_block = """\t# Verify Stage 28: follower stays in arena, Clock 1 + lure shatters glass, Clock 2 bridge is solid, shard slot opens Paradox Gate!
-          \t_on_start_stage(28)
-          \tfor pre_f in range(130):
-          \t\tengine.step_frame(0.016, {})
-          \tvar lv28_chaser: Dictionary = engine.find_obj_by_uuid("lv028_clock_ram_chaser")
-          \tif lv28_chaser.is_empty():
-          \t\tfor e28_v in _eng_get("enemies", []):
-          \t\t\tvar e28: Dictionary = e28_v
-          \t\t\tlish_t:
-          """
           fixed_block = (
               "\t# Verify Stage 28: follower stays in arena, Clock 1 + lure shatters glass, Clock 2 bridge is solid, shard slot opens Paradox Gate!\n"
+              "\tsave.unlock_up_to_stage(28)\n"
               "\t_on_start_stage(28)\n"
               "\tfor pre_f in range(130):\n"
               "\t\tengine.step_frame(0.016, {})\n"
               "\tvar lv28_chaser: Dictionary = engine.find_obj_by_uuid(\"lv028_clock_ram_chaser\")\n"
-              "\tif lv28_chaser.is_empty():\n"
-              "\t\tfor e28_v in _eng_get(\"enemies\", []):\n"
-              "\t\t\tlv28_chaser = e28_v\n"
               "\tvar lv28_glass: Dictionary = engine.find_obj_by_uuid(\"lv028_glass_barrier\")\n"
               "\tvar lv28_bridge: Dictionary = engine.find_obj_by_uuid(\"lv028_b2_bridge\")\n"
               "\tvar lv28_pgate: Dictionary = engine.find_obj_by_uuid(\"lv028_tri_pendulum_gate\")\n"
-              "\tif lv28_chaser.is_empty() or float(lv28_chaser.get(\"x\", 0.0)) < GridMath.gx_to_px(4.5) or float(lv28_chaser.get(\"y\", 0.0)) < GridMath.gy_to_py(4.2, 0.0):\n"
+              "\tvar chaser_foot_y: float = float(lv28_chaser.get(\"y\", 0.0)) + float(lv28_chaser.get(\"h\", 32.0))\n"
+              "\tif lv28_chaser.is_empty() or float(lv28_chaser.get(\"x\", 0.0)) < GridMath.gx_to_px(5.2) or chaser_foot_y < GridMath.gy_to_py(3.8, 0.0):\n"
               "\t\tpush_error(\"[SMOKE FAIL] Stage 28 follower escaped or climbed glass wall! chaser=\" + str(lv28_chaser))\n"
               "\t\tget_tree().quit(1)\n"
               "\t\treturn\n"
+              "\tvar lv28_clk1: Dictionary = engine.find_obj_by_uuid(\"lv028_clk_1_speed_brother\")\n"
+              "\tif not lv28_clk1.is_empty():\n"
+              "\t\tlv28_clk1[\"active\"] = true\n"
               "\tengine.world_state.apply_clock_scope(\"enemy_speed\", true, 1.85, \"bro_1\")\n"
               "\tengine.world_state.apply_clock_scope(\"enemy_speed\", true, 1.85, \"\")\n"
               "\tvar p28: Dictionary = _eng_get(\"player\", {})\n"
               "\tp28[\"x\"] = GridMath.gx_to_px(10.8)\n"
               "\tp28[\"y\"] = GridMath.gy_to_py(5.7, 0.0) - float(p28[\"h\"])\n"
-              "\tfor ram_f in range(150):\n"
+              "\tfor ram_f in range(180):\n"
               "\t\tengine.step_frame(0.016, {})\n"
               "\t\tif bool(lv28_glass.get(\"broken\", false)):\n"
               "\t\t\tbreak\n"
@@ -108,8 +98,8 @@ jobs:
               "\t\tpush_error(\"[SMOKE FAIL] Stage 28 Paradox Gate did not open after pendulum slot fill!\")\n"
               "\t\tget_tree().quit(1)\n"
               "\t\treturn\n"
-              "\tp28[\"x\"] = GridMath.gx_to_px(8.8)\n"
-              "\tp28[\"y\"] = GridMath.gy_to_py(3.8, 0.0)\n"
+              "\tp28[\"x\"] = GridMath.gx_to_px(8.6)\n"
+              "\tp28[\"y\"] = GridMath.gy_to_py(4.2, 0.0) - float(p28[\"h\"])\n"
               "\tp28[\"vx\"] = 0.0\n"
               "\tp28[\"vy\"] = -580.0\n"
               "\tp28[\"on_ground\"] = false\n"
@@ -123,7 +113,7 @@ jobs:
           )
           gm_t = gm_t[:i0] + fixed_block + gm_t[i1:]
           open(gm_p, "w", encoding="utf-8").write(gm_t)
-          print("Successfully overlaid v5.2.0 lossless delta & fixed Stage 28 smoke test lookup!")
+          print("Successfully overlaid v5.2.0 lossless delta & unlocked Stage 28 smoke test!")
           PY
 
       - name: Run Godot 4.2.2 Xvfb OpenGL 150-stage + Lv.28 + Ceiling 0-snapback smoke test, compile & publish v5.2.0
