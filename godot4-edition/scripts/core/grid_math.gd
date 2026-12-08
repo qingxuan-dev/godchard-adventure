@@ -134,7 +134,12 @@ static func reflect_by_mirror_angle(vel: Vector2, angle_deg: float, boost: float
 	var rad: float = deg_to_rad(angle_deg)
 	var tangent: Vector2 = Vector2(cos(rad), sin(rad)).normalized()
 	var normal: Vector2 = Vector2(-tangent.y, tangent.x)
-	return reflect_velocity(vel, normal, boost)
+	var out_v: Vector2 = reflect_velocity(vel, normal, boost)
+	if absf(out_v.x) < 0.05:
+		out_v.x = 0.0
+	if absf(out_v.y) < 0.05:
+		out_v.y = 0.0
+	return out_v
 
 static func is_in_sight_cone(
 	observer_pos: Vector2,

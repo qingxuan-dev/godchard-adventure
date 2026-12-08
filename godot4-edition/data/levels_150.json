@@ -322,7 +322,7 @@
       {
         "uuid": "lv001_invis_3",
         "t": "invis",
-        "x": -11.4,
+        "x": -11.8,
         "y": 6.6,
         "w": 2.2,
         "stepReveal": true
@@ -395,23 +395,23 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "别只看云朵外观——听落脚音色、看云底金属反光，并留意你的影子进入巨云下方时的变化。",
-      "medium": "踩反弹云过首段，踩空心巨云消散落入安全底道，在观察台平射卸掉终点前刀云脆核即可登顶。",
+      "light": "别只看云朵外观——听落脚音色、看云底金属反光，落入空心巨云底道后记得射亮底层信号节点开启山顶闸门。",
+      "medium": "踩反弹云过首段 -> 踩空心巨云消散落入安全底道并射亮通道上方信号节点 -> 观察台平射卸掉终点前刀云脆核登顶夺旗。",
       "full": [
-        "① 先踩第一朵承重云听沉闷落脚声，避开右侧金属反光刀云，跳上上方反弹云越至中继台。",
-        "② 踏上第二段空心巨云稍停片刻使其消散，落入底层安全通道穿过（不要跳上右侧刺台）。",
-        "③ 登上第三段观察台向终点前云朵侧面开枪击碎脆核卸下刀片，踩云登顶触碰真旗（忽略旗后刀云）。"
+        "① 先踩第一朵承重云听沉闷落脚声，避开右侧金属反光刀云，跳上上方反弹云越至中继台并点亮检查点。",
+        "② 踏上第二段空心巨云稍停使其消散，落入底层安全通道越过食人花与地刺，开枪点亮通道上方的信号节点以开启山顶闸门。",
+        "③ 登上第三段观察台向终点前云朵侧面开枪击碎脆核卸下刀片，踩云登顶穿过敞开的闸门触碰真旗（忽略旗后刀云）。"
       ]
     },
     "hintSteps": [
-      "① 先踩第一朵承重云听沉闷落脚声，避开右侧金属反光刀云，跳上上方反弹云越至中继台。",
-      "② 踏上第二段空心巨云稍停片刻使其消散，落入底层安全通道穿过（不要跳上右侧刺台）。",
-      "③ 登上第三段观察台向终点前云朵侧面开枪击碎脆核卸下刀片，踩云登顶触碰真旗（忽略旗后刀云）。"
+      "① 先踩第一朵承重云听沉闷落脚声，避开右侧金属反光刀云，跳上上方反弹云越至中继台并点亮检查点。",
+      "② 踏上第二段空心巨云稍停使其消散，落入底层安全通道越过食人花与地刺，开枪点亮通道上方的信号节点以开启山顶闸门。",
+      "③ 登上第三段观察台向终点前云朵侧面开枪击碎脆核卸下刀片，踩云登顶穿过敞开的闸门触碰真旗（忽略旗后刀云）。"
     ],
     "hintStepsEn": [
-      "1. Step on the first solid cloud, avoid the lower blade cloud, and use the upper bounce cloud to reach the mid deck.",
-      "2. Pause briefly on the giant hollow cloud so it poofs and drops you into the safe lower underpass instead of jumping onto the spiked shelf.",
-      "3. From the vantage platform, shoot the brittle blade cloud from the side to disarm it into a solid cloud and touch the real flag."
+      "1. Step on the first solid cloud, avoid the metallic blade cloud, and bounce up to the mid deck checkpoint.",
+      "2. Let the giant hollow cloud dissolve into the safe underpass, clear the hazards, and shoot the overhead signal node to open the summit gate.",
+      "3. From the vantage pad, shoot the brittle blade cloud core to disarm its blades, then climb up through the open gate to the real flag."
     ],
     "hintIllust": "hint_ill_cloud",
     "checkpoints": [],
@@ -611,7 +611,7 @@
         "uuid": "lv002_under_gate_node",
         "t": "signal_node",
         "x": 23.6,
-        "y": 5.0,
+        "y": 4.2,
         "group": "lv002_sky_gate",
         "mode": "on"
       },
@@ -893,7 +893,7 @@
         "uuid": "lv003_low_ceiling_block",
         "t": "solid",
         "x": 15.6,
-        "y": 4.6,
+        "y": 4.85,
         "w": 3.9,
         "h": 1.2,
         "skin": "steel"
@@ -1171,8 +1171,8 @@
         "uuid": "lv004_bypass_step_1",
         "t": "solid",
         "x": 6.8,
-        "y": 3.8,
-        "w": 1.6,
+        "y": 4.0,
+        "w": 2.2,
         "h": 0.6,
         "skin": "cyan"
       },
@@ -1374,10 +1374,10 @@
         "missile_ride"
       ],
       "gravity": 1.0,
-      "timeLimit": 55,
+      "timeLimit": 80,
       "dualLayer": false,
       "bossId": "",
-      "timer": 55
+      "timer": 80
     },
     "hint_tiers": {
       "light": "别踩深沟假桥！退到发射器背后让首枚裂纹弹先飞走，后续发蓝光的冷却尾壳才能安全骑乘。",
@@ -1709,23 +1709,23 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "对比三面旗布的摆动频率；真旗正面被紫墙封住，且旗杆底座盘踞着怕子弹的拟态触手。",
-      "medium": "别碰左上危险回传旗；先碰中央假旗，锁定结束瞬间反向退开，踩倒下的旗杆翻越中段，再从最右阶梯绕到右旗背面打掉触手。",
+      "light": "对比三面旗布的摆动频率；真旗正面被高墙封死，且旗台后侧盘踞着守卫，需射亮右侧节点架桥乘弹簧绕后！",
+      "medium": "忽略左上回传假旗与中央嘲讽假旗 -> 走上层踏板至右区点亮检查点 -> 射亮右侧信号节点架起信号桥，乘最右弹簧登顶击倒守卫从背面摸真旗。",
       "full": [
-        "① 忽略左上回传假旗，触碰地面中央假旗，在1秒庆祝锁定结束瞬间向左退开避开倒下的旗杆。",
-        "② 踩倒下的旗杆杠杆跳上中段天桥越至右区地面，点亮检查点。",
-        "③ 从最右侧阶梯登上真旗平台背面，开枪击灭旗底拟态触手，从背面触碰旗杆底座通关。"
+        "① 忽略左上回传假旗与地面中央嘲讽假旗，由中段上层踏板稳步跃至右区地面点亮检查点。",
+        "② 越过右区地刺与食人花，开枪击中右侧信号节点架起信号桥，跨桥踏上最右侧高台乘弹簧升空。",
+        "③ 落上真旗平台右侧背面，开枪清除旗台守卫后，从背面触碰真旗通关。"
       ]
     },
     "hintSteps": [
-      "① 忽略左上回传假旗，触碰地面中央假旗，在1秒庆祝锁定结束瞬间向左退开避开倒下的旗杆。",
-      "② 踩倒下的旗杆杠杆跳上中段天桥越至右区地面，点亮检查点。",
-      "③ 从最右侧阶梯登上真旗平台背面，开枪击灭旗底拟态触手，从背面触碰旗杆底座通关。"
+      "① 忽略左上回传假旗与地面中央嘲讽假旗，由中段上层踏板稳步跃至右区地面点亮检查点。",
+      "② 越过右区地刺与食人花，开枪击中右侧信号节点架起信号桥，跨桥踏上最右侧高台乘弹簧升空。",
+      "③ 落上真旗平台右侧背面，开枪清除旗台守卫后，从背面触碰真旗通关。"
     ],
     "hintStepsEn": [
-      "1. Skip the top-left bait flag; touch the center fake flag and immediately move back after the 1s lock to dodge its falling pole.",
-      "2. Use the fallen pole as a lever up the catwalk to reach the eastern underpass checkpoint.",
-      "3. Climb up behind the right flag, shoot the mimic tentacle at its base, and touch the pole from behind."
+      "1. Ignore the upper-left loop flag and center taunt flag; hop across the upper catwalks to the east checkpoint.",
+      "2. Clear the spikes and flower, shoot the flank signal node to extend the signal bridge, and ride the far-right spring upward.",
+      "3. Land behind the real flag deck, shoot the guard on the platform, and touch the real flag from its back side."
     ],
     "hintIllust": "hint_ill_royal",
     "checkpoints": [],
@@ -1774,7 +1774,7 @@
         "trigger_uuid": "lv006_flank_node",
         "event": "on_hit",
         "target_uuid": "lv006_flank_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv006_flank"
       }
     ],
@@ -1827,7 +1827,7 @@
         "uuid": "lv006_upper_catwalk_1",
         "t": "solid",
         "x": 8.4,
-        "y": 3.7,
+        "y": 3.55,
         "w": 3.2,
         "h": 0.6,
         "skin": "cyan"
@@ -1835,9 +1835,9 @@
       {
         "uuid": "lv006_west_spikes_1",
         "t": "spikes",
-        "x": 9.6,
+        "x": 9.8,
         "y": 2.0,
-        "w": 1.4,
+        "w": 1.0,
         "ceil": false
       },
       {
@@ -1854,8 +1854,8 @@
       {
         "uuid": "lv006_upper_catwalk_2",
         "t": "solid",
-        "x": 13.4,
-        "y": 4.2,
+        "x": 13.8,
+        "y": 4.05,
         "w": 3.6,
         "h": 0.6,
         "skin": "cyan"
@@ -1943,7 +1943,7 @@
         "t": "solid",
         "x": 24.4,
         "y": 5.2,
-        "w": 8.8,
+        "w": 7.4,
         "h": 0.6,
         "skin": "steel"
       },
@@ -1982,8 +1982,8 @@
       {
         "uuid": "lv006_catwalk2_spikes",
         "t": "spikes",
-        "x": 14.8,
-        "y": 4.8,
+        "x": 15.1,
+        "y": 4.65,
         "w": 0.85,
         "ceil": false
       }
@@ -2387,10 +2387,10 @@
         "interact"
       ],
       "gravity": 1.0,
-      "timeLimit": 48,
+      "timeLimit": 80,
       "dualLayer": false,
       "bossId": "",
-      "timer": 48
+      "timer": 80
     },
     "hint_tiers": {
       "light": "玻璃墙有两种破法：打左上红钟（或直接射击巡逻怪激怒它）再跳上长阳台引怪撞碎玻璃；或者站中阶朝左上斜镜开枪折射破窗！",
@@ -2467,6 +2467,13 @@
         "target_uuid": "lv008_timer_gate",
         "action": "open_gate",
         "group": "lv008_timer_gate"
+      },
+      {
+        "id": "lv008_lg_glass_open_balcony",
+        "trigger_uuid": "lv008_zone_glass_wall",
+        "event": "on_break",
+        "target_uuid": "lv008_balcony_end_wall",
+        "action": "retract_wall"
       }
     ],
     "objs": [
@@ -2607,7 +2614,7 @@
       {
         "uuid": "lv008_z2_phase_step",
         "t": "phase_plat",
-        "x": 16.0,
+        "x": 16.3,
         "y": 3.2,
         "w": 2.0,
         "h": 0.68,
@@ -2900,9 +2907,9 @@
         "uuid": "lv009_blast_reflect_mirror",
         "t": "mirror",
         "x": 12.8,
-        "y": 3.2,
+        "y": 2.95,
         "w": 0.6,
-        "h": 2.0,
+        "h": 2.25,
         "rotatable": true,
         "angle": 0,
         "reflectsBomb": true
@@ -3001,16 +3008,16 @@
         "x": 29.8,
         "y": 2.0,
         "w": 2.4,
-        "h": 2.5,
+        "h": 2.0,
         "skin": "cyan"
       },
       {
         "uuid": "lv009_chimney_updraft",
         "t": "wind_zone",
         "x": 28.8,
-        "y": 4.4,
+        "y": 3.8,
         "w": 3.2,
-        "h": 3.8,
+        "h": 4.6,
         "vx": -25.0,
         "vy": -210.0,
         "windVx": -0.5,
@@ -3019,7 +3026,7 @@
       {
         "uuid": "lv009_chimney_step_3",
         "t": "solid",
-        "x": 21.8,
+        "x": 21.2,
         "y": 6.6,
         "w": 2.8,
         "h": 0.6,
@@ -3028,7 +3035,7 @@
       {
         "uuid": "lv009_shard_obj_01",
         "t": "mem_shard",
-        "x": 23.0,
+        "x": 22.4,
         "y": 7.6,
         "optional": true
       },
@@ -3172,6 +3179,20 @@
         "event": "on_bullet_reflect",
         "target_uuid": "lv010_s4_sky_ladder_1",
         "action": "reveal"
+      },
+      {
+        "id": "lv010_lg_reveal_2",
+        "trigger_uuid": "lv010_s4_shard_glint_mirror",
+        "event": "on_bullet_reflect",
+        "target_uuid": "lv010_s4_sky_ladder_2",
+        "action": "reveal_invis"
+      },
+      {
+        "id": "lv010_lg_reveal_3",
+        "trigger_uuid": "lv010_s4_shard_glint_mirror",
+        "event": "on_bullet_reflect",
+        "target_uuid": "lv010_s4_sky_ladder_3",
+        "action": "reveal_invis"
       }
     ],
     "objs": [
@@ -3475,23 +3496,23 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "注意护盾的金属边——中段上方的磁花专吸带盾目标，末端封门前则需要重达2格的护盾压住配重台。",
-      "medium": "前段举盾挡弹 -> 花区前卸盾走地面低洞 -> 检查点后拿盾（或射开信号桥）过刺 -> 在门前配重台上卸下护盾压开门锁。",
+      "light": "注意护盾的金属边——顶盾挡下前段飞弹耗掉护盾后，无盾穿过低顶磁吸花走廊，末端再用新护盾压开配重门！",
+      "medium": "前段顶盾挡下裂纹飞弹耗尽旧盾 -> 无盾穿过下方低洞避开磁吸花 -> 检查点后领新盾（并射亮信号桥）过刺 -> 在门前配重秤按交互键卸下护盾（重2）开门。",
       "full": [
-        "① 顶出开局护盾挡下迎面飞弹，在进入低顶花区前按交互键将护盾卸在置盾架上。",
-        "② 无盾穿过下方低洞（避免被上方磁吸花拉起）并跳过末端便便点亮检查点，顶出二号护盾（或射击信号节点搭桥）越过两排地刺。",
-        "③ 若护盾已耗可在秤前补给砖重领护盾，站到门前配重台上按交互键卸下护盾（重2）压开终点大门，跳过食人花触碰真旗。"
+        "① 顶出首块护盾挡下迎面裂纹飞弹（护盾抵消飞弹后自动解除），无盾安全穿过前方低顶通道，避免被上方磁吸花拉扯。",
+        "② 跳过通道出口便便点亮检查点，顶出二号护盾并开枪点亮高处信号节点架起信号桥，轻松越过双排地刺。",
+        "③ 若护盾已耗可在秤上方补给砖重领护盾，站到门前配重秤上按交互键卸下护盾（重2）压开终点大门，跳过食人花触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 顶出开局护盾挡下迎面飞弹，在进入低顶花区前按交互键将护盾卸在置盾架上。",
-      "② 无盾穿过下方低洞（避免被上方磁吸花拉起）并跳过末端便便点亮检查点，顶出二号护盾（或射击信号节点搭桥）越过两排地刺。",
-      "③ 若护盾已耗可在秤前补给砖重领护盾，站到门前配重台上按交互键卸下护盾（重2）压开终点大门，跳过食人花触碰真旗。"
+      "① 顶出首块护盾挡下迎面裂纹飞弹（护盾抵消飞弹后自动解除），无盾安全穿过前方低顶通道，避免被上方磁吸花拉扯。",
+      "② 跳过通道出口便便点亮检查点，顶出二号护盾并开枪点亮高处信号节点架起信号桥，轻松越过双排地刺。",
+      "③ 若护盾已耗可在秤上方补给砖重领护盾，站到门前配重秤上按交互键卸下护盾（重2）压开终点大门，跳过食人花触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Hit the first shield block to block the incoming missile, then unequip your shield before entering the magnetic flower tunnel.",
-      "2. Pass safely under the magnetic flowers, jump the poop to reach the checkpoint, and cross the spike strips via shield or signal bridge.",
-      "3. Refill your shield if needed, press Interact on the weight scale to drop the shield (weight 2) and hold the exit gate open, then touch the real flag."
+      "1. Hit the first shield block to tank the incoming missile (consuming the shield), then walk unshielded through the low tunnel beneath the magnetic flowers.",
+      "2. Hop over the exit hazard to the checkpoint, grab the second shield, and shoot the bridge node to cross the spike pit.",
+      "3. Refill your shield above the scale if needed, press Interact on the weight scale to place your shield (weight 2) and open the gate, then jump the flower to the flag."
     ],
     "hintIllust": "hint_ill_alchemy",
     "checkpoints": [],
@@ -3535,18 +3556,11 @@
     ],
     "logic_graph": [
       {
-        "id": "lv011_lg_unequip_safe_flower",
-        "trigger_uuid": "lv011_shield_unequip_rack",
-        "event": "on_shield_drop",
-        "target_uuid": "lv011_mag_flower_1",
-        "action": "disable_magnetic_pull"
-      },
-      {
         "id": "lv011_lg_bridge_open",
         "trigger_uuid": "lv011_bridge_node",
         "event": "on_hit",
         "target_uuid": "lv011_spike_sig_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv011_bridge"
       },
       {
@@ -3765,8 +3779,8 @@
       {
         "uuid": "lv011_shield_box_3",
         "t": "qblock",
-        "x": 29.6,
-        "y": 4.1,
+        "x": 30.8,
+        "y": 5.1,
         "invis": false,
         "loot": "shield",
         "respawnOnReset": true
@@ -4245,7 +4259,7 @@
         "uuid": "lv013_upper_greedy_bridge",
         "t": "solid",
         "x": 6.4,
-        "y": 5.8,
+        "y": 5.5,
         "w": 6.2,
         "h": 0.6,
         "skin": "copper"
@@ -4254,7 +4268,7 @@
         "uuid": "lv013_greedy_bait_coin_1",
         "t": "coin",
         "x": 6.8,
-        "y": 6.5,
+        "y": 6.2,
         "weight": 2,
         "placeable": false,
         "overloadsScale": true,
@@ -4264,7 +4278,7 @@
         "uuid": "lv013_greedy_bait_coin_2",
         "t": "coin",
         "x": 8.4,
-        "y": 6.5,
+        "y": 6.2,
         "weight": 2,
         "placeable": false,
         "overloadsScale": true,
@@ -4274,7 +4288,7 @@
         "uuid": "lv013_greedy_spikes",
         "t": "spikes",
         "x": 9.4,
-        "y": 6.4,
+        "y": 6.1,
         "w": 1.2,
         "ceil": false
       },
@@ -4282,7 +4296,7 @@
         "uuid": "lv013_greedy_bait_coin_3",
         "t": "coin",
         "x": 10.8,
-        "y": 6.5,
+        "y": 6.2,
         "weight": 2,
         "placeable": false,
         "overloadsScale": true,
@@ -4292,7 +4306,7 @@
         "uuid": "lv013_greedy_bait_coin_4",
         "t": "coin",
         "x": 11.8,
-        "y": 6.5,
+        "y": 6.2,
         "weight": 2,
         "placeable": false,
         "overloadsScale": true,
@@ -4408,7 +4422,8 @@
         "w": 3.2,
         "h": 0.6,
         "targetWeight": 2,
-        "unlockGroup": "lv013_gate"
+        "unlockGroup": "lv013_gate",
+        "linkedGateUuid": "lv013_mid_balance_gate"
       },
       {
         "uuid": "lv013_vault_ledge",
@@ -4468,7 +4483,8 @@
         "w": 1.9,
         "h": 0.6,
         "targetWeight": 1,
-        "unlockGroup": "lv013_final"
+        "unlockGroup": "lv013_final",
+        "linkedGateUuid": "lv013_final_gate"
       },
       {
         "uuid": "lv013_final_gate",
@@ -4874,23 +4890,23 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "天下没有白送的复活券！先顶一下收银机看看掉出什么，再用地图透镜照一照头顶招牌。",
-      "medium": "撞收银机拿假币 -> 拿地图透镜照出招牌电线并射断 -> 趁商人离开进柜台后 -> 把假币塞进退货槽开门。",
+      "light": "天下没有白送的复活券！先顶收银机并拾取展台硬币，领地图透镜后射断头顶霓虹招牌开关打开柜台门。",
+      "medium": "顶收银机拿假币并拾取展台硬币 -> 领地图透镜后跳上踏板射亮招牌节点开门 -> 柜台后放硬币压秤搭桥 -> 退货槽退回假币开终门。",
       "full": [
-        "① 忽略免费复活券和磁吸护盾摊，先顶收银机拿到一枚假币，再在首摊领取地图透镜。",
-        "② 用地图透镜显形头顶招牌电线并开枪射断，商人离柜后进入收银机后方点亮检查点。",
-        "③ 将假币投入退货槽解锁金币封门，直达真旗（若误点商品也可在退货槽一键退回）。"
+        "① 忽略后两家黑店摊位，先顶出收银机假币并拾取展台硬币，在首家摊位免费领取地图透镜。",
+        "② 跳上招牌左侧踏板开枪击中霓虹招牌节点打开柜台闸门，穿过柜台后方虚墙点亮检查点。",
+        "③ 将一枚硬币放到审计配重秤上架起深坑信号桥，过桥后在退货槽按交互键投入假币开启终点大门夺旗。"
       ]
     },
     "hintSteps": [
-      "① 忽略免费复活券和磁吸护盾摊，先顶收银机拿到一枚假币，再在首摊领取地图透镜。",
-      "② 用地图透镜显形头顶招牌电线并开枪射断，商人离柜后进入收银机后方点亮检查点。",
-      "③ 将假币投入退货槽解锁金币封门，直达真旗（若误点商品也可在退货槽一键退回）。"
+      "① 忽略后两家黑店摊位，先顶出收银机假币并拾取展台硬币，在首家摊位免费领取地图透镜。",
+      "② 跳上招牌左侧踏板开枪击中霓虹招牌节点打开柜台闸门，穿过柜台后方虚墙点亮检查点。",
+      "③ 将一枚硬币放到审计配重秤上架起深坑信号桥，过桥后在退货槽按交互键投入假币开启终点大门夺旗。"
     ],
     "hintStepsEn": [
-      "1. Skip the free revive coupon; bump the cash register to get a counterfeit coin and pick up the Map Lens.",
-      "2. Reveal and shoot the shop signboard circuit so the merchant leaves the counter, then slip into the backroom.",
-      "3. Drop the counterfeit coin into the Return Slot to open the locked exit gate."
+      "1. Skip the trap stalls: bump the cash register for a fake coin, grab the display coin, and claim the free Map Lens at the first stall.",
+      "2. Hop onto the sign step and shoot the neon signboard node to open the counter gate, then pass through the back fake wall to the checkpoint.",
+      "3. Place a coin on the audit scale to activate the pit bridge, then insert the fake coin into the return slot to unlock the exit gate."
     ],
     "hintIllust": "hint_ill_royal",
     "checkpoints": [],
@@ -4960,7 +4976,7 @@
         "trigger_uuid": "lv015_audit_scale",
         "event": "on_activate",
         "target_uuid": "lv015_scale_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv015_coin_bridge"
       },
       {
@@ -5111,7 +5127,8 @@
         "w": 2.4,
         "h": 0.6,
         "targetWeight": 1,
-        "unlockGroup": "lv015_coin_bridge"
+        "unlockGroup": "lv015_coin_bridge",
+        "linkedGateUuid": "lv015_scale_bridge"
       },
       {
         "uuid": "lv015_vault_pit_bed",
@@ -5232,23 +5249,23 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "别开枪打怪（会分裂）！它追的是你的地上影子，不是你的身体。",
-      "medium": "跃过追影怪引它上窄桥 -> 踩碎坑边诱饵砖退回，让怪追影坠坑化作垫脚石壳 -> 踩壳登东台朝斜镜开枪点亮顶灯开门夺旗。",
+      "light": "别开枪打追影怪！它只追你投在地面的影子——跳上深坑上方的引诱高台把影子投向坑口即可诱它坠坑。",
+      "medium": "跃过追影怪引它上窄桥 -> 跳上坑边引诱高台走至右端把影子投向深坑诱怪坠落（切勿踩坑口紫色假砖） -> 过坑朝135°斜镜开枪点亮二号聚光灯开门夺旗。",
       "full": [
-        "① 从起点高台跃过不死追影怪，让它顺着你的影子跟在身后走上窄桥，切勿徒劳开枪。",
-        "② 点亮桥头检查点后轻踩坑边碎裂诱饵砖再退回窄桥，将影子投向深坑诱使追影怪坠坑化作垫脚石壳。",
-        "③ 踩坑中生成的怪壳跃上右侧高台，朝地面135°斜镜开枪向上折射点亮二号聚光灯打开闸门，越过地刺与骷髅花夺旗。"
+        "① 从起点高台跃过追影怪，让它顺着你的地面影子跟上窄桥并点亮检查点（切勿徒劳开枪）。",
+        "② 切勿去踩坑口无碰撞的紫色诱饵砖！直接跳上上方的青色引诱高台并走到右端，将影子投在深坑上方诱使追影怪坠坑，再直接从高台右端跃上对岸。",
+        "③ 在东岸朝地面135°斜镜平射一枪，向上折射点亮二号聚光灯打开闸门，跳过地刺与骷髅花触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 从起点高台跃过不死追影怪，让它顺着你的影子跟在身后走上窄桥，切勿徒劳开枪。",
-      "② 点亮桥头检查点后轻踩坑边碎裂诱饵砖再退回窄桥，将影子投向深坑诱使追影怪坠坑化作垫脚石壳。",
-      "③ 踩坑中生成的怪壳跃上右侧高台，朝地面135°斜镜开枪向上折射点亮二号聚光灯打开闸门，越过地刺与骷髅花夺旗。"
+      "① 从起点高台跃过追影怪，让它顺着你的地面影子跟上窄桥并点亮检查点（切勿徒劳开枪）。",
+      "② 切勿去踩坑口无碰撞的紫色诱饵砖！直接跳上上方的青色引诱高台并走到右端，将影子投在深坑上方诱使追影怪坠坑，再直接从高台右端跃上对岸。",
+      "③ 在东岸朝地面135°斜镜平射一枪，向上折射点亮二号聚光灯打开闸门，跳过地刺与骷髅花触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Hop off the starting perch over the immortal shadow-follower so it trails behind your shadow onto the narrow bridge.",
-      "2. Hit the bridge checkpoint, briefly step onto the pit-edge vanish brick and hop back so your shadow lures the monster into the pit to form a stone shell.",
-      "3. Hop off the monster's pit shell onto the eastern deck, shoot the 135-degree mirror to light the overhead lamp and open the gate, then reach the real flag."
+      "1. Leap over the shadow stalker from the starting perch so it follows your shadow onto the narrow bridge checkpoint.",
+      "2. Do not step on the fake purple bait brick at the pit lip! Hop onto the cyan lure perch above and walk to its right end to cast your shadow over the pit, dropping the stalker before jumping across.",
+      "3. Shoot the 135-degree floor mirror on the east bank to reflect upward into the second spotlight, unlocking the gate to the real flag."
     ],
     "hintIllust": "hint_ill_boss",
     "checkpoints": [],
@@ -5394,9 +5411,9 @@
       {
         "uuid": "lv016_lure_perch",
         "t": "solid",
-        "x": 16.0,
-        "y": 3.4,
-        "w": 2.9,
+        "x": 16.2,
+        "y": 3.6,
+        "w": 3.4,
         "h": 0.6,
         "skin": "cyan"
       },
@@ -5440,7 +5457,7 @@
       {
         "uuid": "lv016_lamp_2_east",
         "t": "spotlight",
-        "x": 25.65,
+        "x": 25.55,
         "y": 5.2,
         "role": "spotlight",
         "castsShadow": true,
@@ -5765,7 +5782,7 @@
         "t": "solid",
         "x": 26.2,
         "y": 5.5,
-        "w": 3.2,
+        "w": 2.8,
         "h": 0.6,
         "skin": "cyan"
       },
@@ -6088,9 +6105,9 @@
       {
         "uuid": "lv018_mirror_right_2",
         "t": "mirror",
-        "x": 20.62,
+        "x": 20.9,
         "y": 7.15,
-        "w": 0.55,
+        "w": 0.95,
         "h": 0.85,
         "rotatable": true,
         "angle": 135,
@@ -6687,6 +6704,22 @@
         "event": "on_shield_placed",
         "target_uuid": "lv020_real_flag",
         "action": "unlock_final_sanctum"
+      },
+      {
+        "id": "lv020_lg_z2_scale_latch_gate",
+        "trigger_uuid": "lv020_z2_pipe_scale",
+        "event": "on_activate",
+        "target_uuid": "lv020_z2_scale_gate",
+        "action": "open_gate",
+        "group": "lv020_z2_scale"
+      },
+      {
+        "id": "lv020_lg_z5_scale_latch_gate",
+        "trigger_uuid": "lv020_z5_shield_ballast_plate",
+        "event": "on_activate",
+        "target_uuid": "lv020_z5_sanctum_gate",
+        "action": "open_gate",
+        "group": "lv020_z5_shield"
       }
     ],
     "objs": [
@@ -6747,7 +6780,7 @@
         "skin": "copper",
         "role": "weight_scale",
         "targetWeight": 2,
-        "linkedGateUuid": "",
+        "linkedGateUuid": "lv020_z2_scale_gate",
         "unlockGroup": "lv020_z2_scale"
       },
       {
@@ -6878,7 +6911,7 @@
         "skin": "copper",
         "role": "weight_scale",
         "targetWeight": 2,
-        "linkedGateUuid": "",
+        "linkedGateUuid": "lv020_z5_sanctum_gate",
         "acceptsShield": true,
         "unlockGroup": "lv020_z5_shield"
       },
@@ -7101,12 +7134,12 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "HUD显示的是总强化时长，但花朵只认它自己‘收缩回弹后第二拍’的局部短窗口！",
-      "medium": "吃菇踩绿垫 -> 等第一朵花收缩完数两拍再碰拿护盾过刺 -> 留着后半毒药在第二排花前喝下合炸弹炸墙。",
+      "light": "先吃红菇挂毒再踩绿色解毒垫开启8秒护盾转化窗口——触碰首朵感应花可合出护盾，而后排炼金花必须带纯毒（无解毒窗口）触碰才能合成炸弹！",
+      "medium": "吃红菇后踩解毒垫碰首朵花拿护盾 -> 沿三层折返台登顶踩回声踏板开中门（顺带耗尽解毒窗口） -> 拿实验台毒瓶在纯毒态碰后排花合炸弹炸墙夺旗。",
       "full": [
-        "① 吃开局毒菇后踩解毒垫，别急着冲，看第一朵花完成一次收缩动作后的第二拍再碰它领护盾。",
-        "② 顶着护盾趟过地刺激活中段检查点，捡起毒药瓶先别提前耗光。",
-        "③ 走到末端第二排花前挂上毒态触碰花朵合成炸弹，轰开裂墙夺旗。"
+        "先吃左侧红菇中毒，再踩解毒台启动护盾反应窗口，趁前段感应花收缩节拍触碰它拿到护盾。",
+        "跳过中段地刺，沿右侧三层折返踏板登上高台踩下回声踏板打开中门（同时自然耗尽前段残留的解毒窗口）。",
+        "过检查点后拾取实验台保存的毒瓶，跳过地刺在纯中毒态触碰后排炼金花合成炸弹（并自动解毒），炸开碎裂墙夺旗。"
       ]
     },
     "hintSteps": [
@@ -7533,7 +7566,7 @@
         "trigger_uuid": "lv022_spark_node",
         "event": "on_hit",
         "target_uuid": "lv022_goal_sig_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv022_spark_bridge"
       }
     ],
@@ -7624,7 +7657,8 @@
         "w": 1.75,
         "h": 0.6,
         "targetWeight": 1,
-        "unlockGroup": "lv022_relay"
+        "unlockGroup": "lv022_relay",
+        "linkedGateUuid": "lv022_relay_gate"
       },
       {
         "uuid": "lv022_relay_gate",
@@ -7702,7 +7736,7 @@
       {
         "uuid": "lv022_spark_node",
         "t": "signal_node",
-        "x": 30.8,
+        "x": 31.25,
         "y": 7.2,
         "group": "lv022_spark_bridge",
         "mode": "on"
@@ -7878,7 +7912,7 @@
         "trigger_uuid": "lv023_pit_node",
         "event": "on_hit",
         "target_uuid": "lv023_shell_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv023_b1"
       },
       {
@@ -8797,8 +8831,8 @@
       "bulletUp": true
     },
     "hint_tiers": {
-      "light": "千万别直接攻击任何怪物！它们三方天生互殴，中央那面镜子能反射蝙蝠的声波。",
-      "medium": "引地面怪到镜下 -> 镜子反射声波诱蝠撞孢子怪 -> 孢子定住地面怪当垫脚上二楼 -> 引蝙蝠撞碎两把门锁。",
+      "light": "别和地面追兵纠缠！一区借中央135°斜镜折弹点亮高空节点架起信号桥乘风上二楼，二楼吃毒碰花拿孢子钥匙过毒雾门，再用双斜镜破锁。",
+      "medium": "跃过矮槛与追兵平射135°镜架桥乘风上二层 -> 拾毒药碰孢子花拿钥匙开毒雾门并踩解毒台 -> 平射135°双斜镜轰碎一号紫锁再射破二号铜锁夺旗。",
       "full": [
         "① 跃过前段矮槛与地面追兵，站在中央135°斜镜左侧平射一枪，使子弹垂直折向高处桥控节点架起峡谷信号桥，乘上升气流登上二层点亮检查点。",
         "② 在二层先拾取毒药再触碰孢子花合成【孢子通行钥匙】穿过毒雾门，立即踩解毒台净化毒素。",
@@ -8861,7 +8895,7 @@
         "trigger_uuid": "lv026_bridge_node",
         "event": "on_hit",
         "target_uuid": "lv026_canyon_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv026_bridge"
       }
     ],
@@ -8879,7 +8913,7 @@
         "uuid": "lv026_chaser_curb",
         "t": "solid",
         "x": 4.4,
-        "y": 3.8,
+        "y": 3.5,
         "w": 2.2,
         "h": 0.6,
         "skin": "steel"
@@ -8915,7 +8949,7 @@
       {
         "uuid": "lv026_bridge_node",
         "t": "signal_node",
-        "x": 10.8,
+        "x": 11.28,
         "y": 5.8,
         "group": "lv026_bridge",
         "mode": "on"
@@ -9023,9 +9057,9 @@
       {
         "uuid": "lv026_z3_mirror_high",
         "t": "mirror",
-        "x": 27.0,
+        "x": 27.3,
         "y": 7.2,
-        "w": 0.34,
+        "w": 0.95,
         "h": 0.65,
         "rotatable": true,
         "angle": 135,
@@ -9106,23 +9140,23 @@
       "bulletUp": true
     },
     "hint_tiers": {
-      "light": "先对每堵墙开一枪：穿模无声的是回环假墙（千万别钻），铛一声的是镜面墙，裂开的是藏宝墙！",
-      "medium": "跳上踏板越过一号假墙 -> 打碎三号裂墙拿镜片 -> 放回二号镜墙前折弹打响四号墙后按钮 -> 从四号墙背面进竖井。",
+      "light": "四堵墙材质各异：一号紫墙是无碰撞虚墙，二号与四号墙前各架着一组135°双斜镜可二次折射点亮高处开关，三号裂墙可直接开枪击破！",
+      "medium": "穿过一号虚墙 -> 平射二号135°双斜镜点亮上方节点开中门 -> 射破三号裂墙并顶出强化弹 -> 平射四号135°双斜镜并穿过四号虚墙开门，踩竖井弹簧登顶夺旗。",
       "full": [
-        "① 开枪辨识材质后跳上上方踏板跳过一号回环假墙与二号反射墙，击碎三号裂墙拿到镜片并存盘。",
-        "② 把镜片摆在二号反射墙前开枪，让子弹高抛折向四号墙背后的高空按钮。",
-        "③ 跳上四号墙后方天桥从背面穿过单向墙，踩中央竖井弹簧登顶触碰真旗。"
+        "① 直接穿过或跳过一号无碰撞虚墙，站在二号地面135°斜镜左侧平射一枪，经上下双斜镜二次折射点亮高处节点开启中段闸门。",
+        "② 开枪击破三号紫铜裂墙，点亮检查点并顶出上方强化子弹补给。",
+        "③ 在四号地面135°斜镜左侧平射一枪，经双镜折射点亮四号墙后高空开关，穿过四号虚墙与敞开的闸门，踩竖井弹簧登顶触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 开枪辨识材质后跳上上方踏板跳过一号回环假墙与二号反射墙，击碎三号裂墙拿到镜片并存盘。",
-      "② 把镜片摆在二号反射墙前开枪，让子弹高抛折向四号墙背后的高空按钮。",
-      "③ 跳上四号墙后方天桥从背面穿过单向墙，踩中央竖井弹簧登顶触碰真旗。"
+      "① 直接穿过或跳过一号无碰撞虚墙，站在二号地面135°斜镜左侧平射一枪，经上下双斜镜二次折射点亮高处节点开启中段闸门。",
+      "② 开枪击破三号紫铜裂墙，点亮检查点并顶出上方强化子弹补给。",
+      "③ 在四号地面135°斜镜左侧平射一枪，经双镜折射点亮四号墙后高空开关，穿过四号虚墙与敞开的闸门，踩竖井弹簧登顶触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Test each wall with a shot; hop over Wall 1 (loop fake wall) and Wall 2, then shatter Wall 3 to get the mirror shard.",
-      "2. Place the mirror shard before Wall 2 and bounce a shot into the button behind Wall 4.",
-      "3. Flank behind Wall 4 to pass through its back side and ride the shaft spring to the flag."
+      "1. Pass through Wall 1 (a fake wall) and shoot the floor 135-degree mirror before Wall 2 to double-ricochet into the high node and open the mid gate.",
+      "2. Shoot through Wall 3 (cracked destructible), tag the checkpoint, and bump the overhead block for upgraded bullets.",
+      "3. Shoot the floor 135-degree mirror before Wall 4 to hit the rear high switch, walk through fake Wall 4 and the open gate, and ride the shaft spring up to the real flag."
     ],
     "hintIllust": "hint_ill_reverse",
     "checkpoints": [],
@@ -9248,9 +9282,9 @@
       {
         "uuid": "lv027_placed_mirror_shard",
         "t": "mirror",
-        "x": 12.4,
+        "x": 12.7,
         "y": 6.0,
-        "w": 0.34,
+        "w": 0.95,
         "h": 0.65,
         "rotatable": true,
         "angle": 135,
@@ -9321,9 +9355,9 @@
       {
         "uuid": "lv027_w4_local_mirror_high",
         "t": "mirror",
-        "x": 23.0,
+        "x": 23.3,
         "y": 5.9,
-        "w": 0.34,
+        "w": 0.95,
         "h": 0.65,
         "rotatable": true,
         "angle": 135,
@@ -9433,29 +9467,29 @@
         "item_place"
       ],
       "gravity": 1.0,
-      "timeLimit": 40,
+      "timeLimit": 85,
       "dualLayer": false,
       "bossId": "",
-      "timer": 40
+      "timer": 85
     },
     "hint_tiers": {
-      "light": "防弹玻璃只能靠提速后的追兵撞碎！先打响左上的一号加速钟，再跳上上方引诱凹槽引追兵向右破窗。",
-      "medium": "先射一号加速钟提速追兵 -> 登矮槛跳进玻璃顶引诱凹槽诱怪撞碎玻璃 -> 射二号钟搭桥拾取摆锤碎片 -> 射三号钟停表并插槽开悖论门。",
+      "light": "防弹玻璃只能靠提速后的追兵撞碎！先跳射左上一号加速钟（或直接射击追兵激怒它），再踩矮槛跃上玻璃墙顶引诱凹槽引追兵向右破窗。",
+      "medium": "跳射一号加速钟提速追兵 -> 踩矮槛轻松跃上引诱凹槽走至右端诱怪撞碎玻璃 -> 射二号钟架起信号桥拾取摆锤碎片 -> 射三号钟停表并插槽同步开启双门夺旗。",
       "full": [
-        "① 先跳起开枪打响左上的一号加速钟使地面追兵提速，再踩前段矮槛跃入玻璃墙顶的引诱凹槽（走至右端X≈11），引狂暴追兵向右一头撞碎玻璃墙。",
-        "② 落回地面穿过破窗并跃过东侧矮槛，开枪激活二号钟架起信号桥，踏上平台拾取半空摆锤碎片并登上二层走廊点亮检查点。",
-        "③ 跳起开枪打响三号钟暂停全局倒计时，将摆锤碎片装入悖论门前的插槽同时打开双门，直奔真旗。"
+        "① 先跳起开枪打响左上的一号加速钟使地面追兵提速，再登上前段矮槛跃入玻璃墙顶的引诱凹槽（走至右端 X≈11.3），引提速追兵向右一头撞碎防弹玻璃墙。",
+        "② 玻璃撞碎后前方挡墙同步开启，直接向右跃下（或从下方破口穿过）越过东侧矮槛，开枪击中二号钟架起信号桥，踏上平台拾取半空摆锤碎片并登上二层走廊点亮检查点。",
+        "③ 在二层跳起开枪打响三号钟彻底暂停倒计时，将摆锤碎片装入门前插槽（同步打开悖论门与出口信号门并关停底层电锯），直奔真旗通关。"
       ]
     },
     "hintSteps": [
-      "① 先跳起开枪打响左上的一号加速钟使地面追兵提速，再踩前段矮槛跃入玻璃墙顶的引诱凹槽（走至右端X≈11），引狂暴追兵向右一头撞碎玻璃墙。",
-      "② 落回地面穿过破窗并跃过东侧矮槛，开枪激活二号钟架起信号桥，踏上平台拾取半空摆锤碎片并登上二层走廊点亮检查点。",
-      "③ 跳起开枪打响三号钟暂停全局倒计时，将摆锤碎片装入悖论门前的插槽同时打开双门，直奔真旗。"
+      "① 先跳起开枪打响左上的一号加速钟使地面追兵提速，再登上前段矮槛跃入玻璃墙顶的引诱凹槽（走至右端 X≈11.3），引提速追兵向右一头撞碎防弹玻璃墙。",
+      "② 玻璃撞碎后前方挡墙同步开启，直接向右跃下（或从下方破口穿过）越过东侧矮槛，开枪击中二号钟架起信号桥，踏上平台拾取半空摆锤碎片并登上二层走廊点亮检查点。",
+      "③ 在二层跳起开枪打响三号钟彻底暂停倒计时，将摆锤碎片装入门前插槽（同步打开悖论门与出口信号门并关停底层电锯），直奔真旗通关。"
     ],
     "hintStepsEn": [
-      "1. Jump-shoot Clock 1 first to accelerate the ground chaser, then hop from the front curb into the lure alcove above the glass wall (walk to x~11) so the boosted chaser smashes the glass barrier.",
-      "2. Drop back down through the shattered doorway, shoot Clock 2 to enable the signal bridge, grab the pendulum shard on the platform, and reach the upper gallery checkpoint.",
-      "3. Jump-shoot Clock 3 to freeze the global countdown, insert the pendulum shard into the slot before the paradox gate to open both exit gates, and touch the real flag."
+      "1. Jump-shoot Clock 1 on the upper left to speed up the ground chaser, then hop from the front curb onto the overhead lure perch (walk to X~11.3) to lure the accelerated chaser through the glass barrier.",
+      "2. Drop through the shattered glass, hop the east curb, shoot Clock 2 to activate the signal bridge, and climb up to grab the pendulum shard and tag the upper checkpoint.",
+      "3. Jump-shoot Clock 3 to freeze the countdown timer, insert the pendulum shard into the slot to open both gates and stop the lower saw, then touch the real flag."
     ],
     "hintIllust": "hint_ill_paradox",
     "checkpoints": [],
@@ -9499,11 +9533,18 @@
     ],
     "logic_graph": [
       {
+        "id": "lv028_lg_glass_retract_lintel",
+        "trigger_uuid": "lv028_glass_barrier",
+        "event": "on_break",
+        "target_uuid": "lv028_z1_lintel",
+        "action": "retract_wall"
+      },
+      {
         "id": "lv028_lg_clk2_bridge",
         "trigger_uuid": "lv028_clk_2_rewind_brother",
         "event": "on_hit",
         "target_uuid": "lv028_b2_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv028_b2"
       },
       {
@@ -9511,6 +9552,14 @@
         "trigger_uuid": "lv028_pendulum_slot",
         "event": "on_slot_fill",
         "target_uuid": "lv028_tri_pendulum_gate",
+        "action": "open_gate",
+        "group": "lv028_exit"
+      },
+      {
+        "id": "lv028_lg_slot_open_sig_gate",
+        "trigger_uuid": "lv028_pendulum_slot",
+        "event": "on_slot_fill",
+        "target_uuid": "lv028_exit_sig_gate",
         "action": "open_gate",
         "group": "lv028_exit"
       }
@@ -9528,8 +9577,8 @@
       {
         "uuid": "lv028_clk_1_speed_brother",
         "t": "clock",
-        "x": 3.4,
-        "y": 3.8,
+        "x": 3.1,
+        "y": 3.9,
         "scope": "enemy_speed",
         "effect": "speedup",
         "group": "bro_1",
@@ -9541,55 +9590,57 @@
         "t": "solid",
         "x": 4.2,
         "y": 2.0,
-        "w": 2.0,
-        "h": 2.0,
+        "w": 1.8,
+        "h": 1.8,
         "skin": "steel"
       },
       {
         "uuid": "lv028_lure_perch",
         "t": "solid",
-        "x": 6.8,
-        "y": 5.8,
-        "w": 4.6,
+        "x": 7.5,
+        "y": 5.2,
+        "w": 4.3,
         "h": 0.5,
         "skin": "cyan"
       },
       {
         "uuid": "lv028_clock_ram_chaser",
         "t": "enemy",
-        "x": 7.8,
+        "x": 7.4,
         "y": 2.0,
         "kind": "follower",
         "speed": 3.4,
         "ramsGlass": true,
-        "wireGroup": "bro_1"
+        "wireGroup": "bro_1",
+        "essentialPuzzle": true,
+        "group": "bro_1"
       },
       {
         "uuid": "lv028_glass_barrier",
         "t": "glass_panel",
-        "x": 9.6,
+        "x": 10.0,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 3.2,
         "real": true,
         "ramBreakable": true
       },
       {
         "uuid": "lv028_z1_lintel",
         "t": "solid",
-        "x": 11.4,
-        "y": 5.8,
+        "x": 11.8,
+        "y": 5.2,
         "w": 1.0,
-        "h": 5.4,
+        "h": 5.8,
         "skin": "purple"
       },
       {
         "t": "solid",
         "uuid": "lv028_chaser_east_curb",
-        "x": 11.4,
+        "x": 11.8,
         "y": 2.0,
         "w": 1.0,
-        "h": 1.8,
+        "h": 1.75,
         "skin": "steel"
       },
       {
@@ -9599,7 +9650,7 @@
         "y": 2.2,
         "scope": "rewind_plat",
         "effect": "slow_world",
-        "group": "bro_2",
+        "group": "lv028_b2",
         "hp": 1
       },
       {
@@ -9688,7 +9739,8 @@
         "x": 29.2,
         "y": 5.2,
         "w": 0.9,
-        "h": 4.2
+        "h": 4.2,
+        "harmlessWall": true
       },
       {
         "uuid": "lv028_exit_sig_gate",
@@ -9779,8 +9831,8 @@
       "bulletUp": true
     },
     "hint_tiers": {
-      "light": "正面旋转牌是障眼法！低头看中央真公主的影子举着什么颜色，再去右翼镜子里看牌背刻痕。",
-      "medium": "看影子反着拿蓝宝石翻牌 -> 右翼验货镜读出‘蓝绿红’并拿绿石 -> 左翼背身让假公主偷走诱饵石，摸王座暗格拿真红石交付。",
+      "light": "正面旋转牌是反序假象！真实顺序是‘蓝→绿→红’——先拿左中台蓝宝石，再去右翼拿绿宝石并射135°斜镜架起左翼天桥取红宝石。",
+      "medium": "先上左中台拿第一顺位蓝宝石 -> 右翼点亮检查点拿绿宝石并平射135°斜镜点亮高空节点架起左翼天桥 -> 上左翼王座扶手拿红宝石（避开下方诱饵红石与假公主）回中央交货开门。",
       "full": [
         "① 先跳上左中台拾取第一顺位的蓝宝石（严禁先碰红、绿宝石，否则顺序错误立即暴毙）。",
         "② 点亮右侧检查点并登上右翼高台拾取第二顺位的绿宝石，跳过地刺平射135°验货镜折弹点亮上方开关以架起左翼天桥。",
@@ -9843,7 +9895,7 @@
         "trigger_uuid": "lv029_mirror_seal_node",
         "event": "on_hit",
         "target_uuid": "lv029_west_vault_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv029_west_bridge"
       },
       {
@@ -10804,8 +10856,8 @@
       "bulletUp": true
     },
     "hint_tiers": {
-      "light": "正面打宝箱怪会让它闭嘴，连射镜面会自杀！把一发子弹‘借’给钢盾→右上镜→宝箱怪。",
-      "medium": "打钢盾弹上右镜喂宝箱怪 -> 站盾后让宝箱怪向背后吐弹开锁 -> 开门瞬间跳躲回弹 -> 过门打镜子关弹道。",
+      "light": "一区用135°双斜镜二次折射开闸；二区紫铜镜甲墙只吃反射弹——朝右侧宝箱怪开枪并跳上闪避踏板，借宝箱怪吐出的反射弹破墙开锁！",
+      "medium": "一区平射135°双斜镜点亮上方节点开门 -> 二区在闪避踏板旁射宝箱怪并跳起躲避，借其向左吐出的两发反射弹依次轰碎镜甲墙、点亮背面开关 -> 越过宝箱怪与末段花刺夺旗。",
       "full": [
         "① 跳下起点观察台，在一区平射135°双斜镜经二次折射点亮上方节点开启一区闸门，点亮检查点。",
         "② 二区跃过挡板与紫铜镜甲封锁墙，站在闪避踏板旁朝右侧宝箱怪开枪并立即跳上踏板躲避，让宝箱怪向左吐出的反射弹先击碎镜甲墙、第二发击中背面开关开启大门。",
@@ -10923,9 +10975,9 @@
       {
         "uuid": "lv032_z1_mirror_high",
         "t": "mirror",
-        "x": 9.2,
+        "x": 9.5,
         "y": 5.8,
-        "w": 0.34,
+        "w": 0.95,
         "h": 0.65,
         "rotatable": true,
         "angle": 135,
@@ -11128,23 +11180,23 @@
       "startShield": true
     },
     "hint_tiers": {
-      "light": "看盾面残留图标！挡过飞弹的盾不进校准台清缓存，遇到刀云就会直接过载自爆。",
-      "medium": "挡飞弹 -> 校准台清缓存 -> 开枪打碎刀云下缘脆核 -> 把盾挂架上骗骷髅花咬住，跳到花背后取盾过终点刺。",
+      "light": "开局护盾挡下飞弹后可在后方补给砖重领新盾！开枪卸掉两朵刀云脆核过渊，把护盾卸在东岸配重秤上开门，门后再顶新盾并射亮高处节点关电弧开终门。",
+      "medium": "挡飞弹后顶补给砖领新盾 -> 平射卸掉两朵刀云脆核当桥过渊 -> 站在配重秤按交互键卸盾压开一门 -> 跳过骷髅花顶出干净护盾趟过地刺，跳射高处节点关电弧开终门夺旗。",
       "full": [
-        "① 用初始护盾挡下第一发飞弹后，在校准台交互清空护盾缓存并激活中段检查点。",
-        "② 开枪打掉中段刀云下缘的脆核走过去，在三段盾牌架卸下护盾诱使骷髅花扑咬卡死。",
-        "③ 借上方踏板翻到花背后顶出干净护盾，顶盾趟过终点尖刺夺旗。"
+        "① 用初始护盾挡下迎面飞弹（或跃上矮台躲过），顶出后方问号砖补充干净护盾并点亮检查点。",
+        "② 依次开枪击碎深渊上方两朵脆核刀云使其化作安全云桥，登东岸后站在配重秤上按交互键卸下护盾（重2）压开首道闸门。",
+        "③ 借花朵上方踏板跃过骷髅花，穿过首门顶出问号砖重获护盾，趟过或跳过地刺并跳起开枪点亮高处信号节点（同步关闭电弧与终门），直奔真旗。"
       ]
     },
     "hintSteps": [
-      "① 用初始护盾挡下第一发飞弹后，在校准台交互清空护盾缓存并激活中段检查点。",
-      "② 开枪打掉中段刀云下缘的脆核走过去，在三段盾牌架卸下护盾诱使骷髅花扑咬卡死。",
-      "③ 借上方踏板翻到花背后顶出干净护盾，顶盾趟过终点尖刺夺旗。"
+      "① 用初始护盾挡下迎面飞弹（或跃上矮台躲过），顶出后方问号砖补充干净护盾并点亮检查点。",
+      "② 依次开枪击碎深渊上方两朵脆核刀云使其化作安全云桥，登东岸后站在配重秤上按交互键卸下护盾（重2）压开首道闸门。",
+      "③ 借花朵上方踏板跃过骷髅花，穿过首门顶出问号砖重获护盾，趟过或跳过地刺并跳起开枪点亮高处信号节点（同步关闭电弧与终门），直奔真旗。"
     ],
     "hintStepsEn": [
-      "1. Block the first missile, then clear your shield's damage cache at the Calibration Pad.",
-      "2. Shoot the brittle core beneath the blade cloud, then hang your shield on the rack so the skull flower bites it.",
-      "3. Vault behind the stuck flower, reclaim a clean shield, and cross the final spikes."
+      "1. Block or hop the missile, bump the question block to refresh your shield, and tag the checkpoint.",
+      "2. Shoot both brittle blade clouds across the chasm to turn them into safe platforms, then press Interact on the east weight scale to place your shield (weight 2) and open the first gate.",
+      "3. Hop over the flower via the flank ledge, bump the post-gate block for a fresh shield, cross the spikes, and jump-shoot the upper node to disable the arc and open the final gate."
     ],
     "hintIllust": "hint_ill_alchemy",
     "checkpoints": [],
@@ -11296,7 +11348,8 @@
         "w": 2.6,
         "h": 0.75,
         "targetWeight": 2,
-        "unlockGroup": "lv033_rack_gate"
+        "unlockGroup": "lv033_rack_gate",
+        "linkedGateUuid": "lv033_rack_gate_door"
       },
       {
         "uuid": "lv033_s3_shield_biter_flower",
@@ -11309,7 +11362,7 @@
         "uuid": "lv033_flank_over_flower",
         "t": "solid",
         "x": 27.2,
-        "y": 3.8,
+        "y": 3.5,
         "w": 2.6,
         "h": 0.6,
         "skin": "cyan"
@@ -11327,14 +11380,14 @@
         "x": 30.6,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.6,
+        "h": 5.0,
         "group": "lv033_rack_gate"
       },
       {
         "uuid": "lv033_east_roof",
         "t": "solid",
         "x": 30.0,
-        "y": 6.6,
+        "y": 7.0,
         "w": 9.8,
         "h": 5.2,
         "skin": "purple"
@@ -11378,7 +11431,7 @@
         "x": 36.8,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.6,
+        "h": 5.0,
         "group": "lv033_z3"
       },
       {
@@ -11443,23 +11496,23 @@
       "bulletUp": true
     },
     "hint_tiers": {
-      "light": "核心只会死记你最常用的路线动作！故意喂它一个假习惯，再走上方维护梁抄它后路。",
-      "medium": "左路喂跳跃记录 -> 中路不连跳骗核心封中路 -> 爬高层维护梁用背后镜面反射打断学习线 -> 先站定再下蹲让复制体撞开锁。",
+      "light": "底层中路布满锯轮与高压电弧！先踩亮左路起跳感应垫解锁高层维护梁闸门，走顶梁末端借45°斜镜折弹击穿下方自适应核心。",
+      "medium": "先踩左路地面感应垫解锁顶梁闸门 -> 沿阶梯登上高层维护梁点亮检查点 -> 梁端平射45°斜镜向下折弹击中核心开内门 -> 落下踩亮终门踏板夺旗。",
       "full": [
-        "① 从起点旁阶梯依次跃上左路越刺踏板与高层维护梁。",
-        "② 在高层维护梁点亮检查点，向右平射末端45°斜镜，将子弹垂直折向下方的自适应核心打开终点大门。",
-        "③ 从维护梁右端缺口直接落到地面触发垫上，穿过已敞开的终点门夺取真旗。"
+        "① 先踩亮起点右侧地面的一号感应踏板（X=5.0）以打开高层维护梁入口闸门，再顺阶梯跃上高层维护梁（切勿走底层电弧锯轮路）。",
+        "② 沿高层维护梁向右点亮检查点，在梁右端朝45°斜镜平射一枪，使子弹垂直向下折射命中自适应核心打开内层闸门。",
+        "③ 从维护梁右端缺口落下，踩亮外层闸门前的回声踏板（X=33.2）打开末道门，直取真旗。"
       ]
     },
     "hintSteps": [
-      "① 从起点旁阶梯依次跃上左路越刺踏板与高层维护梁。",
-      "② 在高层维护梁点亮检查点，向右平射末端45°斜镜，将子弹垂直折向下方的自适应核心打开终点大门。",
-      "③ 从维护梁右端缺口直接落到地面触发垫上，穿过已敞开的终点门夺取真旗。"
+      "① 先踩亮起点右侧地面的一号感应踏板（X=5.0）以打开高层维护梁入口闸门，再顺阶梯跃上高层维护梁（切勿走底层电弧锯轮路）。",
+      "② 沿高层维护梁向右点亮检查点，在梁右端朝45°斜镜平射一枪，使子弹垂直向下折射命中自适应核心打开内层闸门。",
+      "③ 从维护梁右端缺口落下，踩亮外层闸门前的回声踏板（X=33.2）打开末道门，直取真旗。"
     ],
     "hintStepsEn": [
-      "1. Climb the steps near spawn onto the upper maintenance beam.",
-      "2. Activate the beam checkpoint and shoot the 45-degree rear mirror on the right to bounce a bullet straight down into the adaptive core.",
-      "3. Drop off the right end of the beam onto the ground pad, pass through the unlocked exit gate, and touch the real flag."
+      "1. Step on the ground sensor pad at X=5.0 first to unlock the high maintenance beam gate, then climb the steps onto the high beam.",
+      "2. Tag the checkpoint along the high beam and shoot the 45-degree mirror at the right end to reflect straight down into the adaptive core, opening the inner gate.",
+      "3. Drop down past the housing, step on the final pad at X=33.2 to open the outer gate, and claim the real flag."
     ],
     "hintIllust": "hint_ill_missile",
     "checkpoints": [],
@@ -11762,23 +11815,23 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "别直接上楼拿钥匙！如果不先在‘现在’撞松三扇门，回到现在时完好的门会把钥匙封死在墙里。",
-      "medium": "现在时间把三扇门各撞一下 -> 碰涵洞沙漏倒放上顶楼 -> 把钥匙推到裂缝边 -> 恢复现在夹出钥匙开终点槽。",
+      "light": "三扇门封死了去路？前两扇悖论门前各有一只时空沙漏，触碰沙漏即可触发回溯解锁悖论门，第三扇则是可直接穿过的虚墙！",
+      "medium": "碰门前地面沙漏依次开启前两扇悖论门 -> 穿过第三道紫色虚墙点亮检查点 -> 踩右侧弹簧登上二层回廊拾取悖论钥匙 -> 落回右侧将钥匙装入终点插槽同步开启双门夺旗。",
       "full": [
-        "① 借助门前矮阶与门顶踏板依次翻越三扇紧闭的悖论塔门，激活地面检查点。",
-        "② 越过地面沙漏先踩右侧弹簧登上顶层回廊，拾取回廊上的悖论钥匙。",
-        "③ 携带钥匙触碰顶层左侧沙漏回溯返回地面，将钥匙装入终点门前的插槽解锁悖论门夺旗。"
+        "① 向右触碰一号门前的时空沙漏（X=6.8）触发时空回溯，直接穿过敞开的一号与二号悖论塔门（顺路可碰二号沙漏），再直接穿过第三道紫色无碰撞虚墙点亮检查点。",
+        "② 来到右侧竖井踩高弹力弹簧（X=28.4）跃上二层悖论回廊，向左拾取回廊中央的【悖论钥匙】。",
+        "③ 携带悖论钥匙从回廊右端落回地面，在门前插槽（X=30.8）按交互键装入钥匙，同步开启悖论终门与信号闸门，直取真旗。"
       ]
     },
     "hintSteps": [
-      "① 借助门前矮阶与门顶踏板依次翻越三扇紧闭的悖论塔门，激活地面检查点。",
-      "② 越过地面沙漏先踩右侧弹簧登上顶层回廊，拾取回廊上的悖论钥匙。",
-      "③ 携带钥匙触碰顶层左侧沙漏回溯返回地面，将钥匙装入终点门前的插槽解锁悖论门夺旗。"
+      "① 向右触碰一号门前的时空沙漏（X=6.8）触发时空回溯，直接穿过敞开的一号与二号悖论塔门（顺路可碰二号沙漏），再直接穿过第三道紫色无碰撞虚墙点亮检查点。",
+      "② 来到右侧竖井踩高弹力弹簧（X=28.4）跃上二层悖论回廊，向左拾取回廊中央的【悖论钥匙】。",
+      "③ 携带悖论钥匙从回廊右端落回地面，在门前插槽（X=30.8）按交互键装入钥匙，同步开启悖论终门与信号闸门，直取真旗。"
     ],
     "hintStepsEn": [
-      "1. Use the steps and overhead ledges to vault over the three closed tower doors and hit the checkpoint.",
-      "2. Hop past the lower hourglass onto the right spring to reach the upper gallery and pick up the paradox key.",
-      "3. Touch the upper-left hourglass while holding the key to rewind back down, insert the key into the culvert slot to open the exit gate, and touch the flag."
+      "1. Touch the hourglass before Door 1 (X=6.8) to trigger paradox unlock, walk through Paradox Doors 1 & 2, and pass straight through the third purple fake wall to the checkpoint.",
+      "2. Bounce on the spring at X=28.4 up to the upper paradox gallery and pick up the Paradox Key.",
+      "3. Drop back down on the right and press Interact at the key slot (X=30.8) to unlock both exit gates and reach the real flag."
     ],
     "hintIllust": "hint_ill_paradox",
     "checkpoints": [],
@@ -11855,7 +11908,8 @@
         "x": 9.2,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.6
+        "h": 5.6,
+        "harmlessWall": true
       },
       {
         "uuid": "lv035_over_d1",
@@ -11889,7 +11943,8 @@
         "x": 19.4,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.6
+        "h": 5.6,
+        "harmlessWall": true
       },
       {
         "uuid": "lv035_over_d2",
@@ -11914,7 +11969,7 @@
         "x": 22.8,
         "y": 2.0,
         "w": 1.8,
-        "h": 1.2,
+        "h": 1.0,
         "skin": "cyan"
       },
       {
@@ -11930,9 +11985,9 @@
         "uuid": "lv035_over_d3",
         "t": "solid",
         "x": 21.8,
-        "y": 6.2,
+        "y": 5.4,
         "w": 1.0,
-        "h": 2.4,
+        "h": 3.2,
         "skin": "purple"
       },
       {
@@ -11951,15 +12006,15 @@
       {
         "uuid": "lv035_upper_tower_spring",
         "t": "spring",
-        "x": 28.2,
+        "x": 28.4,
         "y": 2.0
       },
       {
         "uuid": "lv035_upper_paradox_gallery",
         "t": "solid",
         "x": 22.8,
-        "y": 6.2,
-        "w": 5.2,
+        "y": 5.4,
+        "w": 4.8,
         "h": 0.6,
         "skin": "cyan"
       },
@@ -11974,7 +12029,7 @@
         "uuid": "lv035_rewind_paradox_key",
         "t": "root_item",
         "x": 25.2,
-        "y": 6.8,
+        "y": 6.0,
         "respawnOnReset": true
       },
       {
@@ -12015,7 +12070,8 @@
         "x": 32.6,
         "y": 2.0,
         "w": 0.9,
-        "h": 4.8
+        "h": 4.8,
+        "harmlessWall": true
       },
       {
         "uuid": "lv035_exit_sig_gate",
@@ -12076,23 +12132,23 @@
       "mirrorInput": true
     },
     "hint_tiers": {
-      "light": "整关向西（左）走！隔墙镜像慢固定拍数复刻你的旧输入，别硬冲跟它撞墙。",
-      "medium": "左移让镜像踩一板后停步钻门 -> 二段故意反跳让镜像碰轨道开关 -> 三段蹲下让镜像跳踩二板 -> 打爆诅咒图腾恢复正常操作。",
+      "light": "本关全程向西（左）推进且开启了左右镜像输入（按右向左走、按左向右走）！中段别忘了射亮断渊上方的信号节点架起峡谷双保险桥。",
+      "medium": "反向按键向左走踩一号板开首门 -> 背对害羞砖或踏上中段台阶射亮断渊上方节点架起峡谷桥（亦可乘穿梭台）过渊 -> 踩二号板并开枪击中诅咒图腾关锯开门夺旗。",
       "full": [
-        "① 本关全程开启左右镜像输入（按右向左走、按左向右走），向左踩亮一号压力板打开首道闸门。",
-        "② 跃上中段台阶，搭乘往复穿梭平台越过断渊激活中段检查点。",
-        "③ 继续向左踩亮二号压力板并开枪射击诅咒图腾打开终门，直取真旗。"
+        "① 本关全程开启左右镜像输入（按右向左走、按左向右走）：向左跳过地刺踩亮一号压力板打开首道闸门。",
+        "② 跃上中段台阶，开枪点亮断渊上方的轨道信号节点架起峡谷信号桥（或搭乘上方往复穿梭平台）越过深渊并点亮检查点。",
+        "③ 继续向左跳过地刺踩亮二号压力板打开前门，再开枪击中前方的诅咒图腾（同步停下锯轮并开启终门），直取真旗。"
       ]
     },
     "hintSteps": [
-      "① 本关全程开启左右镜像输入（按右向左走、按左向右走），向左踩亮一号压力板打开首道闸门。",
-      "② 跃上中段台阶，搭乘往复穿梭平台越过断渊激活中段检查点。",
-      "③ 继续向左踩亮二号压力板并开枪射击诅咒图腾打开终门，直取真旗。"
+      "① 本关全程开启左右镜像输入（按右向左走、按左向右走）：向左跳过地刺踩亮一号压力板打开首道闸门。",
+      "② 跃上中段台阶，开枪点亮断渊上方的轨道信号节点架起峡谷信号桥（或搭乘上方往复穿梭平台）越过深渊并点亮检查点。",
+      "③ 继续向左跳过地刺踩亮二号压力板打开前门，再开枪击中前方的诅咒图腾（同步停下锯轮并开启终门），直取真旗。"
     ],
     "hintStepsEn": [
-      "1. Controls are mirrored (press Right to move Left); head left onto Plate 1 to open the first gate and hit Checkpoint 1.",
-      "2. Hop onto the mid step and ride the shuttle platform across the abyss to Checkpoint 2.",
-      "3. Step onto Plate 2 and shoot the curse controller to open the final gate and touch the real flag."
+      "1. Left/Right controls are mirrored all stage (press Right to move West/Left): hop the spikes and step on Plate 1 to open the first gate.",
+      "2. Climb the mid step and shoot the overhead track node to extend the canyon signal bridge (or ride the shuttle platform) across to the checkpoint.",
+      "3. Hop the spikes onto Plate 2 to open the inner gate, then shoot the curse totem to stop the saw and unlock the final gate to the real flag."
     ],
     "hintIllust": "hint_ill_reverse",
     "checkpoints": [],
@@ -12140,7 +12196,7 @@
         "trigger_uuid": "lv036_mirror_track_switch",
         "event": "on_hit",
         "target_uuid": "lv036_canyon_bridge",
-        "action": "enable_platform",
+        "action": "activate_platform",
         "group": "lv036_g2"
       },
       {
@@ -12242,7 +12298,7 @@
         "uuid": "lv036_seg2_shuttle_plat",
         "t": "rail_plat",
         "x": -21.8,
-        "y": 4.0,
+        "y": 3.6,
         "w": 2.5,
         "h": 0.68,
         "dx": -2.4,
@@ -12396,23 +12452,23 @@
       "bossId": ""
     },
     "hint_tiers": {
-      "light": "天桥金币在背景墙上根本没有倒影！而那堵紫墙这回偏偏是实心的，真线索印在商店‘无用收据’背面。",
-      "medium": "不踩假金币桥 -> 进绿管按住左键走维护口 -> 跳越真紫墙 -> 商店领‘无用收据’压住X=33.6暗钮降下实墙。",
+      "light": "空中金币桥是无碰撞全息假桥！直接钻入桥前地面绿管越过深渊，而右侧紫墙是真砖墙需踩矮阶翻越，最后拿摊位上方的收据压块装入插槽开门。",
+      "medium": "无视空中假金币桥直接进地面绿管过渊 -> 踩矮台翻过实心紫墙点亮检查点 -> 跳上二号摊位顶层拾取‘收据镇纸’ -> 装入实墙前插槽降下大门夺旗。",
       "full": [
-        "① 无视无倒影的空中金币桥，钻入地面绿管时按住反向键从维护出口出来。",
-        "② 踩矮台翻过实心紫墙点亮检查点，跳过假地图摊，在二号摊位领取‘无用收据’读背面坐标。",
-        "③ 将收据放在实墙前X=33.6的隐藏按钮上，实墙下降后直取真旗。"
+        "① 无视无碰撞的空中假金币桥，走到首段地面右端在绿管口按下键/交互键直接传送越过深渊。",
+        "② 登上矮阶翻越这堵实心紫墙并点亮检查点，跳过黑店摊位跃上二号摊位上方搁板（X=30.8），拾取【无用收据】镇纸。",
+        "③ 携带收据在终点实墙前的插槽（X=34.4）按交互键装入，实墙闸门开启后直取真旗。"
       ]
     },
     "hintSteps": [
-      "① 无视无倒影的空中金币桥，钻入地面绿管时按住反向键从维护出口出来。",
-      "② 踩矮台翻过实心紫墙点亮检查点，跳过假地图摊，在二号摊位领取‘无用收据’读背面坐标。",
-      "③ 将收据放在实墙前X=33.6的隐藏按钮上，实墙下降后直取真旗。"
+      "① 无视无碰撞的空中假金币桥，走到首段地面右端在绿管口按下键/交互键直接传送越过深渊。",
+      "② 登上矮阶翻越这堵实心紫墙并点亮检查点，跳过黑店摊位跃上二号摊位上方搁板（X=30.8），拾取【无用收据】镇纸。",
+      "③ 携带收据在终点实墙前的插槽（X=34.4）按交互键装入，实墙闸门开启后直取真旗。"
     ],
     "hintStepsEn": [
-      "1. Skip the reflectionless skybridge coins and hold reverse while entering the green pipe to take the maintenance exit.",
-      "2. Hop over the solid purple wall, hit the checkpoint, and grab the 'Useless Receipt' (skip the fake map).",
-      "3. Place the receipt on the hidden button printed on its back to lower the solid wall and reach the flag."
+      "1. Ignore the intangible hologram coin bridge and enter the ground green pipe to warp across the abyss.",
+      "2. Use the step block to climb over the solid purple wall to the checkpoint, then hop onto the shelf above the second stall (X=30.8) to pick up the receipt weight.",
+      "3. Insert the receipt weight into the floor slot at X=34.4 to open the exit wall and touch the real flag."
     ],
     "hintIllust": "hint_ill_reverse",
     "checkpoints": [],
@@ -12644,14 +12700,14 @@
         "x": 36.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 4.8,
+        "h": 5.2,
         "group": "lv037_exit"
       },
       {
         "uuid": "lv037_exit_roof",
         "t": "solid",
         "x": 33.4,
-        "y": 6.8,
+        "y": 7.2,
         "w": 7.4,
         "h": 5.0,
         "skin": "steel"
@@ -13531,6 +13587,13 @@
         "event": "on_hit",
         "target_uuid": "lv040_curator_grand_gate",
         "action": "open_gate"
+      },
+      {
+        "id": "lv040_lg_h6_seal_open_wall",
+        "trigger_uuid": "lv040_h6_chrono_seal",
+        "event": "on_break",
+        "target_uuid": "lv040_h6_lure_wall",
+        "action": "retract_wall"
       }
     ],
     "objs": [
@@ -13596,9 +13659,9 @@
       {
         "uuid": "lv040_h2_far_lock_mirror",
         "t": "mirror",
-        "x": 23.25,
+        "x": 23.7,
         "y": 7.25,
-        "w": 0.28,
+        "w": 0.95,
         "h": 0.45,
         "rotatable": true,
         "angle": 135,
@@ -13768,7 +13831,7 @@
         "x": 80.6,
         "y": 2.0,
         "w": 1.6,
-        "h": 2.0
+        "h": 1.8
       },
       {
         "uuid": "lv040_h6_clk_accel_enemy",
@@ -13796,9 +13859,9 @@
         "t": "solid",
         "skin": "steel",
         "x": 85.0,
-        "y": 5.8,
+        "y": 5.2,
         "w": 4.0,
-        "h": 0.6
+        "h": 0.5
       },
       {
         "uuid": "lv040_h6_chrono_seal",
@@ -13806,7 +13869,7 @@
         "x": 87.2,
         "y": 2.0,
         "w": 1.0,
-        "h": 3.8,
+        "h": 3.2,
         "real": true,
         "ramBreakable": true
       },
@@ -13853,7 +13916,8 @@
         "x": 96.4,
         "y": 6.4,
         "w": 0.9,
-        "h": 5.5
+        "h": 5.5,
+        "harmlessWall": true
       },
       {
         "uuid": "lv040_sanctum_roof",
@@ -13876,10 +13940,19 @@
         "uuid": "lv040_h6_lure_wall",
         "t": "solid",
         "x": 89.0,
-        "y": 5.8,
+        "y": 5.2,
         "w": 0.8,
-        "h": 6.2,
+        "h": 6.8,
         "skin": "purple"
+      },
+      {
+        "uuid": "lv040_h6_east_curb",
+        "t": "solid",
+        "x": 88.8,
+        "y": 2.0,
+        "w": 0.8,
+        "h": 1.75,
+        "skin": "steel"
       }
     ]
   },
@@ -13925,23 +13998,23 @@
       "ruleShuffle": true
     },
     "hint_tiers": {
-      "light": "别站在可变云和花上发呆！只有灰色中性石柱不受5秒钟声换规则影响。",
-      "medium": "站石柱听5秒钟声 -> 红花变安全瞬间冲过 -> 拨中央规则牌提前半拍 -> 把金币放地上借换规则瞬间变成锁规则压板。",
+      "light": "每5秒切换一次花与云的善恶相位！蓝云在初始A相可踩、B相带刀；红花与末段刀云在B相（第5~10秒）无害可直穿，记得把金币放上配重秤开门！",
+      "medium": "A相踩两朵蓝云上中段石柱点亮检查点 -> 趁B相（红花变安全虚影）穿过红花廊拾取金币并放上配重秤开门 -> 等下一轮B相安全窗口冲过末段刀云与双花夺旗。",
       "full": [
-        "① 本关每5秒切换一次花与云的善恶相位：跳上一号安全石柱等待第5秒相位翻转，趁红花变为无害虚影时迅速冲上二号石柱点亮检查点。",
-        "② 可顺路拾取金币并在石柱或转换板旁观察下一轮5秒读秒。",
-        "③ 趁下一轮安全相位开启的5秒窗口果断冲过末段两朵相位花，跃上终点石柱触碰真旗。"
+        "① 本关每5秒翻转一次善恶法则（A相蓝云安全/红花致命，B相红花与刀云无害/蓝云带刀）：开局趁A相踩两朵蓝云跃上中段安全石柱点亮检查点。",
+        "② 在石柱上等待第5秒切换至B相安全窗口，趁两朵红花化作无害虚影迅速穿过低顶廊，拾取金币并站在配重秤（X=26.8）按交互键放币打开闸门。",
+        "③ 在门前观察读秒，趁下一轮B相开启的5秒安全窗口果断直穿末段相位刀云与两朵相位花，跃上终点石柱触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 本关每5秒切换一次花与云的善恶相位：跳上一号安全石柱等待第5秒相位翻转，趁红花变为无害虚影时迅速冲上二号石柱点亮检查点。",
-      "② 可顺路拾取金币并在石柱或转换板旁观察下一轮5秒读秒。",
-      "③ 趁下一轮安全相位开启的5秒窗口果断冲过末段两朵相位花，跃上终点石柱触碰真旗。"
+      "① 本关每5秒翻转一次善恶法则（A相蓝云安全/红花致命，B相红花与刀云无害/蓝云带刀）：开局趁A相踩两朵蓝云跃上中段安全石柱点亮检查点。",
+      "② 在石柱上等待第5秒切换至B相安全窗口，趁两朵红花化作无害虚影迅速穿过低顶廊，拾取金币并站在配重秤（X=26.8）按交互键放币打开闸门。",
+      "③ 在门前观察读秒，趁下一轮B相开启的5秒安全窗口果断直穿末段相位刀云与两朵相位花，跃上终点石柱触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Rules swap every 5 seconds: wait on Neutral Pillar 1 until the 5s phase flip turns red flowers harmless, then sprint to Pillar 2 and hit the checkpoint.",
-      "2. Watch the 5-second rhythm before the final flower pair.",
-      "3. Sprint past the final two phase-swapping flowers during the harmless phase window and hop onto the goal pillar."
+      "1. Rules swap every 5s (Phase A: blue clouds safe / red flowers lethal; Phase B: flowers & blade cloud harmless / blue clouds lethal): cross the two blue clouds in Phase A to the mid pillar checkpoint.",
+      "2. Wait for Phase B at the 5s chime, dash through the two harmless red flowers under the low roof, grab the coin, and press Interact on the scale (X=26.8) to open the gate.",
+      "3. On the next Phase B 5s window, sprint straight through the phase blade cloud and final two phase flowers onto the goal pillar."
     ],
     "hintIllust": "hint_ill_cloud",
     "checkpoints": [],
@@ -14127,7 +14200,8 @@
         "w": 2.0,
         "h": 0.75,
         "targetWeight": 1,
-        "unlockGroup": "lv041_gate"
+        "unlockGroup": "lv041_gate",
+        "linkedGateUuid": "lv041_rule_gate"
       },
       {
         "uuid": "lv041_rule_gate",
@@ -14248,23 +14322,23 @@
       "weightedCoins": true
     },
     "hint_tiers": {
-      "light": "第一轮直接冲终点会导致第三轮没桥可走！复制机会把你留在上一轮的金币和木板位置带进下一轮。",
-      "medium": "一轮把金币压左开关再进二轮 -> 二轮看币影穿假墙并把木板推到最右 -> 三轮踩倒悬在半空的木板背面打爆复制机。",
+      "light": "本关需连续触旗完成3轮升级循环！每轮先射亮起点终端开一门、捡币放秤架桥过坑，再穿假墙点爆报错弹窗顶部[X]，乘弹簧登顶射开终门触旗。",
+      "medium": "射起点终端并放币压秤架桥过坑 -> 穿中段假墙，跳射报错弹窗顶部红栏[X]关锯 -> 踩弹簧登顶射碎复制机并点亮节点开终门（连过3轮破除循环）。",
       "full": [
-        "① 本关需连续完成3轮循环破除复制机（每轮触旗推进一轮进度）：沿地面穿过中段假墙抵达右侧弹簧。",
-        "② 踩右侧高弹力弹簧跃上高空倒悬踏板，再跳上右上复制机高台。",
-        "③ 用强化子弹击碎高台上的关卡复制机后触碰旗帜，连续完成三轮即可彻底打破循环通关！"
+        "① 本关需连续完成3轮循环（第2、3轮会追加追兵与花朵）：开局先开枪激活左侧根终端（X=3.4），拾取金币放到配重秤上架起深坑信号桥。",
+        "② 过桥穿过一区闸门与紫色虚墙并点亮检查点，跳起瞄准伪报错弹窗顶部红栏 [X] 开枪将其关闭（同步停下前方锯轮）。",
+        "③ 踩右侧弹簧（X=29.8）跃上高空踏板与右上高台，开枪击碎复制机并点亮后方信号节点开启终门触旗，连续完成3轮即可彻底通关！"
       ]
     },
     "hintSteps": [
-      "① 本关需连续完成3轮循环破除复制机（每轮触旗推进一轮进度）：沿地面穿过中段假墙抵达右侧弹簧。",
-      "② 踩右侧高弹力弹簧跃上高空倒悬踏板，再跳上右上复制机高台。",
-      "③ 用强化子弹击碎高台上的关卡复制机后触碰旗帜，连续完成三轮即可彻底打破循环通关！"
+      "① 本关需连续完成3轮循环（第2、3轮会追加追兵与花朵）：开局先开枪激活左侧根终端（X=3.4），拾取金币放到配重秤上架起深坑信号桥。",
+      "② 过桥穿过一区闸门与紫色虚墙并点亮检查点，跳起瞄准伪报错弹窗顶部红栏 [X] 开枪将其关闭（同步停下前方锯轮）。",
+      "③ 踩右侧弹簧（X=29.8）跃上高空踏板与右上高台，开枪击碎复制机并点亮后方信号节点开启终门触旗，连续完成3轮即可彻底通关！"
     ],
     "hintStepsEn": [
-      "1. Clear 3 consecutive loops to break the stage copier: run right through the mid fake wall to the ascent spring.",
-      "2. Bounce off the spring onto the suspended ceiling board, then hop onto the upper copier deck.",
-      "3. Shoot the stage copier machine and touch the flag across all 3 loops to win!"
+      "1. Complete 3 escalating loops to break the copier: shoot the start root terminal (X=3.4), grab the coin, and place it on the scale to bridge the pit.",
+      "2. Pass the gate and fake wall to the checkpoint, then jump-shoot the top red [X] bar of the error popup to close it and stop the saw.",
+      "3. Bounce up the spring (X=29.8) to the upper copier deck, shoot through the copier machine into the signal node to open the gate, and touch the flag across all 3 loops!"
     ],
     "hintIllust": "hint_ill_paradox",
     "checkpoints": [],
@@ -14322,6 +14396,14 @@
         "target_uuid": "lv042_copier_gate",
         "action": "open_gate",
         "group": "lv042_exit"
+      },
+      {
+        "id": "lv042_lg_scale_bridge",
+        "trigger_uuid": "lv042_coin_scale",
+        "event": "on_activate",
+        "target_uuid": "lv042_pit_bridge",
+        "action": "activate_platform",
+        "group": "lv042_bridge"
       }
     ],
     "objs": [
@@ -14359,7 +14441,8 @@
         "w": 2.6,
         "h": 0.75,
         "targetWeight": 1,
-        "unlockGroup": "lv042_bridge"
+        "unlockGroup": "lv042_bridge",
+        "linkedGateUuid": "lv042_pit_bridge"
       },
       {
         "uuid": "lv042_pit_bridge",
@@ -14590,23 +14673,23 @@
       "bulletUp": true
     },
     "hint_tiers": {
-      "light": "真声音撞墙有双重回声，假广播干巴巴没有回声！而且黑暗里连射会引来听音追兵（已配无障碍音色字幕）。",
-      "medium": "5秒记轮廓 -> 单发敲近墙测距 -> 无视无回声广播，依次摸双回声灯塔底座点灯 -> 关掉第四座假灯塔恢复全景。",
+      "light": "别信‘前方直行’假广播，也别钻中段双回声回环绿管！射开首堵测距墙后走上方平台越过追兵，钻入右侧单回声捷径管并打灭第四座干扰假灯塔即可开门。",
+      "medium": "射碎首堵测距墙翻越断口 -> 忽略17格处双回声陷阱管，跃过追兵钻入27格单回声真管上高台 -> 开枪打灭第四座干扰聚光灯（X=32.8）开启反转闸门夺旗。",
       "full": [
-        "① 开局5秒记清首道断口上方矮台，灯灭后朝近墙开一枪听回声跳过断口，摸亮一号双回声灯塔。",
-        "② 落回中段点亮检查点，收枪安静越过追兵摸亮二号、三号灯塔底座。",
-        "③ 交互或单发关闭三号塔右侧的无回声干扰假灯塔，全场灯光恢复后跳上终点台夺旗。"
+        "① 开枪击破首堵回声测距墙（X=6.8），无视假广播牌，借上方踏板跳过首道深渊并点亮中段检查点。",
+        "② 切勿钻入X=17处的双回声回环陷阱绿管！跳过或越过巡逻追兵来到X=27处，按下键/交互键钻入单回声真捷径管登上右侧高台。",
+        "③ 走过三号真灯塔后，开枪打灭右侧第四座干扰聚光灯（X=32.8）以解封反转信号闸门，登上终点高台触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 开局5秒记清首道断口上方矮台，灯灭后朝近墙开一枪听回声跳过断口，摸亮一号双回声灯塔。",
-      "② 落回中段点亮检查点，收枪安静越过追兵摸亮二号、三号灯塔底座。",
-      "③ 交互或单发关闭三号塔右侧的无回声干扰假灯塔，全场灯光恢复后跳上终点台夺旗。"
+      "① 开枪击破首堵回声测距墙（X=6.8），无视假广播牌，借上方踏板跳过首道深渊并点亮中段检查点。",
+      "② 切勿钻入X=17处的双回声回环陷阱绿管！跳过或越过巡逻追兵来到X=27处，按下键/交互键钻入单回声真捷径管登上右侧高台。",
+      "③ 走过三号真灯塔后，开枪打灭右侧第四座干扰聚光灯（X=32.8）以解封反转信号闸门，登上终点高台触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Memorize the layout during the 5s preview, tap one shot on the near wall for echo range, and skip the echo-free PA broadcast.",
-      "2. Touch the bases of the double-echo beacons without rapid-firing near the sound hunter.",
-      "3. Shut off the 4th false beacon to restore full lighting and leap to the goal."
+      "1. Shoot through the echo range wall (X=6.8), ignore the fake PA sign, and hop across the upper platforms over the first chasm to the checkpoint.",
+      "2. Skip the double-echo loop trap pipe at X=17! Leap past the hunter to X=27 and enter the single-echo shortcut pipe up to the east cliff.",
+      "3. Past Beacon 3, shoot out Beacon 4 (the false jammer spotlight at X=32.8) to open the inverted gate and reach the real flag."
     ],
     "hintIllust": "hint_ill_boss",
     "checkpoints": [],
@@ -14919,23 +15002,23 @@
       "startJumps": 2
     },
     "hint_tiers": {
-      "light": "凡是靠近会歪头、快摆、闪光或底座连着暗线的全是提线假旗！先借四号暴躁旗破墙。",
-      "medium": "靠近不碰观察反应 -> 引四号追击假旗撞破管道房墙 -> 进墙后打断控制总线冻住七面假旗 -> 踩左塔弹簧摸塔顶无控线真旗。",
+      "light": "地面与悬崖上的七面旗全是假旗！先靠近四号逃逸拟态旗诱它向右逃窜坠渊解封闸门，去最右端打断总控制节点后，钻回程绿管回起点乘弹簧上左塔摸真旗。",
+      "medium": "跳过前三面假旗 -> 靠近四号拟态旗诱它向右跑落深渊解封管道房闸门 -> 登右端高台射亮七旗总控节点 -> 钻X=33.2回程绿管回起点踩左塔弹簧登顶夺旗。",
       "full": [
-        "① 沿地面走过前三面假旗不碰，靠近四号拟态旗引它向右扑撞击碎管道房铜裂墙。",
-        "② 走进管道房点亮检查点，开枪打断里面的总控制线，七面假旗立刻全部停摆。",
-        "③ 折返左侧踩高塔弹簧二段跳登上塔顶，触摸唯一没有控制线的静默真旗过关。"
+        "① 切勿触碰沿途任何假旗！跳过前三面假旗，靠近四号拟态旗（X=22.0）后稍候，诱使它向右惊慌逃窜坠入深渊，自动解封前方的管道房闸门。",
+        "② 穿过闸门点亮检查点，越过五号假旗与回程绿管，跳上最右侧悬崖跳过六、七号假旗，开枪点亮尽头的总控总线节点（X=42.2）以开启左塔顶门。",
+        "③ 折返钻入地面回程绿管（X=33.2）瞬移回起点，踩最左侧瞭望塔弹簧（X=1.6）配合空中连跳登上塔顶，穿过敞开的闸门触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 沿地面走过前三面假旗不碰，靠近四号拟态旗引它向右扑撞击碎管道房铜裂墙。",
-      "② 走进管道房点亮检查点，开枪打断里面的总控制线，七面假旗立刻全部停摆。",
-      "③ 折返左侧踩高塔弹簧二段跳登上塔顶，触摸唯一没有控制线的静默真旗过关。"
+      "① 切勿触碰沿途任何假旗！跳过前三面假旗，靠近四号拟态旗（X=22.0）后稍候，诱使它向右惊慌逃窜坠入深渊，自动解封前方的管道房闸门。",
+      "② 穿过闸门点亮检查点，越过五号假旗与回程绿管，跳上最右侧悬崖跳过六、七号假旗，开枪点亮尽头的总控总线节点（X=42.2）以开启左塔顶门。",
+      "③ 折返钻入地面回程绿管（X=33.2）瞬移回起点，踩最左侧瞭望塔弹簧（X=1.6）配合空中连跳登上塔顶，穿过敞开的闸门触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Approach flags without touching to spot their reactions, then bait Mimic Flag #4 into smashing the Pipe Room wall.",
-      "2. Enter the Pipe Room and shoot the Master Control Bus so all seven wired fake flags freeze stiff.",
-      "3. Bounce up the western watchtower and touch the only unwired, motionless real flag."
+      "1. Do not touch any decoy flags! Hop past the first three, then approach Flag 4 (X=22.0) so it flees right into the pit and unlocks the pipe-room gate.",
+      "2. Tag the checkpoint, climb the far-right cliff past Flags 6 & 7, and shoot the master control bus node at X=42.2 to unlock the left watchtower gate.",
+      "3. Drop back to the return pipe at X=33.2 to warp near spawn, then bounce on the far-left spring (X=1.6) up to the watchtower summit real flag."
     ],
     "hintIllust": "hint_ill_royal",
     "checkpoints": [],
@@ -15257,31 +15340,31 @@
         "push_terrain"
       ],
       "gravity": 1.0,
-      "timeLimit": 55,
+      "timeLimit": 80,
       "dualLayer": false,
       "bossId": "",
-      "timer": 55,
+      "timer": 80,
       "poopRain": true,
       "startJumps": 1
     },
     "hint_tiers": {
-      "light": "收集金币只会增加你的体重压沉平台！先等三块落物掉进左下回收槽帮你升起第一级阶梯。",
-      "medium": "左下回收槽接3块升一阶 -> 推滑移块垫住二阶 -> 让重物压住三阶反拉顶门 -> 上四阶钻侧洞绕开顶上假领奖台。",
+      "light": "天空会定时落下便便雨且顶上领奖台是假旗！沿阶梯快速攀登（若山顶门未开可射亮四阶上方的辅助节点），在山顶直接钻右侧紫色虚墙小洞摸真旗。",
+      "medium": "沿一、二阶跃过便便点亮检查点 -> 跨隐形砖或三阶配重台登上四阶并顺手射亮上方辅助节点确保顶门敞开 -> 忽略上方假领奖台，直接穿右侧紫虚墙夺旗。",
       "full": [
-        "① 注意天空定时落下的便便雨，迅速跃上一阶（跳过滑移物）并攀上二阶点亮检查点。",
-        "② 三阶上的重块已将配重台压至平衡从而拉开山顶闸门，轻快跃上三阶再跳过重块登上四阶。",
-        "③ 穿过敞开的山顶闸门，别跳上方悬浮假领奖台，直接从右侧紫色虚墙小洞穿过触碰真旗。"
+        "① 注意躲避天空定时落下的便便雨，迅速跃上一阶（跳过台上便便）并攀上二阶点亮检查点。",
+        "② 借中段隐形踏板跃上三阶配重台，跳过重物登上四阶（顺手向四阶上方的辅助信号节点开一枪即可确保山顶闸门敞开）。",
+        "③ 穿过山顶闸门后切勿跳上方悬浮假领奖台，直接沿水平台面穿过右侧紫色虚墙小洞（X=36.2）触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 注意天空定时落下的便便雨，迅速跃上一阶（跳过滑移物）并攀上二阶点亮检查点。",
-      "② 三阶上的重块已将配重台压至平衡从而拉开山顶闸门，轻快跃上三阶再跳过重块登上四阶。",
-      "③ 穿过敞开的山顶闸门，别跳上方悬浮假领奖台，直接从右侧紫色虚墙小洞穿过触碰真旗。"
+      "① 注意躲避天空定时落下的便便雨，迅速跃上一阶（跳过台上便便）并攀上二阶点亮检查点。",
+      "② 借中段隐形踏板跃上三阶配重台，跳过重物登上四阶（顺手向四阶上方的辅助信号节点开一枪即可确保山顶闸门敞开）。",
+      "③ 穿过山顶闸门后切勿跳上方悬浮假领奖台，直接沿水平台面穿过右侧紫色虚墙小洞（X=36.2）触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Watch out for falling poop rain and climb quickly through Stair 1 and Stair 2 to Checkpoint 1.",
-      "2. Leave the heavy block balanced on Stair 3 so it holds the summit gate open, and hop onto Stair 4 for Checkpoint 2.",
-      "3. Pass the open summit gate, ignore the floating fake podium above, and walk straight through the purple side fake wall to the real flag."
+      "1. Keep moving to dodge the periodic poop rain, hop onto Stair 1 over the hazard, and climb to the Stair 2 checkpoint.",
+      "2. Hop across to Stair 3 and Stair 4, shooting the overhead aux signal node at X=28.2 to guarantee the summit gate stays open.",
+      "3. Walk through the summit gate, ignore the elevated fake podium flag, and pass straight through the purple fake-wall hole at X=36.2 to the real flag."
     ],
     "hintIllust": "hint_ill_cloud",
     "checkpoints": [],
@@ -15328,16 +15411,16 @@
         "id": "lv045_lg_chute_bridge",
         "trigger_uuid": "lv045_side_recycle_chute",
         "event": "on_activate",
-        "target_uuid": "world",
-        "action": "set_signal",
+        "target_uuid": "lv045_chute_step_bridge",
+        "action": "activate_platform",
         "group": "lv045_chute_ok"
       },
       {
         "id": "lv045_lg_basin3_open_top_gate",
         "trigger_uuid": "lv045_basin_stair_3_counterpull",
         "event": "on_activate",
-        "target_uuid": "world",
-        "action": "set_signal",
+        "target_uuid": "lv045_counterpull_top_gate",
+        "action": "open_gate",
         "group": "lv045_top"
       }
     ],
@@ -15361,7 +15444,7 @@
         "skin": "copper",
         "role": "weight_scale",
         "targetWeight": 3,
-        "linkedGateUuid": "",
+        "linkedGateUuid": "lv045_chute_step_bridge",
         "collectsFallingPoop": true,
         "unlockGroup": "lv045_chute_ok",
         "group": "lv045_chute_ok"
@@ -15531,9 +15614,9 @@
       {
         "uuid": "lv045_floor_spikes_1",
         "t": "spikes",
-        "x": 14.2,
+        "x": 14.4,
         "y": 2.0,
-        "w": 1.6,
+        "w": 1.15,
         "ceil": false
       },
       {
@@ -15638,23 +15721,23 @@
       "startJumps": 1
     },
     "hint_tiers": {
-      "light": "公主开启了严格顺序校验——菜单正面是反的，必须按镜中背面的‘蓝→绿→红’顺序拾取宝石！",
-      "medium": "先借左台右缘跳取蓝宝石 -> 右翼拿绿宝石 -> 最后回左台拿红宝石交给公主开门（先碰红宝石会直接判负）。",
+      "light": "菜单正面是反的，镜中背面真实顺序是‘蓝→绿→红’！切勿硬闯左侧未解锁的金库门，先从东侧矮阶登左中台拿蓝石、去右翼拿绿石，再放币压秤（或射校准节点）开左门取红石。",
+      "medium": "踩X=12.8矮阶登左中台先拿蓝宝石 -> 去右翼点亮检查点拿绿宝石 -> 拾金币放中央空秤盘（或射上方PAN-CAL节点）打开左翼金库门取红宝石 -> 交公主（或射右端ROYAL-KEY）开终门夺旗。",
       "full": [
-        "① 切勿先碰红宝石（顺序错即死）！先观察右侧半空镜面读出菜单背面真实顺序为‘蓝→绿→红’。",
-        "② 跃过左侧空秤盘与铜虚墙，借左翼高台右缘（避开台左红宝石）跃上左中平台先取第一顺位的蓝宝石，再去右翼点亮检查点并取第二顺位的绿宝石。",
-        "③ 最后返回左翼拾取第三顺位的红宝石，找大厅中央公主验货打开皇家大门触碰真旗。"
+        "① 严格按‘蓝→绿→红’顺序收宝石（切勿先闯左侧封闭金库门）！先踩中央偏左矮阶（X=12.8）穿过或越过铜虚墙，跃上左中平台拾取第一顺位的【蓝宝石】。",
+        "② 前往右翼跳过地刺与巡逻守卫，点亮检查点并跃上右翼平台拾取第二顺位的【绿宝石】（顺路拾取一枚金币）。",
+        "③ 返回中央将金币放到空秤盘上（或直接开枪点亮秤盘上方的 PAN-CAL 节点）开启左翼金库闸门，取走【红宝石】交给中央公主开启皇家大门夺旗。"
       ]
     },
     "hintSteps": [
-      "① 切勿先碰红宝石（顺序错即死）！先观察右侧半空镜面读出菜单背面真实顺序为‘蓝→绿→红’。",
-      "② 跃过左侧空秤盘与铜虚墙，借左翼高台右缘（避开台左红宝石）跃上左中平台先取第一顺位的蓝宝石，再去右翼点亮检查点并取第二顺位的绿宝石。",
-      "③ 最后返回左翼拾取第三顺位的红宝石，找大厅中央公主验货打开皇家大门触碰真旗。"
+      "① 严格按‘蓝→绿→红’顺序收宝石（切勿先闯左侧封闭金库门）！先踩中央偏左矮阶（X=12.8）穿过或越过铜虚墙，跃上左中平台拾取第一顺位的【蓝宝石】。",
+      "② 前往右翼跳过地刺与巡逻守卫，点亮检查点并跃上右翼平台拾取第二顺位的【绿宝石】（顺路拾取一枚金币）。",
+      "③ 返回中央将金币放到空秤盘上（或直接开枪点亮秤盘上方的 PAN-CAL 节点）开启左翼金库闸门，取走【红宝石】交给中央公主开启皇家大门夺旗。"
     ],
     "hintStepsEn": [
-      "1. Do NOT touch the Red gem first! Check the back mirror on the right to read the true strict order: Blue -> Green -> Red.",
-      "2. Hop past the empty scale and left fake door, use the right edge of the left ledge to jump up for the Blue gem first, then hit the right checkpoint and grab the Green gem.",
-      "3. Return to the left ledge for the Red gem, deliver all three to the Princess in the center, and pass the open royal gate to the real flag."
+      "1. Collect gems strictly in Blue -> Green -> Red order! Climb the step at X=12.8 up to the mid-left ledge to grab the Blue Gem first.",
+      "2. Head east past the spikes and guard to tag the checkpoint, hop onto the right ledge for the Green Gem, and grab a coin.",
+      "3. Place a coin on the center scale (or shoot the overhead PAN-CAL node) to open the left vault gate for the Red Gem, then visit the Princess in the center to open the royal gate."
     ],
     "hintIllust": "hint_ill_royal",
     "checkpoints": [],
@@ -15701,8 +15784,8 @@
         "id": "lv046_lg_pan_unlock",
         "trigger_uuid": "lv046_empty_pan_scale",
         "event": "on_activate",
-        "target_uuid": "world",
-        "action": "set_signal",
+        "target_uuid": "lv046_left_vault_gate",
+        "action": "open_gate",
         "group": "lv046_pan_ok"
       },
       {
@@ -15745,7 +15828,7 @@
         "skin": "copper",
         "role": "weight_scale",
         "targetWeight": 1,
-        "linkedGateUuid": "",
+        "linkedGateUuid": "lv046_left_vault_gate",
         "unlockGroup": "lv046_pan_ok",
         "group": "lv046_pan_ok"
       },
@@ -15893,7 +15976,7 @@
         "uuid": "lv046_upper_gallery_ledge",
         "t": "solid",
         "x": 14.5,
-        "y": 6.2,
+        "y": 5.8,
         "w": 4.0,
         "h": 0.6
       },
@@ -16307,9 +16390,9 @@
       {
         "uuid": "lv047_temple3_top_mirror",
         "t": "mirror",
-        "x": 29.4,
+        "x": 29.5,
         "y": 6.2,
-        "w": 0.34,
+        "w": 0.95,
         "h": 0.65,
         "rotatable": true,
         "angle": 135
@@ -16417,23 +16500,23 @@
       "startJumps": 1
     },
     "hint_tiers": {
-      "light": "别直接射作者之手！每次空投前它的手腕电缆都会闪烁，而且它最馋涂了花粉的假控制台。",
-      "medium": "引追踪花到镜前开枪定住 -> 让落锤砸花掉花粉 -> 花粉放假控制台骗手抓台露电缆 -> 跳锤台引落锤砸断电缆。",
+      "light": "终点前有内外两道独立闸门！既要上重锤台拾取花粉核心装入假导演控制台，也要跳起射碎控制台右上方的手腕电缆（或点亮其上方节点）才能双门全开！",
+      "medium": "借观测台越过追踪花与斜镜 -> 登重锤台拾取花粉核心并点亮检查点 -> 花粉装入假控制台开外门，再跳射右上方青色手腕电缆（X=26.2）开内门 -> 越刺夺旗。",
       "full": [
-        "① 注意头顶每2.4秒瞄准你落下的偷袭物保持移动，借助起点观测台越过地面追踪花与中央斜镜。",
-        "② 跃上铜色重锤台拾取花粉核心并点亮中段检查点，将花粉核心装入右侧假导演控制台解锁终点大门。",
-        "③ 避开空投落物后可顺手跳射控制台右上方暴露的手腕电缆，穿过已开启的大门触碰真旗。"
+        "① 借助起点观测台与上层廊桥越过地面追踪花、地刺与中央斜镜。",
+        "② 跃上重锤台拾取【花粉核心】并点亮检查点，在右侧假导演控制台（X=23.2）按交互键装入花粉核心以解锁外层大门。",
+        "③ 跳起开枪击碎控制台右上方的青色手腕电缆（X=26.2, Y=4.5，或点亮其上方 WRIST-CUT 节点）解锁内层大门，穿过双门跳过末段地刺触碰真旗。"
       ]
     },
     "hintSteps": [
-      "① 注意头顶每2.4秒瞄准你落下的偷袭物保持移动，借助起点观测台越过地面追踪花与中央斜镜。",
-      "② 跃上铜色重锤台拾取花粉核心并点亮中段检查点，将花粉核心装入右侧假导演控制台解锁终点大门。",
-      "③ 避开空投落物后可顺手跳射控制台右上方暴露的手腕电缆，穿过已开启的大门触碰真旗。"
+      "① 借助起点观测台与上层廊桥越过地面追踪花、地刺与中央斜镜。",
+      "② 跃上重锤台拾取【花粉核心】并点亮检查点，在右侧假导演控制台（X=23.2）按交互键装入花粉核心以解锁外层大门。",
+      "③ 跳起开枪击碎控制台右上方的青色手腕电缆（X=26.2, Y=4.5，或点亮其上方 WRIST-CUT 节点）解锁内层大门，穿过双门跳过末段地刺触碰真旗。"
     ],
     "hintStepsEn": [
-      "1. Keep moving to dodge the periodic overhead drops, jump past the stalking flower and central mirror, and hit Checkpoint 1.",
-      "2. Hop onto the copper hammer platform to pick up the pollen core and insert it into the director console slot to open the exit gate.",
-      "3. Dodge the drop, shoot the exposed cyan wrist cable, hit Checkpoint 2, and run through the open gate to the real flag."
+      "1. Use the observation alcove and upper catwalk to cross safely over the tracking flower, spikes, and central mirror.",
+      "2. Hop onto the hammer platform to grab the flower pollen, tag the checkpoint, and insert the pollen into the fake director console (X=23.2) to unlock the outer exit gate.",
+      "3. Jump-shoot the cyan wrist cable at (X=26.2, Y=4.5) (or the WRIST-CUT node above it) to unlock the inner gate, then pass both gates and hop the spikes to the real flag."
     ],
     "hintIllust": "hint_ill_boss",
     "checkpoints": [],
@@ -16648,8 +16731,8 @@
       {
         "uuid": "lv048_catwalk_right",
         "t": "solid",
-        "x": 32.5,
-        "y": 3.8,
+        "x": 32.2,
+        "y": 3.5,
         "w": 1.8,
         "h": 0.6
       },
@@ -16776,8 +16859,8 @@
       "startJumps": 1
     },
     "hint_tiers": {
-      "light": "三关各改了一条底层前提：导弹别骑、残影先关回声干扰器、时间泡里千万别自己开枪！",
-      "medium": "一区让空载导弹撞门 -> 二区2秒残影双压板开门 -> 三区开枪激活时间节点固化三级时片阶梯登顶夺旗。",
+      "light": "三试炼各有玄机：一区站在原地等导弹自行飞去撞碎铜门；二区与2秒残影同压双踏板；三区平射时间节点（X=40.0）固化两级阶梯并开启山顶闸门！",
+      "medium": "一区勿骑导弹等其自行撞门 -> 二区一板站2秒再跑二板与残影同压开门 -> 三区踏相位台平射时间节点（X=40.0）激活双信号阶梯并开顶门，连跳登顶夺旗。",
       "full": [
         "① 一区站在原地别骑导弹，等导弹自行飞过去撞碎前方铜门后翻越挡弹矮墙继续前进。",
         "② 二区在一号板站满2秒后立即跑上二号板，与2秒残影同压开门并点亮中段检查点。",
@@ -17292,7 +17375,7 @@
         "uuid": "lv050_z1_sign_lintel",
         "t": "solid",
         "x": 6.0,
-        "y": 6.2,
+        "y": 7.5,
         "w": 4.4,
         "h": 0.8,
         "skin": "purple"
@@ -17617,9 +17700,9 @@
       {
         "uuid": "lv050_z5_top_mirror",
         "t": "mirror",
-        "x": 71.05,
+        "x": 71.5,
         "y": 8.45,
-        "w": 0.28,
+        "w": 0.95,
         "h": 0.45,
         "rotatable": true,
         "angle": 135
@@ -18102,7 +18185,7 @@
         "t": "mimic_flag",
         "x": 107.0,
         "y": 2.0,
-        "mode": "sword_tame",
+        "mode": "bite",
         "fake": true,
         "fakeType": "loop_back"
       },
@@ -19161,7 +19244,7 @@
         "t": "mimic_flag",
         "x": 112.0,
         "y": 2.0,
-        "mode": "sword_tame",
+        "mode": "flee_off",
         "fake": true
       },
       {
@@ -19649,13 +19732,13 @@
     },
     "hint_tiers": {
       "light": "三扇弹窗标题栏结构不同：有真X、有会繁殖的假X，还有连着信号线的无X隐藏窗。",
-      "medium": "第一扇直接关X；第二扇千万别碰假X，踩着边框走上上方窄梁；第三扇砍断顶部信号线后变成推箱，推到右侧高墙脚下垫脚上楼。",
+      "medium": "第一扇关X并点亮HALT-X停下防火墙履带；第二扇别碰假X，踩边框跳上窄梁；第三扇砍断标题栏信号线变推箱垫脚上楼，击败宝箱怪或点亮END-SEAL开门。",
       "full": [
-        "① 第一扇普通促销弹窗右上角是真X，直接攻击或点击X即可关闭开门。",
-        "② 第二扇流氓弹窗的X是复制陷阱，从左侧踏板跳上窗口上边框压住它。",
-        "③ 把第二扇弹窗当成过渊桥梁，顺势跃上上方的后台窄梁。",
-        "④ 跃起挥剑斩断第三扇隐藏弹窗标题栏连接的信号线，令其凝固为可推方块。",
-        "⑤ 将凝固弹窗一路向右推到后台高墙根部当垫脚石，跃上高台直达出口。"
+        "① 第一扇普通弹窗直接攻击右上角真X（CLOSE-X）开门，并顺手击中上方HALT-X锁停防火墙逆向传送带。",
+        "② 第二扇流氓弹窗的X是复制陷阱，从深坑相位台跃上窗口顶部边框将其当成过渊桥梁。",
+        "③ 由第二扇弹窗边框跃上上方窄梁拾取记忆碎片（x=79），落回检查点推进。",
+        "④ 跃起挥剑斩断第三扇隐藏弹窗顶部的信号线（TITLE-WIRE），使其凝固为可推承重方块并解锁后台第一道门。",
+        "⑤ 将凝固弹窗向右推至高墙脚下垫脚跃上y=6.0后台高台，炸开宝箱怪（或点亮高处END-SEAL）开启终门夺旗。"
       ]
     },
     "hintSteps": [
@@ -19870,7 +19953,7 @@
         "popupType": "wire_pushable",
         "mode": "load_bearing",
         "titleText": "SYS_HIDDEN_WND",
-        "unlockGroup": "g55_wire_cut"
+        "unlockGroup": ""
       },
       {
         "uuid": "lv055_solid_19",
@@ -20940,13 +21023,13 @@
     },
     "hint_tiers": {
       "light": "抱起电池的瞬间你的炸弹键就会被系统上锁；注意左侧张嘴的宝箱怪和中间的绝缘管。",
-      "medium": "先钻绝缘管到网后点亮触发节点关第一道电网，再折返抱起电池穿过走廊插入终点电池槽断电开门。",
+      "medium": "先钻绝缘管到网后点亮SPIT-TRIG关首道电网；折返抱起电池穿过走廊，在中段分拣台点亮SORT-OFF关二道电弧，最终插入终点电池槽开门。",
       "full": [
-        "① 开局可先绕过或放下地面电池，前往右侧钻入绝缘传送管抵达高压电网后方。",
-        "② 射击或挥剑点亮网后的触发节点（SPIT-TRIG），直接切断第一道高压电网。",
-        "③ 经传送管返回起点拾取信号电池（带电状态下禁止投掷炸弹）。",
-        "④ 抱着信号电池安全穿过已断电的走廊，顺路跃上中段踏板收集记忆碎片。",
-        "⑤ 将信号电池送入终点前的电池插槽，关闭末段电网并开启终点大门。"
+        "① 开局先不抱电池，向右钻入x=34绝缘传送管抵达第一道高压电网后方。",
+        "② 射击或挥剑点亮触发节点（SPIT-TRIG，x=66.5）切断首道电网，经返程传送门回到起点抱起信号电池（带电时锁定炸弹键）。",
+        "③ 抱着电池穿过首道断电区，跃上x=74踏板收集记忆碎片。",
+        "④ 在中段双层分拣履带区登上y=6.0上层平台点亮分拣开关（SORT-OFF，x=78.4），关闭x=102.5分拣电弧。",
+        "⑤ 携带信号电池抵达x=134.9终端电池槽完成供能，关闭末段电网并穿过开启的大门夺旗。"
       ]
     },
     "hintSteps": [
@@ -21361,7 +21444,7 @@
         "② 来到作者之手（troll_hand）前方，抓准其张掌拍击窗口挥动破魔剑正面弹反。",
         "③ 破魔剑从窗口顶部斩开控制台防暴弹窗锁壳，显露后方密码终端。",
         "④ 攻击或交互点亮密码终端（CIPHER-PAD），开启右侧密码闸门。",
-        "⑤ 挥剑驯服或跃过门后拟态假旗，直奔最右侧真实出口旗。"
+        "⑤ 穿过密码闸门逼近拟态假旗令其逃离让路，直奔最右侧真实出口旗。"
       ]
     },
     "hintSteps": [
@@ -21545,7 +21628,7 @@
         "t": "mimic_flag",
         "x": 112.0,
         "y": 2.0,
-        "mode": "sword_tame",
+        "mode": "flee_off",
         "fake": true
       },
       {
@@ -21759,7 +21842,7 @@
         "② 进入核心室跃上左侧高台，开火或挥剑切断红线（RED-LINE）令核心过载。",
         "③ 迅速跃往右侧高台切断蓝线（BLUE-LINE）将脉冲导入地下，全程切勿触碰中央高台的绿线（GREEN-STAB）。",
         "④ 红蓝双线切断且绿线完好时，Boss核心护甲彻底崩解并开启接地钉护栏。",
-        "⑤ 落回地面用破魔剑连续斩击信号风暴核心3次将其击败，穿过开启的胜利门夺旗。"
+        "⑤ 落回地面用破魔剑连续斩击信号风暴核心3次（或穿过右侧开启的护栏直接斩击接地钉 GND-SPIKE）将其彻底击败，自动熄灭过载电弧并开启胜利门夺旗。"
       ]
     },
     "hintSteps": [
@@ -21818,12 +21901,40 @@
     ],
     "logic_graph": [
       {
+        "id": "lg_060_ring1_outer_lit",
+        "trigger_uuid": "lv060_outer_ring_n1",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "outer_lit",
+        "bossEvent": "outer_lit",
+        "once": true
+      },
+      {
+        "id": "lg_060_ring2_outer_lit",
+        "trigger_uuid": "lv060_outer_ring_n2",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "outer_lit",
+        "bossEvent": "outer_lit",
+        "once": true
+      },
+      {
+        "id": "lg_060_ring3_outer_lit",
+        "trigger_uuid": "lv060_outer_ring_n3",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "outer_lit",
+        "bossEvent": "outer_lit",
+        "once": true
+      },
+      {
         "id": "lg_060_cut_red_triggers_overload",
         "trigger_uuid": "lv060_cable_red_overload",
         "event": "on_hit",
         "target_uuid": "lv060_boss_signal_storm",
         "action": "enter_overload_phase",
-        "bossEvent": "cut_red"
+        "bossEvent": "cut_red",
+        "once": true
       },
       {
         "id": "lg_060_cut_blue_grounds_pulse",
@@ -21832,7 +21943,24 @@
         "target_uuid": "lv060_boss_signal_storm",
         "action": "divert_pulse_expose_ground_spike",
         "bossEvent": "cut_blue",
-        "group": "b60_cable"
+        "group": "b60_cable",
+        "once": true
+      },
+      {
+        "id": "lg_060_ground_spike_defeats_boss",
+        "trigger_uuid": "lv060_boss_grounding_spike",
+        "event": "on_hit",
+        "target_uuid": "lv060_boss_signal_storm",
+        "action": "sever_main_cable_defeat",
+        "once": true
+      },
+      {
+        "id": "lg_060_boss_defeat_opens_win_gate",
+        "trigger_uuid": "lv060_boss_signal_storm",
+        "event": "on_defeat",
+        "target_uuid": "lv060_boss_win_gate",
+        "action": "open",
+        "group": "b60_win"
       }
     ],
     "objs": [
@@ -21850,7 +21978,7 @@
         "t": "signal_node",
         "x": 10.0,
         "y": 5.6,
-        "group": "g60_ring",
+        "group": "g60_ring_1",
         "countGroup": "g60_ring_all",
         "mode": "on",
         "label": "RING-1"
@@ -21869,7 +21997,7 @@
         "t": "signal_node",
         "x": 22.0,
         "y": 5.6,
-        "group": "g60_ring",
+        "group": "g60_ring_2",
         "countGroup": "g60_ring_all",
         "mode": "on",
         "label": "RING-2"
@@ -21897,7 +22025,7 @@
         "t": "signal_node",
         "x": 38.0,
         "y": 5.6,
-        "group": "g60_ring",
+        "group": "g60_ring_3",
         "countGroup": "g60_ring_all",
         "mode": "on",
         "label": "RING-3"
@@ -22049,7 +22177,7 @@
         "uuid": "lv060_boss_signal_storm",
         "t": "s2_boss",
         "x": 102.0,
-        "y": 2.95,
+        "y": 2.6,
         "bossKind": "signal_storm",
         "bossKey": "lv060_signal",
         "w": 3.0,
@@ -22116,7 +22244,7 @@
         "y": 1.2,
         "w": 2.0,
         "h": 0.8,
-        "group": "g60_ring"
+        "group": "g60_ring_all"
       },
       {
         "uuid": "lv060_red_surge_arc",
@@ -22143,7 +22271,7 @@
         "y": 2.0,
         "w": 1.4,
         "h": 2.8,
-        "offGroup": "b60_spike"
+        "offGroup": "b60_win"
       },
       {
         "uuid": "lv060_cable_backup_node",
@@ -22176,7 +22304,7 @@
         "uuid": "lv060_v51_overboss_plat",
         "t": "solid",
         "x": 98.0,
-        "y": 5.9,
+        "y": 6.15,
         "w": 3.4,
         "h": 0.6,
         "skin": "steel"
@@ -22587,7 +22715,7 @@
         "uuid": "lv061_v51_catwalk_step",
         "t": "solid",
         "x": 18.8,
-        "y": 5.95,
+        "y": 6.15,
         "w": 3.0,
         "h": 0.55,
         "skin": "steel"
@@ -22652,12 +22780,13 @@
     },
     "hint_tiers": {
       "light": "白鸽既看你的武器也听地面的金属脚步声；远端视线盲区里有一只静音阀。",
-      "medium": "全程收剑顶出二段跳越过地面金属锯板静默过三鸽；出监视区后拔剑点亮保险丝（NUKE-FUSE）开隔离门夺旗。",
+      "medium": "全程收剑顶出二段跳越过锯板静默过三鸽；在x=47起依次点亮CALM-OK、MUTE-VALVE、REAR-REFLECT与NUKE-FUSE连开四道门夺旗。",
       "full": [
-        "① 进场立即按下【收剑】键并全程禁止在白鸽监视圈内开火，顶开静音鞋问号砖获得二段跳。",
-        "② 保持收剑二段跳越过地面两处锯片金属板，静默穿过三只和平白鸽的监视区。",
-        "③ 离开白鸽监视半径（x>55）后再拔剑/开火，点亮核弹保险丝节点（NUKE-FUSE）并拾取上方记忆碎片。",
-        "④ 保险丝节点激活后远端隔离门开启，向前逼近诱饵假旗令其自行逃离让路，触碰终点真旗。"
+        "① 进场立即按下【收剑】键并全程禁止在白鸽监视圈内开火，顶开x=12.5静音鞋问号砖获得二段跳。",
+        "② 保持收剑二段跳越过地面两处锯片金属板，静默穿过三只和平白鸽监视区。",
+        "③ 走出第三只白鸽监视半径后点亮x=47和平确认节点（CALM-OK）开启首道门，再激活x=62静音阀（MUTE-VALVE）开启二道门。",
+        "④ 跃上x=70.5高台拾取记忆碎片，击中x=78后反射节点（REAR-REFLECT）开启三道门。",
+        "⑤ 点亮x=84.5核弹保险丝（NUKE-FUSE）打开远端隔离门，逼近诱饵假旗令其逃离后触碰终点真旗。"
       ]
     },
     "hintSteps": [
@@ -22756,7 +22885,7 @@
         "x": 12.5,
         "y": 3.95,
         "invis": false,
-        "loot": "shield",
+        "loot": "double_jump",
         "bounceSilent": true,
         "w": 1.0
       },
@@ -23440,13 +23569,13 @@
     },
     "hint_tiers": {
       "light": "自动射击图腾每隔固定节拍替你开枪；中央吸收墙底下留了一个刚好够蹲下的安全缺口。",
-      "medium": "别拔剑，绕到图腾后让子弹打第一面镜；转第一面镜指向第二面镜，蹲进吸收墙缺口避弹，再把第二面镜调成垂直让流弹从头顶飞过去打爆高处核心。",
+      "medium": "绕过开局自动图腾，在x=35.5点亮DUCK-SAFE开门；对准x=64地面斜镜开火经顶镜折射打爆高处核心（或先打ARC-OFF再打CORE-LINK），登顶层走廊夺旗。",
       "full": [
-        "① 起步切勿拔剑乱砍，先绕到自动射击图腾后方让周期子弹射向第一面旋转镜。",
-        "② 调整第一面镜角度，使折射弹道越过吸收墙缺口导向右侧第二面镜。",
-        "③ 在折返流弹飞回前及时蹲进中央子弹吸收墙底部的缺口避开自伤。",
-        "④ 前往第二面镜将其调至垂直档位，使下一发流弹从头顶上方越过精准击碎远端核心。",
-        "⑤ 核心破碎自动关闭诅咒图腾，沿阶梯登上顶部走廊直达终点。"
+        "① 起步切勿乱砍反射镜防止流弹自伤，越过首面斜镜来到中央缺口点亮安全蹲伏节点（DUCK-SAFE，x=35.5）开启中段闸门。",
+        "② 抵达中段后朝x=64地面135°斜镜发射能量弹，子弹垂直上射命中x=63.8潜望顶镜后水平向右击碎高处远端核心（x=70.8）。",
+        "③ 若需走下层补救，也可先点亮x=70.5断弧节点（ARC-OFF）关闭地面电弧，再激活x=76.5备用核心节点（CORE-LINK）。",
+        "④ 核心破碎后起点诅咒图腾同步熄灭，且y=8.0顶层通道闸门开启。",
+        "⑤ 沿右侧阶梯登上y=8.0顶部走廊拾取x=106记忆碎片，击败或越过守卫炮台直达终点真旗。"
       ]
     },
     "hintSteps": [
@@ -23673,9 +23802,9 @@
       {
         "uuid": "lv064_v44_periscope_top_mirror",
         "t": "mirror",
-        "x": 62.85,
+        "x": 63.8,
         "y": 6.5,
-        "w": 0.62,
+        "w": 1.6,
         "h": 1.2,
         "rotatable": true,
         "angle": 135
@@ -24646,11 +24775,11 @@
     },
     "hint_tiers": {
       "light": "机甲脚底是怕传送带的磁轮；先拆右肩会把背部电线锁进新装甲里。",
-      "medium": "先打左肩（勿碰右肩），再用后方反射板打背线，配合炸弹与破魔剑连续斩击拆解Boss开启机库大门。",
+      "medium": "先打左肩L-ARMOR开启右台护窗与跨坑桥（切勿碰R-ARMOR诱饵），再登右高台直接击中护窗内背线BACK-WIRE，配合炸弹与破魔剑击败Boss开启机库门。",
       "full": [
         "① 穿过车间前段击败机械蟹并躲开活塞，跃上高台拾取记忆碎片，进场前拾取地面高爆炸弹。",
         "② 登上竞技场左侧踏板击中机甲左肩节点（L-ARMOR），切勿触碰右侧诱饵肩甲（R-ARMOR）。",
-        "③ 登上右侧踏板朝后方反射镜开火（或挥剑），击中背部电线节点（BACK-WIRE）。",
+        "③ 左肩破甲后右高台防暴护窗自动敞开，登上右侧y=5.2高台（避开头顶R-ARMOR诱饵）直接开火或挥剑击中护窗内的背部电线节点（BACK-WIRE）。",
         "④ 将炸弹投入宝箱怪或直接投向重装机甲破除胸甲防御。",
         "⑤ 挥动破魔剑连续斩击机甲核心将其拆解（HP归零），穿过开启的机库大门夺旗。"
       ]
@@ -24715,7 +24844,8 @@
         "trigger_uuid": "lv067_mag_wheel_conveyor",
         "event": "on_step",
         "target_uuid": "lv067_boss_reassembly_mech",
-        "action": "jam_magnetic_wheels"
+        "action": "jam_magnetic_wheels",
+        "bossEvent": "jam_magnetic_wheels"
       },
       {
         "id": "lg_067_l_sh_boss_v44",
@@ -24723,6 +24853,7 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "left_shoulder_hit",
+        "bossEvent": "left_shoulder_hit",
         "once": true
       },
       {
@@ -24731,6 +24862,16 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "back_wire_hit",
+        "bossEvent": "back_wire_hit",
+        "once": true
+      },
+      {
+        "id": "lg_067_chest_bomb_crack_v52",
+        "trigger_uuid": "lv067_blind_box_crate",
+        "event": "on_kill",
+        "target_uuid": "boss",
+        "action": "bomb_cracked_armor",
+        "bossEvent": "bomb_cracked_armor",
         "once": true
       },
       {
@@ -24882,9 +25023,9 @@
         "uuid": "lv067_boss_reassembly_mech",
         "t": "s2_boss",
         "x": 85.0,
-        "y": 2.95,
+        "y": 2.6,
         "bossKind": "reassembly_mech",
-        "bossKey": "lv067_reassembly",
+        "bossKey": "lv067_blindbox",
         "w": 2.9,
         "h": 2.9,
         "maxPhase": 3,
@@ -25990,7 +26131,7 @@
       "full": [
         "① 穿越熔炉前厅击败处刑机兵、拾取记忆碎片并搭轨道台抵达主竞技场。",
         "② 乘左侧托举巨掌登上左高台，朝左肩吸收器（L-ABSORB）直射一发普通能量弹。",
-        "③ 乘右侧托举巨掌（同时完成熔炉上方托举判定）登上右高台，朝右侧反射镜开火折射命中右肩吸收器（R-ABSORB）。",
+        "③ 乘右侧托举巨掌登上右高台（y=6.3），在平台右侧跳起朝x=112.4竖直反射镜开火，落地避开折返弹道让折射弹从头顶命中右肩吸收器（R-ABSORB）。",
         "④ 在左右高台分别斩断或射断两根动力缆（PWR-A 与 PWR-B），全程切勿触碰下方正中地线（GND-KEEP）。",
         "⑤ 四重破甲完成后Boss胸甲敞开，上前用破魔剑连续斩击机械统御者核心4次将其击败，开门夺旗。"
       ]
@@ -26051,43 +26192,12 @@
     ],
     "logic_graph": [
       {
-        "id": "lg_070_ride_palm_feed_left_shoulder",
-        "trigger_uuid": "lv070_left_shoulder_absorber",
-        "event": "on_hit",
-        "target_uuid": "lv070_boss_mecha_sovereign",
-        "action": "charge_left_normal",
-        "bossEvent": "left_shoulder_normal"
-      },
-      {
-        "id": "lg_070_sever_two_power_cables_keep_ground",
-        "trigger_uuid": "lv070_power_cable_2",
-        "event": "on_hit",
-        "target_uuid": "lv070_boss_mecha_sovereign",
-        "action": "cable_cut",
-        "bossEvent": "cable_cut"
-      },
-      {
-        "id": "lg_070_cable1_cut",
-        "trigger_uuid": "lv070_power_cable_1",
-        "event": "on_hit",
-        "target_uuid": "lv070_boss_mecha_sovereign",
-        "action": "cable_cut",
-        "bossEvent": "cable_cut"
-      },
-      {
-        "id": "lg_070_right_shoulder_hit",
-        "trigger_uuid": "lv070_right_shoulder_absorber",
-        "event": "on_hit",
-        "target_uuid": "lv070_boss_mecha_sovereign",
-        "action": "charge_right_imbalance",
-        "bossEvent": "right_shoulder_reflect"
-      },
-      {
         "id": "lg_070_l_abs_v44",
         "trigger_uuid": "lv070_left_shoulder_absorber",
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "left_shoulder_normal",
+        "bossEvent": "left_shoulder_normal",
         "once": true
       },
       {
@@ -26096,6 +26206,7 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "right_shoulder_reflect",
+        "bossEvent": "right_shoulder_reflect",
         "once": true
       },
       {
@@ -26104,6 +26215,7 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "cable_cut",
+        "bossEvent": "cable_cut",
         "once": true
       },
       {
@@ -26112,7 +26224,16 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "cable_cut",
+        "bossEvent": "cable_cut",
         "once": true
+      },
+      {
+        "id": "lg_070_gnd_keep_v52",
+        "trigger_uuid": "lv070_earth_ground_wire",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "ground_wire_cut",
+        "bossEvent": "ground_wire_cut"
       },
       {
         "id": "lg_070_boss_defeat_open_v49",
@@ -26243,10 +26364,10 @@
       {
         "uuid": "lv070_turret_reflect_mirror",
         "t": "mirror",
-        "x": 111.5,
-        "y": 6.5,
+        "x": 112.4,
+        "y": 6.3,
         "w": 0.7,
-        "h": 3.0,
+        "h": 3.2,
         "rotatable": false,
         "angle": 90
       },
@@ -26264,7 +26385,7 @@
         "uuid": "lv070_right_shoulder_absorber",
         "t": "signal_node",
         "x": 108.0,
-        "y": 6.8,
+        "y": 7.55,
         "group": "b70_p2",
         "mode": "on",
         "label": "R-ABSORB",
@@ -26305,7 +26426,7 @@
         "uuid": "lv070_boss_mecha_sovereign",
         "t": "s2_boss",
         "x": 97.0,
-        "y": 3.0,
+        "y": 2.6,
         "bossKind": "mecha_sovereign",
         "bossKey": "lv070_mecha",
         "w": 3.1,
@@ -26877,13 +26998,13 @@
     },
     "hint_tiers": {
       "light": "前景左开关缺一个人踩，背景右开关旁边刚好有一只可被剑气扇飞的耳光机关。",
-      "medium": "先在前景左开关站定2秒录好残影 -> 切背景把耳光机一剑弹到右开关上压住 -> 切回前景先顿一下保住残影，再跳过显形的中央大桥。",
+      "medium": "前景踩录影垫后在左开关站定留残影 -> 切背景弹反耳光巨掌并亲自踩亮右开关架起中央大桥 -> 后段在x=95.5切背景顺风履带过坑夺旗。",
       "full": [
-        "① 踏上前景录制垫与左开关静止站立2秒，录下稳定的站立残影。",
-        "② 立即操作切层终端进入背景层，让2秒前的残影在前景替你踩住左开关。",
-        "③ 在背景层看准耳光机关挥动破魔剑，将其反弹击飞压在背景右开关上。",
-        "④ 切回前景时先驻足片刻不要乱跑，确保残影继续稳压左开关。",
-        "⑤ 双开关同时激活架起中央长桥，一鼓作气跨桥冲过终点。"
+        "① 踏上x=16录影垫并在x=24前景左开关站立片刻录下残影，随即在x=26.5切层终端进入背景层。",
+        "② 在背景层x=34挥剑正面弹反耳光巨掌解除封锁，并在4.5秒残影窗口内向前踏上x=38背景右开关，双开关同步锁存架起中央长桥与终点门。",
+        "③ 在x=48切回前景层跨过已显形的中央同步长桥，在x=84切入背景层拾取x=88高台记忆碎片。",
+        "④ 抵达x=95.5履带坑前切入背景层，避开前景逆向履带与电弧，搭乘背景顺风高速履带轻松越坑。",
+        "⑤ 在x=124切层或径直穿过x=141.2已开启的同步终点门，触碰真实出口旗。"
       ]
     },
     "hintSteps": [
@@ -27163,12 +27284,12 @@
         "uuid": "lv072_v49_fg_counter_belt",
         "t": "conveyor",
         "x": 99.5,
-        "y": 2.6,
+        "y": 2.85,
         "w": 11.0,
         "h": 0.9,
-        "beltVx": -245.0,
-        "belt_vx": -245.0,
-        "speed": -245.0,
+        "beltVx": -220.0,
+        "belt_vx": -220.0,
+        "speed": -145.0,
         "fastTrap": false,
         "layer": 0
       },
@@ -27348,7 +27469,7 @@
         "② 沿背景层天花板稳步向右走过x=32..46区域，轻松跨过前景地面的超长刺阵。",
         "③ 走过x=48后切回前景层恢复正常向下重力落回地面，射击重力锚点（GRAV-ANCHOR）打开前方两道窄门。",
         "④ 穿过第一道窄门后在x=74短暂切入背景层天花板拾取记忆碎片，再切回前景穿过第二道窄门。",
-        "⑤ 抵达x=106射击解除锚点（ANCHOR-OFF）打开终点闸门，平稳走向真旗。"
+        "⑤ 穿过x=85.4第二道窄门后踏上x=86.7重力反转垫吸附天花板越过防跳高墙，在x=104.2恢复正常重力落地并击中ANCHOR-OFF（x=108.5）开启终门夺旗。"
       ]
     },
     "hintSteps": [
@@ -28979,23 +29100,23 @@
       {
         "uuid": "lv076_v43_pit_spring_76a",
         "t": "spring",
-        "x": 20.5,
-        "y": -3.0,
+        "x": 21.2,
+        "y": -1.0,
         "layer": 0
       },
       {
         "uuid": "lv076_v43_pit_spring_76b",
         "t": "spring",
-        "x": 59.0,
+        "x": 56.25,
         "y": -3.0,
         "layer": 0
       },
       {
         "uuid": "lv076_v43_glass_r1_real_c",
         "t": "glass_panel",
-        "x": 34.2,
+        "x": 33.8,
         "y": 2.0,
-        "w": 2.8,
+        "w": 2.4,
         "real": true,
         "layer": 0
       },
@@ -29111,9 +29232,9 @@
         "y": 3.7,
         "w": 6.6,
         "h": 0.85,
-        "beltVx": -225.0,
-        "belt_vx": -225.0,
-        "speed": -225.0,
+        "beltVx": -220.0,
+        "belt_vx": -220.0,
+        "speed": -135.0,
         "fastTrap": false,
         "layer": 0
       },
@@ -30359,7 +30480,7 @@
       "full": [
         "① 一阶段：跳起挥剑或射击顶部依次关闭前三扇假报错窗开启一阶段门，务必保留第四扇承重真弹窗不破。",
         "② 二阶段：踩亮x=60前景回声踏板（或配合残影）开启二阶段门，在x=65切入背景层拾取高台记忆碎片后再切回前景。",
-        "③ 三阶段：按下【收剑】进入无敌意姿态（收剑时裂界核心碰触不伤人），依次走到四角旋转镜旁各按一次【↓交互】调转四面镜朝向中心（4/4）。",
+        "③ 三阶段：按下【收剑】进入无敌意姿态（收剑时Boss碰触不伤人），利用x=101.6与x=110.5切层终端穿梭背景层绕过前景护栏，依次在四角旋转镜旁按【↓交互】调转四镜朝向中心（4/4）。",
         "④ 四镜向内合围瞬间触发弹幕内反射击碎Boss外核，解封根源线护栏。",
         "⑤ 按下【拔剑】挥剑斩断暴露的根源线（ROOT-LINE）彻底击败裂界核心，穿过胜利门夺旗。"
       ]
@@ -30441,7 +30562,8 @@
         "trigger_uuid": "lv080_exposed_root_cord",
         "event": "on_hit",
         "target_uuid": "lv080_fracture_win_gate",
-        "action": "open"
+        "action": "open",
+        "group": "b80_win"
       },
       {
         "id": "lg_080_fp1_v44",
@@ -30449,7 +30571,8 @@
         "event": "on_break",
         "target_uuid": "boss",
         "action": "fake_popup_closed",
-        "once": true
+        "once": true,
+        "bossEvent": "fake_popup_closed"
       },
       {
         "id": "lg_080_fp2_v44",
@@ -30457,7 +30580,8 @@
         "event": "on_break",
         "target_uuid": "boss",
         "action": "fake_popup_closed",
-        "once": true
+        "once": true,
+        "bossEvent": "fake_popup_closed"
       },
       {
         "id": "lg_080_fp3_v44",
@@ -30465,7 +30589,8 @@
         "event": "on_break",
         "target_uuid": "boss",
         "action": "fake_popup_closed",
-        "once": true
+        "once": true,
+        "bossEvent": "fake_popup_closed"
       },
       {
         "id": "lg_080_mir_nw_int_v44",
@@ -30473,7 +30598,9 @@
         "event": "on_interact",
         "target_uuid": "boss",
         "action": "mirror_inward",
-        "once": true
+        "once": true,
+        "bossEvent": "mirror_inward",
+        "group": "b80_echo_lock"
       },
       {
         "id": "lg_080_mir_ne_int_v44",
@@ -30481,7 +30608,9 @@
         "event": "on_interact",
         "target_uuid": "boss",
         "action": "mirror_inward",
-        "once": true
+        "once": true,
+        "bossEvent": "mirror_inward",
+        "group": "b80_echo_lock"
       },
       {
         "id": "lg_080_mir_sw_int_v44",
@@ -30489,7 +30618,9 @@
         "event": "on_interact",
         "target_uuid": "boss",
         "action": "mirror_inward",
-        "once": true
+        "once": true,
+        "bossEvent": "mirror_inward",
+        "group": "b80_echo_lock"
       },
       {
         "id": "lg_080_mir_se_int_v44",
@@ -30497,7 +30628,9 @@
         "event": "on_interact",
         "target_uuid": "boss",
         "action": "mirror_inward",
-        "once": true
+        "once": true,
+        "bossEvent": "mirror_inward",
+        "group": "b80_echo_lock"
       },
       {
         "id": "lg_080_root_cord_defeat_v44",
@@ -30537,7 +30670,7 @@
         "popupType": "normal_x",
         "mode": "close_x",
         "titleText": "FAKE_SHD_1",
-        "unlockGroup": "g80_s1"
+        "unlockGroup": ""
       },
       {
         "uuid": "lv080_fake_popup_2",
@@ -30549,7 +30682,7 @@
         "popupType": "normal_x",
         "mode": "close_x",
         "titleText": "FAKE_SHD_2",
-        "unlockGroup": "g80_s1"
+        "unlockGroup": ""
       },
       {
         "uuid": "lv080_fake_popup_3",
@@ -30807,7 +30940,8 @@
         "y": 2.0,
         "w": 0.65,
         "h": 3.8,
-        "group": "b80_echo_lock"
+        "group": "b80_echo_lock",
+        "layer": 0
       },
       {
         "uuid": "lv080_v50_s1_gate_ceil",
@@ -30843,7 +30977,8 @@
         "y": 2.0,
         "w": 0.6,
         "h": 3.8,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv080_v50_cord_vault_ceil",
@@ -30852,7 +30987,8 @@
         "y": 5.8,
         "w": 3.2,
         "h": 5.8,
-        "skin": "steel"
+        "skin": "steel",
+        "layer": 0
       },
       {
         "uuid": "lv080_v50_arena_east_term",
@@ -32109,13 +32245,13 @@
     },
     "hint_tiers": {
       "light": "分岔口那根矮横梁蹲着能过、站着必撞头；二楼尽头的反向弹簧专门用来给残影『卸货』。",
-      "medium": "拾取开局假钥匙插入x=38左锁槽开二层门；穿过二层落回x=82接真匙信号、x=104拿真碎片，点亮右锁孔开门夺旗。",
+      "medium": "拾取假钥匙插入x=38左槽开二层门；经二层反向弹簧落回x=82点亮接匙节点拿x=92.2真钥匙，锁停过载履带后拿x=134碎片并插x=139右槽开门。",
       "full": [
         "① 起步拾取x=12的假钥匙芯片（DECOY_KEY_84），向前穿过低梁走廊。",
-        "② 将假钥匙芯片送入x=38的左锁孔插槽（或点亮KEYHOLE-L），开启二层走廊闸门。",
-        "③ 攀上二层走廊穿过闸门来到右侧反向弹簧处，借弹跳落回一层x=82点亮接匙节点（CATCH-TRUE-KEY）。",
-        "④ 顺路跃上x=104踏板拾取本关真实记忆碎片。",
-        "⑤ 点亮终点门前的右锁孔节点（KEYHOLE-R）开启大门，向右触碰真旗。"
+        "② 将假钥匙芯片插入x=38左锁槽（或击中x=40 KEYHOLE-L），开启y=6.2二层走廊闸门。",
+        "③ 攀上二层走廊穿过闸门来到x=88反向弹簧借力落回一层，点亮x=82接匙节点（CATCH-TRUE-KEY）开启x=90.5密钥门并拾取真钥匙（TRUE_KEY_84）。",
+        "④ 在x=97过载履带区跃起点亮x=99.2锁带节点（BELT-LOCK）停稳逆向带，跨越履带坑后跃上x=133.9高台拾取真实记忆碎片。",
+        "⑤ 将真钥匙插入x=139.2右锁槽（或点亮x=141.9 KEYHOLE-R）开启终点大门，向右触碰真旗。"
       ]
     },
     "hintSteps": [
@@ -32528,18 +32664,18 @@
         "carry_throw"
       ],
       "gravity": 1.0,
-      "timeLimit": 56,
+      "timeLimit": 85,
       "dualLayer": false,
       "bossId": "",
-      "timer": 56,
+      "timer": 85,
       "initSignals": {},
       "startJumps": 1
     },
     "hint_tiers": {
       "light": "亮金钟谁吃谁被怪物追成狗，但如果把它推给慢吞吞的打卡闸门，闸门就会飞快打开。",
-      "medium": "56秒内跳开两枚地面诱饵金钟；打x=26锈齿钟延长节拍门开启时间，连踏四块脆板过渊拿碎片，穿节拍门冲线。",
+      "medium": "85秒内跳开两枚地面诱饵金钟；打x=26锈齿钟延长节拍门开启时间，连踏四块脆板过渊拿碎片，穿节拍门冲线。",
       "full": [
-        "① 限时56秒内切勿触碰x=14地面诱饵金钟（会加速消耗时间），从上方踏板跃过。",
+        "① 限时85秒内切勿触碰x=14.5地面诱饵金钟（会加速扣除剩余时间），从上方踏板跃过。",
         "② 射击或挥剑击中x=26锈齿节拍钟，使全关节拍闸门开启窗口延长+3.2秒。",
         "③ 跃过巡逻机械犬，连续稳踏四块易碎拍点踏板跨越中段深渊（落底可乘弹簧返回），顺路拿取x=90高台碎片。",
         "④ 绕开x=104诱饵金钟，趁x=114节拍闸门长窗口敞开时果断冲刺触碰真旗。"
@@ -32759,7 +32895,7 @@
       {
         "uuid": "lv085_v43_pit_spring_85",
         "t": "spring",
-        "x": 61.5,
+        "x": 63.5,
         "y": -3.0
       },
       {
@@ -32865,11 +33001,11 @@
     },
     "hint_tiers": {
       "light": "假弹窗底边连着一根静音脚注线；远端大钟下侧是低音面（蓝字幕），上侧是高音面（金字幕）。",
-      "medium": "砍断弹窗底部脚注线 -> 踩窗框跳上回声台 -> 敲两下低音一下高音召来幽灵电梯 -> 升到半路跳向右侧背面检修梯躲过头顶暗锤登顶。",
+      "medium": "砍断弹窗底部脚注线开门 -> 敲x=47.5低音钟实体化首块回声台 -> 敲x=62.2高音钟唤醒幽灵电梯并开顶楼门 -> 避开井道压顶锤沿检修台登顶。",
       "full": [
         "① 切勿点击挡路弹窗的X，挥剑斩断窗口底部边缘的脚注线解除隔音屏障。",
         "② 跃上弹窗顶部边框，借势跳到前方的第一块回声平台。",
-        "③ 对准远端大钟依次敲击低音面2次、高音面1次（低—低—高），实体化幽灵电梯。",
+        "③ 先击响x=47.5低音钟实体化首块回声平台跨过前渊，再击响x=62.2高音钟唤醒青色幽灵电梯平台并同步解锁顶楼天台门。",
         "④ 搭乘幽灵电梯上升，升至半途（y≈6.4）立即向右跳上检修台避开电梯正上方压顶锤。",
         "⑤ 顺着电梯井背面的两级检修梯爬上顶层天台，穿过开启门夺旗。"
       ]
@@ -33135,7 +33271,7 @@
       {
         "uuid": "lv086_v44_pit_rspec_1",
         "t": "spring",
-        "x": 62.5,
+        "x": 63.9,
         "y": -1.2
       },
       {
@@ -33204,9 +33340,9 @@
       {
         "uuid": "lv086_v50_pit_ped_r",
         "t": "solid",
-        "x": 62.0,
+        "x": 63.5,
         "y": -3.0,
-        "w": 2.0,
+        "w": 1.8,
         "h": 1.8,
         "skin": "steel"
       },
@@ -33569,10 +33705,10 @@
       {
         "uuid": "lv087_v44_overhead_bounce_mirror",
         "t": "mirror",
-        "x": 69.7,
+        "x": 70.6,
         "y": 11.2,
-        "w": 0.82,
-        "h": 0.65,
+        "w": 2.0,
+        "h": 0.75,
         "rotatable": true,
         "angle": 135
       },
@@ -33619,10 +33755,10 @@
       {
         "uuid": "lv087_v51_rear_drop_mirror",
         "t": "mirror",
-        "x": 79.55,
+        "x": 79.0,
         "y": 11.08,
-        "w": 1.2,
-        "h": 0.52,
+        "w": 1.6,
+        "h": 0.75,
         "rotatable": true,
         "angle": 45
       }
@@ -33683,7 +33819,7 @@
         "② 仅在此处猛回头挥剑一次，打出满额3.2秒定身（此后全程不再攻击它）。",
         "③ 第二段让追来的死神一头扎进慢速时间泡自然减速，沿窄梁拉开身位。",
         "④ 第三段绕开地面拟态旗，踩中反向弹簧倒飞跃过死神头顶落上高架。",
-        "⑤ 终段在BRAKE标记处故意慢走一步并跃上侧台，让全速死神冲过假终点一头撞毁在时间锚上，从侧门过关。"
+        "⑤ 终段击中x=126刹车节点（BRAKE-HERE）敞开下层锚点通道，随即跃上y=5.2上方侧台踩亮观景踏板（或击中下层TIME-ANCHOR），令冲过头的死神撞毁在时间锚上并从上层侧门夺旗。"
       ]
     },
     "hintSteps": [
@@ -33746,7 +33882,9 @@
         "trigger_uuid": "lv088_final_brake_step_zone",
         "event": "on_hit",
         "target_uuid": "lv088_anchor_guard_gate",
-        "action": "open"
+        "action": "open",
+        "bossEvent": "gate_passed",
+        "group": "b88_overshoot"
       },
       {
         "id": "lg_088_anchor_defeats_reaper",
@@ -33754,14 +33892,8 @@
         "event": "on_hit",
         "target_uuid": "lv088_boss_chrono_skull",
         "action": "sever_main_cable_defeat",
+        "bossEvent": "trap_reaper_seal",
         "once": true
-      },
-      {
-        "id": "lg_088_reaper_defeat_opens_exit",
-        "trigger_uuid": "lv088_boss_chrono_skull",
-        "event": "on_defeat",
-        "target_uuid": "lv088_side_escape_gate",
-        "action": "open"
       },
       {
         "id": "lg_088_overlook_defeats_reaper",
@@ -33769,7 +33901,16 @@
         "event": "on_step",
         "target_uuid": "lv088_boss_chrono_skull",
         "action": "sever_main_cable_defeat",
+        "bossEvent": "trap_reaper_seal",
         "once": true
+      },
+      {
+        "id": "lg_088_reaper_defeat_opens_exit",
+        "trigger_uuid": "lv088_boss_chrono_skull",
+        "event": "on_defeat",
+        "target_uuid": "lv088_side_escape_gate",
+        "action": "open",
+        "group": "b88_win"
       }
     ],
     "objs": [
@@ -33779,7 +33920,7 @@
         "x": -2.5,
         "y": 2.2,
         "bossKind": "chrono_skull",
-        "bossKey": "lv088_chrono_skull",
+        "bossKey": "lv088_reaper",
         "w": 2.6,
         "h": 2.6,
         "speed": 3.05,
@@ -33889,7 +34030,7 @@
         "t": "mimic_flag",
         "x": 90.0,
         "y": 2.0,
-        "mode": "sword_tame",
+        "mode": "bite",
         "fake": true
       },
       {
@@ -33914,7 +34055,7 @@
       {
         "uuid": "lv088_seg3_rev_spring_2",
         "t": "betray_spring",
-        "x": 111.0,
+        "x": 113.4,
         "y": 2.0,
         "mode": "calibrate",
         "calibGroup": "g88_vault",
@@ -34094,9 +34235,9 @@
       "medium": "蓝锚冻台走下层 -> 紫锚倒放螃蟹踩门板 -> 金锚冻弹搭桥过深渊 -> 踩末开关留残影后再开青锚删掉本体影子穿门。",
       "full": [
         "① 一区射击启动【蓝锚】定住移动平台，顺势落入下层维护道绕过封锁。",
-        "② 二区等待机械蟹走过踏板后启动【紫锚】将其倒放退回踏板，压开门锁。",
+        "② 二区击中x=53踏板节点（CRAB-PLATE）与x=64高处【紫锚】（ANCHOR-PURPLE），完成倒放校验开启双紫门。",
         "③ 三区启动【金锚】冻结深渊上空的弹幕流，踏着静止弹丸跃上对岸。",
-        "④ 四区先在最后开关站立录好残影，随即跃起启动【青锚】抹除本体影子并由残影替你踩板。",
+        "④ 四区先激活x=122残影保持开关（ECHO-HOLD）开启前门，再跃起击中x=128【青锚】（ANCHOR-CYAN）开启无影终焉门。",
         "⑤ 以『此时间线不存在你影子』的状态穿过终焉门触碰真旗。"
       ]
     },
@@ -34302,7 +34443,7 @@
       {
         "uuid": "lv089_solid_18",
         "t": "solid",
-        "x": 91.5,
+        "x": 92.0,
         "y": -3.0,
         "w": 3.0,
         "h": 2.0,
@@ -34331,9 +34472,9 @@
       {
         "uuid": "lv089_frozen_bullet_bridge",
         "t": "signal_bridge",
-        "x": 91.0,
+        "x": 91.8,
         "y": 2.0,
-        "w": 12.0,
+        "w": 11.1,
         "h": 0.65,
         "group": "g89_gold_bridge"
       },
@@ -34420,7 +34561,7 @@
       {
         "uuid": "lv089_v43_pit2_spring_89",
         "t": "spring",
-        "x": 95.5,
+        "x": 90.6,
         "y": -3.0
       },
       {
@@ -34434,13 +34575,13 @@
       {
         "uuid": "lv089_v44_pit_rspec_1",
         "t": "spring",
-        "x": 39.5,
+        "x": 40.5,
         "y": -3.0
       },
       {
         "uuid": "lv089_pit2_rsplit",
         "t": "spring",
-        "x": 101.5,
+        "x": 103.0,
         "y": -3.0
       },
       {
@@ -34606,7 +34747,8 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "past_pulse",
-        "once": false
+        "once": false,
+        "bossEvent": "past_pulse"
       },
       {
         "id": "lg_090_pres_echo_v44",
@@ -34614,7 +34756,8 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "present_echo",
-        "once": false
+        "once": false,
+        "bossEvent": "present_echo"
       },
       {
         "id": "lg_090_age_chain_v44",
@@ -34622,7 +34765,8 @@
         "event": "on_hit",
         "target_uuid": "boss",
         "action": "future_chain_broken",
-        "once": false
+        "once": false,
+        "bossEvent": "future_chain_broken"
       },
       {
         "id": "lg_090_core_anc_defeat_v44",
@@ -34637,7 +34781,8 @@
         "trigger_uuid": "lv090_boss_chrono_regent",
         "event": "on_defeat",
         "target_uuid": "lv090_chrono_win_gate",
-        "action": "open"
+        "action": "open",
+        "group": "b90_win"
       }
     ],
     "objs": [
@@ -34826,7 +34971,7 @@
         "uuid": "lv090_boss_chrono_regent",
         "t": "s2_boss",
         "x": 112.5,
-        "y": 2.8,
+        "y": 2.6,
         "bossKind": "chrono_regent",
         "bossKey": "lv090_chrono",
         "w": 3.1,
@@ -35115,7 +35260,7 @@
       {
         "uuid": "lv091_read_pit_spring",
         "t": "spring",
-        "x": 28.0,
+        "x": 32.95,
         "y": -2.0
       },
       {
@@ -35123,7 +35268,7 @@
         "t": "signal_bridge",
         "x": 24.5,
         "y": 1.35,
-        "w": 9.0,
+        "w": 8.3,
         "h": 0.65,
         "group": "g91_read_open"
       },
@@ -35400,13 +35545,13 @@
     },
     "hint_tiers": {
       "light": "害羞桥只要被『地图快照』盯着看就会保持消失；假墙后面藏着安全的异地容灾槽。",
-      "medium": "READ读地图扔害羞桥上下坑拿备份 -> 切WRITE穿假墙粘贴备份 -> 切ADMIN一剑扇回巨掌捡恢复卡 -> 插进生产库终端还原出口。",
+      "medium": "拿READ插x=18终端开门过害羞桥 -> 拿WRITE穿x=76假墙插容灾槽开门 -> 跨机柜履带坑打权限终端 -> 拿ADMIN插槽并弹反巨掌取RESTORE_CARD还原出口。",
       "full": [
-        "① 拾取READ权限牌在终端读取地图（切忌先写后读），获得地图投影页。",
-        "② 将地图页投到前方害羞桥面上，桥因被持续观察而隐去，顺势跳入底层存储区拿取备份。",
-        "③ 切换WRITE权限穿过机房假墙，把一份备份安全复制到假墙后的容灾槽位。",
-        "④ 拾取ADMIN权限（勿乱删地形），正面挥剑扇回作者之手使其掉落数据库恢复卡。",
-        "⑤ 将恢复卡插入终点前的数据库插槽，固化虚空地板并恢复被实习生删掉的出口。"
+        "① 拾取x=10的READ权限牌插入x=18读图插槽开启首道校验门，背身太空步（或快步）跨过害羞数据库桥。",
+        "② 在x=66拾取WRITE权限牌，直接穿过x=76机房全息假墙插入x=80异地容灾插槽，跃取x=88.5高台记忆碎片并穿门。",
+        "③ 跨越机柜三段传送带深坑（途中射击x=101.2中台权限终端锁停逆向履带），抵达东岸拾取x=130.6的ADMIN权限牌。",
+        "④ 将ADMIN权限牌插入x=136.1授权槽开门，面对x=140.6作者之手正面挥动破魔剑弹反开门，拾取掉落的恢复卡（RESTORE_CARD）。",
+        "⑤ 将恢复卡插入x=152.6生产库恢复槽开启出口大门，看准紫噪虚空桥实体窗口稳步冲向真旗。"
       ]
     },
     "hintSteps": [
@@ -35771,7 +35916,7 @@
       {
         "uuid": "lv092_rack_pit_spring_1",
         "t": "spring",
-        "x": 92.1,
+        "x": 92.9,
         "y": -3.0
       },
       {
@@ -35783,9 +35928,9 @@
       {
         "uuid": "lv092_rack_belt_tier1",
         "t": "conveyor",
-        "x": 93.5,
+        "x": 94.0,
         "y": 2.4,
-        "w": 5.1,
+        "w": 4.8,
         "h": 0.85,
         "beltVx": 250.0,
         "belt_vx": 250.0,
@@ -36366,13 +36511,13 @@
     },
     "hint_tiers": {
       "light": "标着KERNEL_CORE的底窗千万不能关X；左巨掌的巴掌可以替你搬运这扇沉重的大窗。",
-      "medium": "只关上面3扇窗留最底1扇 -> 引左巨掌把底窗扇到右边 -> 踩窗顶砍断右巨掌手腕线 -> 把底窗拖到SAFE-CONSOLE上开启安全模式爬上顶门。",
+      "medium": "只关上层3扇报错窗保留底部KERNEL_CORE窗 -> 越过左巨掌与相位深渊 -> 登踏板斩断右巨掌手腕线关电弧 -> 点亮SAFE-CONSOLE架起天台网格桥夺旗。",
       "full": [
-        "① 跃上起点踏板关闭前三扇上层普通弹窗，绝对保留最底层核心报错窗。",
-        "② 站到底窗旁诱导左巨掌拍击（切勿挥剑硬拼掌心），借耳光推力把弹窗滑送到右巨掌下方。",
-        "③ 跳上底窗顶框垫高身位，一剑斩断右巨掌上方的手腕控制线使其瘫痪。",
-        "④ 将这最后一扇报错窗拖拽压在地面控制台上，强制激活系统【安全模式】。",
-        "⑤ 趁顶部网格走廊与网格门完全实体化，踩着窗口顶部跃上天台过关。"
+        "① 借起点阶梯依次关闭上层三扇普通报错窗（ERR_STACK_01/02/03）连开三道门，切勿破坏x=35.5底层的KERNEL_CORE承重窗。",
+        "② 穿过检查点弹反或越过x=53左巨掌，踩x=62.5相位平台跨越中段深坑（落坑可乘x=65.9弹簧返回）。",
+        "③ 登上x=74.5高台跃起挥剑或开火斩断右巨掌上方的手腕控制线（WRIST-WIRE，x=81.5），瘫痪右巨掌并关闭地面高压电弧。",
+        "④ 向前点亮x=91.5地面安全控制台（SAFE-CONSOLE）激活安全模式，实体化高空网格桥并打开顶层网格大门。",
+        "⑤ 沿右侧阶梯与x=101.8安全网格桥登上y=8.0天台，拾取x=110记忆碎片后穿门夺旗。"
       ]
     },
     "hintSteps": [
@@ -36534,7 +36679,7 @@
         "popupType": "load_bearing",
         "mode": "load_bearing",
         "titleText": "KERNEL_CORE_KEEP!",
-        "unlockGroup": "g94_safe_mode"
+        "unlockGroup": ""
       },
       {
         "uuid": "lv094_p1_bridge_gate",
@@ -36592,7 +36737,7 @@
       {
         "uuid": "lv094_pit_spring",
         "t": "spring",
-        "x": 65.5,
+        "x": 65.9,
         "y": -2.0
       },
       {
@@ -36823,13 +36968,13 @@
     },
     "hint_tiers": {
       "light": "按红色发版钮会把出口修成死墙；三枚半成品补丁要『一装、一错插、一拿去砸手』。",
-      "medium": "不按红钮 -> 补丁A插一号槽断半网 -> 补丁B错插二号槽定住逃跑砖 -> 补丁C扔给守卫手臂让它短路 -> 进后台对调A/B插槽开未发布出口。",
+      "medium": "绕开红钮 -> 补丁A插一号槽断前网 -> 补丁B插二号槽锁坑 -> 补丁C插x=77.5短路槽瘫痪机械臂与沟底电弧 -> 跨金丝雀履带拿SWAP_A_B插后台机架开门。",
       "full": [
-        "① 开局绕开红色DEPLOY发布按钮，拾取补丁A装入一号输送槽关掉下半层电网。",
-        "② 拾取补丁B故意插进标号不符的二号错误槽，利用兼容Bug锁死逃跑砖。",
-        "③ 拿起残次补丁C不要装机，直接投向守关机械臂令其逻辑短路停摆。",
-        "④ 进入后台热修机架执行A/B补丁槽位互换，切勿点击正式发布。",
-        "⑤ 在未发布的测试态下启动应急安全门，直奔终点真旗。"
+        "① 开局切勿触碰x=9红色DEPLOY发布按钮，拾取x=16补丁A（PATCH_A_v0.9）插入x=24一号槽切断前段电网。",
+        "② 拾取x=46补丁B（PATCH_B_v0.9）插入x=54二号兼容槽稳住前方活动陷坑。",
+        "③ 拾取x=72残次补丁C（PATCH_C_BUGGY）插入x=77.5短路测试槽，令x=82守关机械臂与后方沟底电弧同步断电。",
+        "④ 借助可推弹窗与高架金丝雀履带越过中后段机沟，跃上x=129.2高台拾取记忆碎片。",
+        "⑤ 拾取x=133.2热修互换卡（SWAP_A_B）插入x=139.2后台互换机架，开启未发布安全出口门直奔真旗。"
       ]
     },
     "hintSteps": [
@@ -37254,13 +37399,13 @@
     },
     "hint_tiers": {
       "light": "实体猫认芯片、红框猫认你的影子；千万别挥剑砍红框猫，登上中段高架拉扯它们。",
-      "medium": "把信号芯片放诱饵台引实体猫进网 -> 上二层高架反向移动把红框猫也引到电网正中 -> 开ZAP开关电到两猫互锁 -> 下去捡回芯片插出口。",
+      "medium": "拾取开局信号芯片CAT_CHIP_96 -> 点亮x=49.5诱饵台架桥并上高架点亮x=58电网开关锁死双猫开门 -> 携芯片过坑拿碎片，插入x=107.5读卡槽开门夺旗。",
       "full": [
-        "① 拾取开局信号芯片，走到中央诱饵台将其放下，诱使实体恶猫扑向电网中心。",
-        "② 立即跳上上方绝缘走道（全程收火勿砍红框猫），向相反方向移动牵引红框猫追逐你的影子。",
-        "③ 目测两只恶猫在电网中央重叠相遇的瞬间，点亮高架上的电网开关。",
-        "④ 高压电弧将实体猫震退并令红框猫吞噬其残影，两猫陷入永久互锁。",
-        "⑤ 从容落回地面取回诱饵台上的信号芯片，插入终点读卡器开门夺旗。"
+        "① 拾取x=12.5信号芯片（CAT_CHIP_96），穿过减速时间泡来到中央点亮x=49.5诱饵台（BAIT-PAD）架起后方跨坑桥。",
+        "② 跃上上方绝缘走道点亮x=58.0电网总开关（ZAP-GRID），令两只恶猫互锁断电并同步开启x=87.2封锁门。",
+        "③ 携带信号芯片跨过x=68.5诱饵信号桥与检查点，顺路跃上x=94.2高台拾取记忆碎片。",
+        "④ 踩x=99.5相位台越过尾段障碍，将信号芯片插入x=107.5终点芯片槽（或点亮x=111.0 CHIP-EXIT）开启大门。",
+        "⑤ 穿过敞开的x=116芯片出口大门，稳步触碰终点真旗。"
       ]
     },
     "hintSteps": [
@@ -37452,7 +37597,7 @@
       {
         "uuid": "lv096_pit_spring",
         "t": "spring",
-        "x": 71.5,
+        "x": 74.9,
         "y": -2.0
       },
       {
@@ -37460,7 +37605,7 @@
         "t": "signal_bridge",
         "x": 68.5,
         "y": 2.0,
-        "w": 7.0,
+        "w": 6.2,
         "h": 0.65,
         "group": "g96_chip_baited"
       },
@@ -37643,14 +37788,14 @@
     },
     "hint_tiers": {
       "light": "六个考场专坑死记硬背的老玩家：导弹头顶有刺不能骑，拟态旗见剑就狂暴不能砍。",
-      "medium": "①背走害羞桥 ②放导弹自己撞门 ③收剑把炸弹递给白鸽 ④重力垫贴墙上 ⑤先撞损门再开沙漏 ⑥录不攻击残影驯旗，集齐六符交卷过关。",
+      "medium": "①背走害羞桥 ②放导弹撞碎靶墙开门 ③收剑静默过白鸽 ④踩重力垫走天花板过墙 ⑤触沙漏或无害悖论门回溯开门 ⑥踩回声垫开门放走假旗，集齐6符过关。",
       "full": [
-        "① 太空步考场：转身背对害羞桥倒走通过，领取第1枚考场符号。",
-        "② 导弹考场：切勿跳上导弹背（上方布满顶刺），蹲等导弹直飞撞破闸门领取第2枚符号。",
-        "③ 和平鸽考场：全程收剑静默，将排爆物轻放递交给白鸽代运领取第3枚符号。",
-        "④ 反重力考场：抱起重力垫贴到前方竖墙侧面完成横向转向，领取第4枚符号。",
-        "⑤ 悖论考场：先撞击悖论门制造未来受损记录，再启动沙漏回到过去开启通路领取第5枚符号。",
-        "⑥ 回声考场：在回声台录制一段完全不按攻击键的礼貌驻留，驯服拟态旗拿到第6枚符号并在空白考卷排序开终门。"
+        "① 考场一（太空步）：转身背对x=14.8害羞桥倒走通过，点亮第1枚考场符号（SYM-1:MOON）。",
+        "② 考场二（导弹破门）：切勿骑乘带刺导弹，等发射器导弹直飞撞碎x=48.5靶墙（或击中RAM-LOCK）开启闸门，点亮第2枚符号（SYM-2:RAM）。",
+        "③ 考场三（和平白鸽）：提前按下【收剑】全程静默走过x=68白鸽监视区自动开启和平门，走出监视圈后点亮第3枚符号（SYM-3:DOVE）通过期中门（3/3）。",
+        "④ 考场四（反重力走廊）：踏上x=92.6重力反转垫吸附天花板越过高墙，在x=108.5复位垫落回地面点亮第4枚符号（SYM-4:WALLG）。",
+        "⑤ 考场五（时间悖论）：无害悖论门（x=128）不伤人，触碰x=122沙漏（或先碰门再回溯）开启悖论通道，点亮第5枚符号（SYM-5:PARADOX）。",
+        "⑥ 考场六（回声与假旗）：踩亮x=154回声踏板开门，逼近假旗令其自行逃离，点亮第6枚符号（SYM-6:CALM）并拿取x=170碎片，集齐6/6穿过毕业大门夺旗。"
       ]
     },
     "hintSteps": [
@@ -37776,7 +37921,7 @@
         "t": "signal_node",
         "x": 27.0,
         "y": 2.0,
-        "group": "g97_exam_all",
+        "group": "g97_sym_1",
         "mode": "on",
         "label": "SYM-1:MOON",
         "countGroup": "g97_exam_done"
@@ -37825,7 +37970,7 @@
         "t": "signal_node",
         "x": 53.0,
         "y": 2.0,
-        "group": "g97_exam_all",
+        "group": "g97_sym_2",
         "mode": "on",
         "label": "SYM-2:RAM",
         "countGroup": "g97_exam_done"
@@ -37854,7 +37999,7 @@
         "t": "signal_node",
         "x": 79.0,
         "y": 2.0,
-        "group": "g97_exam_all",
+        "group": "g97_sym_3",
         "mode": "on",
         "label": "SYM-3:DOVE",
         "countGroup": "g97_exam_done"
@@ -37896,7 +38041,7 @@
         "t": "signal_node",
         "x": 111.5,
         "y": 2.0,
-        "group": "g97_exam_all",
+        "group": "g97_sym_4",
         "mode": "on",
         "label": "SYM-4:WALLG",
         "countGroup": "g97_exam_done"
@@ -37917,7 +38062,8 @@
         "y": 2.0,
         "w": 0.96,
         "h": 3.8,
-        "harmlessWall": true
+        "harmlessWall": true,
+        "harmless_wall": true
       },
       {
         "uuid": "lv097_exam5_hourglass",
@@ -37930,7 +38076,7 @@
         "t": "signal_node",
         "x": 136.0,
         "y": 2.0,
-        "group": "g97_exam_all",
+        "group": "g97_sym_5",
         "mode": "on",
         "label": "SYM-5:PARADOX",
         "countGroup": "g97_exam_done"
@@ -37965,7 +38111,7 @@
         "t": "signal_node",
         "x": 163.5,
         "y": 2.0,
-        "group": "g97_exam_all",
+        "group": "g97_sym_6",
         "mode": "on",
         "label": "SYM-6:CALM",
         "countGroup": "g97_exam_done"
@@ -38116,7 +38262,8 @@
         "y": 2.0,
         "w": 0.96,
         "h": 4.2,
-        "group": "g97_exam_all"
+        "group": "g97_exam_done",
+        "reqCount": 6
       },
       {
         "uuid": "lv097_grad_gate_roof",
@@ -38252,7 +38399,7 @@
       "light": "拔光四根网线会彻底停电锁门；看脉冲灯：三根慢闪是真线，右下角快闪红光是短路诱饵线。",
       "medium": "弹反前台巨掌进办公室拿碎片；依次切断左、左上、右上三根真网线（避开右下4号假线）破除Boss护盾，挥剑3次击败Boss夺旗。",
       "full": [
-        "① 前厅先跳斩关闭前台报错窗，并在x=28正面挥剑弹反安保巨掌开启办公室大门，顺路跃取x=46高台碎片。",
+        "① 前厅先跳斩关闭x=16报错弹窗，射击激活x=22前台权限终端开首门，再在x=28正面挥剑弹反安保巨掌进入办公室走廊并跃取x=46高台碎片。",
         "② 进入管理员竞技场后切勿触碰右下角急闪的4号诱饵线（NET-DECOY-4）。",
         "③ 先击断左下角1号真网线（NET-REAL-1），再登上左高台击断左上方2号真网线（NET-REAL-2）。",
         "④ 跃往右侧高台击断右上方3号真网线（NET-REAL-3），集齐3根真网线断路解除管理员分身无敌护盾。",
@@ -38319,14 +38466,51 @@
         "trigger_uuid": "lv098_office_central_rot_mirror",
         "event": "on_hit",
         "target_uuid": "lv098_boss_admin_clone",
-        "action": "record_slash_behavior"
+        "action": "record_slash_behavior",
+        "bossEvent": "record_slash_behavior"
+      },
+      {
+        "id": "lg_098_cable_real_1_cut",
+        "trigger_uuid": "lv098_corner_cable_real_1",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "clone_terminal_synced",
+        "bossEvent": "clone_terminal_synced",
+        "once": true
+      },
+      {
+        "id": "lg_098_cable_real_2_cut",
+        "trigger_uuid": "lv098_corner_cable_real_2",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "clone_terminal_synced",
+        "bossEvent": "clone_terminal_synced",
+        "once": true
+      },
+      {
+        "id": "lg_098_cable_real_3_cut",
+        "trigger_uuid": "lv098_corner_cable_real_3",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "clone_terminal_synced",
+        "bossEvent": "clone_terminal_synced",
+        "once": true
+      },
+      {
+        "id": "lg_098_cable_decoy_4_trap",
+        "trigger_uuid": "lv098_corner_cable_decoy_4",
+        "event": "on_hit",
+        "target_uuid": "boss",
+        "action": "decoy_cable_cut",
+        "bossEvent": "decoy_cable_cut"
       },
       {
         "id": "lg_098_boss_defeat_opens_office_exit",
         "trigger_uuid": "lv098_boss_admin_clone",
         "event": "on_defeat",
         "target_uuid": "lv098_office_exit_gate",
-        "action": "open"
+        "action": "open",
+        "group": "b98_win"
       }
     ],
     "objs": [
@@ -38448,7 +38632,7 @@
         "t": "signal_node",
         "x": 80.0,
         "y": 2.0,
-        "group": "b98_cables",
+        "group": "b98_cable_1",
         "mode": "on",
         "label": "NET-REAL-1",
         "countGroup": "b98_count"
@@ -38458,7 +38642,7 @@
         "t": "signal_node",
         "x": 80.0,
         "y": 5.6,
-        "group": "b98_cables",
+        "group": "b98_cable_2",
         "mode": "on",
         "label": "NET-REAL-2",
         "countGroup": "b98_count"
@@ -38468,7 +38652,7 @@
         "t": "signal_node",
         "x": 116.0,
         "y": 5.6,
-        "group": "b98_cables",
+        "group": "b98_cable_3",
         "mode": "on",
         "label": "NET-REAL-3",
         "countGroup": "b98_count"
@@ -38489,7 +38673,7 @@
         "x": 102.0,
         "y": 2.6,
         "bossKind": "admin_arena",
-        "bossKey": "lv098_admin_clone",
+        "bossKey": "lv098_admin",
         "w": 3.1,
         "h": 3.1,
         "maxPhase": 2,
@@ -38563,7 +38747,7 @@
         "y": 5.8,
         "w": 5.0,
         "h": 0.65,
-        "group": "b98_cables"
+        "group": "b98_count"
       },
       {
         "uuid": "lv098_exit_roof_cap",
@@ -38670,13 +38854,13 @@
     },
     "hint_tiers": {
       "light": "末区守卫会读取你的攻击动作计数——砍一刀加一把锁；终端正面写的是『删除世界』，背面才是真选项。",
-      "medium": "前段溜怪相撞 -> 中段转镜子借敌人子弹开三把锁 -> 末段先把剑插进地板导电，再按收剑键等守卫放盾，绕到终端背面删除『攻击指令』。",
+      "medium": "拾取根源密钥收剑过白鸽 -> 中段按↓转镜借炮台子弹开三把锁拿碎片 -> 末段将密钥插入x=112导体槽，按收剑让守卫退让，不攻击触碰x=134终端开门。",
       "full": [
-        "① 拾起根源密钥后全程克制不按攻击，跃上踏板诱导巡逻敌怪互相撞击让路。",
-        "② 中段调整镜面角度，借敌方炮火接连折射击开LOCK-1/2/3三把电子锁。",
-        "③ 进入终区先在地面导体槽按交互把破魔剑插入地面连通终端电源。",
-        "④ 走到举盾守卫前主动按下【收剑】键并耐心站定，守卫确认无杀意后便会收盾退让。",
-        "⑤ 切勿触碰正面的『删除世界』假按钮，绕至终端背面按交互删除『攻击指令』显现出口。"
+        "① 拾取x=8根源密钥（ROOT_KEY_99），借助踏板越过两只巡逻怪并按【收剑】静默通过x=44白鸽见证区。",
+        "② 中段站在x=68反射镜旁按【↓交互】切换镜面倾角，借右侧炮台火力依次折射点亮LOCK-1/2/3三把电子锁（3/3）开门并拾取x=101高台碎片。",
+        "③ 进入终区将根源密钥插入x=112地面导体插槽开启内门，切勿触碰x=120正面的『删除世界』诱饵弹窗。",
+        "④ 面对x=126举盾守卫主动按下【收剑】键，守卫确认无敌意后自动撤除封锁。",
+        "⑤ 保持收火不攻击状态直接触碰x=134背面终端删除『攻击指令』，穿过敞开的和平门夺旗。"
       ]
     },
     "hintSteps": [
@@ -38824,10 +39008,10 @@
         "uuid": "lv099_enemy_fire_mirror",
         "t": "mirror",
         "x": 68.0,
-        "y": 3.05,
+        "y": 2.65,
         "color": "#00f5ff",
         "w": 0.9,
-        "h": 2.1,
+        "h": 2.5,
         "rotatable": true,
         "angle": 22.5
       },
@@ -39078,13 +39262,13 @@
     },
     "hint_tiers": {
       "light": "NULL完美复制你的一切攻击与移动，但复制存在固定延迟；注意一区那颗标着KEEP的备用信号芯和纯白房间的空白地板。",
-      "medium": "前段保留1枚未激活信号芯 -> 纯白房不砍NULL先点亮前2座CALM终端 -> 朝第3座冲刺到白边最后一格急刹车骗NULL掉进空白自删坑 -> 跳过去点亮第3台并一剑斩断权限根线！",
+      "medium": "前段保留SPARE-CORE不激活 -> 纯白房先按【收剑】不攻击触亮前2座CALM终端 -> 踩x=213.8白边踏板急停1秒诱NULL跌入自删区 -> 走上层桥落右岸点亮第3座终端并拔剑斩断根线！",
       "full": [
-        "① 依次穿越信号、磁极、双层、时间、回声、和平与虚空圣域，在一区保留SPARE-CORE信号芯不激活。",
-        "② 进入纯白核心室全程收火不攻击NULL，先触碰点亮第一座与第二座CALM终端。",
-        "③ 假装全速冲向第三座CALM终端，在纯白地板边缘（STOP-EDGE）最后一步突然急停。",
-        "④ NULL按固定延迟复制你的冲刺惯性继续跨步，一脚踩空跌入自身的空白删除区被死锁。",
-        "⑤ 趁NULL陷入自删僵直，从上方踏板跃过断层点亮第三座CALM终端，挥动破魔剑斩断管理员权限根线完成根源覆写！"
+        "① 依次穿越七座根源圣域（一区只打S1-ON搭桥、保留SPARE-CORE；三区切背景层太空步拿x=71碎片；六区收剑过白鸽）。",
+        "② 进入x=192纯白核心室后立即按下【收剑】并全程停火，平静触碰点亮第一座（x=198）与第二座（x=206）CALM终端。",
+        "③ 向右冲至纯白边缘踏板（x=213.8）立即急停站定约1秒：踏板架起上方跨桥，同时NULL因延迟复制冲刺惯性跌入空白自删区并解封x=222.2虚空门。",
+        "④ 借左侧两级白阶踏上y=6.0跨桥越过自删断层落至x=221右岸，保持不攻击状态触碰点亮第三座CALM终端（x=223.8）开启内护栏。",
+        "⑤ 按下【拔剑】挥剑或开火斩断暴露的管理员权限根线（ADMIN-ROOT-LINE，x=227.5）彻底击败NULL，穿过胜利门完成第2幕根源覆写！"
       ]
     },
     "hintSteps": [
@@ -39162,7 +39346,8 @@
         "trigger_uuid": "lv100_boss_null_admin",
         "event": "on_defeat",
         "target_uuid": "lv100_root_override_win_gate",
-        "action": "open"
+        "action": "open",
+        "group": "b100_win"
       }
     ],
     "objs": [
@@ -39452,7 +39637,7 @@
         "t": "solid",
         "x": 192.0,
         "y": -2.0,
-        "w": 24.0,
+        "w": 23.0,
         "h": 4.0,
         "skin": "pure_white_floor",
         "layer": 0
@@ -39480,16 +39665,16 @@
       {
         "uuid": "lv100_sudden_stop_edge_marker",
         "t": "echo_pad",
-        "x": 214.2,
+        "x": 213.8,
         "y": 2.0,
         "padGroup": "b100_edge_step"
       },
       {
         "uuid": "lv100_null_self_delete_void",
         "t": "null_block",
-        "x": 216.0,
+        "x": 216.1,
         "y": 1.1,
-        "w": 5.0,
+        "w": 4.1,
         "h": 0.9,
         "period": 2.8,
         "blankDur": 2.0,
@@ -39510,9 +39695,9 @@
       {
         "uuid": "lv100_solid_47",
         "t": "solid",
-        "x": 220.5,
+        "x": 220.2,
         "y": -2.0,
-        "w": 17.5,
+        "w": 17.8,
         "h": 4.0,
         "skin": "pure_white_floor",
         "layer": 0
@@ -39649,9 +39834,9 @@
       {
         "uuid": "lv100_void_pit_floor",
         "t": "solid",
-        "x": 216.0,
+        "x": 215.0,
         "y": -2.0,
-        "w": 5.0,
+        "w": 5.5,
         "h": 2.0,
         "skin": "pure_white_floor",
         "layer": 0
@@ -39659,7 +39844,7 @@
       {
         "uuid": "lv100_void_pit_spring",
         "t": "spring",
-        "x": 216.1,
+        "x": 215.1,
         "y": 0.0,
         "layer": 0
       },
@@ -39668,7 +39853,7 @@
         "t": "signal_bridge",
         "x": 215.0,
         "y": 6.0,
-        "w": 6.0,
+        "w": 5.6,
         "h": 0.65,
         "group": "b100_edge_step",
         "layer": 0
@@ -40901,7 +41086,7 @@
       {
         "uuid": "lv103_guard_wall_r",
         "t": "solid",
-        "x": 53.8,
+        "x": 54.25,
         "y": 2.0,
         "w": 1.0,
         "h": 2.0,
@@ -43263,7 +43448,7 @@
       "light": "奖杯外壳没有导火线，真正的引信藏在底座下；先打碎垫高螺栓摔裂外壳，千万别手欠抱走。",
       "medium": "存档桩后先射碎台座螺栓，借左侧弹簧跳上天桥绕到三堵石墙右侧，再朝斜镜开火点燃墙间奖杯底座，一发连炸三墙！",
       "full": [
-        "① 一区先拿强化弹，平射打碎台座螺栓让1号奖杯落地引燃炸开教学石墙，迅速后撤避开爆风。",
+        "① 一区先拿强化弹，平射打碎 `x=12.2` 台座螺栓穿透引燃后方1号奖杯炸开教学石墙，迅速后撤避开爆风。",
         "② 二区绕开地面假红阀，站木台射击上方斜镜打开围墙真阀降下绿管。",
         "③ 抵达进入后段区域后，先开枪打碎主奖杯台座螺栓摔裂外壳。",
         "④ 踩1号弹簧跃上高空浮草天桥安全跨到石墙东侧，回身射击斜镜引燃石墙夹层中的奖杯底座导火线。",
@@ -43271,7 +43456,7 @@
       ]
     },
     "hintSteps": [
-      "① 一区先拿强化弹，平射打碎台座螺栓让1号奖杯落地引燃炸开教学石墙，迅速后撤避开爆风。",
+      "① 一区先拿强化弹，平射打碎 `x=12.2` 台座螺栓穿透引燃后方1号奖杯炸开教学石墙，迅速后撤避开爆风。",
       "② 二区绕开地面假红阀，站木台射击上方斜镜打开围墙真阀降下绿管。",
       "③ 抵达进入后段区域后，先开枪打碎主奖杯台座螺栓摔裂外壳。",
       "④ 踩1号弹簧跃上高空浮草天桥安全跨到石墙东侧，回身射击斜镜引燃石墙夹层中的奖杯底座导火线。",
@@ -43325,6 +43510,20 @@
       }
     ],
     "logic_graph": [
+      {
+        "id": "lv109_lg_break_pedestal_1",
+        "trigger_uuid": "lv109_pedestal_bolt_1",
+        "event": "on_break",
+        "target_uuid": "lv109_trophy_1",
+        "action": "ignite_base_fuse"
+      },
+      {
+        "id": "lv109_lg_blast_warmup_wall",
+        "trigger_uuid": "lv109_trophy_1",
+        "event": "on_detonate",
+        "target_uuid": "lv109_warmup_wall",
+        "action": "shatter"
+      },
       {
         "id": "lv109_lg_break_pedestal_crack_shell",
         "trigger_uuid": "lv109_pedestal_bolt_main",
@@ -43409,8 +43608,8 @@
       {
         "uuid": "lv109_trophy_1",
         "t": "s3_bomb_trophy",
-        "x": 12.18,
-        "y": 3.0,
+        "x": 13.25,
+        "y": 2.0,
         "baseCharge": true
       },
       {
@@ -43491,7 +43690,7 @@
       {
         "uuid": "lv109_box_r",
         "t": "solid",
-        "x": 48.8,
+        "x": 49.25,
         "y": 2.0,
         "w": 1.0,
         "h": 2.0,
@@ -43921,7 +44120,7 @@
         "w": 1.05,
         "h": 1.15,
         "mode": "polite",
-        "subType": "pollen_deflector"
+        "subType": "polite"
       },
       {
         "uuid": "lv110_cloud_bridge",
@@ -43979,7 +44178,7 @@
         "w": 1.05,
         "h": 1.15,
         "mode": "polite",
-        "subType": "pollen_deflector"
+        "subType": "polite"
       },
       {
         "uuid": "lv110_spring_l",
@@ -44106,6 +44305,16 @@
         "h": 2.0,
         "skin": "wood",
         "role": "west_sniper_plinth"
+      },
+      {
+        "uuid": "lv110_lock_backstop_l",
+        "t": "solid",
+        "x": 49.55,
+        "y": 2.0,
+        "w": 0.5,
+        "h": 1.15,
+        "skin": "stone",
+        "role": "pierce_bullet_backstop"
       }
     ]
   },
@@ -44806,7 +45015,7 @@
       {
         "uuid": "lv112_arch1_wall_r",
         "t": "solid",
-        "x": 17.8,
+        "x": 18.25,
         "y": 2.0,
         "w": 1.0,
         "h": 2.0,
@@ -44908,7 +45117,7 @@
       {
         "uuid": "lv112_arch2_wall_r",
         "t": "solid",
-        "x": 52.8,
+        "x": 53.25,
         "y": 2.0,
         "w": 1.0,
         "h": 2.0,
@@ -46924,9 +47133,9 @@
       {
         "uuid": "lv116_scale_bridge",
         "t": "signal_bridge",
-        "x": 47.0,
-        "y": 3.8,
-        "w": 2.8,
+        "x": 53.15,
+        "y": 3.55,
+        "w": 1.35,
         "h": 0.65,
         "group": "g116_coin_lift"
       },
@@ -47019,18 +47228,18 @@
       "light": "直接砍鼹鼠会让它缩回地底导致缺球；用剑的不同朝向可以把飞来的黄扳手弹向高处或斜前方。",
       "medium": "一段向上弹扳手开顶阀；二段在反射板旁下蹲让扳手折射开一阀；三段避开地面假阀，登木台把3号鼹鼠的扳手击入总阀停机。",
       "full": [
-        "① 顶出护盾备用，站在 `x=13.2` 附近起跳挥剑上挑1号鼹鼠投出的扳手，打响头顶 `x=14.8` 红阀降下1号绿管。",
-        "② 中段存档桩后站在 `x=40.5` 等待（勿杀2号鼹鼠），让它投出的扳手撞上左侧斜镜自动弹入上方红阀关闭倒吸管与2号绿管。",
+        "① 顶出护盾备用，站在 `x=13.2` 附近起跳挥剑上挑1号鼹鼠投出的扳手，打响头顶 `x=14.5` 红阀降下1号绿管。",
+        "② 中段存档桩后站在 `x=40.5` 等待（勿杀2号鼹鼠），让它投出的扳手撞上 `x=42.4` 斜镜自动弹入上方 `x=44.2` 红阀关闭倒吸管与2号绿管。",
         "③ 跳过降下的2号绿管踩安全云抵达后段区域，切勿触碰地面假红阀。",
-        "④ 切勿击杀3号鼹鼠！站上 `x=83.2` 木台等扳手飞近时平地挥剑向前弹反，精准击中右侧 `x=91.8` 总阀门。",
+        "④ 切勿击杀3号鼹鼠！站上 `x=83.3` 木台等扳手飞近时平地挥剑向前弹反，精准击中右侧 `x=91.8` 总阀门。",
         "⑤ 水电站总闸绿管降下后，平稳越过触碰真终点旗。"
       ]
     },
     "hintSteps": [
-      "① 顶出护盾备用，站在 `x=13.2` 附近起跳挥剑上挑1号鼹鼠投出的扳手，打响头顶 `x=14.8` 红阀降下1号绿管。",
-      "② 中段存档桩后站在 `x=40.5` 等待（勿杀2号鼹鼠），让它投出的扳手撞上左侧斜镜自动弹入上方红阀关闭倒吸管与2号绿管。",
+      "① 顶出护盾备用，站在 `x=13.2` 附近起跳挥剑上挑1号鼹鼠投出的扳手，打响头顶 `x=14.5` 红阀降下1号绿管。",
+      "② 中段存档桩后站在 `x=40.5` 等待（勿杀2号鼹鼠），让它投出的扳手撞上 `x=42.4` 斜镜自动弹入上方 `x=44.2` 红阀关闭倒吸管与2号绿管。",
       "③ 跳过降下的2号绿管踩安全云抵达后段区域，切勿触碰地面假红阀。",
-      "④ 切勿击杀3号鼹鼠！站上 `x=83.2` 木台等扳手飞近时平地挥剑向前弹反，精准击中右侧 `x=91.8` 总阀门。",
+      "④ 切勿击杀3号鼹鼠！站上 `x=83.3` 木台等扳手飞近时平地挥剑向前弹反，精准击中右侧 `x=91.8` 总阀门。",
       "⑤ 水电站总闸绿管降下后，平稳越过触碰真终点旗。"
     ],
     "hintStepsEn": [
@@ -47097,8 +47306,8 @@
       },
       {
         "id": "lv117_lg_crouch_bounce_plate",
-        "trigger_uuid": "lv117_floor_reflect_plate",
-        "event": "on_wrench_bounce",
+        "trigger_uuid": "lv117_mirror_floor_1",
+        "event": "on_bullet_reflect",
         "target_uuid": "lv117_sub_valve_1",
         "action": "activate_valve"
       },
@@ -48075,7 +48284,7 @@
         "trigger_uuid": "lv119_rev_pump_valve",
         "event": "on_valve",
         "target_uuid": "lv119_sluice_pipe_1",
-        "action": "reverse_flow_and_lower"
+        "action": "lower_to_target"
       },
       {
         "id": "lv119_lg_slash_mimic_cloth",
@@ -50373,17 +50582,17 @@
       "medium": "一区射日晷转暮相再射斜镜开右阀；二区借忍狸木桩翻石墙并调对阴阳云；三区依次拨动两枚日晷交替降下双绿管即可直取真旗。",
       "full": [
         "① 拿强化弹后切勿朝天上太阳开火！先射1号日晷切换白昼使阴阳云安全，再平射斜镜折射打开右阀降下绿管。",
-        "② 中段存档桩后引出忍狸分身打成木桩翻过石墙，拨动2号日晷切回白昼（或挥剑削刃）安全越过前方反相云。",
+        "② 中段存档桩后连击两次2号日晷球拨回【白昼】（黄昏→永夜→白昼，观察顶部提示），使反相刀云收刃变安全踏板，踩云跳过沟壑。",
         "③ 登上后段平台拿取护盾，射击3号日晷降下第一根阴阳升降管。",
-        "④ 踏上中间木桩桥射击4号日晷切换至正午短影相，降下第二根反相绿管。",
+        "④ 跃至右岸连击两次4号日晷球切回【白昼】正午，压平终点前中央高管后触碰真终点旗。",
         "⑤ 在最短影窗口穿过中央通道，触碰右侧真终点旗。"
       ]
     },
     "hintSteps": [
       "① 拿强化弹后切勿朝天上太阳开火！先射1号日晷切换白昼使阴阳云安全，再平射斜镜折射打开右阀降下绿管。",
-      "② 中段存档桩后引出忍狸分身打成木桩翻过石墙，拨动2号日晷切回白昼（或挥剑削刃）安全越过前方反相云。",
+      "② 中段存档桩后连击两次2号日晷球拨回【白昼】（黄昏→永夜→白昼），使反相刀云收刃变安全踏板，踩云跳过沟壑。",
       "③ 登上后段平台拿取护盾，射击3号日晷降下第一根阴阳升降管。",
-      "④ 踏上中间木桩桥射击4号日晷切换至正午短影相，降下第二根反相绿管。",
+      "④ 跃至右岸连击两次4号日晷球切回【白昼】正午，压平终点前中央高管后触碰真终点旗。",
       "⑤ 在最短影窗口穿过中央通道，触碰右侧真终点旗。"
     ],
     "hintStepsEn": [
@@ -51400,7 +51609,7 @@
         "trigger_uuid": "lv126_rear_seam_valve",
         "event": "on_valve",
         "target_uuid": "lv126_pipe_z2",
-        "action": "pierce_seam_and_open_gate"
+        "action": "lower_to_target"
       },
       {
         "id": "lv126_lg_reclaim_watch_drop_sheath",
@@ -52021,7 +52230,7 @@
       {
         "uuid": "lv127_mid_box_r",
         "t": "solid",
-        "x": 54.8,
+        "x": 55.55,
         "y": 2.0,
         "w": 1.0,
         "h": 2.0,
@@ -53371,7 +53580,7 @@
         "trigger_uuid": "lv130_corridor_sundial",
         "event": "on_activate",
         "target_uuid": "lv130_corridor_pipe",
-        "action": "open"
+        "action": "lower_to_target"
       },
       {
         "id": "lv130_lg_arena_strip_six_phantoms",
@@ -53748,7 +53957,7 @@
       "full": [
         "① 一岛顶出强化弹，削开2、3号刀云外刃（勿踩最高处虚胖假云），由低到高依次踏上二岛1号存档桩。",
         "② 二岛射击上方日晷使阴阳云阶凝固，继续由低到高跃上三岛2号存档桩拿取护盾。",
-        "③ 走到三岛右缘 x=75.5，故意踏上错序下坠云块并打破下方暗门板落入底室。",
+        "③ 在右端故意踩塌错误坠云落入下层暗舱，平射或挥剑击碎 `x=75.5` 暗舱木板（`lv131_secret_hatch_wall`）。",
         "④ 在暗门底室向右走（顺路可收记忆碎片），切勿去中层碰噬人伪旗。",
         "⑤ 踩 x=84.8 的逆序冲天木夹直飞顶层浮草天岛，向右触碰真终点旗。"
       ]
@@ -53756,7 +53965,7 @@
     "hintSteps": [
       "① 一岛顶出强化弹，削开2、3号刀云外刃（勿踩最高处虚胖假云），由低到高依次踏上二岛中段存档桩。",
       "② 二岛射击上方日晷使阴阳云阶凝固，继续由低到高跃上三岛后段区域拿取护盾。",
-      "③ 走到三岛右缘 x=75.5，故意踏上错序下坠云块并打破下方暗门板落入底室。",
+      "③ 在右端故意踩塌错误坠云落入下层暗舱，平射或挥剑击碎 `x=75.5` 暗舱木板进入反向飞板通道。",
       "④ 在暗门底室向右走（顺路可收记忆碎片），切勿去中层碰噬人伪旗。",
       "⑤ 踩 x=84.8 的逆序冲天木夹直飞顶层浮草天岛，向右触碰真终点旗。"
     ],
@@ -53827,7 +54036,7 @@
         "trigger_uuid": "lv131_wrong_drop_cloud",
         "event": "on_fall_impact",
         "target_uuid": "lv131_secret_hatch_wall",
-        "action": "shatter_secret_hatch"
+        "action": "shatter"
       },
       {
         "id": "lv131_lg_reverse_stair_summit",
@@ -54024,7 +54233,8 @@
         "w": 3.0,
         "h": 1.0,
         "bulletBreak": true,
-        "role": "smashed_secret_hatch"
+        "role": "smashed_secret_hatch",
+        "poundBreak": true
       },
       {
         "uuid": "lv131_g_under_hatch",
@@ -54244,9 +54454,9 @@
       {
         "id": "lv132_lg_mirror_blind_sun2",
         "trigger_uuid": "lv132_sun_blind_mirror",
-        "event": "on_heat_reflect",
+        "event": "on_bullet_reflect",
         "target_uuid": "lv132_valve_blind_gate",
-        "action": "blind_sun2_enable_valve"
+        "action": "activate_valve"
       },
       {
         "id": "lv132_lg_blind_open_pipe2",
@@ -54508,7 +54718,7 @@
         "uuid": "lv132_glide_wing_box",
         "t": "qblock",
         "x": 92.2,
-        "y": 6.8,
+        "y": 7.9,
         "w": 1.0,
         "h": 1.0,
         "loot": "flight"
@@ -55194,7 +55404,7 @@
         "trigger_uuid": "lv134_hull_magnet_valve",
         "event": "on_valve",
         "target_uuid": "lv134_hull_clamp_pipe",
-        "action": "clamp_pirate_under_hull"
+        "action": "lower_to_target"
       },
       {
         "id": "lv134_lg_sail_positive_shore",
@@ -56364,18 +56574,18 @@
       {
         "uuid": "lv136_mirror_4",
         "t": "mirror",
-        "x": 54.75,
-        "y": 5.2,
+        "x": 57.3,
+        "y": 6.4,
         "w": 1.0,
-        "h": 2.6,
+        "h": 2.2,
         "rotatable": true,
         "angle": 45.5
       },
       {
         "uuid": "lv136_valve_4",
         "t": "s3_valve",
-        "x": 54.2,
-        "y": 4.2,
+        "x": 56.75,
+        "y": 3.4,
         "w": 1.0,
         "h": 1.0,
         "pipeGroup": "p136_4",
@@ -56663,7 +56873,7 @@
         "trigger_uuid": "lv137_upwind_fan_switch",
         "event": "on_valve",
         "target_uuid": "lv137_pipe_137",
-        "action": "rotate_fan_and_lower_pipe"
+        "action": "lower_to_target"
       },
       {
         "id": "lv137_lg_shut_gale_suction",
@@ -57122,7 +57332,7 @@
       "medium": "一段踩弹簧走上层石梁；二段用斜镜绕过挡墙引爆上层金库，跳过右秤盘上的三枚金币直接射开称重红阀；三段打响日晷走上层空箱桥过关。",
       "full": [
         "① 开局切勿踏下层贪婪木箱桥！踩弹簧跃上高处石道拾取两枚配重金币，抵达中台顶出护盾与强化弹。",
-        "② 在左秤盘（x=34.8）按两次下键放下两枚配重金币（或卸下护盾）配平左门，再登木台跳跃射击 x=46.75 斜镜引爆金库奖杯。",
+        "② 在左秤盘（`x=34.8`）配平2重开左门：若已顶出护盾按【一次】下键卸盾即达2重（切勿再放金币以免超重！）；若无护盾则按【两次】下键放下两枚配重金币，随后登木台跳射 `x=46.75` 斜镜引爆金库奖杯。",
         "③ 跳过右秤盘上的三枚配重金币切勿贪拿（保持3重配平右门），触发右侧红阀降下绿管。",
         "④ 抵达2号存档桩后射击日晷使中段阴阳云变安全。",
         "⑤ 沿上层两截空箱桥与安全云跨过深渊（勿踩底层塌箱），触碰真终点旗。"
@@ -57130,7 +57340,7 @@
     },
     "hintSteps": [
       "① 开局切勿踏下层贪婪木箱桥！踩弹簧跃上高处石道拾取两枚配重金币，抵达中台顶出护盾与强化弹。",
-      "② 在左秤盘（x=34.8）按两次下键放下两枚配重金币（或卸下护盾）配平左门，再登木台跳跃射击 x=46.75 斜镜引爆金库奖杯。",
+      "② 在左秤盘（`x=34.8`）配平2重开左门：若已顶出护盾按【一次】下键卸盾即达2重（切勿再放金币以免超重！）；若无护盾则按【两次】下键放下两枚配重金币，随后登木台跳射 `x=46.75` 斜镜引爆金库奖杯。",
       "③ 跳过右秤盘上的三枚配重金币切勿贪拿（保持3重配平右门），触发右侧红阀降下绿管。",
       "④ 抵达进入后段区域后射击日晷使中段阴阳云变安全。",
       "⑤ 沿上层两截空箱桥与安全云跨过深渊（勿踩底层塌箱），触碰真终点旗。"
@@ -57185,10 +57395,11 @@
     "logic_graph": [
       {
         "id": "lv138_lg_push_crates_left_pan",
-        "trigger_uuid": "lv138_empty_box_l2",
-        "event": "on_drop_to_pan",
+        "trigger_uuid": "lv138_scale_pan_left",
+        "event": "on_activate",
         "target_uuid": "lv138_scale_pan_left",
-        "action": "add_two_crate_weight"
+        "action": "set_signal",
+        "group": "g138_pan_l"
       },
       {
         "id": "lv138_lg_mirror_blast_vault",
@@ -58711,7 +58922,7 @@
         "trigger_uuid": "lv141_sundial_1",
         "event": "on_activate",
         "target_uuid": "lv141_beam_gate_1",
-        "action": "cross_suns_open_beam1"
+        "action": "lower_to_target"
       },
       {
         "id": "lv141_lg_mirror_hit_pedestals",
@@ -59087,15 +59298,15 @@
     },
     "hint_tiers": {
       "light": "两座九宫阵的正中心（`r2c2`）都是会吐怪覆写序列的陷阱记忆砖，千万别顶中心！",
-      "medium": "首阵拿左上护盾、右上强化弹并顶响右下角开1号门；终阵绕开正中砖，依次顶下、左、右、最高处上边格即可打开九宫大门。",
-      "full": "① 首座九宫阵先借两侧石阶与弹簧顶左上与右上角砖拿护盾与强化弹，切勿顶正中 `x=15.5, y=7.8` 怪物砖！ ② 对照左上镜面投射规律，从下方顶响右下角 `x=18.0, y=4.4` 解锁砖打开1号信号门。 ③ 1号存档桩后诱落悬石垫脚翻越石墙，清掉拦路鼹鼠抵达2号存档桩。 ④ 第二座九宫阵严禁顶正中心 `x=116.2, y=7.8` 怪物砖！借两侧跳台弹簧依次顶响底边、左边、右边与最顶边（`x=116.2, y=11.2`）解锁砖。 ⑤ 穿过开启的九宫大门直取右侧真终点旗。"
+      "medium": "首阵拿左上护盾、右上强化弹并顶右下角（`x=18.0`）开1号门；中庭借弹簧跃上高空履带顶响 `x=84.0` 问号砖开中庭门；终阵绕开正中怪物砖，借两侧弹簧顶最顶边（`x=116.2`）开终阵门。",
+      "full": "① 首座九宫阵先借两侧石阶与弹簧顶左上与右上角砖拿护盾与强化弹，切勿顶正中 `x=15.5, y=7.8` 怪物砖！ ② 对照左上镜面投射规律，从下方顶响首阵右下角 `x=18.0, y=4.4` 解锁砖打开1号信号门（`g142_1`）。 ③ 1号存档桩后诱落悬石翻越石墙、清掉拦路鼹鼠；在中庭踩 `x=76.2` 弹簧跃上上层履带，起跳顶响上方 `x=84.0, y=9.4` 解锁砖打开中庭信号门（`g142_atrium_open`，若滑落右桥可跳回中层逆向履带重返上层）。 ④ 终阵九宫格严禁顶正中心 `x=116.2, y=7.8` 怪物砖！借两侧浮台弹簧跃起顶响最高处顶边解锁砖（`x=116.2, y=11.2`）打开终阵大门（`g142_2`）。 ⑤ 穿过开启的终阵九宫大门直取右侧真终点旗。"
     },
     "hintSteps": [
       "① 首座九宫阵先借两侧石阶与弹簧顶左上与右上角砖拿护盾与强化弹，切勿顶正中 `x=15.5, y=7.8` 怪物砖！",
-      "② 对照左上镜面投射规律，从下方顶响右下角 `x=18.0, y=4.4` 解锁砖打开1号信号门。",
-      "③ 中段存档桩后诱落悬石垫脚翻越石墙，清掉拦路鼹鼠抵达后段区域。",
-      "④ 第二座九宫阵严禁顶正中心 `x=116.2, y=7.8` 怪物砖！借两侧跳台弹簧依次顶响底边、左边、右边与最顶边（`x=116.2, y=11.2`）解锁砖。",
-      "⑤ 穿过开启的九宫大门直取右侧真终点旗。"
+      "② 对照左上镜面投射规律，从下方顶响首阵右下角 `x=18.0, y=4.4` 解锁砖打开1号信号门（`g142_1`）。",
+      "③ 1号存档桩后诱落悬石翻越石墙、清掉拦路鼹鼠；在中庭踩 `x=76.2` 弹簧跃上上层履带，起跳顶响上方 `x=84.0, y=9.4` 解锁砖打开中庭信号门（`g142_atrium_open`，若滑落右桥可跳回中层逆向履带重返上层）。",
+      "④ 终阵九宫格严禁顶正中心 `x=116.2, y=7.8` 怪物砖！借两侧浮台弹簧跃起顶响最高处顶边解锁砖（`x=116.2, y=11.2`）打开终阵大门（`g142_2`）。",
+      "⑤ 穿过开启的终阵九宫大门直取右侧真终点旗。"
     ],
     "hintStepsEn": [
       "1. In Matrix 1, use the side steps and springs to hit the top-left and top-right corner blocks for shield and upgraded shot; NEVER hit the center monster block (x=15.5, y=7.8)!",
@@ -59157,6 +59368,13 @@
         "trigger_uuid": "lv142_q1_br_unlock",
         "event": "on_hit",
         "target_uuid": "lv142_gate_142_1",
+        "action": "open_signal_gate"
+      },
+      {
+        "id": "lv142_lg_unlock_atrium_gate",
+        "trigger_uuid": "lv142_atrium_corner_q",
+        "event": "on_hit",
+        "target_uuid": "lv142_atrium_gate_low",
         "action": "open_signal_gate"
       },
       {
@@ -59311,7 +59529,8 @@
         "h": 1.0,
         "loot": "coin",
         "unlockGroup": "g142_1",
-        "gridPos": "r3c3_mirror_target"
+        "gridPos": "r3c3_mirror_target",
+        "group": "g142_1"
       },
       {
         "uuid": "lv142_matrix1_mid_plat",
@@ -59490,7 +59709,8 @@
         "h": 1.0,
         "loot": "coin",
         "unlockGroup": "g142_2",
-        "edgeOrder": 4
+        "edgeOrder": 4,
+        "group": "g142_2"
       },
       {
         "uuid": "lv142_m2_upper_rung",
@@ -59603,8 +59823,8 @@
         "y": 1.35,
         "w": 5.4,
         "h": 0.85,
-        "beltVx": -245.0,
-        "belt_vx": -245.0,
+        "beltVx": -225.0,
+        "belt_vx": -225.0,
         "stopGroup": "g142_atrium_open",
         "role": "atrium_guard_belt"
       },
@@ -59630,8 +59850,8 @@
         "y": 6.2,
         "w": 10.4,
         "h": 0.85,
-        "beltVx": 250.0,
-        "belt_vx": 250.0,
+        "beltVx": 225.0,
+        "belt_vx": 225.0,
         "fastTrap": true,
         "role": "four_corner_upper_belt"
       },
@@ -59643,13 +59863,14 @@
         "w": 1.0,
         "h": 1.0,
         "loot": "coin",
-        "unlockGroup": "g142_atrium_open"
+        "unlockGroup": "g142_atrium_open",
+        "group": "g142_atrium_open"
       },
       {
         "uuid": "lv142_atrium_mid_belt",
         "t": "conveyor",
         "x": 92.3,
-        "y": 3.6,
+        "y": 3.85,
         "w": 6.0,
         "h": 0.85,
         "beltVx": -225.0,
@@ -60287,7 +60508,7 @@
         "trigger_uuid": "lv144_antidote_144",
         "event": "on_alchemy_bomb",
         "target_uuid": "lv144_sundial_secret_wall",
-        "action": "breach_via_mirror"
+        "action": "shatter"
       },
       {
         "id": "lv144_lg_sundial_manifest_shadow",
@@ -60725,7 +60946,7 @@
         "① 开局切勿跳向头顶假旗！向右落下拿取强化弹，射击1号日晷锚后踩反重力垫走天顶石廊到1号存档桩。",
         "② 拿护盾后射击2号日晷锚，再次升上天顶触碰 `x=73.5` 红阀降下后方绿管，落至2号存档桩。",
         "③ 越过矮管射击3号倒置日晷锚并拧开右侧红阀（解封塔外总闸），走入 `x=106.5` 回环传送门。",
-        "④ 传送回初始出生点正下方的暗室，诱落顶砖并开枪/挥剑打破左侧 `x=11.2` 暗门封壁。",
+        "④ 传送回初始出生点正下方的暗室，开枪/挥剑打破左侧 `x=11.2` 暗门封壁。",
         "⑤ 向左越过已降下的塔外绿管，直达 `x=-3.5` 塔外真终点旗。"
       ]
     },
@@ -60733,7 +60954,7 @@
       "① 开局切勿跳向头顶假旗！向右落下拿取强化弹，射击1号日晷锚后踩反重力垫走天顶石廊到中段存档桩。",
       "② 拿护盾后射击2号日晷锚，再次升上天顶触碰 `x=73.5` 红阀降下后方绿管，落至后段区域。",
       "③ 越过矮管射击3号倒置日晷锚并拧开右侧红阀（解封塔外总闸），走入 `x=106.5` 回环传送门。",
-      "④ 传送回初始出生点正下方的暗室，诱落顶砖并开枪/挥剑打破左侧 `x=11.2` 暗门封壁。",
+      "④ 传送回初始出生点正下方的暗室，开枪/挥剑打破左侧 `x=11.2` 暗门封壁。",
       "⑤ 向左越过已降下的塔外绿管，直达 `x=-3.5` 塔外真终点旗。"
     ],
     "hintStepsEn": [
@@ -61388,7 +61609,7 @@
         "trigger_uuid": "lv146_eco_sundial_valve",
         "event": "on_valve",
         "target_uuid": "lv146_pipe_dusk_gate",
-        "action": "enter_dusk_lower_pipe"
+        "action": "lower_to_target"
       },
       {
         "id": "lv146_lg_sun_overload_machine",
@@ -61468,7 +61689,7 @@
         "w": 1.05,
         "h": 1.15,
         "mode": "polite",
-        "subType": "pollen_emitter",
+        "subType": "polite",
         "ecoLink": 2
       },
       {
@@ -61729,8 +61950,10 @@
         "t": "peace_dove",
         "x": 82.0,
         "y": 5.4,
-        "watchRadius": 6.5,
-        "peaceGateGroup": "g146_pacifist_2"
+        "watchRadius": 4.8,
+        "peaceGateGroup": "g146_pacifist_2",
+        "minX": 77.5,
+        "maxX": 83.5
       },
       {
         "uuid": "lv146_pacifist_gate_2",
@@ -61875,17 +62098,17 @@
     "chapter": 15,
     "chapter_id": "ch15",
     "chapterName": "曜金圣殿与终章",
-    "name": "42秒圣殿极速：别拿所有延时钟",
-    "nameEn": "42-SECOND SANCTUM RUSH: DO NOT GRAB EVERY CLOCK",
+    "name": "90秒圣殿极速：别拿所有延时钟",
+    "nameEn": "90-SECOND SANCTUM RUSH: DO NOT GRAB EVERY CLOCK",
     "lineageName": "42秒圣殿生死极速",
     "stars": 5,
     "pitfallTypes": [
       "T"
     ],
-    "subtitle": "42秒圣殿冲刺：避假阀抢锈钟",
-    "trollQuote": "倒计时只有42秒，看见沿途三只金光闪闪的延时钟就想全吃光？第一只亮金钟让坍塌快一倍，第三只蓝钟让你脚底下的云桥光速蒸发！只吃二段锈钟，拿枪点射蓝钟才是42秒真速通王喵！",
-    "trollQuoteEn": "Only 42 seconds on the clock—so you grab every bonus clock in sight? Trap! The Shiny Gold Clock doubles collapse speed, and touching the Blue Clock vaporizes the cloud bridge! Bypass Gold #1 via the side shutoff valve, grab ONLY Rusted Clock #2 (+8s), leap over Blue #3 with a Tanuki log, and SHOOT the Blue Clock from Zone 4 to freeze cloud collapse!",
-    "clearText": "42秒生死时速冠军：拒吃毒金钟、巧射冰蓝钟，终点回头还顺走隐藏黄钟！",
+    "subtitle": "90秒圣殿冲刺：避假阀抢锈钟",
+    "trollQuote": "倒计时只有90秒，看见沿途三只金光闪闪的延时钟就想全吃光？第一只亮金钟让坍塌快一倍，第三只蓝钟让你脚底下的云桥光速蒸发！只吃二段锈钟，拿枪点射蓝钟才是90秒真速通王喵！",
+    "trollQuoteEn": "Only 90 seconds on the clock—so you grab every bonus clock in sight? Trap! The Shiny Gold Clock doubles collapse speed, and touching the Blue Clock vaporizes the cloud bridge! Bypass Gold #1 via the side shutoff valve, grab ONLY Rusted Clock #2 (+8s), leap over Blue #3 with a Tanuki log, and SHOOT the Blue Clock from Zone 4 to freeze cloud collapse!",
+    "clearText": "90秒生死时速冠军：拒吃毒金钟、巧射冰蓝钟，终点回头还顺走隐藏黄钟！",
     "clearTextEn": "42-SECOND RUSH CHAMPION!",
     "spawn": {
       "x": 2.0,
@@ -61909,10 +62132,10 @@
         "carry"
       ],
       "gravity": 1.0,
-      "timeLimit": 42,
+      "timeLimit": 90,
       "dualLayer": false,
       "bossId": "",
-      "timer": 42
+      "timer": 90
     },
     "hint_tiers": {
       "light": "地面亮金钟与竹林下层蓝钟都是加速陷阱！只吃二段高处的锈钟，四段云海用子弹射击高空蓝钟开关。",
@@ -62006,7 +62229,7 @@
         "trigger_uuid": "lv147_blue_clock_shoot_valve",
         "event": "on_valve",
         "target_uuid": "lv147_pipe_s4_guard",
-        "action": "freeze_cloud_collapse_open_goal"
+        "action": "lower_to_target"
       }
     ],
     "objs": [
@@ -63825,6 +64048,13 @@
         "target_uuid": "boss",
         "bossEvent": "solaris_self_break_1",
         "action": "solaris_self_break_1"
+      },
+      {
+        "id": "lv150_lg_s2_mirror_hit_v3",
+        "trigger_uuid": "lv150_sol_water_mirror",
+        "event": "on_bullet_reflect",
+        "target_uuid": "lv150_sol_v3",
+        "action": "activate_valve"
       },
       {
         "id": "lv150_lg_s2_open_gate2",

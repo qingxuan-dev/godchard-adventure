@@ -1,5 +1,5 @@
 {
-  "version": "5.1.1",
+  "version": "5.2.0",
   "assets": {
     "ach_alchemy": "assets/ach_alchemy.png",
     "ach_blades": "assets/ach_blades.png",
@@ -162,7 +162,7 @@
     "item_antidote": "assets/item_antidote.png",
     "laser_gate": "assets/laser_gate.png",
     "logo_title": "assets/logo_title.png",
-    "logo_title_en": "assets/logo_title_en.png",
+    "logo_title_en": "assets/logo_title.png",
     "mech_crab": "assets/mech_crab.png",
     "mech_exec": "assets/mech_exec.png",
     "mech_golem": "assets/mech_golem.png",
@@ -454,7 +454,17 @@
     "v2_pad_slot": "assets/v2_pad_slot.png",
     "v2_decoy_btn": "assets/v2_decoy_btn.png",
     "v2_holo_bridge": "assets/v2_holo_bridge.png",
-    "v2_wrench_proj": "assets/v2_wrench_proj.png"
+    "v2_wrench_proj": "assets/v2_wrench_proj.png",
+    "ui_modal_royal": "assets/ui_modal_royal.png",
+    "ui_modal_crimson": "assets/ui_modal_crimson.png",
+    "ui_card_plate": "assets/ui_card_plate.png",
+    "ui_btn_skin_cyan": "assets/ui_btn_skin_cyan.png",
+    "ui_btn_skin_gold": "assets/ui_btn_skin_gold.png",
+    "ui_btn_skin_green": "assets/ui_btn_skin_green.png",
+    "ui_slot_square": "assets/ui_slot_square.png",
+    "ui_btn_close_x": "assets/ui_btn_close_x.png",
+    "v2_glass_bulkhead": "assets/v2_glass_bulkhead.png",
+    "v2_time_bubble": "assets/v2_time_bubble.png"
   },
   "bgmFiles": {
     "title": "audio/bgm_title.ogg",

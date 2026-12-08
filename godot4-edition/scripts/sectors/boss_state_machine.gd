@@ -255,6 +255,12 @@ func _build_initial_flags(bkey: String) -> Dictionary:
 		return { "keys_slotted": 0, "chains_snapped": false, "fake_flag_gifted": false, "maintenance_hole_open": false }
 	if bkey == "lv060_signal":
 		return { "outer_lit": false, "red_cut": false, "blue_cut": false, "green_intact": true, "ground_pin_hits": 0 }
+	if bkey == "lv067_blindbox":
+		return { "left_shoulder_hit": false, "back_wire_hit": false, "armor_cracked": false }
+	if bkey == "lv088_reaper":
+		return { "gates_passed": 0, "reaper_trapped": false }
+	if bkey == "lv098_admin":
+		return { "terminals_synced": 0, "real_admin_exposed": false }
 	if bkey == "lv070_mecha":
 		return { "left_normal_charged": false, "right_reflect_charged": false, "lifted_over_furnace": false, "cables_cut": 0, "ground_wire_intact": true }
 	if bkey == "lv080_fracture":
@@ -394,10 +400,14 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 				eng.emit_toast("作者撞断锁链奔向假旗 · 快从旗杆底座维修孔离开！", "CHAINS SNAPPED · ENTER BASE HATCH!", "ach_grand50", "#4ade80")
 
 	elif bkey == "lv060_signal":
-		if event_tag in ["cut_red", "enter_overload_phase"]:
+		if event_tag in ["outer_ring_lit", "g60_ring_all"]:
+			flags["outer_lit"] = true
+			eng.signal_groups["g60_ring_all"] = true
+		elif event_tag in ["cut_red", "enter_overload_phase"]:
 			flags["red_cut"] = true
 			state["phase"] = 2
 			state["boss_armor"] = maxi(0, int(state["boss_armor"]) - 1)
+			eng.signal_groups["g60_ring_all"] = true
 		elif event_tag in ["cut_blue", "divert_pulse_expose_ground_spike"] and (bool(flags.get("red_cut", false)) or event_tag == "divert_pulse_expose_ground_spike"):
 			flags["blue_cut"] = true
 			state["phase"] = 3
@@ -405,6 +415,14 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 				state["boss_armor"] = 0
 				state["core_exposed"] = true
 				eng.signal_groups["b60_cable"] = true
+				eng.signal_groups["g60_ring_all"] = true
+		elif event_tag in ["ground_pin_hit", "sever_main_cable_defeat"]:
+			flags["ground_pin_hits"] = int(flags.get("ground_pin_hits", 0)) + 1
+			if event_tag == "sever_main_cable_defeat" or int(flags["ground_pin_hits"]) >= 3:
+				state["boss_armor"] = 0
+				state["boss_hp"] = 0
+				state["defeated"] = true
+				eng.signal_groups["b60_win"] = true
 		elif event_tag == "cut_green":
 			flags["green_intact"] = false
 			state["core_exposed"] = false
@@ -434,8 +452,53 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 				state["core_exposed"] = true
 				eng.signal_groups["b70_side"] = true
 
+	elif bkey == "lv067_blindbox":
+		if event_tag in ["left_shoulder_hit", "expose_back_wire"]:
+			flags["left_shoulder_hit"] = true
+			state["phase"] = 2
+			state["boss_armor"] = maxi(1, int(state["boss_armor"]) - 1)
+			eng.signal_groups["b67_p1"] = true
+		elif event_tag in ["back_wire_hit", "expose_bomb_hatch"]:
+			flags["back_wire_hit"] = true
+			state["phase"] = 3
+			state["boss_armor"] = 1
+			eng.signal_groups["b67_p2"] = true
+		elif event_tag in ["bomb_cracked_armor", "crack_core_open"]:
+			flags["armor_cracked"] = true
+			state["boss_armor"] = 0
+			state["core_exposed"] = true
+			eng.signal_groups["b67_open"] = true
+
+	elif bkey == "lv088_reaper":
+		if event_tag in ["clock_stun", "gate_passed"]:
+			flags["gates_passed"] = int(flags.get("gates_passed", 0)) + 1
+			state["boss_armor"] = maxi(0, 2 - int(flags["gates_passed"]))
+			if int(flags["gates_passed"]) >= 2:
+				state["core_exposed"] = true
+		elif event_tag in ["trap_reaper_seal", "seal_reaper"]:
+			flags["reaper_trapped"] = true
+			state["boss_armor"] = 0
+			state["boss_hp"] = 0
+			state["defeated"] = true
+			eng.signal_groups["b88_win"] = true
+
+	elif bkey == "lv098_admin":
+		if event_tag in ["clone_terminal_synced", "sync_admin_node"]:
+			flags["terminals_synced"] = mini(3, int(flags.get("terminals_synced", 0)) + 1)
+			eng.signal_groups["b98_count"] = int(flags["terminals_synced"])
+			state["boss_armor"] = maxi(0, 3 - int(flags["terminals_synced"]))
+			if int(flags["terminals_synced"]) >= 3:
+				flags["real_admin_exposed"] = true
+				state["core_exposed"] = true
+
 	elif bkey == "lv080_fracture":
-		if event_tag in ["mirror_inward", "trap_barrage_self_destruct_core"]:
+		if event_tag in ["fake_popup_closed", "close_fake_popup"]:
+			flags["fake_popups_closed"] = mini(3, int(flags.get("fake_popups_closed", 0)) + 1)
+			if int(flags["fake_popups_closed"]) >= 3:
+				state["phase"] = maxi(2, int(state["phase"]))
+				eng.signal_groups["b80_popups_cleared"] = true
+				eng.signal_groups["g80_s1"] = true
+		elif event_tag in ["mirror_inward", "trap_barrage_self_destruct_core"]:
 			if event_tag == "trap_barrage_self_destruct_core":
 				flags["mirrors_inward"] = 3
 			flags["mirrors_inward"] = mini(4, int(flags.get("mirrors_inward", 0)) + 1)
@@ -459,6 +522,10 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 			flags["future_chain_broken"] = true
 			state["age_state"] = "aged"
 			state["phase"] = 3
+			if int(flags.get("rewind_nodes_locked", 0)) >= 3:
+				state["boss_armor"] = 0
+				state["core_exposed"] = true
+				eng.signal_groups["b90_final_sw"] = true
 		elif event_tag in ["time_node_locked", "lock_rewind_expose_core_anchor"]:
 			if event_tag == "lock_rewind_expose_core_anchor":
 				state["age_state"] = "aged"
@@ -700,6 +767,8 @@ func on_boss_hit(eng: RefCounted, boss_ent: Dictionary, dmg: int, hit_meta: Dict
 		# Allow legacy Sector1And2Mechanics / Sector3Arcadia signal-group vulnerability to also break armor!
 		return false
 
+	if str(boss_ent.get("t", "")) == "s2_boss":
+		return false
 	var eff_dmg: int = maxi(1, dmg)
 	state["boss_hp"] = maxi(0, int(state["boss_hp"]) - eff_dmg)
 	if not boss_ent.is_empty():

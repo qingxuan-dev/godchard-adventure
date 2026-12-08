@@ -374,7 +374,7 @@ func setup(
 	font_main = p_font
 	is_mobile_platform = p_is_mobile
 
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if font_main != null:
@@ -401,12 +401,16 @@ func _tr(zh_txt: String, en_txt: String) -> String:
 func _ui_safe_ring(c: Control, center: Vector2, radius: float, col: Color, width: float = 1.6) -> void:
 	if c == null or radius <= 0.5:
 		return
+	var segs: int = 28
+	var pts: PackedVector2Array = PackedVector2Array()
 	var prev_p: Vector2 = center + Vector2(radius, 0.0)
-	for si in range(1, 13):
-		var ang_i: float = TAU * (float(si) / 12.0)
+	for si in range(1, segs + 1):
+		var ang_i: float = TAU * (float(si) / float(segs))
 		var cur_p: Vector2 = center + Vector2(cos(ang_i), sin(ang_i)) * radius
-		c.draw_line(prev_p, cur_p, col, maxf(1.0, width))
+		pts.append(prev_p)
+		pts.append(cur_p)
 		prev_p = cur_p
+	c.draw_multiline(pts, col, maxf(1.0, width))
 
 func _tex(key: String) -> Texture2D:
 	if textures.has(key):
@@ -472,57 +476,111 @@ func sync_safe_area_and_layout() -> void:
 		hud_tl_vbox.visible = false
 	_sync_hint_button_lock_visual()
 
+func _make_9slice_style(tex_key: String, ml: float, mr: float, mt: float, mb: float, pad_h: float, pad_v: float, mod_col: Color = Color.WHITE) -> StyleBox:
+	var t: Texture2D = _tex(tex_key)
+	if t == null:
+		var fb: StyleBoxFlat = StyleBoxFlat.new()
+		fb.bg_color = Color(0.06, 0.09, 0.18, 0.94)
+		fb.content_margin_left = pad_h
+		fb.content_margin_right = pad_h
+		fb.content_margin_top = pad_v
+		fb.content_margin_bottom = pad_v
+		return fb
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = t
+	sb.texture_margin_left = ml
+	sb.texture_margin_right = mr
+	sb.texture_margin_top = mt
+	sb.texture_margin_bottom = mb
+	sb.content_margin_left = pad_h
+	sb.content_margin_right = pad_h
+	sb.content_margin_top = pad_v
+	sb.content_margin_bottom = pad_v
+	sb.modulate_color = mod_col
+	return sb
+
+func _make_skin_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 12, pad_v: int = 6, mod_col: Color = Color.WHITE) -> StyleBox:
+	return _make_9slice_style(skin_key, 34.0, 34.0, 16.0, 16.0, float(pad_h), float(pad_v), mod_col)
+
+func _make_card_plate_style(pad_h: int = 12, pad_v: int = 8, mod_col: Color = Color.WHITE) -> StyleBox:
+	return _make_9slice_style("ui_card_plate", 34.0, 34.0, 34.0, 34.0, float(pad_h), float(pad_v), mod_col)
+
+func _apply_skin_button(b: Button, skin_key: String = "ui_btn_skin_cyan", pad_h: int = 12, pad_v: int = 6, mod_col: Color = Color.WHITE) -> void:
+	if b == null:
+		return
+	b.add_theme_stylebox_override("normal", _make_skin_btn_style(skin_key, pad_h, pad_v, mod_col))
+	b.add_theme_stylebox_override("hover", _make_skin_btn_style(skin_key, pad_h, pad_v, Color(mod_col.r * 1.15, mod_col.g * 1.15, mod_col.b * 1.18, mod_col.a)))
+	b.add_theme_stylebox_override("pressed", _make_skin_btn_style(skin_key, pad_h, pad_v, Color(mod_col.r * 0.90, mod_col.g * 0.90, mod_col.b * 0.94, mod_col.a)))
+	b.add_theme_stylebox_override("disabled", _make_skin_btn_style(skin_key, pad_h, pad_v, Color(0.46, 0.50, 0.58, 0.72)))
+
 func _build_base_theme(f: Font) -> Theme:
 	var th: Theme = Theme.new()
 	th.default_font = f
 	th.default_font_size = 15
-	var sb_btn: StyleBoxFlat = _make_flat_box(Color("#0c1842"), Color("#00f5ff"), 2, 6, 10, 6)
-	var sb_hov: StyleBoxFlat = _make_flat_box(Color("#152a68"), Color("#67e8f9"), 2, 6, 10, 6)
-	var sb_prs: StyleBoxFlat = _make_flat_box(Color("#08102c"), Color("#fde047"), 2, 6, 10, 6)
-	var sb_dis: StyleBoxFlat = _make_flat_box(Color(0.06, 0.08, 0.16, 0.65), Color(0.35, 0.42, 0.55, 0.45), 1, 6, 10, 6)
+	var sb_btn: StyleBox = _make_skin_btn_style("ui_btn_skin_cyan", 12, 6, Color.WHITE)
+	var sb_hov: StyleBox = _make_skin_btn_style("ui_btn_skin_cyan", 12, 6, Color(1.16, 1.16, 1.20, 1.0))
+	var sb_prs: StyleBox = _make_skin_btn_style("ui_btn_skin_gold", 12, 6, Color(1.04, 1.02, 0.98, 1.0))
+	var sb_dis: StyleBox = _make_skin_btn_style("ui_btn_skin_cyan", 12, 6, Color(0.46, 0.50, 0.58, 0.70))
 	th.set_stylebox("normal", "Button", sb_btn)
 	th.set_stylebox("hover", "Button", sb_hov)
 	th.set_stylebox("pressed", "Button", sb_prs)
 	th.set_stylebox("disabled", "Button", sb_dis)
 	th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	th.set_color("font_color", "Button", Color("#ecfeff"))
-	th.set_color("font_hover_color", "Button", Color("#ffffff"))
+	th.set_color("font_color", "Button", Color("#f8fafc"))
+	th.set_color("font_hover_color", "Button", Color("#fef9c3"))
 	th.set_color("font_pressed_color", "Button", Color("#fde047"))
-	th.set_color("font_disabled_color", "Button", Color(0.58, 0.64, 0.75, 0.7))
+	th.set_color("font_disabled_color", "Button", Color(0.62, 0.68, 0.78, 0.72))
+	th.set_color("font_outline_color", "Button", Color("#030712"))
+	th.set_constant("outline_size", "Button", 3)
 	th.set_color("font_color", "Label", Color("#f1f5f9"))
+	th.set_color("font_outline_color", "Label", Color("#030712"))
+	th.set_constant("outline_size", "Label", 2)
 	return th
 
-func _make_flat_box(bg: Color, border: Color, bw: int = 2, radius: int = 8, pad_h: int = 10, pad_v: int = 6) -> StyleBoxFlat:
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.anti_aliasing = false
-	sb.bg_color = bg
-	sb.border_color = border
-	sb.set_border_width_all(bw)
-	sb.set_corner_radius_all(radius)
-	sb.content_margin_left = float(pad_h)
-	sb.content_margin_right = float(pad_h)
-	sb.content_margin_top = float(pad_v)
-	sb.content_margin_bottom = float(pad_v)
-	return sb
+func _make_flat_box(bg: Color, border: Color, bw: int = 2, radius: int = 8, pad_h: int = 10, pad_v: int = 6) -> StyleBox:
+	if bw <= 0 and border.a <= 0.05:
+		var sb_raw: StyleBoxFlat = StyleBoxFlat.new()
+		sb_raw.bg_color = bg
+		sb_raw.set_border_width_all(0)
+		sb_raw.set_corner_radius_all(radius)
+		return sb_raw
+	# Route every legacy flat box call automatically to our native 9-slice sculpted textures!
+	var is_btn_shape: bool = (pad_v <= 6 and radius <= 9)
+	if border.r > 0.85 and border.g > 0.72 and border.b < 0.45:
+		return _make_skin_btn_style("ui_btn_skin_gold", pad_h, pad_v, Color.WHITE) if is_btn_shape else _make_card_plate_style(pad_h, pad_v, Color(1.12, 1.04, 0.86, 0.98))
+	if border.g > 0.75 and border.r < 0.45 and border.b < 0.65:
+		return _make_skin_btn_style("ui_btn_skin_green", pad_h, pad_v, Color.WHITE) if is_btn_shape else _make_card_plate_style(pad_h, pad_v, Color(0.88, 1.12, 0.96, 0.98))
+	if border.r > 0.88 and border.g < 0.50:
+		return _make_skin_btn_style("ui_btn_skin_gold", pad_h, pad_v, Color(1.18, 0.52, 0.58, 1.0)) if is_btn_shape else _make_card_plate_style(pad_h, pad_v, Color(1.15, 0.78, 0.84, 0.98))
+	if border.a < 0.72 or (border.r < 0.42 and border.g < 0.50 and border.b < 0.65):
+		return _make_skin_btn_style("ui_btn_skin_cyan", pad_h, pad_v, Color(0.64, 0.68, 0.78, 0.88)) if is_btn_shape else _make_card_plate_style(pad_h, pad_v, Color(0.82, 0.86, 0.94, 0.92))
+	return _make_skin_btn_style("ui_btn_skin_cyan", pad_h, pad_v, Color.WHITE) if is_btn_shape else _make_card_plate_style(pad_h, pad_v, Color.WHITE)
 
-func _make_icon_slot_button(icon_key: String, sz: float = 50.0, border_col: Color = Color("#00f5ff"), badge_txt: String = "") -> Button:
+func _make_icon_slot_button(icon_key: String, sz: float = 50.0, border_col: Color = Color("#fde047"), badge_txt: String = "") -> Button:
 	var b: Button = Button.new()
 	b.custom_minimum_size = Vector2(sz, sz)
 	b.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	b.mouse_filter = Control.MOUSE_FILTER_STOP
-	var sb_n: StyleBoxFlat = _make_flat_box(Color(0.03, 0.07, 0.22, 0.94), border_col, 2, 9, 4, 4)
-	var sb_h: StyleBoxFlat = _make_flat_box(Color(0.10, 0.20, 0.48, 0.98), Color("#fde047"), 2, 9, 4, 4)
+	if icon_key == "ui_btn_x" and badge_txt == "":
+		var sb_x_n: StyleBox = _make_9slice_style("ui_btn_close_x", 16.0, 16.0, 16.0, 16.0, 4.0, 4.0, Color.WHITE)
+		var sb_x_h: StyleBox = _make_9slice_style("ui_btn_close_x", 16.0, 16.0, 16.0, 16.0, 4.0, 4.0, Color(1.18, 1.15, 1.15, 1.0))
+		b.add_theme_stylebox_override("normal", sb_x_n)
+		b.add_theme_stylebox_override("hover", sb_x_h)
+		b.add_theme_stylebox_override("pressed", sb_x_h)
+		return b
+	var sb_n: StyleBox = _make_9slice_style("ui_slot_square", 20.0, 20.0, 20.0, 20.0, 4.0, 4.0, Color.WHITE)
+	var sb_h: StyleBox = _make_9slice_style("ui_slot_square", 20.0, 20.0, 20.0, 20.0, 4.0, 4.0, Color(1.16, 1.16, 1.18, 1.0))
 	b.add_theme_stylebox_override("normal", sb_n)
 	b.add_theme_stylebox_override("hover", sb_h)
 	b.add_theme_stylebox_override("pressed", sb_h)
 	var tr: TextureRect = TextureRect.new()
 	tr.name = "IconRect"
 	tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var top_pad: float = 5.0 if badge_txt == "" else 3.0
-	var bot_pad: float = 5.0 if badge_txt == "" else 14.0
-	tr.offset_left = 6.0
+	var top_pad: float = 8.0 if badge_txt == "" else 6.0
+	var bot_pad: float = 8.0 if badge_txt == "" else 15.0
+	tr.offset_left = 8.0
 	tr.offset_top = top_pad
-	tr.offset_right = -6.0
+	tr.offset_right = -8.0
 	tr.offset_bottom = -bot_pad
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -533,12 +591,14 @@ func _make_icon_slot_button(icon_key: String, sz: float = 50.0, border_col: Colo
 		var bl: Label = Label.new()
 		bl.name = "BadgeLbl"
 		bl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		bl.offset_top = -15.0
-		bl.offset_bottom = -2.0
+		bl.offset_top = -16.0
+		bl.offset_bottom = -3.0
 		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		bl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		bl.add_theme_font_size_override("font_size", 10)
-		bl.add_theme_color_override("font_color", border_col.lightened(0.25))
+		bl.add_theme_color_override("font_color", border_col.lightened(0.28))
+		bl.add_theme_color_override("font_outline_color", Color("#020617"))
+		bl.add_theme_constant_override("outline_size", 3)
 		bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bl.text = badge_txt
 		b.add_child(bl)
@@ -572,27 +632,28 @@ func _build_title_view() -> void:
 
 	# Clean Minimalist Title Screen: ONLY Logo + Start / Options / Exit (Language, 15-Chapter Overview & CG Gallery live strictly inside Options!)
 	var left_col: Control = Control.new()
-	left_col.position = Vector2(34.0, 68.0)
-	left_col.size = Vector2(380.0, 404.0)
+	left_col.position = Vector2(22.0, 22.0)
+	left_col.size = Vector2(396.0, 496.0)
 	left_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title_safe_frame.add_child(left_col)
 
 	title_logo_tex = TextureRect.new()
-	title_logo_tex.position = Vector2(0.0, 0.0)
-	title_logo_tex.size = Vector2(368.0, 128.0)
+	title_logo_tex.position = Vector2(10.0, 0.0)
+	title_logo_tex.size = Vector2(372.0, 226.0)
 	title_logo_base_y = 0.0
 	title_logo_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	title_logo_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	title_logo_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	title_logo_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left_col.add_child(title_logo_tex)
 
 	var menu_vbox: VBoxContainer = VBoxContainer.new()
-	menu_vbox.position = Vector2(68.0, 148.0)
-	menu_vbox.size = Vector2(228.0, 224.0)
-	menu_vbox.add_theme_constant_override("separation", 14)
+	menu_vbox.position = Vector2(72.0, 232.0)
+	menu_vbox.size = Vector2(252.0, 222.0)
+	menu_vbox.add_theme_constant_override("separation", 10)
 	left_col.add_child(menu_vbox)
 
-	btn_start_img = _make_arcade_img_btn("btn_start_zh", Vector2(212.0, 58.0))
+	btn_start_img = _make_arcade_img_btn("btn_start_zh", Vector2(248.0, 64.0))
 	btn_start_img.pressed.connect(func() -> void:
 		audio.play_named("coin", 1.05)
 		hall_view_mode = "stages"
@@ -600,26 +661,26 @@ func _build_title_view() -> void:
 	)
 	menu_vbox.add_child(btn_start_img)
 
-	btn_opts_img = _make_arcade_img_btn("btn_opts_zh", Vector2(212.0, 58.0))
+	btn_opts_img = _make_arcade_img_btn("btn_opts_zh", Vector2(248.0, 64.0))
 	btn_opts_img.pressed.connect(func() -> void:
 		audio.play_named("block", 1.05)
 		open_options_modal("config")
 	)
 	menu_vbox.add_child(btn_opts_img)
 
-	btn_exit_img = _make_arcade_img_btn("btn_exit_zh", Vector2(212.0, 58.0))
+	btn_exit_img = _make_arcade_img_btn("btn_exit_zh", Vector2(248.0, 64.0))
 	btn_exit_img.pressed.connect(func() -> void:
 		audio.play_named("block", 0.95)
 		open_exit_modal()
 	)
 	menu_vbox.add_child(btn_exit_img)
 	var ver_lbl: Label = Label.new()
-	ver_lbl.position = Vector2(56.0, 378.0)
-	ver_lbl.size = Vector2(252.0, 22.0)
+	ver_lbl.position = Vector2(64.0, 458.0)
+	ver_lbl.size = Vector2(268.0, 22.0)
 	ver_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ver_lbl.text = "v5.1.1 · HD 150-STAGE EDITION"
+	ver_lbl.text = "v5.2.0 · HD 150-STAGE EDITION"
 	ver_lbl.add_theme_font_size_override("font_size", 11)
-	ver_lbl.add_theme_color_override("font_color", Color(0.40, 0.91, 0.98, 0.82))
+	ver_lbl.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56, 0.88))
 	left_col.add_child(ver_lbl)
 
 func _make_arcade_img_btn(tex_key: String, min_sz: Vector2) -> TextureButton:
@@ -951,12 +1012,12 @@ func _sync_hint_button_lock_visual() -> void:
 	var is_en: bool = (save.lang == "en")
 	if unlocked_h:
 		_set_btn_badge(btn_hud_hint, "提示" if not is_en else "HINT")
-		btn_hud_hint.add_theme_stylebox_override("normal", _make_flat_box(Color(0.03, 0.07, 0.22, 0.94), Color("#fde047"), 2, 9, 4, 4))
+		btn_hud_hint.add_theme_stylebox_override("normal", _make_9slice_style("ui_slot_square", 20.0, 20.0, 20.0, 20.0, 4.0, 4.0, Color(1.08, 1.04, 0.92, 1.0)))
 		btn_hud_hint.modulate = Color.WHITE
 	else:
 		_set_btn_badge(btn_hud_hint, "%d/5" % clampi(max_d, 0, 5))
-		btn_hud_hint.add_theme_stylebox_override("normal", _make_flat_box(Color(0.03, 0.06, 0.16, 0.88), Color("#64748b"), 2, 9, 4, 4))
-		btn_hud_hint.modulate = Color(0.84, 0.88, 0.95, 0.95)
+		btn_hud_hint.add_theme_stylebox_override("normal", _make_9slice_style("ui_slot_square", 20.0, 20.0, 20.0, 20.0, 4.0, 4.0, Color(0.68, 0.72, 0.80, 0.92)))
+		btn_hud_hint.modulate = Color(0.86, 0.90, 0.96, 0.95)
 
 func _on_hud_hint_pressed() -> void:
 	var max_d: int = _get_stage_max_deaths_ui()
@@ -1706,15 +1767,19 @@ func _build_modals() -> void:
 
 func _center_card(w: float, h: float, border_col: Color) -> PanelContainer:
 	var pc: PanelContainer = PanelContainer.new()
+	var eff_w: float = w + 28.0
+	var eff_h: float = h + 24.0
 	pc.anchor_left = 0.5
 	pc.anchor_right = 0.5
 	pc.anchor_top = 0.5
 	pc.anchor_bottom = 0.5
-	pc.offset_left = -w * 0.5
-	pc.offset_right = w * 0.5
-	pc.offset_top = -h * 0.5
-	pc.offset_bottom = h * 0.5
-	pc.add_theme_stylebox_override("panel", _make_flat_box(Color("#060c28"), border_col, 2, 12, 16, 12))
+	pc.offset_left = -eff_w * 0.5
+	pc.offset_right = eff_w * 0.5
+	pc.offset_top = -eff_h * 0.5
+	pc.offset_bottom = eff_h * 0.5
+	var use_crimson: bool = (border_col.r > 0.88 and border_col.g < 0.55)
+	var modal_tex: String = "ui_modal_crimson" if use_crimson else "ui_modal_royal"
+	pc.add_theme_stylebox_override("panel", _make_9slice_style(modal_tex, 86.0, 86.0, 70.0, 70.0, 28.0, 24.0, Color.WHITE))
 	pc.visible = false
 	modal_backdrop.add_child(pc)
 	return pc
@@ -3105,7 +3170,7 @@ func _populate_lore_tab() -> void:
 
 # --- 4C. DEATH TAUNT MODAL (With Non-Spoiling Observation Prompt on First Death!) ---
 func _build_death_modal() -> void:
-	death_panel = _center_card(560.0, 358.0, Color("#fb7185"))
+	death_panel = _center_card(612.0, 368.0, Color("#fb7185"))
 	var vb: VBoxContainer = VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 8)
@@ -3414,10 +3479,10 @@ func _make_tex_btn_style(tex_key: String, mod_col: Color = Color.WHITE) -> Style
 		return _make_flat_box(Color("#091938"), Color("#38bdf8"), 2, 8, 12, 6)
 	var sb: StyleBoxTexture = StyleBoxTexture.new()
 	sb.texture = t
-	sb.texture_margin_left = 22.0
-	sb.texture_margin_right = 22.0
-	sb.texture_margin_top = 14.0
-	sb.texture_margin_bottom = 14.0
+	sb.texture_margin_left = 34.0
+	sb.texture_margin_right = 34.0
+	sb.texture_margin_top = 16.0
+	sb.texture_margin_bottom = 16.0
 	sb.content_margin_left = 14.0
 	sb.content_margin_right = 14.0
 	sb.content_margin_top = 6.0
@@ -3776,7 +3841,7 @@ func _refresh_cg_slide() -> void:
 
 # --- 4G. EXIT / STANDBY MODAL ---
 func _build_exit_modal() -> void:
-	exit_panel = _center_card(440.0, 236.0, Color("#00f5ff"))
+	exit_panel = _center_card(468.0, 256.0, Color("#fb7185"))
 	var vb: VBoxContainer = VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 14)

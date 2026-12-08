@@ -223,7 +223,7 @@ func _ready() -> void:
 		add_child(ui_layer)
 
 	ui = UIDirector.new()
-	ui.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ui.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	ui.tex_loader = Callable(self, "_tex")
 	ui_layer.add_child(ui)
 	ui.setup(save, shop, engine, audio, textures, meta, font_main, is_mobile_platform)
@@ -874,12 +874,16 @@ func _draw_sprite_on(
 func _draw_safe_arc_on(c: Control, center: Vector2, radius: float, start_ang: float, end_ang: float, _pts: int, col: Color, width: float = 1.6) -> void:
 	if radius <= 0.5 or is_nan(radius) or is_inf(radius):
 		return
+	var segs: int = clampi(_pts, 24, 56)
+	var pair_pts: PackedVector2Array = PackedVector2Array()
 	var prev_p: Vector2 = center + Vector2(cos(start_ang), sin(start_ang)) * radius
-	for si in range(1, 13):
-		var ang_i: float = start_ang + (end_ang - start_ang) * (float(si) / 12.0)
+	for si in range(1, segs + 1):
+		var ang_i: float = start_ang + (end_ang - start_ang) * (float(si) / float(segs))
 		var cur_p: Vector2 = center + Vector2(cos(ang_i), sin(ang_i)) * radius
-		c.draw_line(prev_p, cur_p, col, maxf(1.0, width))
+		pair_pts.append(prev_p)
+		pair_pts.append(cur_p)
 		prev_p = cur_p
+	c.draw_multiline(pair_pts, col, maxf(1.0, width))
 
 func _draw_safe_ring_pts_on(c: Control, pts: PackedVector2Array, col: Color, width: float = 1.4) -> void:
 	if pts.size() < 2:
@@ -1735,7 +1739,7 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		elif st == "beat_gate":
 			g_open = bool(s.get("is_open", false))
 		elif st == "paradox_gate":
-			g_open = bool(_eng_get("paradox_unlocked", false)) or bool(s.get("gate_open", false))
+			g_open = bool(_eng_get("paradox_unlocked", false)) or bool(s.get("gate_open", false)) or _check_signal_gate_open(s)
 		elif st == "timed_gate":
 			g_open = t_sec >= float(s.get("open_time", 5.0))
 		if not g_open:
@@ -1775,17 +1779,12 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		var rev_fk: bool = bool(s.get("revealed_fake", false)) or (xray_on and not is_real_gp)
 		var tested_gp: bool = bool(s.get("tested", false))
 		if rev_fk:
-			c.draw_rect(r, Color(0.96, 0.25, 0.37, 0.18 * alpha_mul), true)
-			c.draw_rect(r.grow(-1.0), Color(1.0, 0.16, 0.71, 0.55 * alpha_mul), false, 1.5)
+			_safe_draw_tex(c, _tex("v2_glass_bulkhead"), r, false, Color(1.15, 0.45, 0.68, 0.42 * alpha_mul))
 		else:
-			c.draw_rect(r, Color(0.16, 0.80, 0.96, (0.44 if tested_gp else 0.28) * alpha_mul), true)
-			c.draw_line(Vector2(sx + 5.0, sy + sh - 5.0), Vector2(sx + sw - 5.0, sy + 5.0), Color(0.92, 0.98, 1.0, 0.65 * alpha_mul), 1.8)
-			c.draw_line(Vector2(sx + 5.0, sy + sh * 0.55), Vector2(sx + sw * 0.55, sy + 5.0), Color(0.92, 0.98, 1.0, 0.48 * alpha_mul), 1.2)
+			var gp_tint: Color = Color(1.08, 1.05, 0.88, 0.96 * alpha_mul) if tested_gp else Color(0.94, 1.0, 1.05, 0.90 * alpha_mul)
+			_safe_draw_tex(c, _tex("v2_glass_bulkhead"), r, false, gp_tint)
 			if bool(s.get("ram_breakable", false)):
-				c.draw_line(Vector2(sx + sw * 0.3, sy + sh * 0.35), Vector2(sx + sw * 0.7, sy + sh * 0.52), Color("#fb923c"), 1.6)
-				c.draw_line(Vector2(sx + sw * 0.7, sy + sh * 0.52), Vector2(sx + sw * 0.4, sy + sh * 0.72), Color("#fb923c"), 1.6)
-			c.draw_rect(Rect2(sx, sy, sw, 3.0), Color(0.88, 0.95, 1.0, 0.90 * alpha_mul), true)
-			_draw_box_frame_on(c, r, Color("#fde047") if tested_gp else Color(0.75, 0.95, 1.0, 0.82 * alpha_mul), 1.6)
+				_safe_draw_tex(c, _tex("plat_copper_destruct"), Rect2(sx + 4.0, sy + sh * 0.42, maxf(8.0, sw - 8.0), 18.0), false, Color(1.15, 0.82, 0.45, 0.55 * alpha_mul))
 	elif st in ["time_slice_plat", "null_block"]:
 		var col_on: bool = _check_solid_collidable(s)
 		var gold_immortal: bool = bool(s.get("gold_safe", false)) or str(s.get("subType", "")) == "gold_immortal"
@@ -2233,8 +2232,9 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 		elif et == "time_bubble":
 			var tb_r: float = float(e.get("radius_px", ew * 0.5))
 			var tb_c: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5)
-			c.draw_circle(tb_c, tb_r, Color(0.0, 0.96, 1.0, 0.10 * tint.a))
-			_draw_safe_arc_on(c, tb_c, tb_r, 0.0, TAU, 36, Color(0.40, 0.91, 0.98, 0.62 * tint.a), 2.0)
+			var pulse_tb: float = 1.0 + sin(t_sec * 2.6) * 0.025
+			var d_sz: float = tb_r * 2.0 * pulse_tb
+			_draw_sprite_on(c, _tex("v2_time_bubble"), Rect2(tb_c.x - d_sz * 0.5, tb_c.y - d_sz * 0.5, d_sz, d_sz), false, false, Color(1.0, 1.0, 1.0, 0.86 * tint.a), t_sec * 0.22, cam_off)
 			return
 		c.draw_rect(r, zc, true)
 	elif et == "s2_enemy":
@@ -3082,9 +3082,75 @@ func _run_ci_smoke_test() -> void:
 		if FileAccess.file_exists(sp_clean):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(sp_clean))
 
+	# 7. v5.2.0 Regression Tests: Native 9-Slice UI Skins, Ceiling-Jump Zero-Snapback & Stage 28 Full Puzzle Closure!
+	for req_ui_k in ["title_bg_ultrawide", "logo_title", "ui_modal_royal", "ui_modal_crimson", "ui_card_plate", "ui_btn_skin_cyan", "ui_btn_skin_gold", "ui_btn_skin_green", "ui_slot_square", "ui_btn_close_x", "v2_glass_bulkhead", "v2_time_bubble"]:
+		if _tex(req_ui_k) == null:
+			push_error("[SMOKE FAIL] Missing v5.2.0 native UI/gameplay texture: " + req_ui_k)
+			get_tree().quit(1)
+			return
+
+	# Verify Stage 28: follower stays in arena, Clock 1 + lure shatters glass, Clock 2 bridge is solid, shard slot opens Paradox Gate!
+	save.unlock_up_to_stage(28)
+	_on_start_stage(28)
+	for pre_f in range(130):
+		engine.step_frame(0.016, {})
+	var lv28_chaser: Dictionary = engine.find_obj_by_uuid("lv028_clock_ram_chaser")
+	var lv28_glass: Dictionary = engine.find_obj_by_uuid("lv028_glass_barrier")
+	var lv28_bridge: Dictionary = engine.find_obj_by_uuid("lv028_b2_bridge")
+	var lv28_pgate: Dictionary = engine.find_obj_by_uuid("lv028_tri_pendulum_gate")
+	var chaser_foot_y: float = float(lv28_chaser.get("y", 0.0)) + float(lv28_chaser.get("h", 32.0))
+	if lv28_chaser.is_empty() or float(lv28_chaser.get("x", 0.0)) < GridMath.gx_to_px(5.2) or chaser_foot_y < GridMath.gy_to_py(3.8, 0.0):
+		push_error("[SMOKE FAIL] Stage 28 follower escaped or climbed glass wall! chaser=" + str(lv28_chaser))
+		get_tree().quit(1)
+		return
+	var lv28_clk1: Dictionary = engine.find_obj_by_uuid("lv028_clk_1_speed_brother")
+	if not lv28_clk1.is_empty():
+		lv28_clk1["active"] = true
+	engine.world_state.apply_clock_scope("enemy_speed", true, 1.85, "bro_1")
+	engine.world_state.apply_clock_scope("enemy_speed", true, 1.85, "")
+	var p28: Dictionary = _eng_get("player", {})
+	p28["x"] = GridMath.gx_to_px(10.8)
+	p28["y"] = GridMath.gy_to_py(5.7, 0.0) - float(p28["h"])
+	for ram_f in range(180):
+		engine.step_frame(0.016, {})
+		if bool(lv28_glass.get("broken", false)):
+			break
+	if not bool(lv28_glass.get("broken", false)):
+		push_error("[SMOKE FAIL] Stage 28 boosted chaser did not shatter glass barrier! chaser=" + str(lv28_chaser))
+		get_tree().quit(1)
+		return
+	engine.fire_logic_event("lv028_clk_2_rewind_brother", "on_hit", { "active": true })
+	if lv28_bridge.is_empty() or not Sector1And2Mechanics.is_solid_collidable(lv28_bridge, engine.active_layer, engine.signal_groups):
+		push_error("[SMOKE FAIL] Stage 28 Clock 2 signal bridge is not physically collidable!")
+		get_tree().quit(1)
+		return
+	engine.fire_logic_event("lv028_pendulum_slot", "on_slot_fill", { "filled": true })
+	if lv28_pgate.is_empty() or Sector1And2Mechanics.is_solid_collidable(lv28_pgate, engine.active_layer, engine.signal_groups):
+		push_error("[SMOKE FAIL] Stage 28 Paradox Gate did not open after pendulum slot fill!")
+		get_tree().quit(1)
+		return
+	p28["x"] = GridMath.gx_to_px(8.6)
+	p28["y"] = GridMath.gy_to_py(4.2, 0.0) - float(p28["h"])
+	p28["vx"] = 0.0
+	p28["vy"] = -580.0
+	p28["on_ground"] = false
+	var start_ceil_x: float = float(p28["x"])
+	for cb_f in range(28):
+		engine.step_frame(0.016, { "jump_held": cb_f < 12 })
+	if absf(float(p28["x"]) - start_ceil_x) > 3.0:
+		push_error("[SMOKE FAIL] Ceiling jump horizontal snapback detected! dx=" + str(float(p28["x"]) - start_ceil_x))
+		get_tree().quit(1)
+		return
+
+	# Restore clean fresh-install state after Stage 28 test
+	save.reset_progress_keep_prefs()
+	for sp_clean2 in [SaveManager.PRIMARY_SAVE_PATH, SaveManager.BACKUP_SAVE_PATH, SaveManager.TEMP_SAVE_PATH, SaveManager.SAVE_PATH]:
+		if FileAccess.file_exists(sp_clean2):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(sp_clean2))
+
 	if ui.hud_tl_vbox.visible or ui.btn_hud_grid.visible or ui.btn_hud_next.visible:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.1.1 | 150/150 levels verified | checkpoints_tested=", checkpoints_restored, " | bosses_verified=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.2.0 | 150/150 levels + Stage 28 puzzle + Ceiling 0-snapback + Native 9-Slice UI verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
 	get_tree().quit(0)

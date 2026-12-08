@@ -48,7 +48,9 @@ static func is_dual_layer_stage(lv: Dictionary) -> bool:
 	return false
 
 static func is_signal_gate_open(s: Dictionary, signal_groups: Dictionary) -> bool:
-	var grp: String = str(s.get("group", ""))
+	if bool(s.get("gate_open", false)) or bool(s.get("is_open", false)) or bool(s.get("unlocked", false)):
+		return true
+	var grp: String = str(s.get("group", s.get("unlockGroup", s.get("unlock_group", ""))))
 	var raw_val: Variant = signal_groups.get(grp, false) if grp != "" else false
 	var active: bool = false
 	if typeof(raw_val) == TYPE_INT or typeof(raw_val) == TYPE_FLOAT:
@@ -58,7 +60,9 @@ static func is_signal_gate_open(s: Dictionary, signal_groups: Dictionary) -> boo
 	return (not active) if bool(s.get("invert", false)) else active
 
 static func is_signal_bridge_on(s: Dictionary, signal_groups: Dictionary) -> bool:
-	var grp: String = str(s.get("group", ""))
+	if s.has("bridge_on"):
+		return bool(s["bridge_on"])
+	var grp: String = str(s.get("group", s.get("unlockGroup", s.get("wireGroup", ""))))
 	var raw_val: Variant = signal_groups.get(grp, false) if grp != "" else false
 	var active: bool = false
 	if typeof(raw_val) == TYPE_INT or typeof(raw_val) == TYPE_FLOAT:
@@ -75,20 +79,29 @@ static func is_solid_collidable(s: Dictionary, active_layer: int, signal_groups:
 	var t: String = str(s.get("t", ""))
 	if t == "signal_gate":
 		return not is_signal_gate_open(s, signal_groups)
+	if t == "paradox_gate":
+		return not bool(s.get("gate_open", false)) and not bool(s.get("unlocked", false)) and not bool(s.get("is_open", false)) and not is_signal_gate_open(s, signal_groups)
 	if t == "poison_fog_door":
 		return not bool(s.get("unlocked", false)) and not is_signal_gate_open(s, signal_groups)
 	if t == "signal_bridge":
 		return is_signal_bridge_on(s, signal_groups)
 	if t == "phase_plat" or t == "null_block":
-		return str(s.get("phase_state", "solid")) != "ghost"
+		if s.has("collidable") and not bool(s["collidable"]):
+			return false
+		return str(s.get("phase_state", s.get("null_state", "solid"))) != "ghost"
 	if t == "glass_panel":
 		if bool(s.get("schrodinger_ghost", false)):
 			return false
 		return bool(s.get("real", true))
 	if t == "time_slice_plat":
+		if bool(s.get("bridge_on", false)) or bool(s.get("collidable", false)):
+			return true
+		var ts_grp: String = str(s.get("group", ""))
+		if ts_grp != "" and bool(signal_groups.get(ts_grp, false)):
+			return true
 		return float(s.get("solid_timer", 0.0)) > 0.0
 	if t == "beat_gate":
-		return not bool(s.get("is_open", false))
+		return not bool(s.get("is_open", false)) and not bool(s.get("gate_open", false))
 	if t == "shy_brick":
 		return bool(s.get("shy_solid", true))
 	return true
@@ -180,6 +193,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"group": str(o.get("group", "g1")),
 			"invert": bool(o.get("invert", false)),
 			"req_count": int(o.get("reqCount", o.get("req_count", 1))),
+			"harmlessWall": bool(o.get("harmlessWall", o.get("harmless_wall", false))),
 			"layer": layer_val, "broken": false
 		})
 		return true
@@ -1678,8 +1692,9 @@ static func damage_boss(eng: RefCounted, boss: Dictionary, reflected: bool, is_m
 	eng.add_float_text(bcx - 10.0, float(boss["y"]) - 16.0, "-%d" % dmg, "#fde047")
 
 	var max_p: int = int(boss.get("max_phase", 3))
-	var p2_th: int = 12 if max_p == 2 else 17
-	var p3_th: int = 0 if max_p == 2 else 9
+	var m_hp_b: int = maxi(3, int(boss.get("max_hp", 25)))
+	var p2_th: int = int(round(float(m_hp_b) * (0.50 if max_p == 2 else 0.68)))
+	var p3_th: int = 0 if max_p == 2 else int(round(float(m_hp_b) * 0.36))
 
 	if int(boss["hp"]) <= 0:
 		boss["defeated"] = true
@@ -1689,6 +1704,8 @@ static func damage_boss(eng: RefCounted, boss: Dictionary, reflected: bool, is_m
 		var dgg: String = str(boss.get("defeatGateGroup", ""))
 		if dgg != "":
 			eng.signal_groups[dgg] = true
+		if eng.has_method("fire_logic_event"):
+			eng.fire_logic_event(str(boss.get("uuid", "")), "on_defeat", {})
 		eng.enemy_shots.clear()
 		eng.spawn_particles(bcx, bcy, Color("#00f5ff"), 36)
 		eng.emit_toast("统御核心已被彻底击溃 · 通路开启！", "BOSS DEFEATED · EXIT UNLOCKED!", "cat_nav_cheer", "#4ade80")
@@ -1786,6 +1803,12 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					var cl2: Dictionary = cl_var
 					var ep_l: int = int(ep.get("layer", -1))
 					if (ep_l < 0 or ep_l == int(cl2["layer"])) and GridMath.aabb_overlap(Rect2(float(cl2["x"]), float(cl2["y"]), float(cl2["w"]), float(cl2["h"])), pad_box):
+						pressed = true
+						break
+			if not pressed and bool(ep.get("heldByEnemy", true)):
+				for en_ep_v in eng.entities:
+					var en_ep: Dictionary = en_ep_v
+					if str(en_ep.get("t", "")) in ["enemy", "s2_enemy"] and GridMath.aabb_overlap(Rect2(float(en_ep["x"]), float(en_ep["y"]), float(en_ep["w"]), float(en_ep["h"])), pad_box):
 						pressed = true
 						break
 			if not pressed:
@@ -2219,11 +2242,12 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			eng.emit_sfx("fake_buzz")
 			eng.emit_toast("红钮是装饰诱饵！去找发光青色节点！", "RED BUTTON IS A DECOY!", "cat_nav_taunt", "#ff2ab4")
 		elif et in ["signal_battery", "root_item", "patch_chip", "debt_tag", "control_orb"]:
-			if not bool(e.get("carried", false)) and eng.carrying_item.is_empty():
-				e["carried"] = true
-				eng.carrying_item = e
-				eng.emit_sfx("coin")
-				eng.hud_dirty = true
+			if not bool(e.get("carried", false)) and not bool(e.get("inserted", false)):
+				if eng.carrying_item.is_empty():
+					e["carried"] = true
+					eng.carrying_item = e
+					eng.emit_sfx("coin")
+					eng.hud_dirty = true
 		elif et in ["battery_slot", "root_slot", "patch_slot"]:
 			if not bool(e.get("filled", false)) and not eng.carrying_item.is_empty():
 				var req_c: String = str(e.get("reqCode", ""))

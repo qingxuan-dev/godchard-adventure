@@ -540,6 +540,7 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			"bullet_break": bool(o.get("bulletBreak", o.get("bullet_break", false))),
 			"require_upgrade": bool(o.get("requireUpgrade", o.get("require_upgrade", false))),
 			"mirror_break": bool(o.get("mirrorBreak", o.get("mirror_break", false))),
+			"harmlessWall": bool(o.get("harmlessWall", o.get("harmless_wall", false))),
 			"move_dx_px": float(o.get("moveDx", o.get("move_dx", 0.0))) * GridMath.TILE,
 			"move_dy_px": float(o.get("moveDy", o.get("move_dy", 0.0))) * GridMath.TILE,
 			"move_speed": float(o.get("moveSpeed", o.get("move_speed", 0.0))),
@@ -788,7 +789,7 @@ func _does_logic_event_match(edge_evt: String, runtime_evt: String) -> bool:
 		return true
 	if runtime_evt == "on_pickup" and (edge_evt.begins_with("on_pickup") or edge_evt.begins_with("on_poisoned") or edge_evt.ends_with("_used")):
 		return true
-	if runtime_evt == "on_bullet_hit" and (edge_evt.begins_with("on_bullet") or edge_evt in ["on_hit", "on_shot", "on_slash_or_shot", "on_side_bullet_hit", "on_struck", "on_normal_bullet_hit", "on_single_shot", "on_shoot", "on_remote_shoot", "on_interact_or_shot", "on_bullet_hit_or_interact", "on_sword_or_bullet_hit", "on_sword_or_hit", "on_click_or_hit_x"]):
+	if runtime_evt in ["on_bullet_hit", "on_hit"] and (edge_evt.begins_with("on_bullet") or edge_evt in ["on_hit", "on_shot", "on_slash_or_shot", "on_side_bullet_hit", "on_struck", "on_normal_bullet_hit", "on_single_shot", "on_shoot", "on_remote_shoot", "on_interact_or_shot", "on_bullet_hit_or_interact", "on_sword_or_bullet_hit", "on_sword_or_hit", "on_click_or_hit_x"]):
 		return true
 	if runtime_evt == "on_sword_slash" and (edge_evt.begins_with("on_sword") or edge_evt.begins_with("on_slash") or edge_evt in ["on_underside_slash", "on_crouch_slash", "on_hit", "on_struck", "on_player_attack", "on_click_or_hit_x", "on_wrench_parry_up", "on_wrench_parry_forward", "on_sword_parry"]):
 		return true
@@ -886,6 +887,20 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			target_obj["revealed"] = true
 			target_obj["active"] = true
 			revealed_invis_keys[str(target_obj.get("key", targ_uid))] = true
+		elif action == "retract_wall" or action == "sink_open_underpass":
+			target_obj["broken"] = true
+			broken_solid_keys[str(target_obj.get("key", targ_uid))] = true
+		elif (str(target_obj.get("t", "")) == "s3_tall_pipe" and ("lower" in action or "open" in action)) or action.begins_with("lower_") or action == "shift_carrier_height":
+			target_obj["lowered"] = true
+			var pg_l0: String = str(target_obj.get("pipe_group", target_obj.get("pipeGroup", "")))
+			if pg_l0 != "":
+				s3_valves[pg_l0] = true
+			if target_obj.has("target_h_px") and target_obj.has("foot_y"):
+				target_obj["h"] = float(target_obj["target_h_px"])
+				target_obj["y"] = float(target_obj["foot_y"]) - float(target_obj["h"])
+		elif action in ["ignite_base_fuse", "ignite_vault_charge", "drop_crack_expose_charge"]:
+			if float(target_obj.get("fuse", -1.0)) < 0.0:
+				target_obj["fuse"] = 0.75
 		elif action in ["open", "unlock", "open_gate", "root_override_complete"] or "open_" in action or action.begins_with("unlock_"):
 			target_obj["gate_open"] = true
 			target_obj["unlocked"] = true
@@ -908,10 +923,23 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 		elif action in ["drop_as_slope", "tilt_tower_form_slope", "drop_lever_ramp"]:
 			target_obj["revealed"] = true
 			target_obj["fallen_slope"] = true
-		elif action in ["drop_as_bridge", "enable_platform", "bridge_pit_reach_key1", "enter_safe_mode_solidify_mesh"] or action.begins_with("stabilize_") or action.begins_with("solidify_"):
+		elif action in ["drop_as_bridge", "enable_platform", "activate_platform", "bridge_pit_reach_key1", "enter_safe_mode_solidify_mesh"] or action.begins_with("stabilize_") or action.begins_with("solidify_"):
 			target_obj["revealed"] = true
 			target_obj["bridge_on"] = true
 			target_obj["collidable"] = true
+			var br_grp: String = str(edge.get("group", target_obj.get("group", "")))
+			if br_grp != "":
+				signal_groups[br_grp] = true
+		elif action in ["breach_via_mirror", "spawn_bomb_break_wall", "clear_fog_door", "confirm_empty_input", "unlock_exit_sanctuary", "open_true_sanctuary_exit"]:
+			target_obj["broken"] = action in ["breach_via_mirror", "spawn_bomb_break_wall"]
+			target_obj["unlocked"] = true
+			target_obj["gate_open"] = true
+			target_obj["is_open"] = true
+			if bool(target_obj["broken"]):
+				broken_solid_keys[str(target_obj.get("key", targ_uid))] = true
+			var sp_grp: String = str(edge.get("group", target_obj.get("unlock_group", target_obj.get("group", ""))))
+			if sp_grp != "":
+				signal_groups[sp_grp] = true
 		elif action == "convert_to_pushable_block" or action.begins_with("slide_popup"):
 			target_obj["pushable_block"] = true
 			target_obj["collidable"] = true
@@ -2028,7 +2056,19 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 	for sg_zap_v in solids:
 		var sg_zap: Dictionary = sg_zap_v
 		var st_z: String = str(sg_zap.get("t", ""))
-		if st_z in ["signal_gate", "timed_gate", "paradox_gate", "beat_gate"] and not bool(sg_zap.get("harmlessWall", false)):
+		if st_z == "paradox_gate":
+			var p_open_chk: bool = paradox_unlocked or bool(sg_zap.get("gate_open", false)) or Sector1And2Mechanics.is_signal_gate_open(sg_zap, signal_groups)
+			if (not p_open_chk) and Sector1And2Mechanics.is_in_active_layer(sg_zap, active_layer):
+				var p_gr: Rect2 = Rect2(float(sg_zap["x"]), float(sg_zap["y"]), float(sg_zap["w"]), float(sg_zap["h"]))
+				if GridMath.aabb_overlap(p_zap_r, p_gr):
+					sg_zap["paradox_touched"] = true
+					if float(sg_zap.get("touch_toast_cd", 0.0)) <= 0.0:
+						sg_zap["touch_toast_cd"] = 2.2
+						emit_sfx("block")
+						fire_logic_event(str(sg_zap.get("uuid", "")), "on_touch", {})
+						emit_toast("悖论闸门已记录接触 · 触发沙漏回溯或嵌入摆锤碎片即可解封！", "PARADOX GATE PRIMED · REWIND OR SLOT SHARD TO OPEN!", "time_hourglass", "#c084fc")
+			continue
+		if st_z in ["signal_gate", "timed_gate", "beat_gate"] and not bool(sg_zap.get("harmlessWall", false)):
 			if not Sector1And2Mechanics.is_in_active_layer(sg_zap, active_layer):
 				continue
 			var gate_closed: bool = false
@@ -2036,10 +2076,8 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 				gate_closed = not Sector1And2Mechanics.is_signal_gate_open(sg_zap, signal_groups)
 			elif st_z == "timed_gate":
 				gate_closed = time_elapsed < float(sg_zap.get("open_time", 5.0))
-			elif st_z == "paradox_gate":
-				gate_closed = (not paradox_unlocked) and (not bool(sg_zap.get("gate_open", false)))
 			elif st_z == "beat_gate":
-				gate_closed = not bool(sg_zap.get("is_open", false))
+				gate_closed = (not bool(sg_zap.get("is_open", false))) and (not bool(sg_zap.get("gate_open", false)))
 			if gate_closed:
 				var gr_z: Rect2 = Rect2(float(sg_zap["x"]), float(sg_zap["y"]), float(sg_zap["w"]), float(sg_zap["h"]))
 				if GridMath.aabb_overlap(p_zap_r, gr_z):
@@ -2125,14 +2163,17 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		if (st_x == "invis" or st_x == "qblock") and not bool(s_x.get("revealed", false)):
 			continue
 		var sr_x: Rect2 = Rect2(float(s_x["x"]), float(s_x["y"]), float(s_x["w"]), float(s_x["h"]))
-		if GridMath.aabb_overlap(p_rect_x, sr_x):
+		# Inset Y probe by 1.2px so grazing a floor or ceiling bonk boundary NEVER triggers false X-axis wall snapback!
+		var p_probe_x: Rect2 = Rect2(p_rect_x.position.x, p_rect_x.position.y + 1.2, p_rect_x.size.x, maxf(4.0, p_rect_x.size.y - 2.4))
+		if GridMath.aabb_overlap(p_probe_x, sr_x):
 			if bool(player.get("has_wall_phase", false)) and (float(player["y"]) + float(player["h"]) > float(s_x["y"]) + 10.0) and float(s_x["w"]) <= GridMath.TILE * 3.4:
 				continue
 			var over_lintel: float = (sr_x.position.y + sr_x.size.y) - p_rect_x.position.y
 			var over_ledge: float = (p_rect_x.position.y + p_rect_x.size.y) - sr_x.position.y
 			var nudged_gap: bool = false
-			# Enclosed wall tunnel head-tuck assist
-			if st_x == "solid" and sr_x.size.y >= 46.0 and (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) > -175.0 and over_lintel > 0.0 and over_lintel <= 15.0:
+			var entering_side: bool = (prev_x + p_rect_x.size.x <= sr_x.position.x + 4.0 and float(player["vx"]) > 0.0) or (prev_x >= sr_x.position.x + sr_x.size.x - 4.0 and float(player["vx"]) < 0.0)
+			# Enclosed wall tunnel head-tuck assist (strictly when entering laterally into a side wall gap!)
+			if entering_side and st_x == "solid" and sr_x.size.y >= 46.0 and (not bool(player["on_ground"])) and float(player["grav_dir"]) > 0.0 and float(player["vy"]) > -175.0 and over_lintel > 0.0 and over_lintel <= 15.0:
 				var tuck_y: float = sr_x.position.y + sr_x.size.y + 0.5
 				var tuck_r: Rect2 = Rect2(p_rect_x.position.x, tuck_y, p_rect_x.size.x, p_rect_x.size.y)
 				var sill_probe: Rect2 = Rect2(p_rect_x.position.x, tuck_y + p_rect_x.size.y, p_rect_x.size.x, 54.0)
@@ -2159,15 +2200,15 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					nudged_gap = true
 			if nudged_gap:
 				continue
-			# Swept X face check + symmetric floor/ceiling MTV depenetration (NEVER ejects off ceiling when grav_dir < 0!)
+			# Swept X face check + full 4-way floor/ceiling MTV depenetration (NEVER teleports horizontally under overhead obstacles!)
 			var pw_cur: float = p_rect_x.size.x
 			var ph_cur: float = p_rect_x.size.y
 			if prev_x + pw_cur <= sr_x.position.x + 2.0:
-				player["x"] = sr_x.position.x - pw_cur
+				player["x"] = sr_x.position.x - pw_cur - 0.25
 				if float(player["vx"]) > 0.0:
 					player["vx"] = 0.0
 			elif prev_x >= sr_x.position.x + sr_x.size.x - 2.0:
-				player["x"] = sr_x.position.x + sr_x.size.x
+				player["x"] = sr_x.position.x + sr_x.size.x + 0.25
 				if float(player["vx"]) < 0.0:
 					player["vx"] = 0.0
 			else:
@@ -2181,16 +2222,26 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					player["on_ground"] = true
 					p_rect_x.position.y = float(player["y"])
 					continue
+				if float(player["grav_dir"]) > 0.0 and pen_b > 0.0 and pen_b <= 22.0 and not _rect_hits_any_active_solid(Rect2(p_rect_x.position.x, sr_x.position.y + sr_x.size.y + 0.5, pw_cur, ph_cur), active_solids, s_x):
+					player["y"] = sr_x.position.y + sr_x.size.y + 0.5
+					player["vy"] = maxf(0.0, float(player["vy"]))
+					p_rect_x.position.y = float(player["y"])
+					continue
 				if float(player["grav_dir"]) < 0.0 and pen_b > 0.0 and pen_b <= 22.0 and not _rect_hits_any_active_solid(Rect2(p_rect_x.position.x, sr_x.position.y + sr_x.size.y + 0.5, pw_cur, ph_cur), active_solids, s_x):
 					player["y"] = sr_x.position.y + sr_x.size.y
 					player["vy"] = maxf(0.0, float(player["vy"]))
 					player["on_ground"] = true
 					p_rect_x.position.y = float(player["y"])
 					continue
+				if float(player["grav_dir"]) < 0.0 and pen_t > 0.0 and pen_t <= 22.0 and not _rect_hits_any_active_solid(Rect2(p_rect_x.position.x, sr_x.position.y - ph_cur - 0.5, pw_cur, ph_cur), active_solids, s_x):
+					player["y"] = sr_x.position.y - ph_cur - 0.5
+					player["vy"] = minf(0.0, float(player["vy"]))
+					p_rect_x.position.y = float(player["y"])
+					continue
 				if pen_l <= pen_r:
-					player["x"] = sr_x.position.x - pw_cur
+					player["x"] = sr_x.position.x - pw_cur - 0.25
 				else:
-					player["x"] = sr_x.position.x + sr_x.size.x
+					player["x"] = sr_x.position.x + sr_x.size.x + 0.25
 				player["vx"] = 0.0
 			p_rect_x.position.x = float(player["x"])
 
@@ -2241,7 +2292,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 				s_y["revealed"] = true
 				s_y["bump_offset"] = -7.0
 				revealed_invis_keys[str(s_y["key"])] = true
-				player["y"] = float(s_y["y"]) + float(s_y["h"])
+				player["y"] = float(s_y["y"]) + float(s_y["h"]) + 0.5
 				player["vy"] = 40.0
 				p_rect_y.position.y = float(player["y"])
 				emit_sfx("block")
@@ -2297,7 +2348,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 							p_rect_y.position.x = nl_x
 							corner_ok = true
 				if not corner_ok:
-					player["y"] = float(s_y["y"]) + float(s_y["h"])
+					player["y"] = float(s_y["y"]) + float(s_y["h"]) + 0.5
 					player["vy"] = 30.0
 					p_rect_y.position.y = float(player["y"])
 					fire_logic_event(str(s_y.get("uuid", "")), "on_hit", {})
@@ -2331,7 +2382,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					p_rect_y.position.y = float(player["y"])
 					landed_solid_ref = s_y
 				elif min_p == py_pen_b:
-					player["y"] = sr_y.position.y + sr_y.size.y
+					player["y"] = sr_y.position.y + sr_y.size.y + 0.5
 					player["vy"] = maxf(0.0, float(player["vy"]))
 					p_rect_y.position.y = float(player["y"])
 				elif py_pen_l <= py_pen_r:
@@ -2368,7 +2419,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 							p_rect_y.position.x = inv_nl_x
 							inv_corner_ok = true
 				if not inv_corner_ok:
-					player["y"] = float(s_y["y"]) - float(player["h"])
+					player["y"] = float(s_y["y"]) - float(player["h"]) - 0.5
 					player["vy"] = -30.0
 					p_rect_y.position.y = float(player["y"])
 			else:
@@ -2522,7 +2573,7 @@ func _collect_active_solids() -> Array:
 		var st: String = str(s.get("t", ""))
 		if st == "fake_wall" or st == "fake_plat":
 			continue
-		if st == "paradox_gate" and (bool(s.get("gate_open", false)) or paradox_unlocked):
+		if st == "paradox_gate" and (bool(s.get("gate_open", false)) or paradox_unlocked or Sector1And2Mechanics.is_signal_gate_open(s, signal_groups)):
 			continue
 		if st == "timed_gate" and time_elapsed >= float(s.get("open_time", 5.0)):
 			continue
@@ -2636,9 +2687,13 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 					if bool(b.get("vengeful", false)):
 						var dy_orig: float = float(b.get("origin_y", b["y"])) - float(b["y"])
 						b["vy"] = clampf(dy_orig * 1.4, -180.0, 180.0)
-					b["x"] = float(b["x"]) + (12.0 if float(b["vx"]) >= 0.0 else -12.0)
-					b["y"] = float(b["y"]) + (8.0 if float(b.get("vy", 0.0)) > 20.0 else (-8.0 if float(b.get("vy", 0.0)) < -20.0 else 0.0))
+					if absf(float(b["vx"])) < 1.0:
+						b["x"] = float(s["x"]) + float(s["w"]) * 0.5 - float(b["w"]) * 0.5
+					else:
+						b["x"] = float(b["x"]) + (12.0 if float(b["vx"]) > 0.0 else -12.0)
+					b["y"] = float(b["y"]) + (10.0 if float(b.get("vy", 0.0)) > 20.0 else (-10.0 if float(b.get("vy", 0.0)) < -20.0 else 0.0))
 					emit_sfx("mirror_ping")
+					fire_logic_event(str(s.get("uuid", "")), "on_bullet_reflect", {})
 					unlock_ach("mirror_bounce")
 					fire_logic_event(str(s.get("uuid", "")), "on_bullet_reflect", {})
 					break
@@ -3303,8 +3358,10 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 			emit_sfx("clock_high")
 			entities.remove_at(i)
 		elif et == "coin":
-			if float(e.get("pickup_cd", 0.0)) > 0.0:
+			if float(e.get("pickup_cd", 0.0)) > 0.0 or bool(e.get("placed_weight", false)):
 				continue
+			if bool(e.get("isCounterfeit", e.get("counterfeit", false))):
+				player["has_fake_coin"] = true
 			if save != null:
 				save.add_coins(1)
 			if bool(e.get("weighted", false)) or bool(e.get("placeable", false)) or bool(props.get("weightedCoins", false)):
@@ -3495,10 +3552,18 @@ func _step_s1_enemy(e: Dictionary, idx: int, dt: float, world_dt: float, active_
 			e["aggro_boost_timer"] = maxf(0.0, aggro_bst - dt)
 			spd *= 1.68
 		var eff_dir: float = float(e["dash_dir"]) if str(e.get("dash_state", "")) == "dash" else dir
+		var is_glass_rammer: bool = bool(e.get("rams_glass", e.get("ramsGlass", false)))
+		if is_glass_rammer:
+			# Keep glass-ramming puzzle chasers leashed inside their puzzle bay so they never wander behind spawn walls!
+			var sp_ex: float = float(e.get("spawn_x", e["x"]))
+			if eff_dir < 0.0 and float(e["x"]) <= sp_ex - GridMath.TILE * 1.1:
+				eff_dir = 0.0
+		var prev_ex: float = float(e["x"])
+		var prev_ey: float = float(e["y"])
 		e["vx"] = eff_dir * spd
 		e["vy"] = float(e.get("vy", 0.0)) + 1200.0 * world_dt
-		e["x"] = float(e["x"]) + float(e["vx"]) * world_dt
-		var er_x: Rect2 = Rect2(float(e["x"]), float(e["y"]), float(e["w"]), float(e["h"]))
+		e["x"] = prev_ex + float(e["vx"]) * world_dt
+		var er_x: Rect2 = Rect2(float(e["x"]), prev_ey + 2.0, float(e["w"]), maxf(8.0, float(e["h"]) - 4.0))
 		for sx_var in active_solids:
 			var sx: Dictionary = sx_var
 			if bool(sx.get("slope_ramp", false)):
@@ -3512,16 +3577,21 @@ func _step_s1_enemy(e: Dictionary, idx: int, dt: float, world_dt: float, active_
 					sx["broken"] = true
 					broken_solid_keys[str(sx["key"])] = true
 					emit_sfx("fake_wall_shatter")
+					add_shock_ring(float(sx["x"]) + float(sx["w"]) * 0.5, float(sx["y"]) + float(sx["h"]) * 0.5, Color("#38bdf8"), 54.0, 0.30)
+					spawn_particles(float(sx["x"]) + float(sx["w"]) * 0.5, float(sx["y"]) + float(sx["h"]) * 0.5, Color("#7dd3fc"), 22)
 					fire_logic_event(str(sx.get("uuid", "")), "on_break", {})
 					continue
-				e["x"] = (float(sx["x"]) - float(e["w"])) if float(e["vx"]) > 0.0 else (float(sx["x"]) + float(sx["w"]))
+				var from_left: bool = (float(e["vx"]) > 0.0) or (prev_ex + float(e["w"]) <= float(sx["x"]) + 6.0)
+				e["x"] = (float(sx["x"]) - float(e["w"]) - 0.5) if from_left else (float(sx["x"]) + float(sx["w"]) + 0.5)
 				er_x.position.x = float(e["x"])
-				if bool(e.get("on_ground_enemy", false)) and float(sx["h"]) <= 1.6 * GridMath.TILE:
+				var can_step_hop: bool = (not is_glass_rammer) or (eff_dir >= 0.0)
+				if can_step_hop and bool(e.get("on_ground_enemy", false)) and float(sx["h"]) <= 1.6 * GridMath.TILE:
 					e["vy"] = -410.0
 					e["on_ground_enemy"] = false
-		e["y"] = float(e["y"]) + float(e["vy"]) * world_dt
+		e["y"] = prev_ey + float(e["vy"]) * world_dt
 		e["on_ground_enemy"] = false
 		var er_y: Rect2 = Rect2(float(e["x"]), float(e["y"]), float(e["w"]), float(e["h"]))
+		var e_sweep_y: float = maxf(18.0, absf(float(e["vy"])) * world_dt + 8.0)
 		for sy_var in active_solids:
 			var sy: Dictionary = sy_var
 			if bool(sy.get("slope_ramp", false)):
@@ -3529,10 +3599,14 @@ func _step_s1_enemy(e: Dictionary, idx: int, dt: float, world_dt: float, active_
 			var sty: String = str(sy.get("t", ""))
 			if (sty == "invis" or sty == "qblock") and not bool(sy.get("revealed", false)):
 				continue
-			if float(e["vy"]) >= 0.0 and GridMath.aabb_overlap(er_y, Rect2(float(sy["x"]), float(sy["y"]), float(sy["w"]), float(sy["h"]))):
+			if float(e["vy"]) >= 0.0 and prev_ey + float(e["h"]) <= float(sy["y"]) + e_sweep_y and GridMath.aabb_overlap(er_y, Rect2(float(sy["x"]), float(sy["y"]), float(sy["w"]), float(sy["h"]))):
 				e["y"] = float(sy["y"]) - float(e["h"])
 				e["vy"] = 0.0
 				e["on_ground_enemy"] = true
+				er_y.position.y = float(e["y"])
+			elif float(e["vy"]) < 0.0 and prev_ey >= float(sy["y"]) + float(sy["h"]) - e_sweep_y and GridMath.aabb_overlap(er_y, Rect2(float(sy["x"]), float(sy["y"]), float(sy["w"]), float(sy["h"]))):
+				e["y"] = float(sy["y"]) + float(sy["h"]) + 0.5
+				e["vy"] = 20.0
 				er_y.position.y = float(e["y"])
 		if float(e["y"]) > GridMath.WORLD_ORIGIN_Y + 60.0:
 			if bool(e.get("tracks_shadow", false)):
@@ -3641,6 +3715,7 @@ func _step_enemy_shots(dt: float, world_dt: float, active_solids: Array) -> void
 							"upgraded": true, "s3_wave": false, "reflected": true, "life": 2.0
 						})
 						emit_sfx("mirror_ping")
+						fire_logic_event(str(w_d.get("uuid", "")), "on_bullet_reflect", {})
 						if boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv038_mechaskull":
 							boss_sm.on_puzzle_event(self, "gate_lock_reflected", {})
 					elif wt == "s3_cloud" and str(sh.get("kind", "")) == "boss_lightning":
