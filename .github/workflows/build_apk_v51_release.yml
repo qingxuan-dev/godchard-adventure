@@ -44,6 +44,7 @@ jobs:
           with zipfile.ZipFile(delta_path, "r") as zf:
               zf.extractall("godot4-edition")
 
+          # 1. Sync lv028_clock_ram_chaser group="bro_1"
           lv_p = "godot4-edition/data/levels_150.json"
           lvs = json.load(open(lv_p, "r", encoding="utf-8"))
           for lv in lvs:
@@ -53,6 +54,22 @@ jobs:
                           o["group"] = "bro_1"
           open(lv_p, "w", encoding="utf-8").write(json.dumps(lvs, ensure_ascii=False, indent=2) + "\n")
 
+          # 2. Fix critical Paradox Gate collision bug: is_solid_collidable missed t == "paradox_gate"
+          s12_p = "godot4-edition/scripts/sectors/sector_1_2_mechanics.gd"
+          s12_t = open(s12_p, "r", encoding="utf-8").read()
+          old_sg = "\tif t == \"signal_gate\":\n\t\treturn not is_signal_gate_open(s, signal_groups)\n"
+          new_sg = (
+              "\tif t == \"signal_gate\":\n"
+              "\t\treturn not is_signal_gate_open(s, signal_groups)\n"
+              "\tif t == \"paradox_gate\":\n"
+              "\t\treturn not bool(s.get(\"gate_open\", false)) and not bool(s.get(\"unlocked\", false)) and not bool(s.get(\"is_open\", false)) and not is_signal_gate_open(s, signal_groups)\n"
+          )
+          assert old_sg in s12_t, "signal_gate anchor not found in sector_1_2_mechanics.gd"
+          if "t == \"paradox_gate\"" not in s12_t:
+              s12_t = s12_t.replace(old_sg, new_sg, 1)
+              open(s12_p, "w", encoding="utf-8").write(s12_t)
+
+          # 3. Update Stage 28 smoke test in game_main.gd (unlock stage 28 + verify full puzzle & ceiling 0-snapback)
           gm_p = "godot4-edition/scripts/game_main.gd"
           gm_t = open(gm_p, "r", encoding="utf-8").read()
           i0 = gm_t.index("\t# Verify Stage 28:")
@@ -113,7 +130,7 @@ jobs:
           )
           gm_t = gm_t[:i0] + fixed_block + gm_t[i1:]
           open(gm_p, "w", encoding="utf-8").write(gm_t)
-          print("Successfully overlaid v5.2.0 lossless delta & unlocked Stage 28 smoke test!")
+          print("Successfully overlaid v5.2.0 lossless delta + Paradox Gate collision fix!")
           PY
 
       - name: Run Godot 4.2.2 Xvfb OpenGL 150-stage + Lv.28 + Ceiling 0-snapback smoke test, compile & publish v5.2.0
