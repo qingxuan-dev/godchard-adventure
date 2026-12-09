@@ -1,4 +1,4 @@
-name: Build and Release Godchard v5.2.0
+name: Build and Release Godchard v5.3.0
 
 on:
   workflow_dispatch:
@@ -26,126 +26,44 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Overlay verified v5.2.0 lossless delta package
+      - name: Overlay verified v5.3.0 Hi-Bit Pixel Art remaster delta package
         run: |
           python3 -m pip install --upgrade --quiet gdown
           python3 - << 'PY'
-          import os, json, hashlib, zipfile, gdown
+          import os, hashlib, zipfile, gdown
 
           os.makedirs("godot4-edition", exist_ok=True)
-          old_up = os.path.join("godot4-edition", "upgrade_v511.py")
-          if os.path.exists(old_up):
-              os.remove(old_up)
+          chunks = [
+              ("1cJBjnHaEF0G1CGugDHU9VmSTEN5LZgFO", "/tmp/v530_p1.bin"),
+              ("1sb3m4xY0w2_xZSFnKlwKDyetFobgsRNJ", "/tmp/v530_p2.bin"),
+          ]
+          delta_path = "/tmp/godchard_v530_delta.zip"
+          with open(delta_path, "wb") as out_f:
+              for fid, pth in chunks:
+                  gdown.download(id=fid, output=pth, quiet=False)
+                  with open(pth, "rb") as in_f:
+                      out_f.write(in_f.read())
 
-          delta_path = "/tmp/godchard_v520_delta.zip"
-          gdown.download(id="1YA0qH3TaOuHbQd3tEhbsyJrRRq4v_3Q-", output=delta_path, quiet=False)
           h_delta = hashlib.sha256(open(delta_path, "rb").read()).hexdigest()
-          assert h_delta == "32b5882d26fb9c34461e5e3732f13cd60bc147fd2af9db77c35a1c808603201b", f"Delta SHA mismatch: {h_delta}"
+          assert h_delta == "aa86d6031f879d6d25c49e3cec95751b7349fb320e8096e8b4d045511503a7a5", f"Delta SHA mismatch: {h_delta}"
           with zipfile.ZipFile(delta_path, "r") as zf:
               zf.extractall("godot4-edition")
-
-          # 1. Sync lv028_clock_ram_chaser group="bro_1"
-          lv_p = "godot4-edition/data/levels_150.json"
-          lvs = json.load(open(lv_p, "r", encoding="utf-8"))
-          for lv in lvs:
-              if int(lv.get("id", 0)) == 28:
-                  for o in lv.get("objs", []):
-                      if o.get("uuid") == "lv028_clock_ram_chaser":
-                          o["group"] = "bro_1"
-          open(lv_p, "w", encoding="utf-8").write(json.dumps(lvs, ensure_ascii=False, indent=2) + "\n")
-
-          # 2. Fix critical Paradox Gate collision bug: is_solid_collidable missed t == "paradox_gate"
-          s12_p = "godot4-edition/scripts/sectors/sector_1_2_mechanics.gd"
-          s12_t = open(s12_p, "r", encoding="utf-8").read()
-          old_sg = "\tif t == \"signal_gate\":\n\t\treturn not is_signal_gate_open(s, signal_groups)\n"
-          new_sg = (
-              "\tif t == \"signal_gate\":\n"
-              "\t\treturn not is_signal_gate_open(s, signal_groups)\n"
-              "\tif t == \"paradox_gate\":\n"
-              "\t\treturn not bool(s.get(\"gate_open\", false)) and not bool(s.get(\"unlocked\", false)) and not bool(s.get(\"is_open\", false)) and not is_signal_gate_open(s, signal_groups)\n"
-          )
-          assert old_sg in s12_t, "signal_gate anchor not found in sector_1_2_mechanics.gd"
-          if "t == \"paradox_gate\"" not in s12_t:
-              s12_t = s12_t.replace(old_sg, new_sg, 1)
-              open(s12_p, "w", encoding="utf-8").write(s12_t)
-
-          # 3. Update Stage 28 smoke test in game_main.gd (unlock stage 28 + verify full puzzle & ceiling 0-snapback)
-          gm_p = "godot4-edition/scripts/game_main.gd"
-          gm_t = open(gm_p, "r", encoding="utf-8").read()
-          i0 = gm_t.index("\t# Verify Stage 28:")
-          i1 = gm_t.index("\t# Restore clean fresh-install state after Stage 28 test")
-          fixed_block = (
-              "\t# Verify Stage 28: follower stays in arena, Clock 1 + lure shatters glass, Clock 2 bridge is solid, shard slot opens Paradox Gate!\n"
-              "\tsave.unlock_up_to_stage(28)\n"
-              "\t_on_start_stage(28)\n"
-              "\tfor pre_f in range(130):\n"
-              "\t\tengine.step_frame(0.016, {})\n"
-              "\tvar lv28_chaser: Dictionary = engine.find_obj_by_uuid(\"lv028_clock_ram_chaser\")\n"
-              "\tvar lv28_glass: Dictionary = engine.find_obj_by_uuid(\"lv028_glass_barrier\")\n"
-              "\tvar lv28_bridge: Dictionary = engine.find_obj_by_uuid(\"lv028_b2_bridge\")\n"
-              "\tvar lv28_pgate: Dictionary = engine.find_obj_by_uuid(\"lv028_tri_pendulum_gate\")\n"
-              "\tvar chaser_foot_y: float = float(lv28_chaser.get(\"y\", 0.0)) + float(lv28_chaser.get(\"h\", 32.0))\n"
-              "\tif lv28_chaser.is_empty() or float(lv28_chaser.get(\"x\", 0.0)) < GridMath.gx_to_px(5.2) or chaser_foot_y < GridMath.gy_to_py(3.8, 0.0):\n"
-              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 follower escaped or climbed glass wall! chaser=\" + str(lv28_chaser))\n"
-              "\t\tget_tree().quit(1)\n"
-              "\t\treturn\n"
-              "\tvar lv28_clk1: Dictionary = engine.find_obj_by_uuid(\"lv028_clk_1_speed_brother\")\n"
-              "\tif not lv28_clk1.is_empty():\n"
-              "\t\tlv28_clk1[\"active\"] = true\n"
-              "\tengine.world_state.apply_clock_scope(\"enemy_speed\", true, 1.85, \"bro_1\")\n"
-              "\tengine.world_state.apply_clock_scope(\"enemy_speed\", true, 1.85, \"\")\n"
-              "\tvar p28: Dictionary = _eng_get(\"player\", {})\n"
-              "\tp28[\"x\"] = GridMath.gx_to_px(10.8)\n"
-              "\tp28[\"y\"] = GridMath.gy_to_py(5.7, 0.0) - float(p28[\"h\"])\n"
-              "\tfor ram_f in range(180):\n"
-              "\t\tengine.step_frame(0.016, {})\n"
-              "\t\tif bool(lv28_glass.get(\"broken\", false)):\n"
-              "\t\t\tbreak\n"
-              "\tif not bool(lv28_glass.get(\"broken\", false)):\n"
-              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 boosted chaser did not shatter glass barrier! chaser=\" + str(lv28_chaser))\n"
-              "\t\tget_tree().quit(1)\n"
-              "\t\treturn\n"
-              "\tengine.fire_logic_event(\"lv028_clk_2_rewind_brother\", \"on_hit\", { \"active\": true })\n"
-              "\tif lv28_bridge.is_empty() or not Sector1And2Mechanics.is_solid_collidable(lv28_bridge, engine.active_layer, engine.signal_groups):\n"
-              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 Clock 2 signal bridge is not physically collidable!\")\n"
-              "\t\tget_tree().quit(1)\n"
-              "\t\treturn\n"
-              "\tengine.fire_logic_event(\"lv028_pendulum_slot\", \"on_slot_fill\", { \"filled\": true })\n"
-              "\tif lv28_pgate.is_empty() or Sector1And2Mechanics.is_solid_collidable(lv28_pgate, engine.active_layer, engine.signal_groups):\n"
-              "\t\tpush_error(\"[SMOKE FAIL] Stage 28 Paradox Gate did not open after pendulum slot fill!\")\n"
-              "\t\tget_tree().quit(1)\n"
-              "\t\treturn\n"
-              "\tp28[\"x\"] = GridMath.gx_to_px(8.6)\n"
-              "\tp28[\"y\"] = GridMath.gy_to_py(4.2, 0.0) - float(p28[\"h\"])\n"
-              "\tp28[\"vx\"] = 0.0\n"
-              "\tp28[\"vy\"] = -580.0\n"
-              "\tp28[\"on_ground\"] = false\n"
-              "\tvar start_ceil_x: float = float(p28[\"x\"])\n"
-              "\tfor cb_f in range(28):\n"
-              "\t\tengine.step_frame(0.016, { \"jump_held\": cb_f < 12 })\n"
-              "\tif absf(float(p28[\"x\"]) - start_ceil_x) > 3.0:\n"
-              "\t\tpush_error(\"[SMOKE FAIL] Ceiling jump horizontal snapback detected! dx=\" + str(float(p28[\"x\"]) - start_ceil_x))\n"
-              "\t\tget_tree().quit(1)\n"
-              "\t\treturn\n\n"
-          )
-          gm_t = gm_t[:i0] + fixed_block + gm_t[i1:]
-          open(gm_p, "w", encoding="utf-8").write(gm_t)
-          print("Successfully overlaid v5.2.0 lossless delta + Paradox Gate collision fix!")
+          print("Successfully overlaid v5.3.0 Hi-Bit Pixel Art remaster delta onto godot4-edition!")
           PY
 
-      - name: Run Godot 4.2.2 Xvfb OpenGL 150-stage + Lv.28 + Ceiling 0-snapback smoke test, compile & publish v5.2.0
+      - name: Run Godot 4.2.2 Xvfb OpenGL 150-stage pixel-perfect smoke test, compile & publish v5.3.0
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO_ROOT: ${{ github.workspace }}
         run: |
-          rm -rf /tmp/godchard_v520_src
-          cp -r godot4-edition /tmp/godchard_v520_src
-          chmod +x /tmp/godchard_v520_src/ci_compile_godot4_v4.sh
-          bash /tmp/godchard_v520_src/ci_compile_godot4_v4.sh
+          rm -rf /tmp/godchard_v530_src
+          cp -r godot4-edition /tmp/godchard_v530_src
+          chmod +x /tmp/godchard_v530_src/ci_compile_godot4_v4.sh
+          bash /tmp/godchard_v530_src/ci_compile_godot4_v4.sh
 
-      - name: Upload v5.2.0 release artifacts
+      - name: Upload v5.3.0 release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: GodchardAdventure-v5.2.0-Bundles
-          path: /tmp/godchard_v520_src/dist/*
+          name: GodchardAdventure-v5.3.0-Bundles
+          path: /tmp/godchard_v530_src/dist/*
