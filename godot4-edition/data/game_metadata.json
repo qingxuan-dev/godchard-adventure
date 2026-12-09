@@ -1,5 +1,5 @@
 {
-  "version": "5.2.0",
+  "version": "5.3.0",
   "assets": {
     "ach_alchemy": "assets/ach_alchemy.png",
     "ach_blades": "assets/ach_blades.png",
@@ -162,7 +162,7 @@
     "item_antidote": "assets/item_antidote.png",
     "laser_gate": "assets/laser_gate.png",
     "logo_title": "assets/logo_title.png",
-    "logo_title_en": "assets/logo_title.png",
+    "logo_title_en": "assets/logo_title_en.png",
     "mech_crab": "assets/mech_crab.png",
     "mech_exec": "assets/mech_exec.png",
     "mech_golem": "assets/mech_golem.png",

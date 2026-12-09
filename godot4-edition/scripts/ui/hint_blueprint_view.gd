@@ -46,7 +46,7 @@ var card_style: StyleBoxTexture = null
 func setup(p_textures: Dictionary, p_font: Font) -> void:
 	textures = p_textures
 	font = p_font
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	custom_minimum_size = Vector2(460.0, 158.0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if textures.has("ui_card_plate"):

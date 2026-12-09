@@ -374,7 +374,7 @@ func setup(
 	font_main = p_font
 	is_mobile_platform = p_is_mobile
 
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if font_main != null:
@@ -643,7 +643,7 @@ func _build_title_view() -> void:
 	title_logo_base_y = 0.0
 	title_logo_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	title_logo_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	title_logo_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	title_logo_tex.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	title_logo_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	left_col.add_child(title_logo_tex)
 
@@ -678,7 +678,7 @@ func _build_title_view() -> void:
 	ver_lbl.position = Vector2(64.0, 458.0)
 	ver_lbl.size = Vector2(268.0, 22.0)
 	ver_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ver_lbl.text = "v5.2.0 · HD 150-STAGE EDITION"
+	ver_lbl.text = "v5.3.0 · HI-BIT PIXEL EDITION"
 	ver_lbl.add_theme_font_size_override("font_size", 11)
 	ver_lbl.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56, 0.88))
 	left_col.add_child(ver_lbl)
@@ -3136,7 +3136,7 @@ func _populate_lore_tab() -> void:
 		thumb.custom_minimum_size = Vector2(352.0, 198.0)
 		thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		thumb.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR if unlocked_cg else CanvasItem.TEXTURE_FILTER_NEAREST
+		thumb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if unlocked_cg else CanvasItem.TEXTURE_FILTER_NEAREST
 		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		thumb.texture = _tex(str(item.get("img", ""))) if unlocked_cg else _tex("ui_level_plate")
 		if not unlocked_cg:
@@ -3740,7 +3740,7 @@ func _build_cg_modal() -> void:
 	cg_art_rect.custom_minimum_size = Vector2(712.0, 400.0)
 	cg_art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cg_art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	cg_art_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	cg_art_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	art_frame.add_child(cg_art_rect)
 	vb.add_child(art_frame)
 

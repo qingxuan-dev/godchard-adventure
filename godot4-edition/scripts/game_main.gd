@@ -223,7 +223,7 @@ func _ready() -> void:
 		add_child(ui_layer)
 
 	ui = UIDirector.new()
-	ui.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	ui.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	ui.tex_loader = Callable(self, "_tex")
 	ui_layer.add_child(ui)
 	ui.setup(save, shop, engine, audio, textures, meta, font_main, is_mobile_platform)
@@ -2824,21 +2824,16 @@ func _draw_boss_hud_bar(c: Control, vw: float, bstate: Dictionary, boss_ent: Dic
 	var bx: float = (vw - bw) * 0.5
 	var by: float = 16.0
 	var panel_h: float = 38.0 if max_armor > 0 else 28.0
-	var cut: float = 8.0
-	var frame_pts: PackedVector2Array = PackedVector2Array([
-		Vector2(bx - 8.0 + cut, by - 4.0),
-		Vector2(bx + bw + 8.0 - cut, by - 4.0),
-		Vector2(bx + bw + 8.0, by - 4.0 + cut),
-		Vector2(bx + bw + 8.0, by + panel_h + 4.0 - cut),
-		Vector2(bx + bw + 8.0 - cut, by + panel_h + 4.0),
-		Vector2(bx - 8.0 + cut, by + panel_h + 4.0),
-		Vector2(bx - 8.0, by + panel_h + 4.0 - cut),
-		Vector2(bx - 8.0, by - 4.0 + cut)
-	])
-	c.draw_colored_polygon(frame_pts, Color(0.025, 0.045, 0.125, 0.90))
-	var border_ring: PackedVector2Array = frame_pts.duplicate()
-	border_ring.append(frame_pts[0])
-	_draw_safe_ring_pts_on(c, border_ring, Color(0.0, 0.90, 1.0, 0.72), 1.5)
+	var px_bx: float = floorf(bx - 12.0)
+	var px_by: float = floorf(by - 6.0)
+	var px_bw: float = roundf(bw + 24.0)
+	var px_bh: float = roundf(panel_h + 12.0)
+	var b_plate: Texture2D = _tex("ui_btn_skin_gold")
+	if b_plate != null:
+		c.draw_texture_rect(b_plate, Rect2(px_bx, px_by, px_bw, px_bh), false, Color(0.95, 0.92, 1.0, 0.96))
+	else:
+		c.draw_rect(Rect2(px_bx + 2.0, px_by, px_bw - 4.0, px_bh), Color(0.06, 0.08, 0.18, 0.94), true)
+		c.draw_rect(Rect2(px_bx, px_by + 2.0, px_bw, px_bh - 4.0), Color(0.06, 0.08, 0.18, 0.94), true)
 
 	if font_main != null:
 		var tag_sh: String = (" · [收剑]" if save.lang != "en" else " · [SHEATHE]") if sheathe_req else ""
@@ -3152,5 +3147,5 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.2.0 | 150/150 levels + Stage 28 puzzle + Ceiling 0-snapback + Native 9-Slice UI verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.3.0 | 150/150 levels + Stage 28 puzzle + Ceiling 0-snapback + Native 9-Slice UI verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
 	get_tree().quit(0)
