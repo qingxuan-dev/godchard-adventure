@@ -34,9 +34,9 @@ jobs:
 
           os.makedirs("godot4-edition", exist_ok=True)
           delta_path = "/tmp/godchard_v540_delta.zip"
-          gdown.download(id="1PsmMk57CAB8O_wjFs2ivIp5ul-CcbGQH", output=delta_path, quiet=False)
+          gdown.download(id="1Nchhg-AC324UdzUpqNCseBhJyXnU4vkn", output=delta_path, quiet=False)
           h_delta = hashlib.sha256(open(delta_path, "rb").read()).hexdigest()
-          assert h_delta == "b5d3e612d13a494f1f4ea653582b414c8e1d35ae33ead7d82813abe347a69159", f"Delta SHA mismatch: {h_delta}"
+          assert h_delta == "c9e7c4b2b86f60a7e9a047aa74a8a8f787e5b80009b24a80cc6d247823618976", f"Delta SHA mismatch: {h_delta}"
           with zipfile.ZipFile(delta_path, "r") as zf:
               zf.extractall("godot4-edition")
 
