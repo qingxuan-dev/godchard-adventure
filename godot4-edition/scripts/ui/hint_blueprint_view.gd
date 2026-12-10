@@ -33,6 +33,7 @@ var lv_data: Dictionary = {}
 var textures: Dictionary = {}
 var font: Font = null
 var current_tier: int = TIER_LIGHT
+var current_lang: String = "zh"
 var full_hint_used_by_stage: Dictionary = {}
 
 var pan_norm: float = 0.0
@@ -48,7 +49,7 @@ func setup(p_textures: Dictionary, p_font: Font) -> void:
 	font = p_font
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents = true
-	custom_minimum_size = Vector2(460.0, 158.0)
+	custom_minimum_size = Vector2(340.0, 154.0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if textures.has("ui_card_plate"):
 		card_style = StyleBoxTexture.new()
@@ -57,6 +58,12 @@ func setup(p_textures: Dictionary, p_font: Font) -> void:
 		card_style.texture_margin_right = 36.0
 		card_style.texture_margin_top = 36.0
 		card_style.texture_margin_bottom = 36.0
+
+func set_lang(lang: String) -> void:
+	var norm_l: String = "en" if lang == "en" else "zh"
+	if current_lang != norm_l:
+		current_lang = norm_l
+		queue_redraw()
 
 func set_stage(p_lv: Dictionary, keep_tier_if_same: bool = false) -> void:
 	var prev_id: int = int(lv_data.get("id", -1))
@@ -97,22 +104,49 @@ func reset_stage_hint_usage(stage_id: int) -> void:
 
 func get_progressive_hints(lang: String = "zh") -> Dictionary:
 	var is_en: bool = (lang == "en")
-	var tiers_d: Dictionary = {}
-	var raw_tiers: Variant = lv_data.get("hint_tiers_en" if is_en else "hint_tiers", lv_data.get("hint_tiers", {}))
-	if typeof(raw_tiers) == TYPE_DICTIONARY:
-		tiers_d = raw_tiers
+	var norm_l: String = "en" if is_en else "zh"
+	if current_lang != norm_l:
+		current_lang = norm_l
+		queue_redraw()
 
-	var light_txt: String = str(tiers_d.get("light_en" if is_en else "light", tiers_d.get("light", "")))
-	var medium_txt: String = str(tiers_d.get("medium_en" if is_en else "medium", tiers_d.get("medium", "")))
+	var has_en_tiers: bool = typeof(lv_data.get("hint_tiers_en", null)) == TYPE_DICTIONARY
+	var en_tiers_d: Dictionary = (lv_data["hint_tiers_en"] as Dictionary) if has_en_tiers else {}
+	var base_tiers_d: Dictionary = (lv_data["hint_tiers"] as Dictionary) if typeof(lv_data.get("hint_tiers", null)) == TYPE_DICTIONARY else {}
+
+	var light_txt: String = ""
+	var medium_txt: String = ""
 	var full_steps: Array = []
-	var raw_full: Variant = tiers_d.get("full_en" if is_en else "full", tiers_d.get("full", []))
-	if typeof(raw_full) == TYPE_ARRAY:
-		full_steps = (raw_full as Array).duplicate()
 
-	if full_steps.is_empty():
-		var legacy_steps: Variant = lv_data.get("hintStepsEn" if is_en else "hintSteps", lv_data.get("hintSteps", []))
-		if typeof(legacy_steps) == TYPE_ARRAY:
-			full_steps = (legacy_steps as Array).duplicate()
+	if is_en:
+		# Strictly read English fields ONLY — never fall back to Chinese `hint_tiers["light"/"medium"/"full"]`!
+		if has_en_tiers:
+			light_txt = str(en_tiers_d.get("light_en", en_tiers_d.get("light", ""))).strip_edges()
+			medium_txt = str(en_tiers_d.get("medium_en", en_tiers_d.get("medium", ""))).strip_edges()
+			var raw_en_full: Variant = en_tiers_d.get("full_en", en_tiers_d.get("full", []))
+			if typeof(raw_en_full) == TYPE_ARRAY:
+				full_steps = (raw_en_full as Array).duplicate()
+		if light_txt == "":
+			light_txt = str(base_tiers_d.get("light_en", "")).strip_edges()
+		if medium_txt == "":
+			medium_txt = str(base_tiers_d.get("medium_en", "")).strip_edges()
+		if full_steps.is_empty():
+			var raw_full_en: Variant = base_tiers_d.get("full_en", [])
+			if typeof(raw_full_en) == TYPE_ARRAY and not (raw_full_en as Array).is_empty():
+				full_steps = (raw_full_en as Array).duplicate()
+		if full_steps.is_empty():
+			var legacy_en: Variant = lv_data.get("hintStepsEn", [])
+			if typeof(legacy_en) == TYPE_ARRAY:
+				full_steps = (legacy_en as Array).duplicate()
+	else:
+		light_txt = str(base_tiers_d.get("light", "")).strip_edges()
+		medium_txt = str(base_tiers_d.get("medium", "")).strip_edges()
+		var raw_zh_full: Variant = base_tiers_d.get("full", [])
+		if typeof(raw_zh_full) == TYPE_ARRAY:
+			full_steps = (raw_zh_full as Array).duplicate()
+		if full_steps.is_empty():
+			var legacy_zh: Variant = lv_data.get("hintSteps", [])
+			if typeof(legacy_zh) == TYPE_ARRAY:
+				full_steps = (legacy_zh as Array).duplicate()
 
 	var p_types: Array = lv_data.get("pitfallTypes", [])
 	var p_tags: Array[String] = []
@@ -123,22 +157,27 @@ func get_progressive_hints(lang: String = "zh") -> Dictionary:
 		elif (not is_en) and PITFALL_NAMES_ZH.has(code):
 			p_tags.append(str(PITFALL_NAMES_ZH[code]))
 
-	var sub_s: String = str(lv_data.get("subtitleEn" if is_en else "subtitle", lv_data.get("subtitle", "")))
-	var quote_s: String = str(lv_data.get("trollQuoteEn" if is_en else "trollQuote", lv_data.get("trollQuote", "")))
+	var sub_s: String = str(lv_data.get("subtitleEn", "") if is_en else lv_data.get("subtitle", "")).strip_edges()
+	var quote_s: String = str(lv_data.get("trollQuoteEn", "") if is_en else lv_data.get("trollQuote", "")).strip_edges()
 
 	if light_txt == "":
 		if is_en:
 			var focus_en: String = (", ".join(p_tags)) if not p_tags.is_empty() else "suspicious stage props, shadows, and sound cues"
-			light_txt = "Observe carefully without rushing: pay attention to %s. Look at pulsing golden rings for key objects before acting." % focus_en
+			if sub_s != "":
+				light_txt = "%s — Observe carefully without rushing: pay attention to %s (marked by pulsing golden rings above) before acting." % [sub_s, focus_en]
+			else:
+				light_txt = "Observe carefully without rushing: pay attention to %s. Look at pulsing golden rings for key objects before acting." % focus_en
 		else:
 			var focus_zh: String = ("、".join(p_tags)) if not p_tags.is_empty() else "起点的墙体粒子、机关阴影与声音差异"
 			light_txt = "先停步观察而非盲冲：留意本关的【%s】（见上方沙盘金环标注处），先用试探射击或短跳验证反应。" % focus_zh
 
 	if medium_txt == "":
-		if sub_s != "":
-			medium_txt = (_tr_local(is_en, "隐藏规则解析：", "Hidden Rule: ")) + sub_s + (" — " + quote_s if quote_s != "" else "")
+		if sub_s != "" and quote_s != "":
+			medium_txt = _tr_local(is_en, "隐藏规则解析：", "Hidden Rule: ") + sub_s + " — " + quote_s
+		elif sub_s != "":
+			medium_txt = _tr_local(is_en, "隐藏规则解析：", "Hidden Rule: ") + sub_s
 		elif quote_s != "":
-			medium_txt = quote_s
+			medium_txt = (_tr_local(is_en, "隐藏规则解析：", "Hidden Rule: ") if is_en else "") + quote_s
 		elif not full_steps.is_empty():
 			medium_txt = str(full_steps[0])
 		else:
@@ -155,8 +194,14 @@ func get_progressive_hints(lang: String = "zh") -> Dictionary:
 		if has_circled:
 			formatted_full.append(raw_line)
 		else:
+			var clean_line: String = raw_line
+			if clean_line.length() >= 3 and clean_line[0].is_valid_int():
+				if (clean_line[1] == "." or clean_line[1] == ")") and clean_line[2] == " ":
+					clean_line = clean_line.substr(3).strip_edges()
+				elif clean_line.length() >= 4 and clean_line[1].is_valid_int() and (clean_line[2] == "." or clean_line[2] == ")") and clean_line[3] == " ":
+					clean_line = clean_line.substr(4).strip_edges()
 			var badge_n: String = CIRCLED_NUMS[i] if i < CIRCLED_NUMS.size() else ("(%d)" % (i + 1))
-			formatted_full.append("%s %s" % [badge_n, raw_line])
+			formatted_full.append("%s %s" % [badge_n, clean_line])
 
 	return {
 		"light": light_txt,
@@ -330,8 +375,14 @@ func _draw() -> void:
 		if ouuid != "":
 			uuid_screen_map[ouuid] = Vector2(bx + bw * 0.5, by + bh * 0.5)
 
-		if bx + bw < 10.0 or bx > w - 10.0:
+		if bx + bw < 14.0 or bx > w - 14.0:
 			continue
+		var bx_c: float = clampf(bx, 14.0, w - 14.0)
+		var bw_c: float = clampf(bx + bw, 14.0, w - 14.0) - bx_c
+		if bw_c < 2.0:
+			continue
+		bx = bx_c
+		bw = bw_c
 
 		var r_obj: Rect2 = Rect2(bx, by, bw, bh)
 		if ot in [
@@ -502,7 +553,7 @@ func _draw() -> void:
 				var t1: float = float(si + 0.58) / float(segs)
 				var q0: Vector2 = p0.lerp(mid, t0).lerp(mid.lerp(p1, t0), t0)
 				var q1: Vector2 = p0.lerp(mid, t1).lerp(mid.lerp(p1, t1), t1)
-				if q0.x >= 12.0 and q0.x <= w - 12.0 and q1.x >= 12.0 and q1.x <= w - 12.0 and q0.y >= 14.0 and q0.y <= h - 14.0 and q1.y >= 14.0 and q1.y <= h - 14.0:
+				if q0.x >= 18.0 and q0.x <= w - 18.0 and q1.x >= 18.0 and q1.x <= w - 18.0 and q0.y >= 16.0 and q0.y <= h - 16.0 and q1.y >= 16.0 and q1.y <= h - 16.0:
 					dash_lines.append(q0)
 					dash_lines.append(q1)
 		if dash_lines.size() >= 2:
@@ -515,14 +566,22 @@ func _draw() -> void:
 				_safe_arc(p_step, 8.2, Color("#fde047"), 1.6)
 				draw_string(font, p_step + Vector2(-6.5, 4.0), CIRCLED_NUMS[ri2 - 1], HORIZONTAL_ALIGNMENT_CENTER, 13.0, 10, Color("#fef08a"))
 
-	# Top-left warm title plaque inside the tactical map
+	# Top-left warm title plaque inside the tactical map (localized & dynamically sized!)
 	if font != null:
-		var mode_tag: String = "◆ 沙盘微缩 · 关键线索定位" if current_tier == TIER_LIGHT else ("◆ 沙盘微缩 · 隐藏机关解析" if current_tier == TIER_MEDIUM else "◆ 沙盘微缩 · 完整通关路线 ①②③")
-		if textures.has("ui_btn_skin_gold"):
-			draw_texture_rect(textures["ui_btn_skin_gold"], Rect2(10.0, 9.0, 214.0, 18.0), false, Color(0.85, 0.85, 0.92, 0.92))
+		var is_en_map: bool = (current_lang == "en")
+		var mode_tag: String = ""
+		if is_en_map:
+			mode_tag = "◆ TACTICAL MAP · KEY CLUES" if current_tier == TIER_LIGHT else ("◆ TACTICAL MAP · HIDDEN RULES" if current_tier == TIER_MEDIUM else "◆ TACTICAL MAP · FULL ROUTE ①②③")
 		else:
-			draw_rect(Rect2(10.0, 9.0, 214.0, 17.0), Color(0.06, 0.09, 0.20, 0.88), true)
-		draw_string(font, Vector2(18.0, 22.0), mode_tag, HORIZONTAL_ALIGNMENT_LEFT, 198.0, 10, accent_col)
+			mode_tag = "◆ 沙盘微缩 · 关键线索定位" if current_tier == TIER_LIGHT else ("◆ 沙盘微缩 · 隐藏机关解析" if current_tier == TIER_MEDIUM else "◆ 沙盘微缩 · 完整通关路线 ①②③")
+		var measured_w: float = font.get_string_size(mode_tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+		var base_tag_w: float = 236.0 if is_en_map else 214.0
+		var plaque_w: float = clampf(maxf(base_tag_w, measured_w + 20.0), 214.0, maxf(236.0, w - 20.0))
+		if textures.has("ui_btn_skin_gold"):
+			draw_texture_rect(textures["ui_btn_skin_gold"], Rect2(10.0, 9.0, plaque_w, 18.0), false, Color(0.85, 0.85, 0.92, 0.92))
+		else:
+			draw_rect(Rect2(10.0, 9.0, plaque_w, 17.0), Color(0.06, 0.09, 0.20, 0.88), true)
+		draw_string(font, Vector2(18.0, 22.0), mode_tag, HORIZONTAL_ALIGNMENT_LEFT, plaque_w - 16.0, 10, accent_col)
 
 	if total_span > view_span + 1.0:
 		var bar_w: float = maxf(38.0, (view_span / total_span) * (w - 32.0))

@@ -3,8 +3,8 @@ config_version=5
 [application]
 
 config/name="哥查德的大冒险"
-config/version="5.4.0"
-config/description="GODCHARD ADVENTURE · v5.4.0 后100关双倍内容百种坑法·局内5秒计时道具·剧毒致命与成就赏金正式版"
+config/version="5.5.0"
+config/description="GODCHARD ADVENTURE · v5.5.0 全屏双语自适应防吞字·第58关与全150关物理零卡死·局内5秒计时道具正式版"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://icon.png"

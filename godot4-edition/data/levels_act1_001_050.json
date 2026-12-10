@@ -45,6 +45,13 @@
         "① 先向右走到金币弧线末端确认道路回环（切勿触碰尽头展示假旗或贪恋花丛），回到出生点左侧紫墙前。",
         "② 站在紫墙边跳起穿过上半段无碰撞假墙，在墙后顶出隐藏问号砖使第一块隐形台阶显形。",
         "③ 沿三级隐形台阶登上左上角高台，从真旗左侧背面落到旗杆底座即可通关。"
+      ],
+      "light_en": "Don't just chase the coin arc to the right—notice the stardust particles drifting into the upper half of the purple wall left of spawn.",
+      "medium_en": "The right path ends in a short loop and a warp fake flag; return to the purple wall, jump through its intangible upper half, and bump the hidden block to reveal the upper-left invisible stairs.",
+      "full_en": [
+        "① Walk right to the end of the coin arc to confirm the dead-end loop (do not touch the display fake flag or linger by the flowers), then return to the purple wall left of spawn.",
+        "② Jump through the intangible upper half of the purple fake wall and hit the hidden question block behind it to reveal the first invisible step.",
+        "③ Climb the three invisible steps onto the upper-left platform and drop onto the real flag base from its left back side to clear the stage."
       ]
     },
     "hintSteps": [
@@ -354,7 +361,8 @@
         "requireBackEntry": true,
         "backSide": "left"
       }
-    ]
+    ],
+    "subtitleEn": "Directional Misdirection & Hidden Left Stairs"
   },
   {
     "id": 2,
@@ -401,6 +409,13 @@
         "① 先踩第一朵承重云听沉闷落脚声，避开右侧金属反光刀云，跳上上方反弹云越至中继台并点亮检查点。",
         "② 踏上第二段空心巨云稍停使其消散，落入底层安全通道越过食人花与地刺，开枪点亮通道上方的信号节点以开启山顶闸门。",
         "③ 登上第三段观察台向终点前云朵侧面开枪击碎脆核卸下刀片，踩云登顶穿过敞开的闸门触碰真旗（忽略旗后刀云）。"
+      ],
+      "light_en": "Don't trust cloud appearances alone—listen to landing thuds, watch for metallic glints beneath clouds, and shoot the underpass signal node after dropping through the giant hollow cloud.",
+      "medium_en": "Bounce over Segment 1 -> let the giant hollow cloud dissolve into the safe underpass and shoot the overhead signal node -> shoot the brittle blade-cloud core from the vantage pad and climb to the summit flag.",
+      "full_en": [
+        "① Step onto the first solid cloud (listen for the dull thud), avoid the metallic blade cloud on the right, and bounce up to the mid-deck checkpoint.",
+        "② Pause on the giant hollow cloud in Segment 2 so it dissolves into the safe underpass, clear the flower and spikes, and shoot the overhead signal node to open the summit gate.",
+        "③ From the Segment 3 vantage pad, shoot the side of the pre-goal cloud to shatter its brittle core and disarm its blades, then climb through the open gate to the real flag (ignore the blade cloud behind it)."
       ]
     },
     "hintSteps": [
@@ -584,7 +599,7 @@
         "uuid": "lv002_seg2_ceiling_lip",
         "t": "solid",
         "x": 19.0,
-        "y": 8.8,
+        "y": 9.2,
         "w": 2.8,
         "h": 1.0,
         "skin": "steel"
@@ -705,7 +720,8 @@
         "brittleCore": false,
         "w": 1.7
       }
-    ]
+    ],
+    "subtitleEn": "Four-State Cloud Material Check: Load-Bearing Clouds"
   },
   {
     "id": 3,
@@ -752,6 +768,13 @@
         "① 第一块‘安全区’牌脚连有红电线，切勿停留，直接起跳越过感应区与后方骷髅花。",
         "② 走到‘不要跳’悬挂牌阴影边缘立即后退引其坠落，踩倒下的牌面作斜坡，短跳穿过低顶通道。",
         "③ 无视地面右侧假出口旗，穿过‘出口’牌后方虚墙沿背面梯级登顶，在倒牌后触碰高处真旗。"
+      ],
+      "light_en": "Ignore the literal wording—check the red live wire at the first sign's base, and inspect the shadow and screw orientation of suspended signs overhead.",
+      "medium_en": "Jump clear over the wired shock sign; bait the 'DO NOT JUMP' sign down and step back to ride it as a ramp under the low roof; 'EXIT' points right in direction but wrong in height—take the hidden steps behind it.",
+      "full_en": [
+        "① A live red wire runs beneath the 'SAFE ZONE' sign—never stop there; jump straight over its sensor zone and the skull flower behind it.",
+        "② Step to the shadow edge of the hanging 'DO NOT JUMP' sign and immediately back off so it falls into a ramp, then short-hop through the low-ceiling tunnel.",
+        "③ Ignore the fake exit flag on the ground; pass through the fake wall behind the 'EXIT' sign, climb the rear steps to the summit, and touch the upper real flag."
       ]
     },
     "hintSteps": [
@@ -1015,7 +1038,8 @@
         "w": 0.9,
         "ceil": false
       }
-    ]
+    ],
+    "subtitleEn": "High-Voltage Signs & Fallen Ramp Bridges"
   },
   {
     "id": 4,
@@ -1064,6 +1088,13 @@
         "① 吃开局毒菇获得12秒毒态，从左侧矮阶跳上踏板避开第一块绿色解毒垫。",
         "② 带毒触碰骷髅花取得孢子钥匙，踩门前解毒垫并开启毒雾门激活检查点，顶出解毒砖后触碰毒菇合成炸弹轰开铜墙。",
         "③ 吃门后第二颗毒菇挂上毒态，穿过低拱门触碰纯白净化花中和剧毒（健康态靠近会被白花扑杀），跳过地刺触碰真旗。"
+      ],
+      "light_en": "The poison mushroom isn't a death trap—it's a temporary pass that lets you safely tame both the skull flower and the pure-white purifying flower.",
+      "medium_en": "Stay poisoned past the bait antidote pad to claim the spore key from the skull flower; at the end, eat the second poison shroom and duck under the low arch into the white flower to purify yourself before touching the real flag.",
+      "full_en": [
+        "① Eat the starting poison mushroom for a 12-second poison state and hop onto the left step to bypass the first green antidote pad.",
+        "② Touch the skull flower while poisoned to obtain the Spore Key, cure yourself on the pre-door pad, unlock the fog door to hit the checkpoint, then bump the antidote block and touch the amanita to craft a bomb for the copper wall.",
+        "③ Eat the second poison mushroom past the wall, duck under the low arch to neutralize your toxin on the pure-white flower (approaching it healthy is lethal), and hop the spikes to the real flag."
       ]
     },
     "hintSteps": [
@@ -1336,7 +1367,8 @@
         "w": 1.0,
         "ceil": false
       }
-    ]
+    ],
+    "subtitleEn": "Poison State Pass & Spore-Key Skull Flower"
   },
   {
     "id": 5,
@@ -1386,6 +1418,13 @@
         "① 开局不要踩深沟假桥，退到左侧发射器后方让首枚裂纹弹飞走，等后续发蓝光的冷却尾壳射出时跳上。",
         "② 乘蓝尾导弹横渡深沟正面撞碎右侧挡路岩板，稳稳落在前伸的中继安全台面并点亮检查点。",
         "③ 跳上右侧二层平台，搭反向发射器的蓝光冷却导弹向左逆行，跃过台口小刺触碰真旗通关。"
+      ],
+      "light_en": "Stay off the fake chasm bridge! Step behind the launcher to let the first cracked missile fly past—only the subsequent blue-glowing cooled shell is safe to ride.",
+      "medium_en": "Hop over the first cracked missile from behind the launcher, ride the blue-tail cooled missile through the east rock slab onto the relay lip, then climb to Floor 2 and ride the reverse cooled missile left to the true flag.",
+      "full_en": [
+        "① Skip the fake chasm bridge and step left behind the launcher so the first cracked missile flies away, then jump onto the next blue-glowing cooled missile shell.",
+        "② Ride the blue-tail missile across the abyss to smash the eastern rock barrier head-on, landing safely on the extended relay lip to light the checkpoint.",
+        "③ Hop onto the upper-right deck, board the reverse launcher's blue cooled missile westward, and jump over the lip spikes to touch the real flag."
       ]
     },
     "hintSteps": [
@@ -1668,7 +1707,8 @@
         "h": 1.2,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Blue-Tail Cooled Shells & Reverse Missile Riding"
   },
   {
     "id": 6,
@@ -1715,6 +1755,13 @@
         "① 忽略左上回传假旗与地面中央嘲讽假旗，由中段上层踏板稳步跃至右区地面点亮检查点。",
         "② 越过右区地刺与食人花，开枪击中右侧信号节点架起信号桥，跨桥踏上最右侧高台乘弹簧升空。",
         "③ 落上真旗平台右侧背面，开枪清除旗台守卫后，从背面触碰真旗通关。"
+      ],
+      "light_en": "Compare the flutter speeds of all three flags; the real flag's front is walled off and guarded from behind—shoot the east node to bridge across and spring around to its back!",
+      "medium_en": "Skip the upper-left warp fake flag and center taunt flag -> cross the upper ledges to the east checkpoint -> shoot the right signal node to extend the bridge, bounce up the far-right spring, clear the guard, and enter the real flag from behind.",
+      "full_en": [
+        "① Ignore the upper-left loop fake flag and the central ground taunt flag; hop across the upper mid-section catwalks down to the eastern checkpoint.",
+        "② Clear the eastern spikes and flower, shoot the right-flank signal node to raise the signal bridge, and cross onto the far-right platform to ride the spring skyward.",
+        "③ Land on the right rear side of the real flag deck, shoot the platform guard, and touch the real flag from behind to clear the stage."
       ]
     },
     "hintSteps": [
@@ -1987,7 +2034,8 @@
         "w": 0.85,
         "ceil": false
       }
-    ]
+    ],
+    "subtitleEn": "Spotting Decoys by Flag Flutter Frequency"
   },
   {
     "id": 7,
@@ -2036,6 +2084,13 @@
         "① 在起点安全台观察一轮尾焰真实周期，乘底层右向导弹抵达右侧翻转台，站在背面安全凹槽激活检查点。",
         "② 登上右侧中层跳上左向导弹逆行至左侧二层节点，途中开枪击碎慢半拍的伪节拍灯。",
         "③ 从左侧二层跳上顶层右向导弹，顺轨滑行至右上角真旗台通关。"
+      ],
+      "light_en": "The central beat lamp lags by half a beat on purpose! Stand on the starting safe pad and read only the launcher's exhaust flare and ground shadow.",
+      "medium_en": "Ride the lower rightward missile to the flip-platform groove -> transfer to the middle leftward missile back west while shattering the fake beat lamp -> ride the top rightward missile to the goal.",
+      "full_en": [
+        "① Observe one true exhaust cycle from the starting pad, then ride the lower rightward missile to the eastern flip platform and stand in its safe rear groove for the checkpoint.",
+        "② Climb to the mid-east tier and board the leftward missile back to the western upper node, shooting out the half-beat-late fake beat lamp along the way.",
+        "③ From the upper-left tier, hop onto the top rightward missile and ride it smoothly to the upper-right real flag deck."
       ]
     },
     "hintSteps": [
@@ -2350,7 +2405,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "True Rhythm in Launcher Exhaust & Shadows"
   },
   {
     "id": 8,
@@ -2399,6 +2455,13 @@
         "① 破除玻璃墙（二选一）：可射击左上红钟或直接开枪激怒巡逻怪，再跳上玻璃墙顶长阳台走至右端引怪撞穿玻璃；也可站在矮槛/中阶朝左上可旋转斜镜开枪，借折射子弹直接击碎玻璃墙。",
         "② 穿过玻璃缺口后，可按需射击地面青色小钟冻结或解冻升降台（小钟支持反复射击调高度），借踏板登上夹层点亮检查点。",
         "③ 跳过夹层迎面慢速飞弹，跳起射击上方金色齿轮钟锁住倒计时并开启顶门，借右侧升降台登顶夺旗。"
+      ],
+      "light_en": "Two ways to breach the bulletproof glass: shoot the upper-left red clock (or the patrol foe) and lure the enraged foe from the top balcony into the glass, OR shoot the upper-left angled mirror from the mid step!",
+      "medium_en": "Lure the enraged patrol monster rightwards through the glass wall (or bank a shot off the upper-left angled mirror) -> toggle the small cyan clock as needed to freeze/unfreeze lift height -> jump-shoot the gold gear clock from the mezzanine to stop the timer and open the top gate.",
+      "full_en": [
+        "① Breach the glass wall (either way): shoot the upper-left red clock or the patrol foe to enrage it and walk to the right end of the top balcony so it rams the glass, OR shoot the upper-left rotatable mirror from the mid step to shatter the glass by reflection.",
+        "② Pass the gap and optionally shoot the small cyan floor clock to freeze or unfreeze the lift (it toggles repeatedly), then climb onto the mezzanine checkpoint.",
+        "③ Hop over the oncoming slow pellet on the mezzanine, jump-shoot the overhead gold gear clock to lock the countdown and open the top gate, and ride the right lift up to the real flag."
       ]
     },
     "hintSteps": [
@@ -2718,7 +2781,8 @@
         "h": 1.2,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Three Zoned Clocks: Speed-Enraged Glass Breacher"
   },
   {
     "id": 9,
@@ -2767,6 +2831,13 @@
         "① 先吃毒菇再碰骷髅花合成炼金炸弹，切勿炸近处诱饵裂墙。",
         "② 在镜面左前方抛出第一颗炸弹，借镜面弹射点燃右侧导火索链炸开一号后墙并激活检查点。",
         "③ 拾取补给炸弹抛喂给宝箱怪吞下，再开一枪引爆宝箱怪轰开二号右墙，顺夹层阶梯登顶夺旗。"
+      ],
+      "light_en": "The near cracked wall only hides a dead end; look at the mid-air rotatable mirror and the three fuse segments leading behind the mimic chest.",
+      "medium_en": "Combine poison mushroom + skull flower for an alchemy bomb, bounce Bomb 1 off the mirror to ignite the fuse chain and breach Wall 1, then feed Bomb 2 to the mimic chest and shoot it once to blast Wall 2.",
+      "full_en": [
+        "① Eat the poison mushroom and touch the skull flower to craft an alchemy bomb—do not waste it on the near bait cracked wall.",
+        "② Toss the first bomb from just left of the mirror so it ricochets onto the right fuse chain, blasting open Rear Wall 1 and unlocking the checkpoint.",
+        "③ Grab the refill bomb, toss-feed it to the mimic chest, fire one bullet to detonate the mimic through Right Wall 2, and climb the mezzanine steps to the flag."
       ]
     },
     "hintSteps": [
@@ -3064,7 +3135,8 @@
         "w": 0.9,
         "ceil": false
       }
-    ]
+    ],
+    "subtitleEn": "Alchemy Bomb Crafting & Mirror Blast-Wave Fuse"
   },
   {
     "id": 10,
@@ -3113,6 +3185,13 @@
         "① 靠近首段路牌后退引其坠落成斜坡跳过刺坑，在峡谷发射器旁跳过首枚裂纹弹，乘第二枚蓝尾导弹撞碎右侧玻璃窗并激活中段检查点。",
         "② 在假旗大厅轻触或直接越过中央嘲讽假旗，切勿跳入地底回传假门，稳步越过中桥来到右侧高台。",
         "③ 朝高台上的反光镜开一枪，依次跳上右侧三级高空隐形梯，登顶后收住枪口触碰真旗毕业！"
+      ],
+      "light_en": "Listen closely right after the fake victory confetti stops—high-altitude wind still blows overhead, and fallen skylight shards glint toward mid-air!",
+      "medium_en": "Bait the sign into a ramp over the spikes, ride the second blue-tail missile through the glass, skip the fake flag and pit fake door, and shoot the glint mirror to climb the three invisible sky steps to the real flag.",
+      "full_en": [
+        "① Bait the first sign down as a ramp over the spike pit, skip the first cracked missile by the gorge launcher, and ride the second blue-tail cooled missile through the right glass window to hit the mid checkpoint.",
+        "② Hop past the central taunt fake flag in the hall without dropping into the underground loop-back fake gate, crossing the mid bridge to the eastern platform.",
+        "③ Fire one shot at the glint mirror on the platform to reveal and climb the three invisible sky steps on the right, then holster your fire and touch the real flag to graduate!"
       ]
     },
     "hintSteps": [
@@ -3453,7 +3532,8 @@
         "h": 1.4,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Chapter 1 Four-Zone Final Exam: Falling-Sign Bridge"
   },
   {
     "id": 11,
@@ -3502,6 +3582,13 @@
         "① 顶出首块护盾挡下迎面裂纹飞弹（护盾抵消飞弹后自动解除），无盾安全穿过前方低顶通道，避免被上方磁吸花拉扯。",
         "② 跳过通道出口便便点亮检查点，顶出二号护盾并开枪点亮高处信号节点架起信号桥，轻松越过双排地刺。",
         "③ 若护盾已耗可在秤上方补给砖重领护盾，站到门前配重秤上按交互键卸下护盾（重2）压开终点大门，跳过食人花触碰真旗。"
+      ],
+      "light_en": "Watch the shield's metallic rim—use the first shield to tank the missile and break off, walk unshielded beneath the magnetic flowers, then weigh down the gate scale with a fresh shield!",
+      "medium_en": "Bump Shield 1 to absorb the cracked missile -> walk unshielded through the low tunnel under the magnetic flowers -> grab Shield 2 past the checkpoint (and shoot the bridge node) over the spikes -> press Interact on the scale to place your shield (weight 2) and open the exit.",
+      "full_en": [
+        "① Bump the first shield block to tank the oncoming cracked missile (consuming the shield automatically), then walk unshielded through the low tunnel so the overhead magnetic flowers cannot pull you up.",
+        "② Hop the tunnel-exit hazard to light the checkpoint, bump the second shield block, and shoot the high signal node to extend the signal bridge across the double spike pit.",
+        "③ Refill your shield from the block above the scale if needed, stand on the weight scale before the gate and press Interact to place your shield (weight 2) to open the exit gate, then hop the flower to the real flag."
       ]
     },
     "hintSteps": [
@@ -3785,7 +3872,8 @@
         "loot": "shield",
         "respawnOnReset": true
       }
-    ]
+    ],
+    "subtitleEn": "Shield Damage Tags & Unshielded Magnetic Pass"
   },
   {
     "id": 12,
@@ -3834,6 +3922,13 @@
         "① 听水滴回声跳过前两根双回声环路管，钻入第三根单回声管进入右侧怪物室。",
         "② 跃过巡逻怪开枪射转右侧锈阀打开后门，踩弹簧升入上方维护井点亮检查点，再开枪旋动单向改道阀。",
         "③ 从维护井左侧管道返回大厅，此时钻入第一根管道即可直达右上终点高台。"
+      ],
+      "light_en": "Listen to water-drop echoes near all four pipe mouths: double echoes trap you in infinite loops, while a single echo leads to the true valve room!",
+      "medium_en": "Enter Pipe 3 (single echo), hop the monster and shoot the rusty valve to spring up into the maintenance shaft, shoot the reroute valve, then take the return pipe and enter Pipe 1 up to the goal.",
+      "full_en": [
+        "① Listen for droplet echoes to skip the first two double-echo loop pipes, and duck into the third single-echo pipe to reach the eastern monster room.",
+        "② Leap past the patrol monster, shoot the eastern rusty valve to open the back door, bounce up the spring into the upper maintenance shaft for the checkpoint, and shoot the one-way reroute valve.",
+        "③ Return to the main hall via the shaft's left pipe, then enter the first pipe to warp straight onto the upper-right goal deck."
       ]
     },
     "hintSteps": [
@@ -4114,7 +4209,8 @@
         "h": 1.8,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Single vs. Double Droplet Echoes Identify Loop Pipes"
   },
   {
     "id": 13,
@@ -4164,6 +4260,13 @@
         "① 无视顶层高收益诱饵币，只收下层两枚轻币让中央配重台升起。",
         "② 从配重台跳下踩住左踏板展开右侧隐藏桥，点亮检查点后把两枚金币投入右侧投币孔固定门锁。",
         "③ 跳取上方金库的第三枚金币乘升降台登上终点前廊，将该枚金币放到终门配重秤上即可开启末道门夺旗。"
+      ],
+      "light_en": "Coins carry physical weight! Greedily taking the upper coin row overloads the balance and seals the gate, while taking zero leaves the mechanism dead.",
+      "medium_en": "Take only the two lower light coins to raise the center platform -> hop down onto the left pedal to unfold the hidden bridge -> deposit both coins into the right coin slot -> grab the 3rd suspended-vault coin, ride the lift, and weigh down the final scale.",
+      "full_en": [
+        "① Ignore the high-value bait coin row overhead and collect only the two lower light coins so the central counterweight deck rises.",
+        "② Hop off the counterweight deck onto the left pedal to unfold the right hidden bridge, tag the checkpoint, and deposit both coins into the right coin slot to latch the lock.",
+        "③ Jump to collect the third coin from the suspended vault, ride the lift to the pre-goal corridor, and place that coin onto the final weight scale to unlock the last gate."
       ]
     },
     "hintSteps": [
@@ -4512,7 +4615,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Collectible Ballast Physics: Two Light Coins Lift the Deck"
   },
   {
     "id": 14,
@@ -4563,6 +4667,13 @@
         "① 低顶刀片廊切忌连跳，只用一次短跳越过地面小刺。",
         "② 踏入向上强风井先松开方向键被吹向左壁，贴近左壁瞬间向右二段跳借反向冲量飞上中段检查点。",
         "③ 越过中段刺与花后从断层边缘直接走下（勿跳上方假旗），下落至低处二段跳踏上暗阶触发/射亮开门节点，滑上底层真旗台。"
+      ],
+      "light_en": "Watch the airflow arrows beneath your boots: your second jump reverses your current horizontal momentum—and the flag platform above the chasm is bait!",
+      "medium_en": "Use only one short hop in the low blade hall -> release controls in the wind shaft until pushed against the left wall, then double-jump right -> walk off the chasm edge low, double-jump onto the under-step to trigger the gate node, and land on the lower real flag.",
+      "full_en": [
+        "① Never double-jump in the low-ceiling blade corridor—use a single short hop over the floor spikes.",
+        "② Enter the upward gale shaft and release directional input so the wind pushes you near the left wall, then double-jump right to launch onto the mid checkpoint via reversed momentum.",
+        "③ Clear the mid spikes and flower, walk off the chasm lip without jumping toward the upper fake flag, double-jump low onto the hidden under-step to light/shoot the gate node, and land on the lower real flag deck."
       ]
     },
     "hintSteps": [
@@ -4847,7 +4958,8 @@
         "h": 0.6,
         "skin": "cyan"
       }
-    ]
+    ],
+    "subtitleEn": "Double-Jump Horizontal Inertia Reversal"
   },
   {
     "id": 15,
@@ -4896,6 +5008,13 @@
         "① 忽略后两家黑店摊位，先顶出收银机假币并拾取展台硬币，在首家摊位免费领取地图透镜。",
         "② 跳上招牌左侧踏板开枪击中霓虹招牌节点打开柜台闸门，穿过柜台后方虚墙点亮检查点。",
         "③ 将一枚硬币放到审计配重秤上架起深坑信号桥，过桥后在退货槽按交互键投入假币开启终点大门夺旗。"
+      ],
+      "light_en": "No revive coupon is ever free! Bump the cash register and grab the display coin first, claim the free Map Lens, then shoot the overhead neon signboard switch to open the counter gate.",
+      "medium_en": "Bump the register for a fake coin and take the display coin -> claim the Map Lens, hop onto the step, and shoot the signboard node -> place the real coin on the audit scale to bridge the pit -> insert the fake coin into the return slot to open the exit gate.",
+      "full_en": [
+        "① Ignore the two shady stalls ahead; bump the cash register for a fake coin, pick up the display coin, and claim the free Map Lens at the first stall.",
+        "② Hop onto the step left of the signboard, shoot the neon signboard node to unlock the counter gate, and walk through the fake wall behind the counter to hit the checkpoint.",
+        "③ Place one coin onto the audit weight scale to raise the pit signal bridge, cross over, and press Interact at the return slot to insert the fake coin and open the final gate."
       ]
     },
     "hintSteps": [
@@ -5208,7 +5327,8 @@
         "w": 0.9,
         "ceil": false
       }
-    ]
+    ],
+    "subtitleEn": "Bumping the Cash Register Spits a Fake Return Coin"
   },
   {
     "id": 16,
@@ -5255,6 +5375,13 @@
         "① 从起点高台跃过追影怪，让它顺着你的地面影子跟上窄桥并点亮检查点（切勿徒劳开枪）。",
         "② 切勿去踩坑口无碰撞的紫色诱饵砖！直接跳上上方的青色引诱高台并走到右端，将影子投在深坑上方诱使追影怪坠坑，再直接从高台右端跃上对岸。",
         "③ 在东岸朝地面135°斜镜平射一枪，向上折射点亮二号聚光灯打开闸门，跳过地刺与骷髅花触碰真旗。"
+      ],
+      "light_en": "Stop shooting the shadow stalker! It only chases the shadow you cast on the floor—hop onto the lure perch above the pit to project your shadow over the abyss and drop it in.",
+      "medium_en": "Leap over the stalker to lead it onto the narrow bridge -> climb the pit-side cyan lure perch and walk to its right end to cast your shadow over the pit (never step on the purple fake brick!) -> cross and shoot the 135° floor mirror to light Spotlight 2 and unlock the gate.",
+      "full_en": [
+        "① Leap over the shadow stalker from the starting perch so it follows your floor shadow onto the narrow bridge, and tag the checkpoint without wasting shots.",
+        "② Never step on the intangible purple bait brick at the pit lip! Jump onto the upper cyan lure perch and walk to its right edge to project your shadow over the abyss so the stalker plunges in, then leap across to the east bank.",
+        "③ Fire horizontally at the 135-degree floor mirror on the east bank to bounce a shot upward into the second spotlight, opening the gate past the spikes and skull flower to the real flag."
       ]
     },
     "hintSteps": [
@@ -5530,7 +5657,8 @@
         "w": 0.9,
         "ceil": false
       }
-    ]
+    ],
+    "subtitleEn": "Immortal Shadow Stalker & Spotlight Shadow Shift"
   },
   {
     "id": 17,
@@ -5578,6 +5706,13 @@
         "① 从广场出发跳上左侧高台先拿蓝宝石，确认牌背刻痕真实顺序为‘蓝→红→绿’。",
         "② 点亮广场右侧检查点并跳上右上分支取红宝石。",
         "③ 在右路清理或越过巡逻怪，用强化子弹击碎绿宝石防护壳拾取绿宝石，集齐三颗后找公主验货开门夺旗。"
+      ],
+      "light_en": "The 'Red-Green-Blue' order on the front sign is backwards! Grab the Blue Gem from the left wing first to see what order the Princess carved on the back.",
+      "medium_en": "The true sequence is Blue -> Red -> Green! Collect the left-wing Blue Gem first, climb the upper-right branch for the Red Gem, then shatter the lower-right protective shell for the Green Gem and report to the Princess.",
+      "full_en": [
+        "① From the central plaza, climb the left-wing platform first to pick up the Blue Gem, confirming the true back-side engraving order: Blue -> Red -> Green.",
+        "② Tag the right-plaza checkpoint and hop up the upper-right branch to collect the Red Gem.",
+        "③ Clear or hop past the lower-right patrol monster, shatter the Green Gem's protective shell with your upgraded bullet to claim the Green Gem, then present all three to the Princess to unlock the exit gate."
       ]
     },
     "hintSteps": [
@@ -5867,7 +6002,8 @@
         "requireBackEntry": false,
         "lockedByPrincess": true
       }
-    ]
+    ],
+    "subtitleEn": "Royal Gem Tribute Order & Sign-Back Engravings"
   },
   {
     "id": 18,
@@ -5916,6 +6052,13 @@
         "① 顶出强化子弹并激活检查点（强化弹自带1次穿透，单发即可兼顾破锁与折镜）。",
         "② 跃过躲避槽朝右侧开一枪：强化弹穿透铜锁扣后击中地面135°斜镜（切勿盲目连射以免误触回弹）。",
         "③ 子弹经下、上双135°镜二次折射越过强化门击中门后高处锁芯，穿过开启的大门击碎末道屏障即可夺旗。"
+      ],
+      "light_en": "Look closely before spamming super shots: inspect the copper clasp on the right mirror and the shallow trench built to keep you clear of rebounds.",
+      "medium_en": "Bump out the piercing super bullet, then fire a single shot across the trench—it pierces the copper clasp and double-ricochets off the lower and upper 135° mirrors into the rear high lock core to open the gate.",
+      "full_en": [
+        "① Bump the super-bullet block and tag the checkpoint (super bullets carry +1 pierce, so one shot both breaks the clasp and hits the mirror).",
+        "② Hop past the dodge trench and fire a single shot right: the super bullet pierces the copper clasp and strikes the lower 135-degree angled mirror (avoid rapid-firing into rebounds).",
+        "③ The bullet ricochets upward from the lower 135-degree mirror to the upper mirror and into the high lock core behind the reinforced door; pass through and shatter the final barrier to claim the flag."
       ]
     },
     "hintSteps": [
@@ -6199,7 +6342,8 @@
         "y": 2.0,
         "subType": "skull"
       }
-    ]
+    ],
+    "subtitleEn": "Piercing Super Shot & Dual-Mirror Lock Ricochet"
   },
   {
     "id": 19,
@@ -6249,6 +6393,13 @@
         "① 拿飞翼后先抬头开枪击碎起飞台上方的太阳灯，让影子变长以获得充足续航。",
         "② 贴着下方矮台低空滑翔躲开上层刀云，在中途岛点亮检查点。",
         "③ 飞过月灯时无视明处诱饵补给，穿过暗云下方的充能圆环回满飞翼续航，升上高台开枪打灭顶灯开门夺旗。"
+      ],
+      "light_en": "Don't just stare at the fuel bar—watch your shadow's length! Both the overhead Sun Lamp and the bright supply under the Moon Lamp shrink your shadow to minimum.",
+      "medium_en": "Shoot out the overhead Sun Lamp before takeoff to stretch your shadow -> glide low beneath the blade clouds -> skip the bright box under the Moon Lamp, fly through the dark-cloud ring to refill wing fuel, and shoot out the top lamp.",
+      "full_en": [
+        "① After grabbing the wings, aim up and shoot out the Sun Lamp above the launchpad so your lengthened shadow grants full flight endurance.",
+        "② Glide low along the lower islands to stay clear of the upper blade clouds and light the mid-island checkpoint.",
+        "③ Under the Moon Lamp, ignore the brightly lit bait supply, fly through the recharge ring beneath the dark cloud to refill wing endurance, ascend to the summit, and shoot out the top lamp to open the gate."
       ]
     },
     "hintSteps": [
@@ -6551,7 +6702,8 @@
         "kind": "wing_ring",
         "rechargesWings": true
       }
-    ]
+    ],
+    "subtitleEn": "Shatter the Sun Lamp to Lengthen Shadow Wing Fuel"
   },
   {
     "id": 20,
@@ -6610,6 +6762,13 @@
         "① 首区领取地图透镜，拾取两枚配重金币放到秤盘上打开二区闸门，钻入绿管前往中段上层。",
         "② 跃过上层追影怪落入电磁井点亮中段检查点并踩亮开门踏板，顶出强化弹后站上矮阶朝右上45°斜镜开枪，折射轰开飞翼箱取出飞翼。",
         "③ 末段在起飞台配重板上按交互键卸下护盾（重2）压开圣殿闸门，展开飞翼穿过双刀云下方中继岛直飞真旗台。"
+      ],
+      "light_en": "Don't hoard every item to the finish! Each zone's mechanism is waiting for you to hand over a specific piece of gear.",
+      "medium_en": "Place two coins on the scale to open the pipe gate -> drop into the EM well for the switch and bounce a super shot off the 45° mirror to break the wing crate -> unequip your shield onto the launchpad scale to open the sanctum gate and glide to the flag.",
+      "full_en": [
+        "① Claim the Map Lens in Zone 1, pick up the two weighted coins and place them on the scale pan to open the Zone 2 gate, then warp through the green pipe to the upper gallery.",
+        "② Leap over the upper shadow stalker into the EM well to tag the checkpoint and press the gate pedal, bump out super bullets, and shoot the upper-right 45-degree mirror from the low step to break open the wing crate.",
+        "③ Press Interact on the launchpad ballast scale to unequip your shield (weight 2) and unlock the sanctum gate, then glide across the relay island beneath the twin blade clouds to the real flag."
       ]
     },
     "hintSteps": [
@@ -7091,7 +7250,8 @@
         "h": 6.6,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Chapter 2 Five-Zone Midterm: Lens, Scales & Shield Ballast"
   },
   {
     "id": 21,
@@ -7140,6 +7300,13 @@
         "先吃左侧红菇中毒，再踩解毒台启动护盾反应窗口，趁前段感应花收缩节拍触碰它拿到护盾。",
         "跳过中段地刺，沿右侧三层折返踏板登上高台踩下回声踏板打开中门（同时自然耗尽前段残留的解毒窗口）。",
         "过检查点后拾取实验台保存的毒瓶，跳过地刺在纯中毒态触碰后排炼金花合成炸弹（并自动解毒），炸开碎裂墙夺旗。"
+      ],
+      "light_en": "Eat the red amanita and step on the green antidote pad to start an 8s shield-reaction window—touch the first contracting flower for a shield, whereas the rear alchemy flower requires pure poison (no active antidote window) to craft a bomb!",
+      "medium_en": "Eat the red shroom + step on the antidote pad to get a shield from Flower 1 -> climb the 3-tier switchback to press the echo pad and open the mid gate (letting the cure window expire) -> grab the lab poison vial and touch the rear flower under pure poison to craft a bomb for the wall.",
+      "full_en": [
+        "① Eat the left red amanita to get poisoned, step on the antidote pad to start the shield-reaction window, and touch the first flower on its contraction beat to receive a shield.",
+        "② Hop over the mid spikes and climb the three-tier switchback ledges to press the upper echo pad and unlock the middle gate (naturally letting the residual antidote window expire).",
+        "③ Past the checkpoint, pick up the saved poison vial on the lab step, hop the spikes, and touch the rear alchemy flower under pure poison to craft a bomb (curing your toxin automatically), then blast the cracked wall to claim the flag."
       ]
     },
     "hintSteps": [
@@ -7264,7 +7431,7 @@
         "uuid": "lv021_decoy_static_flower",
         "t": "flower",
         "x": 8.2,
-        "y": 5.4,
+        "y": 6.05,
         "subType": "skull"
       },
       {
@@ -7428,12 +7595,13 @@
         "uuid": "lv021_bait_flower_perch",
         "t": "solid",
         "x": 7.8,
-        "y": 4.8,
+        "y": 5.45,
         "w": 1.8,
         "h": 0.6,
         "skin": "purple"
       }
-    ]
+    ],
+    "subtitleEn": "Dual-Timer Antidote Window & True Flower Beat"
   },
   {
     "id": 22,
@@ -7486,6 +7654,13 @@
         "① 先对上方亮桥开枪验证穿模，再向下方空域开枪并抛出金币，顺着火花与落尘踩过三段隐形窄桥。",
         "② 在中继岛点亮检查点，将一枚金币放在配重秤上开启闸门，二段跳快速掠过两段回声碎裂桥抵达终端台。",
         "③ 射击终端镜面把弹道火花折射向右侧深渊，解锁最后一段隐形桥登台夺旗。"
+      ],
+      "light_en": "Stay off that bright hologram bridge on top! Fire shots to watch where bullet sparks land, and toss a coin to kick up dust along invisible planks.",
+      "medium_en": "Shoot the bright bridge to prove it's fake -> trace bullet sparks and coin dust across the lower invisible bridges -> place a coin on the relay scale and double-jump quickly over the echo vanish planks -> bank sparks off the terminal mirror to reveal the final bridge.",
+      "full_en": [
+        "① Shoot the bright upper bridge to confirm bullets phase right through, then fire into the lower gap and toss a coin to follow the sparks and dust across three narrow invisible bridge spans.",
+        "② Tag the relay-island checkpoint, place one coin onto the weight scale to open the gate, and double-jump swiftly across the two echo-vanish bridges onto the terminal deck.",
+        "③ Shoot the terminal mirror to ricochet bullet sparks across the eastern abyss, revealing the final invisible bridge up to the real flag."
       ]
     },
     "hintSteps": [
@@ -7811,7 +7986,8 @@
         "respawnOnReset": true,
         "weighted": true
       }
-    ]
+    ],
+    "subtitleEn": "Gunfire & Coin Dust Expose Hologram Decoy Bridges"
   },
   {
     "id": 23,
@@ -7860,6 +8036,13 @@
         "① 放弃头顶诱饵金币（上方满布顶刺），跳过首坨地雷便便，擦过滑移便便冲向沟边弹射便便跃过断沟（亦可开枪点亮沟上节点展开信号桥）。",
         "② 点亮检查点后推开粘滞便便并跃过地雷便便，踩亮门前踏板停住上下锯轮并打开右侧闸门。",
         "③ 钻过低矮门楣，借末端滑移与弹射便便跃上右侧露台触碰真旗。"
+      ],
+      "light_en": "Never try high-jumping across the ceiling—it's lined with spikes! Read the three poop animations and sounds: slip-boost, spring-shell, and pushable wedge.",
+      "medium_en": "Graze the slip poop into the spring-shell poop to vault Chasm 1 (or shoot the chasm node for a bridge) -> step on the switch pad to halt the vertical saw roller and open the gate -> duck the low lintel and bounce off the final spring-shell poop onto the goal terrace.",
+      "full_en": [
+        "① Skip the overhead bait coins under the ceiling spikes, hop the first lethal mine poop, and graze the slip poop into the chasm-lip spring-shell poop to vault the gap (or shoot the chasm node to extend the signal bridge).",
+        "② Tag the checkpoint, push past the sticky wedge poop and hop the mine poop, then step on the pre-gate switch pad to stop the vertical saw roller and unlock the right gate.",
+        "③ Pass beneath the low gate lintel and ride the final slip-and-spring poop pair onto the eastern terrace to touch the real flag."
       ]
     },
     "hintSteps": [
@@ -8135,7 +8318,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Three Poop Fulcrums: Slip-Boost, Spring-Shell & Push-Wedge"
   },
   {
     "id": 24,
@@ -8185,6 +8369,13 @@
         "① 拾取一号炸弹并点亮检查点，先不要炸，跃过风箱挡板前往右区拾取二号补给炸弹。",
         "② 向右侧引信炸弹投出一颗炸弹后退回掩体左侧引爆右路链条，再回到中央脆地板前。",
         "③ 向脚下脆地板投出炸弹炸开地下缺口，落入地道绕过地面死锁大门，踩末端弹簧升上地面夺旗。"
+      ],
+      "light_en": "The surface end is sealed by a tower and bullets cannot ignite chain bombs! Don't waste Bomb 1 early—vault the mid wall first to pick up the second bomb supply on the right.",
+      "medium_en": "Collect both bomb supplies (bullets don't light chain bombs), clear the right chain-bomb line from behind cover, then bomb open the central brittle floor slab to run through the underground tunnel and spring up behind the deadlocked gate.",
+      "full_en": [
+        "① Pick up Bomb 1 and tag the checkpoint without throwing it yet, then vault over the bellows baffle into the east wing to collect Bomb 2.",
+        "② Toss one bomb onto the eastern fuse-bomb from left of cover to detonate the right chain safely, then return to the central brittle floor slab.",
+        "③ Toss your second bomb onto the brittle floor slab underfoot to blast open the underground entrance, run beneath the deadlocked surface gate, and ride the end spring up to the real flag."
       ]
     },
     "hintSteps": [
@@ -8473,7 +8664,8 @@
         "h": 2.6,
         "skin": "purple"
       }
-    ]
+    ],
+    "subtitleEn": "Dual Bomb Supply & Subfloor Detour Past Deadlocked Gate"
   },
   {
     "id": 25,
@@ -8521,6 +8713,13 @@
         "① 跳过起点地刺触碰一号重力垫，垂直翻转倒挂吸附到天花板木梁。",
         "② 沿天花板向右跳过顶刺并开枪击中顶梁信号节点打开顶闸，触碰右端重力垫恢复向下重力落上中继台点亮检查点。",
         "③ 从中继台右缘走下穿过缺口落入地底走廊，向左转身射击地底节点关停锯轮并开启终门，跳过地刺触碰真旗。"
+      ],
+      "light_en": "Watch for the laser gate after flipping onto the ceiling—shoot the ceiling-beam node upside-down to pass, and drop through the right gap into the subfloor gallery for the real flag!",
+      "medium_en": "Hit Gravity Pad 1 onto the ceiling -> hop ceiling spikes and shoot the beam node to open the gate -> touch the far ceiling pad back down to the relay deck -> walk off the right gap into the subfloor, shoot left to stop the saw and open the gate, and claim the flag.",
+      "full_en": [
+        "① Hop over the starting spikes and touch the first gravity pad to flip upside-down onto the wooden ceiling beam.",
+        "② Hop the ceiling spikes eastward, shoot the ceiling-beam signal node to open the top gate, and touch the far-right gravity pad to flip back down onto the relay checkpoint.",
+        "③ Walk off the right edge of the relay deck through the floor gap into the underground corridor, turn left to shoot the subfloor node (stopping the saw and opening the final gate), and hop the spikes to the real flag."
       ]
     },
     "hintSteps": [
@@ -8787,7 +8986,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Anti-Gravity Ceiling Beam & Subfloor Switch Gallery"
   },
   {
     "id": 26,
@@ -8837,6 +9037,13 @@
         "① 跃过前段矮槛与地面追兵，站在中央135°斜镜左侧平射一枪，使子弹垂直折向高处桥控节点架起峡谷信号桥，乘上升气流登上二层点亮检查点。",
         "② 在二层先拾取毒药再触碰孢子花合成【孢子通行钥匙】穿过毒雾门，立即踩解毒台净化毒素。",
         "③ 平射二层135°双斜镜经二次折射轰碎一号紫锁，再直接开枪击破二号铜锁触碰真旗。"
+      ],
+      "light_en": "Don't duel the ground chaser! Bounce a shot off the central 135° mirror into the sky node to bridge Chasm 1 and ride the updraft to Floor 2, then combine toxin + spore flower for the fog door.",
+      "medium_en": "Hop the curb and chaser, shoot the 135° mirror to raise the bridge, and ride the updraft to Floor 2 -> pick up toxin and touch the spore flower for the Spore Key through the fog door, then cure on the pad -> shoot the 135° mirror pair to break the purple lock, shoot the copper lock, and win.",
+      "full_en": [
+        "① Leap over the front curb and ground chaser, fire horizontally from left of the central 135-degree mirror to bounce a shot straight up into the bridge node, then cross the signal bridge and updraft to the Floor 2 checkpoint.",
+        "② On Floor 2, pick up the poison item first and touch the spore flower to craft the Spore Pass Key, walk through the poison fog door, and step immediately onto the antidote pad.",
+        "③ Fire horizontally into the Floor 2 135-degree mirror pair to double-ricochet through Purple Lock 1, then shoot Copper Lock 2 directly to touch the real flag."
       ]
     },
     "hintSteps": [
@@ -9095,7 +9302,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Three-Monster Ecosystem: Bank-Shot Bridge & Spore-Key Fog Door"
   },
   {
     "id": 27,
@@ -9146,6 +9354,13 @@
         "① 直接穿过或跳过一号无碰撞虚墙，站在二号地面135°斜镜左侧平射一枪，经上下双斜镜二次折射点亮高处节点开启中段闸门。",
         "② 开枪击破三号紫铜裂墙，点亮检查点并顶出上方强化子弹补给。",
         "③ 在四号地面135°斜镜左侧平射一枪，经双镜折射点亮四号墙后高空开关，穿过四号虚墙与敞开的闸门，踩竖井弹簧登顶触碰真旗。"
+      ],
+      "light_en": "Each of the four walls behaves differently: Wall 1 is an intangible fake wall, Walls 2 and 4 have 135° dual-mirror pairs that bank shots into overhead switches, and Wall 3 shatters to direct gunfire!",
+      "medium_en": "Walk through Fake Wall 1 -> shoot the 135° mirror pair before Wall 2 to open the mid gate -> shoot through Cracked Wall 3 and grab super bullets -> shoot the 135° mirror pair before Fake Wall 4, walk through, and ride the shaft spring to the flag.",
+      "full_en": [
+        "① Walk or hop through intangible Fake Wall 1, then stand left of the floor 135-degree mirror before Wall 2 and fire horizontally so the double ricochet lights the overhead node and opens the mid gate.",
+        "② Shoot through copper Cracked Wall 3, light the checkpoint, and bump the overhead block for upgraded bullets.",
+        "③ Fire horizontally into the floor 135-degree mirror left of Wall 4 to light the high rear switch, walk through Fake Wall 4 and the open gate, and bounce up the shaft spring to the summit flag."
       ]
     },
     "hintSteps": [
@@ -9430,7 +9645,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Four Walls: Fake Walls, Cracked Wall & Dual-Mirror Locks"
   },
   {
     "id": 28,
@@ -9479,6 +9695,13 @@
         "① 先跳起开枪打响左上的一号加速钟使地面追兵提速，再登上前段矮槛跃入玻璃墙顶的引诱凹槽（走至右端 X≈11.3），引提速追兵向右一头撞碎防弹玻璃墙。",
         "② 玻璃撞碎后前方挡墙同步开启，直接向右跃下（或从下方破口穿过）越过东侧矮槛，开枪击中二号钟架起信号桥，踏上平台拾取半空摆锤碎片并登上二层走廊点亮检查点。",
         "③ 在二层跳起开枪打响三号钟彻底暂停倒计时，将摆锤碎片装入门前插槽（同步打开悖论门与出口信号门并关停底层电锯），直奔真旗通关。"
+      ],
+      "light_en": "Only an accelerated chaser can smash the bulletproof glass! Jump-shoot Upper-Left Speed Clock 1 (or shoot the chaser to enrage it), then hop from the curb onto the glass-top lure alcove.",
+      "medium_en": "Jump-shoot Speed Clock 1 -> hop from the curb onto the glass-top lure alcove (walk to X≈11.3) so the fast chaser shatters the glass -> shoot Clock 2 for the bridge and grab the pendulum shard -> jump-shoot Clock 3 to freeze the timer and slot the shard to open both gates.",
+      "full_en": [
+        "① Jump-shoot Speed Clock 1 on the upper left to accelerate the ground chaser, then climb the front curb onto the lure alcove atop the glass wall (walk to X≈11.3) so the sprinting chaser smashes right through the bulletproof glass.",
+        "② With the glass shattered and the blocker opened, drop down right over the east curb, shoot Clock 2 to raise the signal bridge, grab the mid-air pendulum shard, and climb onto the Floor 2 gallery checkpoint.",
+        "③ Jump-shoot Clock 3 on Floor 2 to freeze the countdown completely, insert the pendulum shard into the pre-door slot (unlocking both the paradox door and exit gate while stopping the lower saw), and claim the real flag."
       ]
     },
     "hintSteps": [
@@ -9612,7 +9835,8 @@
         "speed": 3.4,
         "ramsGlass": true,
         "wireGroup": "bro_1",
-        "essentialPuzzle": true
+        "essentialPuzzle": true,
+        "group": "bro_1"
       },
       {
         "uuid": "lv028_glass_barrier",
@@ -9785,7 +10009,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Three Zoned Clocks: Speed Lure, Signal Bridge & Paradox Freeze"
   },
   {
     "id": 29,
@@ -9836,6 +10061,13 @@
         "① 先跳上左中台拾取第一顺位的蓝宝石（严禁先碰红、绿宝石，否则顺序错误立即暴毙）。",
         "② 点亮右侧检查点并登上右翼高台拾取第二顺位的绿宝石，跳过地刺平射135°验货镜折弹点亮上方开关以架起左翼天桥。",
         "③ 前往左翼登上王座扶手拾取第三顺位的红宝石（避开下方假公主守卫），返回大厅向真公主交齐三色宝石开启大门夺旗。"
+      ],
+      "light_en": "The spinning front order board is reversed! The true order is Blue -> Green -> Red: grab the mid-left Blue Gem first, then get the east Green Gem and shoot the 135° mirror to bridge to the west Red Gem.",
+      "medium_en": "Hop onto the mid-left dais for Gem 1 (Blue) -> tag the east checkpoint, grab Gem 2 (Green), and shoot the 135° mirror to raise the west skybridge -> hop onto the west throne armrest for Gem 3 (Red, avoiding the lower decoy Princess) and deliver all three in the center.",
+      "full_en": [
+        "① Hop onto the mid-left pedestal first to claim the first-order Blue Gem (touching Red or Green out of order is instantly fatal).",
+        "② Light the right checkpoint, climb the eastern dais for the second-order Green Gem, and hop the spikes to fire horizontally into the 135-degree inspection mirror, lighting the upper switch that extends the left-wing skybridge.",
+        "③ Cross into the left wing and hop onto the throne armrest for the third-order Red Gem (staying clear of the lower fake Princess guard), then return to the true Princess in the main hall to open the exit gate."
       ]
     },
     "hintSteps": [
@@ -10120,7 +10352,8 @@
         "requireBackEntry": false,
         "lockedByPrincess": true
       }
-    ]
+    ],
+    "subtitleEn": "Read True Royal Shadow Tint & Deliver Gems in Sequence"
   },
   {
     "id": 30,
@@ -10171,6 +10404,13 @@
         "① 一楼吃毒菇碰骷髅花合成炸弹并点亮检查点，切勿炸承重柱底座！把炸弹喂给宝箱怪后开一枪将其炸除以清开绿管，钻入绿管升上二楼。",
         "② 在二楼向右跳起开枪打碎悬浮升降梯上方的铜制动器，将炸药压入承重柱侧槽。",
         "③ 踩二楼左侧弹簧升上三楼（绕开左侧双回声回环假管），射击柱顶引爆节点打开封门，顺倾斜塔坡滑降夺旗。"
+      ],
+      "light_en": "Never blast the Floor 1 main pillar base, and skip the double-echo loop pipe on Floor 3! All three floors share the central load-bearing pillar mechanism.",
+      "medium_en": "Craft a bomb on Floor 1 to blow up the blocking mimic chest and warp up the green pipe -> jump-shoot the copper lift brake on Floor 2 -> take the left spring to Floor 3, shoot the pillar-top detonator node to open the gate, and slide down the ramps to the flag.",
+      "full_en": [
+        "① On Floor 1, eat the poison mushroom and touch the skull flower to craft a bomb and tag the checkpoint—do NOT bomb the load-bearing pillar base! Feed the bomb to the mimic chest and shoot it once to clear the green pipe, then warp up to Floor 2.",
+        "② On Floor 2, jump right and shoot out the copper brake above the suspended lift to press the charge into the pillar's side slot.",
+        "③ Bounce up the Floor 2 left spring onto Floor 3 (bypassing the left double-echo loop pipe), shoot the pillar-top detonator node to unlock the seal gate, and descend the sloped tower ramps to the real flag."
       ]
     },
     "hintSteps": [
@@ -10478,7 +10718,8 @@
         "h": 1.4,
         "skin": "purple"
       }
-    ]
+    ],
+    "subtitleEn": "Three-Deck Vertical Citadel Final Exam"
   },
   {
     "id": 31,
@@ -10529,6 +10770,13 @@
         "① 前段一跳越地刺、二跳钻过低顶走廊，在深坑边点亮检查点。",
         "② 从坑沿起跳再二段跳悬于开关正上方，按第三跳发动下砸重击坑底开关。",
         "③ 弹簧墙弹出踏板并开启右侧坑底门，登上踏板只按一次普通跳即可安全落到真旗前。"
+      ],
+      "light_en": "Don't triple-jump upward into the ceiling spikes, and simply falling into the pit won't depress the heavy switch—look at the downward arrow on your third-jump icon!",
+      "medium_en": "First jump short-hops the spikes -> second jump glides under the low roof -> hover over the pit and press the third jump to ground-pound the heavy pit switch -> hop onto the popped spring-wall board and take one normal jump to the flag.",
+      "full_en": [
+        "① Use your first jump over the floor spikes and your second jump to glide beneath the low-ceiling corridor, tagging the pit-edge checkpoint.",
+        "② Leap off the pit rim, double-jump to center yourself directly over the bottom switch, and press your third jump to slam downward onto the heavy switch.",
+        "③ Step onto the ledge popped out by the spring wall (which also opens the lower-right pit gate) and use a single normal jump to land safely before the real flag."
       ]
     },
     "hintSteps": [
@@ -10810,7 +11058,8 @@
         "h": 2.0,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Third-Jump Ground-Pound Switch & Deep-Shaft Pop Board"
   },
   {
     "id": 32,
@@ -10861,6 +11110,13 @@
         "① 跳下起点观察台，在一区平射135°双斜镜经二次折射点亮上方节点开启一区闸门，点亮检查点。",
         "② 二区跃过挡板与紫铜镜甲封锁墙，站在闪避踏板旁朝右侧宝箱怪开枪并立即跳上踏板躲避，让宝箱怪向左吐出的反射弹先击碎镜甲墙、第二发击中背面开关开启大门。",
         "③ 起跳越过宝箱怪并借门后踏板跳过骷髅花与地刺，稳步穿过终点触碰真旗。"
+      ],
+      "light_en": "Use the 135° dual mirrors in Zone 1 to open Gate 1; in Zone 2, the copper mirror-armor wall only breaks to reflected shots—shoot the right mimic chest and hop onto the dodge step so its spat-back bullets shatter the wall and rear switch!",
+      "medium_en": "Shoot the Zone 1 135° mirror pair to light the upper node -> in Zone 2, fire right at the mimic chest beside the dodge step and hop up so two reflected shots traveling left break the mirror-armor wall and trigger the rear switch -> vault the mimic and end hazards to the flag.",
+      "full_en": [
+        "① Drop off the starting ledge, fire horizontally into the Zone 1 135-degree dual mirrors to light the upper node and open Gate 1, and tag the checkpoint.",
+        "② In Zone 2, hop over the baffle and copper mirror-armor seal wall, stand beside the dodge step to shoot the eastern mimic chest, and hop immediately onto the step so two spat-back reflected bullets shatter the mirror-armor wall and hit the rear switch to open Gate 2.",
+        "③ Leap over the mimic chest, use the post-gate step to clear the skull flower and spikes, and touch the real flag."
       ]
     },
     "hintSteps": [
@@ -11136,7 +11392,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Mimic Chest Reflected Shots Breach Mirror-Armor & Rear Lock"
   },
   {
     "id": 33,
@@ -11185,6 +11442,13 @@
         "① 用初始护盾挡下迎面飞弹（或跃上矮台躲过），顶出后方问号砖补充干净护盾并点亮检查点。",
         "② 依次开枪击碎深渊上方两朵脆核刀云使其化作安全云桥，登东岸后站在配重秤上按交互键卸下护盾（重2）压开首道闸门。",
         "③ 借花朵上方踏板跃过骷髅花，穿过首门顶出问号砖重获护盾，趟过或跳过地刺并跳起开枪点亮高处信号节点（同步关闭电弧与终门），直奔真旗。"
+      ],
+      "light_en": "After your starting shield blocks the missile, refresh a clean shield from the block ahead! Disarm both brittle blade clouds across the abyss, place your shield onto the east scale to open Gate 1, then grab a third shield and jump-shoot the high node.",
+      "medium_en": "Block/dodge the missile and bump a fresh shield -> shoot both brittle blade-cloud cores to bridge the chasm -> press Interact on the weight scale to place your shield and open Gate 1 -> hop the flower, grab a clean shield for the spikes, and jump-shoot the high node to disable the arc and open Gate 2.",
+      "full_en": [
+        "① Use your starting shield to absorb the oncoming missile (or hop onto the step to dodge it), bump the rear question block for a clean shield, and tag the checkpoint.",
+        "② Shoot both brittle blade clouds across the abyss so they turn into safe cloud platforms, then stand on the eastern weight scale and press Interact to unequip your shield (weight 2) and open the first gate.",
+        "③ Hop over the skull flower via its overhead ledge, bump the post-gate block for a fresh shield, cross the spikes, and jump-shoot the upper signal node (simultaneously shutting off the electric arc and opening the final gate) to claim the flag."
       ]
     },
     "hintSteps": [
@@ -11379,14 +11643,14 @@
         "x": 30.6,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.0,
+        "h": 5.5,
         "group": "lv033_rack_gate"
       },
       {
         "uuid": "lv033_east_roof",
         "t": "solid",
         "x": 30.0,
-        "y": 7.0,
+        "y": 7.5,
         "w": 9.8,
         "h": 5.2,
         "skin": "purple"
@@ -11430,7 +11694,7 @@
         "x": 36.8,
         "y": 2.0,
         "w": 0.8,
-        "h": 5.0,
+        "h": 5.5,
         "group": "lv033_z3"
       },
       {
@@ -11450,7 +11714,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Shield Damage Buffer, Brittle Cloud Bridge & Scale Ballast"
   },
   {
     "id": 34,
@@ -11501,6 +11766,13 @@
         "① 先踩亮起点右侧地面的一号感应踏板（X=5.0）以打开高层维护梁入口闸门，再顺阶梯跃上高层维护梁（切勿走底层电弧锯轮路）。",
         "② 沿高层维护梁向右点亮检查点，在梁右端朝45°斜镜平射一枪，使子弹垂直向下折射命中自适应核心打开内层闸门。",
         "③ 从维护梁右端缺口落下，踩亮外层闸门前的回声踏板（X=33.2）打开末道门，直取真旗。"
+      ],
+      "light_en": "The ground corridor bristles with saws and high-voltage arcs! Step on the left floor sensor pad first to unlock the high maintenance beam gate, then bank a shot downward off the 45° mirror at the beam's east end into the adaptive core.",
+      "medium_en": "Step on the X=5.0 floor sensor pad to open the top-beam gate -> climb onto the high maintenance beam and tag the checkpoint -> fire horizontally into the 45° mirror at the beam end to hit the core below and open the inner gate -> drop down and step on the X=33.2 pad to open the outer gate.",
+      "full_en": [
+        "① Step on Sensor Pad 1 on the ground right of spawn (X=5.0) to unlock the high maintenance beam entrance gate, then climb the steps onto the high beam instead of taking the lethal lower corridor.",
+        "② Run east along the high maintenance beam past the checkpoint and fire horizontally at the 45-degree mirror at the right end, reflecting a shot straight down into the adaptive core to open the inner gate.",
+        "③ Drop through the right-end gap, step on the echo pad before the outer gate (X=33.2) to unlock the final door, and touch the real flag."
       ]
     },
     "hintSteps": [
@@ -11769,7 +12041,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Adaptive Core: High Maintenance Beam & 45° Bank-Shot Cut"
   },
   {
     "id": 35,
@@ -11820,6 +12093,13 @@
         "① 向右触碰一号门前的时空沙漏（X=6.8）触发时空回溯，直接穿过敞开的一号与二号悖论塔门（顺路可碰二号沙漏），再直接穿过第三道紫色无碰撞虚墙点亮检查点。",
         "② 来到右侧竖井踩高弹力弹簧（X=28.4）跃上二层悖论回廊，向左拾取回廊中央的【悖论钥匙】。",
         "③ 携带悖论钥匙从回廊右端落回地面，在门前插槽（X=30.8）按交互键装入钥匙，同步开启悖论终门与信号闸门，直取真旗。"
+      ],
+      "light_en": "Three doors blocking the corridor? Each of the first two paradox doors has an hourglass right in front of it—touch the hourglass to rewind-unlock the doors, while the third purple wall is completely intangible!",
+      "medium_en": "Touch the floor hourglasses to open Paradox Doors 1 & 2 -> walk straight through the third purple fake wall to the checkpoint -> bounce up the X=28.4 spring to grab the Paradox Key in the upper gallery -> drop right and slot the key at X=30.8 to open both exit gates.",
+      "full_en": [
+        "① Walk right and touch the hourglass before Door 1 (X=6.8) to trigger paradox rewind, pass straight through open Paradox Doors 1 & 2 (touching Hourglass 2 along the way), and walk through the third intangible purple fake wall to light the checkpoint.",
+        "② Bounce on the high-power spring in the eastern shaft (X=28.4) up to the Floor 2 paradox gallery and walk left to pick up the Paradox Key.",
+        "③ Drop off the right end of the gallery with the Paradox Key and press Interact at the pre-gate slot (X=30.8) to unlock both the paradox exit door and signal gate simultaneously, then claim the real flag."
       ]
     },
     "hintSteps": [
@@ -12089,7 +12369,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Hourglass Paradox Rewind & Upper Gallery Key Slot"
   },
   {
     "id": 36,
@@ -12137,6 +12418,13 @@
         "① 本关全程开启左右镜像输入（按右向左走、按左向右走）：向左跳过地刺踩亮一号压力板打开首道闸门。",
         "② 跃上中段台阶，开枪点亮断渊上方的轨道信号节点架起峡谷信号桥（或搭乘上方往复穿梭平台）越过深渊并点亮检查点。",
         "③ 继续向左跳过地刺踩亮二号压力板打开前门，再开枪击中前方的诅咒图腾（同步停下锯轮并开启终门），直取真旗。"
+      ],
+      "light_en": "This entire stage runs westbound (left) under mirrored Left/Right input (press Right to walk Left, Left to walk Right)! Remember to shoot the overhead track node at the mid chasm to deploy the dual-safety canyon bridge.",
+      "medium_en": "Use reversed Left/Right inputs to move left onto Plate 1 -> climb the mid step and shoot the chasm node to extend the canyon bridge (or ride the shuttle) -> hop onto Plate 2 and shoot the curse totem to stop the saw and unlock the final gate.",
+      "full_en": [
+        "① Left/Right inputs are mirrored across the whole stage (press Right to move Left, Left to move Right): hop westward over the spikes and step onto Pressure Plate 1 to open the first gate.",
+        "② Climb the mid-section step and shoot the track signal node above the abyss to extend the canyon signal bridge (or board the shuttle platform above it) across to the checkpoint.",
+        "③ Continue left over the spikes onto Pressure Plate 2 to open the inner gate, then shoot the curse totem ahead (simultaneously stopping the vertical saw and opening the final gate) to touch the real flag."
       ]
     },
     "hintSteps": [
@@ -12348,7 +12636,7 @@
         "x": -35.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.6,
+        "h": 5.6,
         "group": "lv036_pad3"
       },
       {
@@ -12366,7 +12654,7 @@
         "x": -38.4,
         "y": 3.8,
         "dx": 0.0,
-        "dy": 1.6,
+        "dy": 1.1,
         "speed": 2.0,
         "offGroup": "lv036_g3"
       },
@@ -12376,14 +12664,14 @@
         "x": -39.6,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.6,
+        "h": 5.6,
         "group": "lv036_g3"
       },
       {
         "uuid": "lv036_z3_roof",
         "t": "solid",
         "x": -40.6,
-        "y": 6.6,
+        "y": 7.6,
         "w": 6.8,
         "h": 5.0,
         "skin": "purple"
@@ -12406,7 +12694,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Westbound Mirrored Controls & Curse-Breaking Totem"
   },
   {
     "id": 37,
@@ -12457,6 +12746,13 @@
         "① 无视无碰撞的空中假金币桥，走到首段地面右端在绿管口按下键/交互键直接传送越过深渊。",
         "② 登上矮阶翻越这堵实心紫墙并点亮检查点，跳过黑店摊位跃上二号摊位上方搁板（X=30.8），拾取【无用收据】镇纸。",
         "③ 携带收据在终点实墙前的插槽（X=34.4）按交互键装入，实墙闸门开启后直取真旗。"
+      ],
+      "light_en": "The floating coin bridge is an intangible hologram! Enter the ground green pipe right before the bridge to warp across the abyss, climb the low step over the solid purple wall, and slot the stall-top receipt paperweight at the exit.",
+      "medium_en": "Skip the hologram coin bridge and warp through the ground green pipe -> use the step block to vault the solid purple wall to the checkpoint -> hop onto Stall 2's top shelf (X=30.8) for the Useless Receipt -> insert it into the X=34.4 floor slot to lower the exit wall.",
+      "full_en": [
+        "① Ignore the intangible hologram coin bridge in mid-air; walk to the right end of the first ground floor and press Down/Interact on the green pipe to warp across the abyss.",
+        "② Use the low step to vault over the solid purple brick wall and tag the checkpoint, then hop past the stalls onto the shelf above Stall 2 (X=30.8) to pick up the Useless Receipt paperweight.",
+        "③ Carry the receipt to the floor slot before the solid exit wall (X=34.4) and press Interact to insert it, opening the wall gate to the real flag."
       ]
     },
     "hintSteps": [
@@ -12726,7 +13022,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Hologram Coin Bridge, Warp Pipe & Receipt Paperweight Slot"
   },
   {
     "id": 38,
@@ -12776,6 +13073,13 @@
         "① 全程切勿对机甲骷髅王开枪（越打护甲越厚）！一区引落路牌撞碎假门（或单发点破假门），跳过尖刺坑由二区推进。",
         "② 三区搭乘蓝尾冷却导弹越过低浮标深渊点亮检查点；四区登上射击台朝右上方45°斜镜开一枪，将子弹垂直折向下方的紫色重锁将其轰碎开门。",
         "③ 五区穿过敞开的囚笼闸门踩下门外封锁垫关门困住Boss，再开枪点亮检修门开关穿过出口直奔真旗。"
+      ],
+      "light_en": "Never shoot the Mecha-Skull King (gunfire only thickens his armor) and don't outrun the triggers—he only cares about chasing 'EXIT DOOR' signs!",
+      "medium_en": "Never shoot the Boss! Drop the Zone 1 sign to smash the fake door -> ride the Zone 3 cooled missile across the chasm -> shoot the Zone 4 45° mirror once to bank a bullet down into the purple heavy lock -> run through the Zone 5 cage gate, step on the seal pad to trap the Boss, and shoot the hatch node.",
+      "full_en": [
+        "① Never fire at the Mecha-Skull King (every hit thickens his armor)! In Zone 1, bait the falling sign into shattering the fake door (or pop the fake door with one shot), hop the spike pit, and push through Zone 2.",
+        "② In Zone 3, ride the blue-tail cooled missile across the low-buoy chasm to the checkpoint; in Zone 4, hop onto the shooting step and fire once at the upper-right 45-degree mirror to bounce your shot straight down through the purple heavy lock.",
+        "③ In Zone 5, run through the open cage gate and step on the outer seal pad to slam the gate shut on the Boss, then shoot the maintenance hatch switch and sprint to the real flag."
       ]
     },
     "hintSteps": [
@@ -13137,7 +13441,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Five-Zone Door-Chasing Boss: Falling Sign & 45° Heavy Lock"
   },
   {
     "id": 39,
@@ -13189,6 +13494,13 @@
         "① 站在一号板上停留2秒后立刻跑向二号板，让2秒残影与你同时压住双板打开升降梯闸门。",
         "② 乘升降梯登上二层点亮检查点，从右端落回下层右侧通道。",
         "③ 在下层三号板停留2秒后跑上四号解锁板，本体与残影同压开启终点门夺旗。"
+      ],
+      "light_en": "Your past shadow replays your exact actions from 2.0 seconds ago and deals zero contact damage—stop running away and treat it as your co-op partner!",
+      "medium_en": "Stand 2s on Plate 1 then run to Plate 2 so you and your echo co-open the lift -> ride up to Floor 2 for the checkpoint and drop off the right end -> wait 2s on Plate 3 then run onto Unlock Plate 4 to open the goal gate together.",
+      "full_en": [
+        "① Stand on Plate 1 for a full 2 seconds, then sprint immediately onto Plate 2 so your 2-second echo holds Plate 1 while you press Plate 2 to open the elevator gate.",
+        "② Ride the elevator up to the Floor 2 overpass to light the checkpoint, then drop off the right edge back into the lower-east corridor.",
+        "③ Wait 2 seconds on lower Plate 3 before running onto Unlock Plate 4 so you and your echo depress both pads simultaneously, opening the final gate to the real flag."
       ]
     },
     "hintSteps": [
@@ -13411,7 +13723,7 @@
         "x": 32.0,
         "y": 3.8,
         "dx": 0.0,
-        "dy": 1.6,
+        "dy": 1.1,
         "speed": 2.0,
         "offGroup": "lv039_exit"
       },
@@ -13421,14 +13733,14 @@
         "x": 33.0,
         "y": 2.0,
         "w": 0.8,
-        "h": 4.6,
+        "h": 5.6,
         "group": "lv039_exit"
       },
       {
         "uuid": "lv039_z3_roof",
         "t": "solid",
         "x": 32.4,
-        "y": 6.6,
+        "y": 7.6,
         "w": 5.2,
         "h": 5.2,
         "skin": "purple"
@@ -13441,7 +13753,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Two-Second Past Echo Co-op Dual-Plate Puzzle"
   },
   {
     "id": 40,
@@ -13497,6 +13810,13 @@
         "① 压顶馆靠近锤影边缘立即退开诱锤砸地开闸；反射馆平射近镜经顶镜二次折射命中高处节点开门；爆破馆拾取炸弹投向地面首颗链式炸弹引爆破门。",
         "② 残影馆在一板站满2秒再跑上二板同压开门；假旗馆用二段跳越过两面连线假旗，射击无电线基座节点开门。",
         "③ 时间馆跳过矮槛先跳射加速钟，再跃上封印墙顶诱狂暴怪撞碎玻璃墙，乘升降台登上中央圣殿射击上方时钟开启馆长大门夺旗。"
+      ],
+      "light_en": "All six exhibit halls remix classic traps with a twist! Each hall grants its own checkpoint—spot the local variation before committing.",
+      "medium_en": "① Bait the crusher from outside its shadow ② Double-ricochet off two 135° mirrors into the high node ③ Toss a bomb onto the floor chain-bomb ④ Co-press twin pads with your 2s echo ⑤ Double-jump over both wired fake flags and shoot the clean pedestal ⑥ Jump-shoot the speed clock so the foe breaks the glass, then ride the lift and shoot the top clock.",
+      "full_en": [
+        "① Crusher Hall: step to the hammer shadow's edge and back off to bait its slam and open the gate. Mirror Hall: shoot the near 135° mirror to double-ricochet via the top mirror into the high node. Blast Hall: toss the bomb pickup onto the first floor chain-bomb to breach the blast door.",
+        "② Echo Hall: hold Plate 1 for 2 seconds then run onto Plate 2 to co-unlock the gate. Fake-Flag Hall: double-jump clear over both wired decoy flags and shoot the unwired pedestal node.",
+        "③ Time Hall: hop the curb and jump-shoot the speed clock first, leap onto the seal wall top so the enraged foe rams through the glass wall, then ride the lift to the central sanctum and shoot the upper clock to open the curator gate."
       ]
     },
     "hintSteps": [
@@ -13953,7 +14273,8 @@
         "h": 1.75,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Chapter 4 Six-Hall Finale: Crusher, Mirrors, Bombs & Echoes"
   },
   {
     "id": 41,
@@ -14003,6 +14324,13 @@
         "① 本关每5秒翻转一次善恶法则（A相蓝云安全/红花致命，B相红花与刀云无害/蓝云带刀）：开局趁A相踩两朵蓝云跃上中段安全石柱点亮检查点。",
         "② 在石柱上等待第5秒切换至B相安全窗口，趁两朵红花化作无害虚影迅速穿过低顶廊，拾取金币并站在配重秤（X=26.8）按交互键放币打开闸门。",
         "③ 在门前观察读秒，趁下一轮B相开启的5秒安全窗口果断直穿末段相位刀云与两朵相位花，跃上终点石柱触碰真旗。"
+      ],
+      "light_en": "Every 5 seconds, flowers and clouds swap good/evil phases! Blue clouds are solid in Phase A and bladed in Phase B, whereas red flowers and the final blade cloud turn harmless in Phase B (5–10s)—don't forget to weigh down the scale with the coin!",
+      "medium_en": "Cross both blue clouds during Phase A onto the mid stone pillar checkpoint -> wait for Phase B (red flowers turn into harmless phantoms), dash under the low roof for the coin, and place it on the X=26.8 scale -> wait for the next Phase B window to sprint right through the phase blade cloud and twin flowers.",
+      "full_en": [
+        "① Stage rules invert every 5 seconds (Phase A: blue clouds safe / red flowers lethal; Phase B: red flowers & blade cloud harmless / blue clouds bladed): cross the two blue clouds during starting Phase A onto the neutral mid stone pillar checkpoint.",
+        "② Wait on the stone pillar for the 5-second chime into Phase B, dash through the two harmless phantom red flowers under the low roof, grab the coin, and press Interact on the weight scale (X=26.8) to open the gate.",
+        "③ Time the countdown at the gate and sprint straight through the end phase blade cloud and final two phase flowers on the next 5-second Phase B window to claim the real flag."
       ]
     },
     "hintSteps": [
@@ -14273,7 +14601,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Five-Second Rule Alternation & Neutral Stone Pillars"
   },
   {
     "id": 42,
@@ -14327,6 +14656,13 @@
         "① 本关需连续完成3轮循环（第2、3轮会追加追兵与花朵）：开局先开枪激活左侧根终端（X=3.4），拾取金币放到配重秤上架起深坑信号桥。",
         "② 过桥穿过一区闸门与紫色虚墙并点亮检查点，跳起瞄准伪报错弹窗顶部红栏 [X] 开枪将其关闭（同步停下前方锯轮）。",
         "③ 踩右侧弹簧（X=29.8）跃上高空踏板与右上高台，开枪击碎复制机并点亮后方信号节点开启终门触旗，连续完成3轮即可彻底通关！"
+      ],
+      "light_en": "You must touch the flag across 3 consecutive escalating loops! Each loop: shoot the start terminal, place the coin on the scale to bridge the pit, walk through the fake wall, shoot the error popup's top-right [X], and spring up to smash the copier.",
+      "medium_en": "Shoot the X=3.4 root terminal and place the coin on the scale to bridge the pit -> walk through the mid fake wall and jump-shoot the red [X] bar atop the error popup to stop the saw -> bounce up the X=29.8 spring to shoot the copier and rear node across all 3 loops.",
+      "full_en": [
+        "① Clear 3 consecutive loops (Loops 2 and 3 add chasers and flowers): at the start of each loop, shoot the left root terminal (X=3.4) and place the coin onto the weight scale to raise the pit signal bridge.",
+        "② Cross the bridge through Gate 1 and the purple fake wall to tag the checkpoint, then jump-shoot the top red [X] bar of the fake error popup to close it (simultaneously stopping the saw ahead).",
+        "③ Bounce up the eastern spring (X=29.8) onto the high deck, shoot through the stage copier into the rear signal node to open the exit gate, and touch the flag 3 times in a row to break the loop for good!"
       ]
     },
     "hintSteps": [
@@ -14625,7 +14961,8 @@
         "h": 4.8,
         "skin": "purple"
       }
-    ]
+    ],
+    "subtitleEn": "Three Escalating Cloned Loops & Error-Popup [X] Shutdown"
   },
   {
     "id": 43,
@@ -14678,6 +15015,13 @@
         "① 开枪击破首堵回声测距墙（X=6.8），无视假广播牌，借上方踏板跳过首道深渊并点亮中段检查点。",
         "② 切勿钻入X=17处的双回声回环陷阱绿管！跳过或越过巡逻追兵来到X=27处，按下键/交互键钻入单回声真捷径管登上右侧高台。",
         "③ 走过三号真灯塔后，开枪打灭右侧第四座干扰聚光灯（X=32.8）以解封反转信号闸门，登上终点高台触碰真旗。"
+      ],
+      "light_en": "Ignore the 'KEEP GOING STRAIGHT' fake PA sign and skip the X=17 double-echo loop pipe! Shoot open the X=6.8 echo wall, hop the upper platforms past the hunter to the X=27 single-echo shortcut pipe, and shoot out Jammer Spotlight 4.",
+      "medium_en": "Shoot through the X=6.8 echo wall and hop the chasm -> skip the X=17 double-echo trap pipe, leap past the hunter, and enter the X=27 single-echo pipe up the cliff -> shoot out Jammer Spotlight 4 (X=32.8) to open the inverted gate.",
+      "full_en": [
+        "① Shoot open the first echo range-finding wall (X=6.8), ignore the fake PA sign, and use the upper platforms to leap across the first abyss to the mid checkpoint.",
+        "② Never enter the double-echo loop trap pipe at X=17! Hop past the patrolling hunter to X=27 and press Down/Interact to warp through the single-echo true shortcut pipe onto the eastern cliff.",
+        "③ Walk past true Beacon 3, then shoot out the fourth jammer spotlight (X=32.8) to unseal the inverted signal gate and step onto the summit real flag."
       ]
     },
     "hintSteps": [
@@ -14957,7 +15301,8 @@
         "fake": false,
         "requireBackEntry": false
       }
-    ]
+    ],
+    "subtitleEn": "Blackout Echo Ranging, Single-Echo Pipe & Jammer Spotlight"
   },
   {
     "id": 44,
@@ -15007,6 +15352,13 @@
         "① 切勿触碰沿途任何假旗！跳过前三面假旗，靠近四号拟态旗（X=22.0）后稍候，诱使它向右惊慌逃窜坠入深渊，自动解封前方的管道房闸门。",
         "② 穿过闸门点亮检查点，越过五号假旗与回程绿管，跳上最右侧悬崖跳过六、七号假旗，开枪点亮尽头的总控总线节点（X=42.2）以开启左塔顶门。",
         "③ 折返钻入地面回程绿管（X=33.2）瞬移回起点，踩最左侧瞭望塔弹簧（X=1.6）配合空中连跳登上塔顶，穿过敞开的闸门触碰真旗。"
+      ],
+      "light_en": "All seven flags along the ground and east cliff are decoys! Approach fleeing Mimic Flag 4 so it panics rightwards into the abyss to unlock the gate, shoot the far-east master bus node, then warp back to spawn and spring up the left watchtower.",
+      "medium_en": "Hop past Decoy Flags 1–3 -> approach Mimic Flag 4 (X=22.0) and wait as it flees into the chasm to unlock the pipe-room gate -> climb the east cliff past Flags 6–7 to shoot the X=42.2 master node -> take the X=33.2 return pipe back to spawn and ride the X=1.6 left spring to the tower-top real flag.",
+      "full_en": [
+        "① Never touch any decoy flag along the road! Hop over the first three fake flags, then step near Mimic Flag 4 (X=22.0) and pause so it flees in panic into the eastern pit, automatically unsealing the pipe-room gate ahead.",
+        "② Pass the gate to tag the checkpoint, continue past Flag 5 and the return pipe onto the far-right cliff, hop over Flags 6 and 7, and shoot the master control bus node at the end (X=42.2) to open the left watchtower top gate.",
+        "③ Drop back to enter the ground return green pipe (X=33.2) back to spawn, then bounce on the far-left watchtower spring (X=1.6) with mid-air jumps to reach the summit real flag."
       ]
     },
     "hintSteps": [
@@ -15302,7 +15654,8 @@
         "h": 2.0,
         "skin": "cyan"
       }
-    ]
+    ],
+    "subtitleEn": "Eight-Flag Audit: Scare Mimic Flag 4 & Climb the Left Watchtower"
   },
   {
     "id": 45,
@@ -15353,6 +15706,13 @@
         "① 注意躲避天空定时落下的便便雨，迅速跃上一阶（跳过台上便便）并攀上二阶点亮检查点。",
         "② 借中段隐形踏板跃上三阶配重台，跳过重物登上四阶（顺手向四阶上方的辅助信号节点开一枪即可确保山顶闸门敞开）。",
         "③ 穿过山顶闸门后切勿跳上方悬浮假领奖台，直接沿水平台面穿过右侧紫色虚墙小洞（X=36.2）触碰真旗。"
+      ],
+      "light_en": "Poop rain falls periodically from the sky and the top podium flag is a decoy! Climb the sinking stairs briskly (shoot the aux node above Stair 4 to guarantee the top gate opens), then walk straight through the right purple fake-wall hole.",
+      "medium_en": "Climb Stairs 1 and 2 past the hazards to the checkpoint -> cross the invisible brick onto Stairs 3 and 4 while shooting the overhead aux node (X=28.2) to keep the summit gate open -> ignore the elevated fake podium and walk right through the X=36.2 purple fake wall to the real flag.",
+      "full_en": [
+        "① Keep moving to dodge the periodic sky poop rain, hopping briskly onto Stair 1 (over its hazard) and up to Stair 2 to tag the checkpoint.",
+        "② Use the mid invisible ledge onto Counterweight Stair 3, hop the weight onto Stair 4, and fire one shot at the auxiliary signal node above Stair 4 to ensure the summit gate stays wide open.",
+        "③ Walk through the summit gate without jumping onto the elevated fake podium flag; stay level and walk straight through the purple fake-wall opening on the right (X=36.2) to touch the real flag."
       ]
     },
     "hintSteps": [
@@ -15675,7 +16035,8 @@
         "h": 1.2,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Load-Sinking Staircase & Purple Fake-Wall Alcove"
   },
   {
     "id": 46,
@@ -15726,6 +16087,13 @@
         "① 严格按‘蓝→绿→红’顺序收宝石（切勿先闯左侧封闭金库门）！先踩中央偏左矮阶（X=12.8）穿过或越过铜虚墙，跃上左中平台拾取第一顺位的【蓝宝石】。",
         "② 前往右翼跳过地刺与巡逻守卫，点亮检查点并跃上右翼平台拾取第二顺位的【绿宝石】（顺路拾取一枚金币）。",
         "③ 返回中央将金币放到空秤盘上（或直接开枪点亮秤盘上方的 PAN-CAL 节点）开启左翼金库闸门，取走【红宝石】交给中央公主开启皇家大门夺旗。"
+      ],
+      "light_en": "The front menu order is backwards—the mirror reveals the true sequence 'Blue -> Green -> Red'! Don't ram the locked left vault yet: climb the X=12.8 step for Blue, head east for Green + a coin, then weigh down the center scale (or shoot PAN-CAL) to unlock Red.",
+      "medium_en": "Climb the X=12.8 step to the mid-left ledge for Gem 1 (Blue) -> tag the east checkpoint and grab Gem 2 (Green) + a coin -> place the coin on the center empty scale (or shoot the overhead PAN-CAL node) to open the left vault for Gem 3 (Red) -> deliver all three to the center Princess.",
+      "full_en": [
+        "① Collect gems strictly in Blue -> Green -> Red order (never force the locked left vault first)! Climb the mid-left low step (X=12.8) past the copper fake wall onto the mid-left ledge to claim the first-order Blue Gem.",
+        "② Head into the east wing over the spikes and patrolling guard, tag the checkpoint, and hop onto the eastern ledge for the second-order Green Gem (picking up a coin along the way).",
+        "③ Return to the center and place the coin onto the empty scale pan (or shoot the PAN-CAL node directly above it) to open the left vault gate, claim the Red Gem, and report to the central Princess to unlock the royal exit gate."
       ]
     },
     "hintSteps": [
@@ -16085,7 +16453,8 @@
         "h": 1.2,
         "skin": "purple"
       }
-    ]
+    ],
+    "subtitleEn": "Mirror-Reversed Menu Order (Blue -> Green -> Red) & Scale Calibration"
   },
   {
     "id": 47,
@@ -16136,6 +16505,13 @@
         "① 一殿受图腾影响左右方向键反转（按左向右跑），看准脚步反向跳过地刺；二殿恢复正常输入，踩重力垫走天花板绕过长排地刺并点亮中段检查点。",
         "② 三殿跳到左镜与铜锁之间，转身向左对镜开一枪并立即垂直起跳躲过折返弹丸，让镜面反射弹向右轰碎紫铜门锁。",
         "③ 中央大厅按从左到右顺序依次开枪点亮‘1→2→3’三座序列开关打开圣殿大门，跃上右侧高台触碰真旗。"
+      ],
+      "light_en": "Watch the top-left HUD inversion icon: Temple 1 only reverses Left/Right keys, Temple 2 only flips gravity, and Temple 3 only requires a backward mirror bank-shot!",
+      "medium_en": "Temple 1: press reversed Left/Right over the spikes -> Temple 2: use normal Left/Right on ceiling gravity pads -> Temple 3: stand between mirror and lock, shoot left into the mirror, and hop the rebound to shatter the right lock -> shoot switches 1 -> 2 -> 3 in order.",
+      "full_en": [
+        "① Temple 1 reverses Left/Right directional keys near the totem (press Left to run right)—time your reversed jump over the spikes; Temple 2 restores normal steering as you ride gravity pads along the ceiling past the long spike pit to the checkpoint.",
+        "② In Temple 3, hop between the left mirror and the copper lock, turn left to fire one shot into the mirror, and jump straight up immediately so the reflected bullet flies right through you to shatter the mirror-break door lock.",
+        "③ In the central hall, shoot the three sequence switches from left to right in 1 -> 2 -> 3 order to open the sanctum gate, then hop onto the eastern dais to touch the real flag."
       ]
     },
     "hintSteps": [
@@ -16453,7 +16829,8 @@
         "h": 1.2,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Four Temples of Single-Axis Inversion & Sequence Lock"
   },
   {
     "id": 48,
@@ -16505,6 +16882,13 @@
         "① 借助起点观测台与上层廊桥越过地面追踪花、地刺与中央斜镜。",
         "② 跃上重锤台拾取【花粉核心】并点亮检查点，在右侧假导演控制台（X=23.2）按交互键装入花粉核心以解锁外层大门。",
         "③ 跳起开枪击碎控制台右上方的青色手腕电缆（X=26.2, Y=4.5，或点亮其上方 WRIST-CUT 节点）解锁内层大门，穿过双门跳过末段地刺触碰真旗。"
+      ],
+      "light_en": "Two independent gates guard the finish! You must both slot the hammer-platform Pollen Core into the fake director console for the outer gate AND jump-shoot the cyan wrist cable (or WRIST-CUT node) upper-right of the console for the inner gate!",
+      "medium_en": "Take the upper catwalk over the tracking flower and mirror -> grab the Pollen Core from the hammer platform and tag the checkpoint -> insert the pollen into the X=23.2 fake console (outer gate), jump-shoot the X=26.2 cyan wrist cable (inner gate), and hop the end spikes to the flag.",
+      "full_en": [
+        "① Use the starting observation perch and upper catwalk to cross safely above the floor tracking flower, spikes, and central mirror.",
+        "② Hop onto the hammer platform to pick up the Pollen Core and tag the checkpoint, then press Interact at the fake director console (X=23.2) to insert the core and unlock the outer exit gate.",
+        "③ Jump-shoot the cyan wrist cable upper-right of the console (X=26.2, Y=4.5, or light the WRIST-CUT node above it) to unlock the inner exit gate, then pass both doors and hop the final spikes to touch the real flag."
       ]
     },
     "hintSteps": [
@@ -16808,7 +17192,8 @@
         "h": 1.2,
         "skin": "steel"
       }
-    ]
+    ],
+    "subtitleEn": "Director Trap Mutiny: Pollen Console & Wrist-Cable Sever"
   },
   {
     "id": 49,
@@ -16864,6 +17249,13 @@
         "① 一区站在原地别骑导弹，等导弹自行飞过去撞碎前方铜门后翻越挡弹矮墙继续前进。",
         "② 二区在一号板站满2秒后立即跑上二号板，与2秒残影同压开门并点亮中段检查点。",
         "③ 三区踏上相位踏板平射前方时间节点（X=40.0）点亮两级凝固弹阶并开启山顶闸门，依次连跳登顶夺旗！"
+      ],
+      "light_en": "Every trial subverts an earlier habit: in Zone 1, stay put and let the unridden missile smash the copper door; in Zone 2, co-press twin plates with your 2s echo; in Zone 3, shoot the X=40.0 time node to solidify two pellet steps and open the summit gate!",
+      "medium_en": "Zone 1: don't ride the missile—let it fly ahead and break the door -> Zone 2: wait 2s on Plate 1 then run to Plate 2 with your echo -> Zone 3: stand on the phase platform, shoot the X=40.0 time node to materialize both steps and open the top gate, and hop up to the flag.",
+      "full_en": [
+        "① Zone 1: wait in place without boarding the missile—let it fly across on its own to smash open the copper door ahead, then vault the low missile stopper to advance.",
+        "② Zone 2: stand on Plate 1 for a full 2 seconds before sprinting onto Plate 2 so you and your 2-second echo co-open the gate and reach the mid checkpoint.",
+        "③ Zone 3: step onto the phase platform and fire horizontally into the time node ahead (X=40.0) to solidify both frozen pellet steps and unlock the summit gate, then hop up to claim the real flag!"
       ]
     },
     "hintSteps": [
@@ -17177,7 +17569,8 @@
         "h": 1.2,
         "skin": "cyan"
       }
-    ]
+    ],
+    "subtitleEn": "Three Premise Reversals & Time-Frozen Pellet Stairs"
   },
   {
     "id": 50,
@@ -17237,6 +17630,13 @@
         "① 终章巡礼：一区引落路牌越刺拾取1号钥匙即插1号槽；二区等或乘导弹撞碎岩障；三区吃毒菇碰花合炸弹轰开紫墙拾取2号钥匙即插2号槽。",
         "② 四区踩重力垫走顶梁越过长刺；五区平射135°双镜二次折射开门拿3号钥匙；六区带着3号钥匙在一板站2秒再跑二板同压过门。",
         "③ 七区切勿攻击高台上的‘作者’Boss，躲过导演巨手将3号钥匙插入3号槽令锁链崩断，跳过展示假旗从尽头地面维修孔落入地底真旗通关！"
+      ],
+      "light_en": "Never shoot 'The Author' (shooting him resets the fight), and don't hoard the three route keys! All he wants is for the chains to snap so he can clock out with a flag.",
+      "medium_en": "Collect and immediately slot all 3 route keys across the six trials (craft a poison-flower bomb in Zone 3, bank off 135° dual mirrors in Zone 5, and co-press with your 2s echo in Zone 6), never shoot The Author in Zone 7, and once Key 3 snaps the chains, drop down the far-right floor maintenance hole to the underground real flag.",
+      "full_en": [
+        "① Grand Tour Part 1: in Zone 1, bait the falling sign over spikes to grab Key 1 and slot it in Slot 1; in Zone 2, let or ride the missile through the rock barrier; in Zone 3, eat the poison mushroom and touch the flower to craft a bomb, blast the purple wall, and slot Key 2 in Slot 2.",
+        "② Grand Tour Part 2: in Zone 4, ride the gravity pad along the ceiling beam over the long spikes; in Zone 5, fire into the 135-degree dual mirrors to unlock Key 3; in Zone 6, hold Plate 1 for 2 seconds then run to Plate 2 while carrying Key 3.",
+        "③ Zone 7 Finale: never attack 'The Author' Boss on his dais—dodge the director hand, insert Key 3 into Slot 3 to snap his chains, hop past the gift fake flag, and drop through the maintenance hole at the far-right floor end to claim the underground real flag!"
       ]
     },
     "hintSteps": [
@@ -17775,6 +18175,7 @@
         "h": 1.4,
         "skin": "purple"
       }
-    ]
+    ],
+    "subtitleEn": "Seven-Zone Grand Finale & Leaving Victory to The Author"
   }
 ]

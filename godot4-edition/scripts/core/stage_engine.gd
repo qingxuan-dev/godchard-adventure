@@ -328,6 +328,7 @@ func reset_attempt() -> void:
 	jump_buffer_timer = 0.0
 	alchemy_regen_timer = 0.0
 	consumed_alchemy_pool = []
+	toast_cooldowns.clear()
 	if props.has("timer"):
 		timer_left = float(props["timer"])
 	elif props.has("timeLimit") and float(props["timeLimit"]) > 0.0:
@@ -1803,7 +1804,8 @@ func perform_melee_slash() -> void:
 				entities.remove_at(j)
 			hit_any = true
 		elif et == "mimic_chest":
-			e["awake"] = true
+			if not (str(e.get("mode", "")) == "bomb_feed" and (bool(e.get("fed_bomb", false)) or bool(e.get("swallowed_bomb", false)))):
+				e["awake"] = true
 			hit_any = true
 			if str(e.get("mode", "")) == "bomb_feed":
 				emit_sfx("armor_clang")
@@ -3350,6 +3352,19 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				entities.remove_at(i)
 				hud_dirty = true
 		elif et == "bomb_pickup":
+			var lv_props_bp: Dictionary = lv_data.get("props", {}) if typeof(lv_data.get("props", null)) == TYPE_DICTIONARY else {}
+			if bool(lv_props_bp.get("batteryLocksBomb", false)) and not carrying_item.is_empty() and str(carrying_item.get("t", "")) == "signal_battery":
+				var last_bp_cd: float = float(toast_cooldowns.get("battery_locks_bomb_pickup", -99.0))
+				if time_elapsed - last_bp_cd >= 1.1:
+					toast_cooldowns["battery_locks_bomb_pickup"] = time_elapsed
+					emit_sfx("fake_buzz")
+					emit_toast(
+						"手握电池期间禁止拿取/投掷炸弹！请先按 [↓] 放下电池！",
+						"DROP BATTERY [↓] FIRST BEFORE PICKING UP BOMBS!",
+						"s2_battery",
+						"#fde047"
+					)
+				continue
 			player["bombs"] = int(player["bombs"]) + 1
 			emit_sfx("coin")
 			_record_consumed_alchemy(e)

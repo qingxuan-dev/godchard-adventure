@@ -712,6 +712,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		ent["mode"] = str(o.get("mode", "ambush"))
 		ent["awake"] = bool(o.get("startAwake", false))
 		ent["swallowed_bomb"] = false
+		ent["fed_bomb"] = false
 		ent["swallowed_sign"] = false
 		ent["max_hp"] = int(o.get("hp", 6))
 		ent["hp"] = int(ent["max_hp"])
@@ -1540,8 +1541,9 @@ static func handle_bullet_hit(eng: RefCounted, b: Dictionary) -> bool:
 			return true
 
 		if et == "mimic_chest":
-			e["awake"] = true
 			var mcm: String = str(e.get("mode", "ambush"))
+			if not (mcm == "bomb_feed" and (bool(e.get("fed_bomb", false)) or bool(e.get("swallowed_bomb", false)))):
+				e["awake"] = true
 			if mcm == "bullet_spit":
 				var spit_dir: float = -signf(b_vx) if absf(b_vx) > 1.0 else -1.0
 				eng.bullets.append({
@@ -2064,24 +2066,63 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 
 		if et == "mimic_chest":
 			var mc_rect: Rect2 = Rect2(float(e["x"]), float(e["y"]), float(e["w"]), float(e["h"]))
-			# Swallow nearby live bomb safely (Lv009, Lv030, Lv058, Lv063, Lv083)
+			# Swallow nearby live bomb safely (Lv009, Lv030, Lv058, Lv063, Lv067, Lv083, Lv091, Lv127)
 			for bm_idx in range(eng.bombs.size() - 1, -1, -1):
 				var bm_d: Dictionary = eng.bombs[bm_idx]
 				var bmr_c: Rect2 = Rect2(float(bm_d["x"]) - 12.0, float(bm_d["y"]) - 12.0, 24.0, 24.0)
 				if GridMath.aabb_overlap(mc_rect.grow(10.0), bmr_c):
 					eng.bombs.remove_at(bm_idx)
 					e["swallowed_bomb"] = true
+					e["fed_bomb"] = true
+					var has_forklift: bool = false
+					for fk_v in eng.entities:
+						var fk_d: Dictionary = fk_v
+						var fk_t: String = str(fk_d.get("t", ""))
+						if fk_t == "forklift" or (fk_t == "s2_enemy" and str(fk_d.get("kind", "")) == "forklift"):
+							has_forklift = true
+							break
+					if not has_forklift:
+						e["awake"] = false
+						e["vx"] = 0.0
+						e["vy"] = 0.0
+						e["y"] = float(e.get("ground_y", e["y"]))
 					var mc_ug: String = str(e.get("unlockGroup", e.get("unlock_group", "")))
+					var blasted_grid_arc: bool = false
 					if mc_ug != "":
 						eng.signal_groups[mc_ug] = true
+						for ea_v in eng.entities:
+							var ea_d: Dictionary = ea_v
+							if str(ea_d.get("t", "")) == "electric_arc" and str(ea_d.get("offGroup", "")) == mc_ug:
+								blasted_grid_arc = true
+								var arc_cx: float = float(ea_d.get("x", 0.0)) + float(ea_d.get("w", 32.0)) * 0.5
+								var arc_cy: float = float(ea_d.get("y", 0.0)) + float(ea_d.get("h", 32.0)) * 0.5
+								eng.add_shock_ring(arc_cx, arc_cy, Color("#00f5ff"), 76.0, 0.36)
+								eng.add_shock_ring(arc_cx, arc_cy, Color("#fde047"), 52.0, 0.28)
+								eng.spawn_particles(arc_cx, arc_cy, Color("#00f5ff"), 24, 1.25)
+								eng.spawn_particles(arc_cx, arc_cy, Color("#fde047"), 18, 1.10)
+					var mc_cx: float = float(e["x"]) + float(e["w"]) * 0.5
+					var mc_cy: float = float(e["y"]) + float(e["h"]) * 0.5
+					eng.add_shock_ring(mc_cx, mc_cy, Color("#fde047"), 46.0, 0.28)
+					eng.spawn_particles(mc_cx, mc_cy, Color("#fde047"), 14, 1.05)
 					if eng.has_method("fire_logic_event"):
 						eng.fire_logic_event(str(e.get("uuid", "")), "on_swallow_bomb_detonate", {})
 						eng.fire_logic_event(str(e.get("uuid", "")), "on_activate", {})
-					eng.emit_sfx("coin")
-					eng.emit_toast("宝箱怪已吞下炸弹 · 管道机关已激活！", "MIMIC SWALLOWED BOMB!", "s2_mimic_chest", "#fde047")
+					if blasted_grid_arc:
+						eng.emit_sfx("boom")
+						eng.trigger_shake(6.8, 0.24)
+						eng.emit_toast(
+							"宝箱怪已吞弹爆破高压电网！现在可以安全抱电池了！",
+							"MIMIC BLASTED THE HIGH-VOLTAGE GRID! SAFE TO CARRY BATTERY NOW!",
+							"s2_mimic_chest",
+							"#4ade80"
+						)
+					else:
+						eng.emit_sfx("coin")
+						eng.emit_toast("宝箱怪已吞下炸弹 · 管道机关已激活！", "MIMIC SWALLOWED BOMB!", "s2_mimic_chest", "#fde047")
 					break
 
-			if not bool(e.get("awake", false)) and is_in_active_layer(e, eng.active_layer) and p_rect.get_center().distance_to(mc_rect.get_center()) < 2.5 * GridMath.TILE:
+			var is_fed_harmless: bool = bool(e.get("fed_bomb", false)) or bool(e.get("swallowed_bomb", false))
+			if not bool(e.get("awake", false)) and not is_fed_harmless and is_in_active_layer(e, eng.active_layer) and p_rect.get_center().distance_to(mc_rect.get_center()) < 2.5 * GridMath.TILE:
 				e["awake"] = true
 				eng.emit_sfx("fake_buzz")
 			if bool(e.get("awake", false)) and is_in_active_layer(e, eng.active_layer):
@@ -2099,7 +2140,7 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 						if float(e["y"]) >= gy_mc:
 							e["y"] = gy_mc
 							e["vy"] = 0.0
-				if GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 8.0, float(e["y"]) + 8.0, float(e["w"]) - 16.0, float(e["h"]) - 12.0)):
+				if not is_fed_harmless and GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 8.0, float(e["y"]) + 8.0, float(e["w"]) - 16.0, float(e["h"]) - 12.0)):
 					eng.kill_player(false, "mimic")
 					return
 			continue

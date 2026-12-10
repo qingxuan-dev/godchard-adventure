@@ -3238,8 +3238,185 @@ func _run_ci_smoke_test() -> void:
 		get_tree().quit(1)
 		return
 
-	# Restore clean fresh-install state after v5.4.0 tests
+	# 9. v5.5.0 Regression Suite:
+	#    (a) Stage 58 Real Physics Climb -> Reach Bomb -> Feed Mimic -> Pacify & Blow Grid -> Battery Lock Verification
+	#    (b) Adaptive Bilingual UI Zero-Overflow Audit (16:9 960x540 & 20:9 1200x540 in EN + ZH) & Optional Screenshot Capture
+	save.unlock_up_to_stage(60)
+	_on_start_stage(58)
+	var p58: Dictionary = _eng_get("player", {})
+	var mimic58: Dictionary = engine.find_obj_by_uuid("lv058_courier_mimic")
+	if p58.is_empty() or mimic58.is_empty():
+		push_error("[SMOKE FAIL] Stage 58 missing player or lv058_courier_mimic!")
+		get_tree().quit(1)
+		return
+
+	# Step 9a-1: Drive player from x=2.0 using ONLY real move+jump inputs (jump over x=7.8 battery, climb x=11.4 -> x=14.2, pick up x=15.4 bomb!)
+	var got_bomb58: bool = false
+	for f58 in range(260):
+		var gx_now: float = GridMath.px_to_gx(float(p58["x"]))
+		var gy_foot: float = GridMath.py_to_gy(float(p58["y"]) + float(p58["h"]), 0.0)
+		var on_g: bool = bool(p58.get("on_ground", false))
+		var want_jump: bool = false
+		if on_g:
+			if gx_now >= 6.5 and gx_now <= 7.3 and gy_foot < 2.3:
+				want_jump = true # short hop cleanly over x=7.8 battery!
+			elif gx_now >= 9.6 and gx_now <= 11.25 and gy_foot < 2.3:
+				want_jump = true # jump onto x=11.2 step (top=3.3)!
+			elif gx_now >= 12.0 and gx_now <= 14.05 and gy_foot >= 3.0 and gy_foot < 3.7:
+				want_jump = true # jump onto x=14.0 bomb terrace (top=4.5)!
+		var hold_j: bool = want_jump or (float(p58.get("vy", 0.0)) < -40.0 and (gx_now < 8.6 or gx_now > 9.6))
+		engine.step_frame(0.016, { "right": gx_now < 16.0, "jump_pressed": want_jump, "jump_held": hold_j })
+		if bool(p58.get("dead", false)):
+			push_error("[SMOKE FAIL] Stage 58 player died during normal climb to bomb! gx=%.2f gy=%.2f" % [gx_now, gy_foot])
+			get_tree().quit(1)
+			return
+		if int(p58.get("bombs", 0)) >= 1:
+			got_bomb58 = true
+			break
+	if not got_bomb58:
+		push_error("[SMOKE FAIL] Stage 58 player could not reach bomb with normal single-jump physics! final_gx=%.2f gy=%.2f carrying=%s" % [GridMath.px_to_gx(float(p58["x"])), GridMath.py_to_gy(float(p58["y"]) + float(p58["h"]), 0.0), str(engine.carrying_item)])
+		get_tree().quit(1)
+		return
+
+	# Step 9a-2: Walk to right edge of bomb platform (x~16.8) and throw bomb into Mimic Chest at x=21.2!
+	for w58 in range(45):
+		var gxw: float = GridMath.px_to_gx(float(p58["x"]))
+		engine.step_frame(0.016, { "right": gxw < 16.7 })
+	p58["facing"] = 1
+	engine.step_frame(0.016, { "bomb_pressed": true })
+	for wait_b in range(95):
+		engine.step_frame(0.016, {})
+		if bool(mimic58.get("fed_bomb", false)):
+			break
+	if not bool(mimic58.get("fed_bomb", false)) or bool(mimic58.get("awake", true)) or not bool(engine.signal_groups.get("g58_grid_blown", false)):
+		push_error("[SMOKE FAIL] Stage 58 bomb throw did not feed/pacify mimic or blow grid! mimic=" + str(mimic58) + " sigs=" + str(engine.signal_groups))
+		get_tree().quit(1)
+		return
+	# Verify walking directly across fed mimic at x=21.2 does NOT kill player!
+	p58["x"] = float(mimic58["x"]) + 6.0
+	p58["y"] = GridMath.gy_to_py(2.0, 0.0) - float(p58["h"])
+	for touch_m in range(10):
+		engine.step_frame(0.016, { "right": true })
+	if bool(p58.get("dead", false)):
+		push_error("[SMOKE FAIL] Stage 58 pacified mimic still killed player on contact!")
+		get_tree().quit(1)
+		return
+
+	# Step 9b: Programmatic Zero-Overflow UI Audit & Optional Screenshot Capture (`--capture-ui-dir=<path>`)
+	var cap_dir: String = ""
+	for arg_s in OS.get_cmdline_args():
+		if str(arg_s).begins_with("--capture-ui-dir="):
+			cap_dir = str(arg_s).substr("--capture-ui-dir=".length())
+	for uarg_s in OS.get_cmdline_user_args():
+		if str(uarg_s).begins_with("--capture-ui-dir="):
+			cap_dir = str(uarg_s).substr("--capture-ui-dir=".length())
+
+	var orig_win_sz: Vector2i = DisplayServer.window_get_size()
+	for res_pair in [Vector2i(1200, 540), Vector2i(960, 540)]:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		DisplayServer.window_set_size(res_pair)
+		get_window().size = res_pair
+		for _wf in range(3):
+			await get_tree().process_frame
+		_sync_stage_box_rect()
+		ui.sync_safe_area_and_layout()
+		await get_tree().process_frame
+
+		if cap_dir != "" and res_pair.x == 1200:
+			save.lang = "zh"
+			ui.refresh_language_and_assets()
+			_on_start_stage(58)
+			var p_shot: Dictionary = _eng_get("player", {})
+			p_shot["x"] = GridMath.gx_to_px(13.2)
+			p_shot["y"] = GridMath.gy_to_py(2.0, 0.0) - float(p_shot["h"])
+			engine.update_camera(1.0)
+			ui.close_all_modals(true)
+			save.pad_mode = "always"
+			ui._ensure_pad_geometry(true)
+			queue_redraw()
+			stage_box.queue_redraw()
+			ui.touch_overlay.queue_redraw()
+			for _sf in range(3):
+				await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png(cap_dir + "/shot_lv058_gameplay_20x9.png")
+
+		for test_lang in ["en", "zh"]:
+			save.lang = test_lang
+			ui.refresh_language_and_assets()
+			_on_start_stage(58)
+			for tab_k in ["config", "assist", "shop", "ach", "lore"]:
+				ui.open_options_modal(tab_k)
+				for _uf in range(3):
+					await get_tree().process_frame
+				var clip_r: Rect2 = ui.opt_scroll_clip.get_global_rect()
+				var vbox_r: Rect2 = ui.opt_body_vbox.get_global_rect()
+				if vbox_r.end.x > clip_r.end.x + 1.5:
+					push_error("[SMOKE FAIL] UI overflow in options tab '%s' (%s @ %dx%d): vbox_end=%.1f > clip_end=%.1f" % [tab_k, test_lang, res_pair.x, res_pair.y, vbox_r.end.x, clip_r.end.x])
+					get_tree().quit(1)
+					return
+				var overflow_desc: String = _find_overflowing_control(ui.opt_body_vbox, clip_r.end.x + 1.5)
+				if overflow_desc != "":
+					push_error("[SMOKE FAIL] Child control clipped in options tab '%s' (%s @ %dx%d): %s (clip_end=%.1f)" % [tab_k, test_lang, res_pair.x, res_pair.y, overflow_desc, clip_r.end.x])
+					get_tree().quit(1)
+					return
+				if cap_dir != "" and test_lang == "en" and tab_k == "config" and res_pair.x == 1200:
+					ui._apply_smooth_scroll("options", 170.0)
+					await get_tree().process_frame
+					await RenderingServer.frame_post_draw
+					get_viewport().get_texture().get_image().save_png(cap_dir + "/shot_en_settings_controls_20x9.png")
+				if cap_dir != "" and test_lang == "en" and tab_k == "config" and res_pair.x == 960:
+					save.pad_mode = "auto"
+					ui._refresh_options_contents()
+					for _rf in range(3):
+						await get_tree().process_frame
+					ui._apply_smooth_scroll("options", 9999.0)
+					await get_tree().process_frame
+					await RenderingServer.frame_post_draw
+					get_viewport().get_texture().get_image().save_png(cap_dir + "/shot_en_settings_controls_16x9.png")
+				if cap_dir != "" and test_lang == "en" and tab_k == "assist" and res_pair.x == 960:
+					await get_tree().process_frame
+					await RenderingServer.frame_post_draw
+					get_viewport().get_texture().get_image().save_png(cap_dir + "/shot_en_settings_assist_16x9.png")
+
+			ui.open_hint_modal()
+			ui.hint_blueprint.set_tier(HintBlueprintView.TIER_FULL, 58)
+			ui._refresh_hint_contents()
+			for _hf in range(3):
+				await get_tree().process_frame
+			var hpanel_r: Rect2 = ui.hint_panel.get_global_rect()
+			var hbtn_r: Rect2 = ui.btn_hint_resume.get_global_rect()
+			var hclip_r: Rect2 = ui.hint_scroll_clip.get_global_rect()
+			var hvbox_r: Rect2 = ui.hint_steps_vbox.get_global_rect()
+			if hpanel_r.position.y < -0.5 or hpanel_r.end.y > 540.5 or hbtn_r.end.y > hpanel_r.end.y - 12.0:
+				push_error("[SMOKE FAIL] Hint panel or resume button overflowed vertically (%s @ %dx%d): panel=%s btn=%s" % [test_lang, res_pair.x, res_pair.y, str(hpanel_r), str(hbtn_r)])
+				get_tree().quit(1)
+				return
+			if hvbox_r.end.x > hclip_r.end.x + 1.5:
+				push_error("[SMOKE FAIL] Hint vbox overflow (%s @ %dx%d): %.1f > %.1f" % [test_lang, res_pair.x, res_pair.y, hvbox_r.end.x, hclip_r.end.x])
+				get_tree().quit(1)
+				return
+			if test_lang == "en":
+				var hpack_en: Dictionary = ui.hint_blueprint.get_progressive_hints("en")
+				var joined_en: String = str(hpack_en.get("light", "")) + " " + str(hpack_en.get("medium", "")) + " " + " ".join(hpack_en.get("full", []))
+				for ch_i in range(joined_en.length()):
+					var cp_u: int = joined_en.unicode_at(ch_i)
+					if cp_u >= 0x4E00 and cp_u <= 0x9FFF:
+						push_error("[SMOKE FAIL] Chinese character leaked into English hint pack on Stage 58: " + joined_en)
+						get_tree().quit(1)
+						return
+			if cap_dir != "" and test_lang == "en" and res_pair.x == 1200:
+				await RenderingServer.frame_post_draw
+				get_viewport().get_texture().get_image().save_png(cap_dir + "/shot_en_stage58_hint_20x9.png")
+
+			ui.close_all_modals(true)
+	DisplayServer.window_set_size(orig_win_sz)
+
+	# Restore clean fresh-install state after v5.5.0 tests
+	save.lang = "zh"
+	save.pad_mode = "auto"
 	save.reset_progress_keep_prefs()
+	ui.refresh_language_and_assets()
 	ui.refresh_hud()
 	for sp_clean2 in [SaveManager.PRIMARY_SAVE_PATH, SaveManager.BACKUP_SAVE_PATH, SaveManager.TEMP_SAVE_PATH, SaveManager.SAVE_PATH]:
 		if FileAccess.file_exists(sp_clean2):
@@ -3249,5 +3426,24 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible on fresh 0-stock state!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.4.0 | 150/150 levels + Stage 57 2/2 gate + 5.0s Phase/Flight HUD + Ach Coins + 5.5s Lethal Poison verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.5.0 | 150/150 levels + Stage 58 real climb/bomb-feed/grid-blast + Adaptive Bilingual UI Zero-Overflow (16:9 & 20:9) + 5.0s Timed HUD + Ach Coins + 5.5s Poison verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
 	get_tree().quit(0)
+
+func _find_overflowing_control(root: Node, max_right_x: float) -> String:
+	for ch in root.get_children():
+		if ch is Control:
+			var ctrl: Control = ch as Control
+			if not ctrl.visible:
+				continue
+			var gr: Rect2 = ctrl.get_global_rect()
+			if (ctrl is Button or ctrl is HSlider or ctrl is Label) and gr.end.x > max_right_x:
+				var txt_d: String = ""
+				if ctrl is Button:
+					txt_d = (ctrl as Button).text
+				elif ctrl is Label:
+					txt_d = (ctrl as Label).text
+				return "%s('%s') end.x=%.1f" % [ctrl.get_class(), txt_d, gr.end.x]
+			var sub_r: String = _find_overflowing_control(ctrl, max_right_x)
+			if sub_r != "":
+				return sub_r
+	return ""

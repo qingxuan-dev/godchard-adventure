@@ -245,6 +245,7 @@ var death_obs_tip_lbl: Label
 var death_stat_lbl: Label
 var btn_death_retry: Button
 var btn_death_hint: Button
+var btn_death_fresh: Button
 var btn_death_hall: Button
 
 var hint_panel: PanelContainer
@@ -258,6 +259,7 @@ var btn_hint_xray: Button
 var btn_hint_resume: Button
 
 var clear_panel: PanelContainer
+var clear_root_c: Control
 var clear_title_lbl: Label
 var clear_sub_lbl: Label
 var clear_medals_canvas: Control
@@ -286,6 +288,8 @@ var btn_exit_quit: Button
 var btn_exit_cancel: Button
 
 var standby_veil: Button
+var _last_modal_layout_sig: String = ""
+var _verifying_scroll_bounds: Dictionary = {}
 
 # ==============================================================================
 # SAFE ENGINE / WORLDSTATE / SAVE INTROSPECTION HELPERS
@@ -395,6 +399,9 @@ func setup(
 	_build_modals()
 	_build_standby_veil()
 
+	if not resized.is_connected(_on_self_resized):
+		resized.connect(_on_self_resized)
+
 	sync_safe_area_and_layout()
 	refresh_language_and_assets()
 	show_title_screen()
@@ -434,10 +441,13 @@ func _format_time_sec(sec: float) -> String:
 	var rem: float = sec - float(mins) * 60.0
 	return "%02d:%04.1f" % [mins, rem]
 
+func _on_self_resized() -> void:
+	sync_safe_area_and_layout()
+
 func sync_safe_area_and_layout() -> void:
 	var vp_sz: Vector2 = get_viewport_rect().size
-	var vw: float = maxf(960.0, vp_sz.x)
-	var vh: float = maxf(540.0, vp_sz.y)
+	var vw: float = maxf(640.0, vp_sz.x) if vp_sz.x > 100.0 else 960.0
+	var vh: float = maxf(420.0, vp_sz.y) if vp_sz.y > 100.0 else 540.0
 
 	var min_h_pad: float = 34.0 if (is_mobile_platform or vw > 980.0) else 20.0
 	var min_top_pad: float = 18.0 if is_mobile_platform else 12.0
@@ -481,6 +491,7 @@ func sync_safe_area_and_layout() -> void:
 	if hud_tl_vbox != null:
 		hud_tl_vbox.visible = false
 	_sync_hint_button_lock_visual()
+	_relayout_responsive_modals(true)
 
 func _make_9slice_style(tex_key: String, ml: float, mr: float, mt: float, mb: float, pad_h: float, pad_v: float, mod_col: Color = Color.WHITE) -> StyleBox:
 	var t: Texture2D = _tex(tex_key)
@@ -505,13 +516,18 @@ func _make_9slice_style(tex_key: String, ml: float, mr: float, mt: float, mb: fl
 	sb.modulate_color = mod_col
 	return sb
 
-func _make_skin_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 12, pad_v: int = 6, mod_col: Color = Color.WHITE) -> StyleBox:
-	return _make_9slice_style(skin_key, 34.0, 34.0, 16.0, 16.0, float(pad_h), float(pad_v), mod_col)
+func _make_skin_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 10, pad_v: int = 5, mod_col: Color = Color.WHITE, compact: bool = true) -> StyleBox:
+	var mlr: float = 18.0 if compact else 28.0
+	var mtb: float = 12.0 if compact else 16.0
+	return _make_9slice_style(skin_key, mlr, mlr, mtb, mtb, float(pad_h), float(pad_v), mod_col)
+
+func _make_compact_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 10, pad_v: int = 5, mod_col: Color = Color.WHITE) -> StyleBox:
+	return _make_9slice_style(skin_key, 18.0, 18.0, 12.0, 12.0, float(pad_h), float(pad_v), mod_col)
 
 func _make_card_plate_style(pad_h: int = 12, pad_v: int = 8, mod_col: Color = Color.WHITE) -> StyleBox:
-	return _make_9slice_style("ui_card_plate", 34.0, 34.0, 34.0, 34.0, float(pad_h), float(pad_v), mod_col)
+	return _make_9slice_style("ui_card_plate", 24.0, 24.0, 24.0, 24.0, float(pad_h), float(pad_v), mod_col)
 
-func _apply_skin_button(b: Button, skin_key: String = "ui_btn_skin_cyan", pad_h: int = 12, pad_v: int = 6, mod_col: Color = Color.WHITE) -> void:
+func _apply_skin_button(b: Button, skin_key: String = "ui_btn_skin_cyan", pad_h: int = 10, pad_v: int = 5, mod_col: Color = Color.WHITE) -> void:
 	if b == null:
 		return
 	b.add_theme_stylebox_override("normal", _make_skin_btn_style(skin_key, pad_h, pad_v, mod_col))
@@ -522,16 +538,17 @@ func _apply_skin_button(b: Button, skin_key: String = "ui_btn_skin_cyan", pad_h:
 func _build_base_theme(f: Font) -> Theme:
 	var th: Theme = Theme.new()
 	th.default_font = f
-	th.default_font_size = 15
-	var sb_btn: StyleBox = _make_skin_btn_style("ui_btn_skin_cyan", 12, 6, Color.WHITE)
-	var sb_hov: StyleBox = _make_skin_btn_style("ui_btn_skin_cyan", 12, 6, Color(1.16, 1.16, 1.20, 1.0))
-	var sb_prs: StyleBox = _make_skin_btn_style("ui_btn_skin_gold", 12, 6, Color(1.04, 1.02, 0.98, 1.0))
-	var sb_dis: StyleBox = _make_skin_btn_style("ui_btn_skin_cyan", 12, 6, Color(0.46, 0.50, 0.58, 0.70))
+	th.default_font_size = 14
+	var sb_btn: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 10, 5, Color.WHITE)
+	var sb_hov: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 10, 5, Color(1.16, 1.16, 1.20, 1.0))
+	var sb_prs: StyleBox = _make_compact_btn_style("ui_btn_skin_gold", 10, 5, Color(1.04, 1.02, 0.98, 1.0))
+	var sb_dis: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 10, 5, Color(0.46, 0.50, 0.58, 0.70))
 	th.set_stylebox("normal", "Button", sb_btn)
 	th.set_stylebox("hover", "Button", sb_hov)
 	th.set_stylebox("pressed", "Button", sb_prs)
 	th.set_stylebox("disabled", "Button", sb_dis)
 	th.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	th.set_font_size("font_size", "Button", 13)
 	th.set_color("font_color", "Button", Color("#f8fafc"))
 	th.set_color("font_hover_color", "Button", Color("#fef9c3"))
 	th.set_color("font_pressed_color", "Button", Color("#fde047"))
@@ -684,7 +701,10 @@ func _build_title_view() -> void:
 	ver_lbl.position = Vector2(64.0, 458.0)
 	ver_lbl.size = Vector2(268.0, 22.0)
 	ver_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	ver_lbl.text = "v5.3.0 · HI-BIT PIXEL EDITION"
+	var app_ver: String = str(ProjectSettings.get_setting("application/config/version", "5.5.0")).strip_edges()
+	if app_ver == "":
+		app_ver = "5.5.0"
+	ver_lbl.text = "v%s · HI-BIT PIXEL EDITION" % app_ver
 	ver_lbl.add_theme_font_size_override("font_size", 11)
 	ver_lbl.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56, 0.88))
 	left_col.add_child(ver_lbl)
@@ -823,8 +843,8 @@ func _build_hud_view() -> void:
 	var center_vbox: VBoxContainer = VBoxContainer.new()
 	center_vbox.anchor_left = 0.5
 	center_vbox.anchor_right = 0.5
-	center_vbox.offset_left = -240.0
-	center_vbox.offset_right = 240.0
+	center_vbox.offset_left = -360.0
+	center_vbox.offset_right = 360.0
 	center_vbox.offset_top = 14.0
 	center_vbox.offset_bottom = 140.0
 	center_vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
@@ -1549,8 +1569,9 @@ func handle_priority_input(event: InputEvent) -> bool:
 			var cur_sy: float = _get_cur_scroll_val(s_kind)
 			var clip_r: Rect2 = clip_c.get_global_rect()
 			if clip_r.size.x < 40.0 or clip_r.size.y < 40.0:
-				var vp_f: Vector2 = get_viewport_rect().size
-				clip_r = Rect2(Vector2(maxf(960.0, vp_f.x) * 0.5 - 380.0, 96.0), Vector2(760.0, 360.0))
+				var owner_p: PanelContainer = options_panel if s_kind == "options" else (hall_panel if s_kind == "chapters" else hint_panel)
+				if owner_p != null:
+					clip_r = owner_p.get_global_rect()
 
 			if event is InputEventMouseButton:
 				var mb: InputEventMouseButton = event as InputEventMouseButton
@@ -1946,6 +1967,114 @@ func _center_card(w: float, h: float, border_col: Color) -> PanelContainer:
 	modal_backdrop.add_child(pc)
 	return pc
 
+func _set_modal_panel_bounds(pc: PanelContainer, outer_w: float, outer_h: float, cx_shift: float = 0.0, cy_shift: float = 0.0) -> void:
+	if pc == null:
+		return
+	var hw: float = roundf(outer_w * 0.5)
+	var hh: float = roundf(outer_h * 0.5)
+	pc.anchor_left = 0.5
+	pc.anchor_right = 0.5
+	pc.anchor_top = 0.5
+	pc.anchor_bottom = 0.5
+	pc.offset_left = cx_shift - hw
+	pc.offset_right = cx_shift + hw
+	pc.offset_top = cy_shift - hh
+	pc.offset_bottom = cy_shift + hh
+	pc.reset_size()
+	pc.offset_left = cx_shift - hw
+	pc.offset_right = cx_shift + hw
+	pc.offset_top = cy_shift - hh
+	pc.offset_bottom = cy_shift + hh
+	pc.size = Vector2(hw * 2.0, hh * 2.0)
+
+func _calc_scroll_target_width(clip: Control, panel: PanelContainer) -> float:
+	if clip != null and clip.size.x > 50.0:
+		return maxf(240.0, roundf(clip.size.x - 18.0))
+	var pw: float = 884.0
+	if panel != null:
+		var span_w: float = panel.offset_right - panel.offset_left
+		if panel.size.x > 100.0:
+			pw = panel.size.x
+		elif span_w > 100.0:
+			pw = span_w
+	return maxf(240.0, roundf(pw - 56.0 - 18.0))
+
+func _sync_scroll_vbox_geometry(clip: Control, vbox: VBoxContainer, panel: PanelContainer, kind: String, schedule_verify: bool = true) -> void:
+	if clip == null or vbox == null:
+		return
+	vbox.custom_minimum_size.x = 0.0
+	var target_w: float = _calc_scroll_target_width(clip, panel)
+	vbox.custom_minimum_size.x = target_w
+	vbox.size.x = target_w
+	var min_sz: Vector2 = vbox.get_combined_minimum_size()
+	vbox.size = Vector2(target_w, maxf(80.0, min_sz.y))
+	_apply_smooth_scroll(kind, _get_cur_scroll_val(kind))
+	if schedule_verify and not bool(_verifying_scroll_bounds.get(kind, false)):
+		_verifying_scroll_bounds[kind] = true
+		call_deferred("_verify_scroll_vbox_next_frame", kind)
+
+func _verify_scroll_vbox_next_frame(kind: String) -> void:
+	_verifying_scroll_bounds[kind] = false
+	if kind == "options":
+		_sync_scroll_vbox_geometry(opt_scroll_clip, opt_body_vbox, options_panel, "options", false)
+	elif kind == "chapters":
+		_sync_scroll_vbox_geometry(hall_chapters_clip, hall_chapters_vbox, hall_panel, "chapters", false)
+	elif kind == "hint":
+		_sync_scroll_vbox_geometry(hint_scroll_clip, hint_steps_vbox, hint_panel, "hint", false)
+
+func _relayout_responsive_modals(refresh_open_content: bool = true) -> void:
+	if modal_backdrop == null:
+		return
+	var vp_sz: Vector2 = get_viewport_rect().size
+	var vw: float = maxf(640.0, vp_sz.x) if vp_sz.x > 100.0 else 960.0
+	var vh: float = maxf(420.0, vp_sz.y) if vp_sz.y > 100.0 else 540.0
+	var avail_w: float = maxf(640.0, vw - safe_left - safe_right - 16.0)
+	var avail_h: float = maxf(420.0, vh - safe_top - safe_bottom - 10.0)
+	var cx_shift: float = roundf((safe_left - safe_right) * 0.5)
+	var cy_shift: float = roundf((safe_top - safe_bottom) * 0.5)
+
+	var lg_w: float = minf(clampf(avail_w, 680.0, 1060.0), maxf(640.0, vw - 12.0))
+	var lg_h: float = minf(clampf(avail_h, 430.0, 516.0), maxf(420.0, vh - 8.0))
+	_set_modal_panel_bounds(hall_panel, lg_w, lg_h, cx_shift, cy_shift)
+	_set_modal_panel_bounds(options_panel, lg_w, lg_h, cx_shift, cy_shift)
+	_set_modal_panel_bounds(hint_panel, lg_w, lg_h, cx_shift, cy_shift)
+	_set_modal_panel_bounds(cg_panel, lg_w, lg_h, cx_shift, cy_shift)
+
+	var death_w: float = clampf(668.0, 560.0, avail_w)
+	var death_h: float = minf(396.0, avail_h)
+	_set_modal_panel_bounds(death_panel, death_w, death_h, cx_shift, cy_shift)
+
+	var clear_w: float = minf(668.0, avail_w)
+	var clear_h: float = minf(416.0, avail_h)
+	_set_modal_panel_bounds(clear_panel, clear_w, clear_h, cx_shift, cy_shift)
+	if clear_root_c != null:
+		clear_root_c.custom_minimum_size = Vector2(maxf(460.0, clear_w - 8.0), maxf(320.0, clear_h - 8.0))
+
+	var exit_w: float = minf(504.0, avail_w)
+	var exit_h: float = minf(284.0, avail_h)
+	_set_modal_panel_bounds(exit_panel, exit_w, exit_h, cx_shift, cy_shift)
+
+	var layout_sig: String = "%.0f_%.0f" % [lg_w, lg_h]
+	var width_changed: bool = (_last_modal_layout_sig != "" and _last_modal_layout_sig != layout_sig)
+	_last_modal_layout_sig = layout_sig
+
+	if not refresh_open_content:
+		return
+	if active_modal == "options":
+		if width_changed and options_tab in ["lore", "ach", "config", "assist"]:
+			_refresh_options_contents()
+		else:
+			call_deferred("_sync_opt_vbox_layout")
+	elif active_modal == "hall":
+		if hall_view_mode == "chapters":
+			if width_changed:
+				_refresh_hall_contents()
+			else:
+				call_deferred("_sync_hall_chapters_layout")
+	elif active_modal == "hint":
+		call_deferred("_sync_hint_vbox_layout")
+	call_deferred("_relayout_responsive_modals", false)
+
 func _draw_custom_scrollbar(clip: Control, vbox: VBoxContainer, cur_y: float, bar_col: Color) -> void:
 	if clip == null or vbox == null:
 		return
@@ -2002,7 +2131,10 @@ func _build_hall_modal() -> void:
 	hdr.add_child(grid_ic)
 
 	hall_title_lbl = Label.new()
-	hall_title_lbl.add_theme_font_size_override("font_size", 18)
+	hall_title_lbl.clip_text = true
+	hall_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	hall_title_lbl.custom_minimum_size = Vector2(96.0, 0.0)
+	hall_title_lbl.add_theme_font_size_override("font_size", 17)
 	hall_title_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
 	hdr.add_child(hall_title_lbl)
 
@@ -2065,6 +2197,9 @@ func _build_hall_modal() -> void:
 		var sb: Button = Button.new()
 		sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		sb.custom_minimum_size = Vector2(0.0, 32.0)
+		sb.clip_text = true
+		sb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		sb.add_theme_font_size_override("font_size", 12)
 		var captured_s: int = s_idx
 		sb.pressed.connect(func() -> void: _on_select_sector(captured_s))
 		sec_row.add_child(sb)
@@ -2075,6 +2210,10 @@ func _build_hall_modal() -> void:
 	vb.add_child(hall_chapter_box)
 
 	hall_sub_lbl = Label.new()
+	hall_sub_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hall_sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hall_sub_lbl.custom_minimum_size = Vector2(360.0, 0.0)
+	hall_sub_lbl.max_lines_visible = 2
 	hall_sub_lbl.add_theme_font_size_override("font_size", 12)
 	hall_sub_lbl.add_theme_color_override("font_color", Color("#94a3b8"))
 	vb.add_child(hall_sub_lbl)
@@ -2095,9 +2234,7 @@ func _build_hall_modal() -> void:
 	hall_chapters_clip.mouse_filter = Control.MOUSE_FILTER_PASS
 	hall_chapters_clip.visible = false
 	hall_chapters_clip.resized.connect(func() -> void:
-		if hall_chapters_vbox != null:
-			hall_chapters_vbox.size.x = maxf(200.0, hall_chapters_clip.size.x - 14.0)
-			_apply_smooth_scroll("chapters", hall_chapters_scroll_y)
+		_sync_hall_chapters_layout()
 	)
 	hall_chapters_clip.draw.connect(func() -> void:
 		_draw_custom_scrollbar(hall_chapters_clip, hall_chapters_vbox, hall_chapters_scroll_y, Color("#00f5ff"))
@@ -2150,14 +2287,7 @@ func _on_select_sector(sec: int) -> void:
 	_refresh_hall_contents()
 
 func _sync_hall_chapters_layout() -> void:
-	if hall_chapters_clip == null or hall_chapters_vbox == null:
-		return
-	var tw: float = maxf(200.0, (hall_chapters_clip.size.x if hall_chapters_clip.size.x > 50.0 else 836.0) - 14.0)
-	hall_chapters_vbox.custom_minimum_size.x = tw
-	hall_chapters_vbox.size.x = tw
-	hall_chapters_vbox.reset_size()
-	hall_chapters_vbox.size.x = tw
-	_apply_smooth_scroll("chapters", hall_chapters_scroll_y)
+	_sync_scroll_vbox_geometry(hall_chapters_clip, hall_chapters_vbox, hall_panel, "chapters", true)
 
 func _refresh_hall_contents() -> void:
 	hall_title_lbl.text = _tr("15章总览" if hall_view_mode == "chapters" else "选择关卡", "15 CHAPTERS" if hall_view_mode == "chapters" else "STAGE SELECT")
@@ -2197,7 +2327,7 @@ func _refresh_hall_contents() -> void:
 		var s_num: int = i + 1
 		var btn: Button = hall_sector_btns[i]
 		var locked_sec: bool = (s_num == 2 and not save.is_stage_cleared(50) and not save.is_stage_unlocked(51)) or (s_num == 3 and not save.is_stage_cleared(100) and not save.is_stage_unlocked(101))
-		var prefix: String = "[锁] " if locked_sec else ""
+		var prefix: String = (_tr("[锁] ", "[LOCK] ")) if locked_sec else ""
 		btn.text = prefix + (sec_titles_en[i] if save.lang == "en" else sec_titles_zh[i])
 		var active_s: bool = (selected_sector == s_num)
 		var col: Color = sec_cols[i]
@@ -2222,6 +2352,7 @@ func _refresh_hall_contents() -> void:
 
 		var ch_grid: GridContainer = GridContainer.new()
 		ch_grid.columns = 3
+		ch_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		ch_grid.mouse_filter = Control.MOUSE_FILTER_PASS
 		ch_grid.add_theme_constant_override("h_separation", 8)
 		ch_grid.add_theme_constant_override("v_separation", 8)
@@ -2242,6 +2373,9 @@ func _refresh_hall_contents() -> void:
 		var cb: Button = Button.new()
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cb.custom_minimum_size = Vector2(0.0, 28.0)
+		cb.clip_text = true
+		cb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		cb.add_theme_font_size_override("font_size", 12)
 		var lv_a: int = (ch_i - 1) * 10 + 1
 		var lv_b: int = ch_i * 10
 		var ch_locked: bool = not save.is_stage_unlocked(lv_a)
@@ -2249,7 +2383,7 @@ func _refresh_hall_contents() -> void:
 		for k_lv in range(lv_a, lv_b + 1):
 			if save.is_stage_cleared(k_lv):
 				ch_clr_cnt += 1
-		cb.text = ("%sCH.%02d (%d/10)" % ["[锁]" if ch_locked else "", ch_i, ch_clr_cnt])
+		cb.text = ("%sCH.%02d (%d/10)" % [(_tr("[锁]", "[LOCK]") + " ") if ch_locked else "", ch_i, ch_clr_cnt])
 		var is_cur_ch: bool = (ch_i == selected_chapter)
 		var c_col: Color = sec_cols[selected_sector - 1]
 		cb.add_theme_stylebox_override(
@@ -2292,21 +2426,26 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 
 	var act_cols: Array[Color] = [Color("#00f5ff"), Color("#c084fc"), Color("#38bdf8")]
 	var b_col: Color = act_cols[clampi(act_n - 1, 0, 2)] if ch_unlocked else Color("#334155")
+	var avail_ch_w: float = _calc_scroll_target_width(hall_chapters_clip, hall_panel)
+	var ch_col_w: float = clampf((avail_ch_w - 24.0) / 3.0, 180.0, 326.0)
 	var card: PanelContainer = PanelContainer.new()
+	card.custom_minimum_size = Vector2(maxf(160.0, ch_col_w - 8.0), 0.0)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.mouse_filter = Control.MOUSE_FILTER_PASS
 	card.add_theme_stylebox_override("panel", _make_flat_box(Color("#0b1538") if ch_unlocked else Color("#070d20"), b_col, 2 if ch_n == selected_chapter else 1, 8, 10, 8))
 
 	var vb: VBoxContainer = VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.mouse_filter = Control.MOUSE_FILTER_PASS
 	vb.add_theme_constant_override("separation", 4)
 	card.add_child(vb)
 
 	var top_hb: HBoxContainer = HBoxContainer.new()
+	top_hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_hb.mouse_filter = Control.MOUSE_FILTER_PASS
 	top_hb.add_theme_constant_override("separation", 6)
 	var ic: TextureRect = TextureRect.new()
-	ic.custom_minimum_size = Vector2(32.0, 32.0)
+	ic.custom_minimum_size = Vector2(30.0, 30.0)
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2316,16 +2455,19 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 
 	var ttl: Label = Label.new()
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ttl.clip_text = true
+	ttl.custom_minimum_size = Vector2(80.0, 0.0)
+	ttl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	ttl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ttl.text = str(cm.get("en" if save.lang == "en" else "zh", ""))
-	ttl.add_theme_font_size_override("font_size", 13)
+	ttl.add_theme_font_size_override("font_size", 12)
 	ttl.add_theme_color_override("font_color", Color("#fde047") if clr_cnt == 10 else (Color("#ecfeff") if ch_unlocked else Color("#64748b")))
 	top_hb.add_child(ttl)
 	vb.add_child(top_hb)
 
 	var th_lbl: Label = Label.new()
-	th_lbl.clip_text = true
+	th_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	th_lbl.custom_minimum_size = Vector2(80.0, 0.0)
+	th_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	th_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	th_lbl.text = str(cm.get("theme_en" if save.lang == "en" else "theme_zh", "")) if ch_unlocked else _tr("需先通关第 %03d 关解锁" % (lv_a - 1), "Clear LV.%03d to unlock" % (lv_a - 1))
 	th_lbl.add_theme_font_size_override("font_size", 11)
@@ -2333,10 +2475,13 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 	vb.add_child(th_lbl)
 
 	var bot_hb: HBoxContainer = HBoxContainer.new()
+	bot_hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bot_hb.mouse_filter = Control.MOUSE_FILTER_PASS
-	bot_hb.add_theme_constant_override("separation", 6)
+	bot_hb.add_theme_constant_override("separation", 5)
 	var prog_l: Label = Label.new()
 	prog_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	prog_l.custom_minimum_size = Vector2(60.0, 0.0)
+	prog_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prog_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prog_l.text = _tr("进度 %d/10 · ★ %d/50" % [clr_cnt, ch_stars], "%d/10 · ★ %d/50" % [clr_cnt, ch_stars])
 	prog_l.add_theme_font_size_override("font_size", 11)
@@ -2345,7 +2490,8 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 
 	var enter_b: Button = Button.new()
 	enter_b.mouse_filter = Control.MOUSE_FILTER_PASS
-	enter_b.custom_minimum_size = Vector2(68.0, 26.0)
+	enter_b.custom_minimum_size = Vector2(56.0, 26.0)
+	enter_b.add_theme_font_size_override("font_size", 12)
 	enter_b.text = _tr("选关", "OPEN")
 	enter_b.disabled = not ch_unlocked
 	enter_b.pressed.connect(func() -> void:
@@ -2363,7 +2509,8 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 	var cg_ok: bool = save.is_stage_cleared(cg_lv)
 	var cg_b: Button = Button.new()
 	cg_b.mouse_filter = Control.MOUSE_FILTER_PASS
-	cg_b.custom_minimum_size = Vector2(48.0, 26.0)
+	cg_b.custom_minimum_size = Vector2(42.0, 26.0)
+	cg_b.add_theme_font_size_override("font_size", 12)
 	cg_b.text = "CG"
 	cg_b.disabled = not cg_ok
 	cg_b.pressed.connect(func() -> void:
@@ -2392,7 +2539,7 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	var btn: Button = Button.new()
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	btn.custom_minimum_size = Vector2(158.0, 128.0)
+	btn.custom_minimum_size = Vector2(114.0, 112.0)
 	btn.mouse_filter = Control.MOUSE_FILTER_PASS
 	var border_c: Color = Color("#fde047") if is_frontier else (Color("#4ade80") if cleared_lv else (Color("#00f5ff") if unlocked else Color(0.25, 0.32, 0.46, 0.45)))
 	btn.add_theme_stylebox_override("normal", _make_flat_box(Color(0.03, 0.06, 0.18, 0.80), border_c, 2 if (is_frontier or cleared_lv) else 1, 8, 4, 4))
@@ -2424,8 +2571,10 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 		num_lbl.offset_bottom = 58.0
 		num_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		num_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		num_lbl.text = ("%03d" % lv_num) if unlocked else ("[锁] %03d" % lv_num)
-		num_lbl.add_theme_font_size_override("font_size", 21 if unlocked else 16)
+		num_lbl.clip_text = true
+		num_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		num_lbl.text = ("%03d" % lv_num) if unlocked else ("%s %03d" % [_tr("[锁]", "[LOCK]"), lv_num])
+		num_lbl.add_theme_font_size_override("font_size", 21 if unlocked else (14 if save.lang == "en" else 16))
 		num_lbl.add_theme_color_override("font_color", Color("#fde047") if is_frontier else (Color("#ecfeff") if unlocked else Color("#64748b")))
 		num_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
 		num_lbl.add_theme_constant_override("outline_size", 4)
@@ -2467,6 +2616,7 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	name_lbl.offset_bottom = 94.0
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_lbl.clip_text = true
+	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	name_lbl.text = st_name if unlocked else _tr("未解锁", "LOCKED")
 	name_lbl.add_theme_font_size_override("font_size", 11)
 	name_lbl.add_theme_color_override("font_color", Color("#e2e8f0") if unlocked else Color("#475569"))
@@ -2483,11 +2633,11 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	stars_hb.offset_top = 96.0
 	stars_hb.offset_bottom = 120.0
 	stars_hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	stars_hb.add_theme_constant_override("separation", 4)
+	stars_hb.add_theme_constant_override("separation", 3)
 	stars_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for si_c in range(5):
 		var st_ic: TextureRect = TextureRect.new()
-		st_ic.custom_minimum_size = Vector2(18.0, 18.0)
+		st_ic.custom_minimum_size = Vector2(16.0, 16.0)
 		st_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		st_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		st_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2536,13 +2686,12 @@ func _build_options_modal() -> void:
 	hdr.add_child(gear_ic)
 
 	opt_header_lbl = Label.new()
-	opt_header_lbl.add_theme_font_size_override("font_size", 18)
+	opt_header_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	opt_header_lbl.clip_text = true
+	opt_header_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	opt_header_lbl.add_theme_font_size_override("font_size", 17)
 	opt_header_lbl.add_theme_color_override("font_color", Color("#f5d0fe"))
 	hdr.add_child(opt_header_lbl)
-
-	var sp: Control = Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hdr.add_child(sp)
 
 	var close_b: Button = _make_icon_slot_button("ui_btn_x", 36.0, Color("#fb7185"))
 	close_b.pressed.connect(func() -> void:
@@ -2566,6 +2715,9 @@ func _build_options_modal() -> void:
 		var tb: Button = Button.new()
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tb.custom_minimum_size = Vector2(0.0, 34.0)
+		tb.clip_text = true
+		tb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		tb.add_theme_font_size_override("font_size", 13)
 		tb.pressed.connect(func() -> void:
 			audio.play_named("block", 1.06)
 			options_tab = tk
@@ -2583,9 +2735,7 @@ func _build_options_modal() -> void:
 	opt_scroll_clip.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	opt_scroll_clip.mouse_filter = Control.MOUSE_FILTER_PASS
 	opt_scroll_clip.resized.connect(func() -> void:
-		if opt_body_vbox != null:
-			opt_body_vbox.size.x = maxf(200.0, opt_scroll_clip.size.x - 14.0)
-			_apply_smooth_scroll("options", opt_scroll_y)
+		_sync_opt_vbox_layout()
 	)
 	opt_scroll_clip.draw.connect(func() -> void:
 		_draw_custom_scrollbar(opt_scroll_clip, opt_body_vbox, opt_scroll_y, Color("#c084fc"))
@@ -2600,19 +2750,12 @@ func _build_options_modal() -> void:
 	opt_scroll_clip.add_child(opt_body_vbox)
 
 func _sync_opt_vbox_layout() -> void:
-	if opt_scroll_clip == null or opt_body_vbox == null:
-		return
-	var target_w: float = maxf(200.0, (opt_scroll_clip.size.x if opt_scroll_clip.size.x > 50.0 else 804.0) - 14.0)
-	opt_body_vbox.custom_minimum_size.x = target_w
-	opt_body_vbox.size.x = target_w
-	opt_body_vbox.reset_size()
-	opt_body_vbox.size.x = target_w
-	_apply_smooth_scroll("options", opt_scroll_y)
+	_sync_scroll_vbox_geometry(opt_scroll_clip, opt_body_vbox, options_panel, "options", true)
 
 func _refresh_options_contents() -> void:
 	active_sliders.clear()
 	opt_header_lbl.text = _tr("系统终端 · 操控、无障碍与图鉴商城 (支持顺滑滑动)", "SYSTEM TERMINAL · CONTROLS, ACCESSIBILITY & GALLERY")
-	var shop_lock_tag: String = "" if shop.is_unlocked() else " [锁]"
+	var shop_lock_tag: String = "" if shop.is_unlocked() else (" " + _tr("[锁]", "[LOCK]"))
 	(opt_tab_btns["config"] as Button).text = _tr("◈ 音量与触控", "◈ CONTROLS")
 	(opt_tab_btns["assist"] as Button).text = _tr("♿ 无障碍与辅助", "♿ ACCESSIBILITY")
 	(opt_tab_btns["shop"] as Button).text = _tr("◆ 商城%s" % shop_lock_tag, "◆ SHOP%s" % shop_lock_tag)
@@ -2646,11 +2789,15 @@ func _refresh_options_contents() -> void:
 
 func _make_setting_row(icon_key: String, title_txt: String) -> HBoxContainer:
 	var pc: PanelContainer = PanelContainer.new()
+	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pc.mouse_filter = Control.MOUSE_FILTER_PASS
-	pc.add_theme_stylebox_override("panel", _make_flat_box(Color("#0b1538"), Color(0.2, 0.4, 0.7, 0.45), 1, 8, 12, 7))
+	var row_sb: StyleBox = _make_card_plate_style(12, 7, Color(0.82, 0.86, 0.94, 0.92))
+	row_sb.content_margin_right = 16.0
+	pc.add_theme_stylebox_override("panel", row_sb)
 	var hb: HBoxContainer = HBoxContainer.new()
+	hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hb.mouse_filter = Control.MOUSE_FILTER_PASS
-	hb.add_theme_constant_override("separation", 10)
+	hb.add_theme_constant_override("separation", 8)
 	var ic: TextureRect = TextureRect.new()
 	ic.custom_minimum_size = Vector2(22.0, 22.0)
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -2660,6 +2807,8 @@ func _make_setting_row(icon_key: String, title_txt: String) -> HBoxContainer:
 	hb.add_child(ic)
 	var lb: Label = Label.new()
 	lb.text = title_txt
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lb.custom_minimum_size = Vector2(120.0, 0.0)
 	lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lb.add_theme_font_size_override("font_size", 13)
 	lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2669,8 +2818,22 @@ func _make_setting_row(icon_key: String, title_txt: String) -> HBoxContainer:
 	return hb
 
 func _register_slider(sl: HSlider) -> void:
-	sl.custom_minimum_size = Vector2(170.0, 28.0)
+	var avail_opt_w: float = _calc_scroll_target_width(opt_scroll_clip, options_panel)
+	var sl_w: float = clampf((avail_opt_w - 430.0) * 0.42, 132.0, 196.0)
+	if avail_opt_w >= 760.0:
+		sl_w = maxf(148.0, sl_w)
+	sl.custom_minimum_size = Vector2(roundf(sl_w), 26.0)
+	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	active_sliders.append(sl)
+
+func _make_slider_pct_label(val_pct: int) -> Label:
+	var lb_p: Label = Label.new()
+	lb_p.custom_minimum_size = Vector2(50.0, 0.0)
+	lb_p.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	lb_p.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lb_p.add_theme_font_size_override("font_size", 13)
+	lb_p.text = "%d%%" % val_pct
+	return lb_p
 
 func _populate_config_tab() -> void:
 	if in_game:
@@ -2702,16 +2865,19 @@ func _populate_config_tab() -> void:
 
 	# Keybinding Quick Legend Card
 	var kb_card: PanelContainer = PanelContainer.new()
+	kb_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	kb_card.mouse_filter = Control.MOUSE_FILTER_PASS
 	kb_card.add_theme_stylebox_override("panel", _make_flat_box(Color("#09163a"), Color("#00f5ff"), 1, 8, 12, 8))
 	var kb_lbl: Label = Label.new()
+	kb_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kb_lbl.custom_minimum_size = Vector2(160.0, 0.0)
 	kb_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	kb_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kb_lbl.add_theme_font_size_override("font_size", 12)
 	kb_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 	kb_lbl.text = _tr(
-		"操控说明：[←/→ 或 A/D] 左右移动 · [↓ 或 S] 统一下蹲/进管/机关交互/拾取放置 · [JUMP 或 W/Space] 跳跃/二段跳 · [射击 J/Z] 远程子弹 · [破魔剑 U/X] 近战斩击 · [H] 收剑切换 · [E] 表里切层 · [R] 快速重开",
-		"Controls: [Left/Right or A/D] Move · [Down or S] Unified Crouch / Pipe / Interact / Pick-Place · [Jump or W/Space] Jump · [J/Z] Shoot · [U/X] Sword · [H] Sheathe · [E] Layer · [R] Retry"
+		"操控说明：[←/→ 或 A/D] 左右移动 · [↓ 或 S] 统一下蹲/进管/机关交互/拾取放置 · [JUMP 或 W/Space] 跳跃/二段跳 · [射击 J/Z] 远程子弹 · [破魔剑 U/X] 近战斩击 · [投弹 B/C] 投掷炸弹 · [H] 收剑切换 · [E] 表里切层 · [R] 快速重开",
+		"Controls: [Left/Right or A/D] Move · [Down or S] Unified Crouch / Pipe / Interact / Pick-Place · [Jump or W/Space] Jump · [J/Z] Shoot · [U/X] Sword · [B/C] Bomb · [H] Sheathe · [E] Layer · [R] Retry"
 	)
 	kb_card.add_child(kb_lbl)
 	opt_body_vbox.add_child(kb_card)
@@ -2782,9 +2948,7 @@ func _populate_config_tab() -> void:
 	sl_bgm.max_value = 100.0
 	sl_bgm.step = 1.0
 	sl_bgm.value = roundf(save.bgm_vol * 100.0)
-	var lbl_bv: Label = Label.new()
-	lbl_bv.custom_minimum_size = Vector2(44.0, 0.0)
-	lbl_bv.text = "%d%%" % int(sl_bgm.value)
+	var lbl_bv: Label = _make_slider_pct_label(int(sl_bgm.value))
 	sl_bgm.value_changed.connect(func(v: float) -> void:
 		save.bgm_vol = clampf(v / 100.0, 0.0, 1.0)
 		lbl_bv.text = "%d%%" % int(v)
@@ -2811,9 +2975,7 @@ func _populate_config_tab() -> void:
 	sl_sfx.max_value = 100.0
 	sl_sfx.step = 1.0
 	sl_sfx.value = roundf(save.sfx_vol * 100.0)
-	var lbl_sv: Label = Label.new()
-	lbl_sv.custom_minimum_size = Vector2(44.0, 0.0)
-	lbl_sv.text = "%d%%" % int(sl_sfx.value)
+	var lbl_sv: Label = _make_slider_pct_label(int(sl_sfx.value))
 	sl_sfx.value_changed.connect(func(v: float) -> void:
 		save.sfx_vol = clampf(v / 100.0, 0.0, 1.0)
 		lbl_sv.text = "%d%%" % int(v)
@@ -2865,9 +3027,7 @@ func _populate_config_tab() -> void:
 	sl_sc.max_value = 145.0
 	sl_sc.step = 5.0
 	sl_sc.value = roundf(save.pad_scale * 100.0)
-	var lb_sc: Label = Label.new()
-	lb_sc.custom_minimum_size = Vector2(46.0, 0.0)
-	lb_sc.text = "%d%%" % int(sl_sc.value)
+	var lb_sc: Label = _make_slider_pct_label(int(sl_sc.value))
 	sl_sc.value_changed.connect(func(v: float) -> void:
 		save.pad_scale = clampf(v / 100.0, 0.70, 1.45)
 		last_pad_sig = ""
@@ -2884,9 +3044,7 @@ func _populate_config_tab() -> void:
 	sl_op.max_value = 100.0
 	sl_op.step = 5.0
 	sl_op.value = roundf(save.pad_opacity * 100.0)
-	var lb_op: Label = Label.new()
-	lb_op.custom_minimum_size = Vector2(46.0, 0.0)
-	lb_op.text = "%d%%" % int(sl_op.value)
+	var lb_op: Label = _make_slider_pct_label(int(sl_op.value))
 	sl_op.value_changed.connect(func(v: float) -> void:
 		save.pad_opacity = clampf(v / 100.0, 0.25, 1.0)
 		lb_op.text = "%d%%" % int(v)
@@ -2902,9 +3060,7 @@ func _populate_config_tab() -> void:
 	sl_sn.max_value = 150.0
 	sl_sn.step = 5.0
 	sl_sn.value = roundf(save.sensitivity * 100.0)
-	var lb_sn: Label = Label.new()
-	lb_sn.custom_minimum_size = Vector2(46.0, 0.0)
-	lb_sn.text = "%d%%" % int(sl_sn.value)
+	var lb_sn: Label = _make_slider_pct_label(int(sl_sn.value))
 	sl_sn.value_changed.connect(func(v: float) -> void:
 		save.sensitivity = clampf(v / 100.0, 0.50, 1.50)
 		lb_sn.text = "%d%%" % int(v)
@@ -2976,9 +3132,7 @@ func _populate_accessibility_tab() -> void:
 	sl_shk.max_value = 100.0
 	sl_shk.step = 5.0
 	sl_shk.value = roundf(save.screen_shake_scale * 100.0)
-	var lb_shk: Label = Label.new()
-	lb_shk.custom_minimum_size = Vector2(46.0, 0.0)
-	lb_shk.text = "%d%%" % int(sl_shk.value)
+	var lb_shk: Label = _make_slider_pct_label(int(sl_shk.value))
 	sl_shk.value_changed.connect(func(v: float) -> void:
 		save.screen_shake_scale = clampf(v / 100.0, 0.0, 1.0)
 		lb_shk.text = "%d%%" % int(v)
@@ -2994,9 +3148,7 @@ func _populate_accessibility_tab() -> void:
 	sl_fls.max_value = 100.0
 	sl_fls.step = 5.0
 	sl_fls.value = roundf(save.screen_flash_scale * 100.0)
-	var lb_fls: Label = Label.new()
-	lb_fls.custom_minimum_size = Vector2(46.0, 0.0)
-	lb_fls.text = "%d%%" % int(sl_fls.value)
+	var lb_fls: Label = _make_slider_pct_label(int(sl_fls.value))
 	sl_fls.value_changed.connect(func(v: float) -> void:
 		save.screen_flash_scale = clampf(v / 100.0, 0.0, 1.0)
 		lb_fls.text = "%d%%" % int(v)
@@ -3062,6 +3214,7 @@ func _populate_shop_tab() -> void:
 	var rule_lb: Label = Label.new()
 	rule_lb.text = _tr("【一次性主动道具】购买后直接显示在局内左上角快捷栏！护盾/炸弹为单次触发消耗品；穿透(5秒无视一切障碍)、飞行(5秒自由飞行)等其余道具均为5秒计时一次性道具！", "[1-Use Active Items] Bought items appear on the top-left gameplay HUD! Shield/Bombs are 1-use event items; Phase, Flight & others are 5.0s timed 1-use items!")
 	rule_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rule_lb.custom_minimum_size = Vector2(120.0, 0.0)
 	rule_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rule_lb.add_theme_font_size_override("font_size", 12)
 	rule_lb.add_theme_color_override("font_color", Color("#cbd5e1"))
@@ -3093,9 +3246,13 @@ func _populate_shop_tab() -> void:
 		var used_here: bool = (not shop.can_consume_now(iid, p_cur, in_game)) and ((iid == "aegis_shield" and bool(p_cur.get("shield", false))) or (shop.is_timed_item(iid) and shop.get_item_timer(iid) > 0.05))
 
 		var row_pc: PanelContainer = PanelContainer.new()
-		row_pc.add_theme_stylebox_override("panel", _make_flat_box(Color("#081332"), Color("#4ade80") if used_here else Color("#1e3a8a"), 1, 8, 10, 8))
+		row_pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var shop_row_sb: StyleBox = _make_flat_box(Color("#081332"), Color("#4ade80") if used_here else Color("#1e3a8a"), 1, 8, 10, 8)
+		shop_row_sb.content_margin_right = 14.0
+		row_pc.add_theme_stylebox_override("panel", shop_row_sb)
 		var hb: HBoxContainer = HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 10)
+		hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hb.add_theme_constant_override("separation", 8)
 
 		var ic: TextureRect = TextureRect.new()
 		ic.texture = _tex(str(it.get("icon", "ui_coin_hud")))
@@ -3109,12 +3266,17 @@ func _populate_shop_tab() -> void:
 		var nm_lb: Label = Label.new()
 		var base_nm: String = str(it.get("enName" if save.lang == "en" else "zhName", iid))
 		nm_lb.text = "%s   [%s: %d]" % [base_nm, _tr("库存", "Stock"), stock]
-		nm_lb.add_theme_font_size_override("font_size", 14)
+		nm_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nm_lb.custom_minimum_size = Vector2(100.0, 0.0)
+		nm_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nm_lb.add_theme_font_size_override("font_size", 13)
 		nm_lb.add_theme_color_override("font_color", Color("#4ade80") if stock > 0 else Color("#f8fafc"))
 		mid_vb.add_child(nm_lb)
 
 		var ds_lb: Label = Label.new()
 		ds_lb.text = str(it.get("enDesc" if save.lang == "en" else "zhDesc", ""))
+		ds_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ds_lb.custom_minimum_size = Vector2(100.0, 0.0)
 		ds_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ds_lb.add_theme_font_size_override("font_size", 11)
 		ds_lb.add_theme_color_override("font_color", Color("#94a3b8"))
@@ -3122,7 +3284,8 @@ func _populate_shop_tab() -> void:
 		hb.add_child(mid_vb)
 
 		var buy_btn: Button = Button.new()
-		buy_btn.custom_minimum_size = Vector2(106.0, 34.0)
+		buy_btn.custom_minimum_size = Vector2(96.0, 32.0)
+		buy_btn.add_theme_font_size_override("font_size", 12)
 		buy_btn.text = _tr("购买+1 (%d)" % price, "BUY +1 (%d)" % price)
 		buy_btn.disabled = save.coins < price
 		buy_btn.pressed.connect(func() -> void:
@@ -3137,7 +3300,8 @@ func _populate_shop_tab() -> void:
 		hb.add_child(buy_btn)
 
 		var use_btn: Button = Button.new()
-		use_btn.custom_minimum_size = Vector2(114.0, 34.0)
+		use_btn.custom_minimum_size = Vector2(102.0, 32.0)
+		use_btn.add_theme_font_size_override("font_size", 12)
 		if used_here:
 			use_btn.text = _tr("本局已用", "USED NOW")
 			use_btn.disabled = true
@@ -3188,8 +3352,12 @@ func _populate_ach_tab() -> void:
 			earned_bounty += ab_rc
 	sum_lb.text = _tr("已解锁：%d / %d  ·  成就赏金：%d / %d 金币" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty], "Unlocked: %d/%d · Bounty: %d/%d G" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty])
 	sum_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sum_lb.custom_minimum_size = Vector2(120.0, 0.0)
+	sum_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sum_lb.add_theme_font_size_override("font_size", 13)
 	sum_lb.add_theme_color_override("font_color", Color("#fde047"))
 	sum_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	f_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	f_row.add_child(sum_lb)
 
 	var cats: Array = [["all", "全部", "ALL"], ["prog", "主线", "PROGRESS"], ["star", "星级", "STARS"], ["troll", "反套路", "TROLL"]]
@@ -3197,6 +3365,7 @@ func _populate_ach_tab() -> void:
 		var cid: String = str(c_pair[0])
 		var fb: Button = Button.new()
 		fb.mouse_filter = Control.MOUSE_FILTER_PASS
+		fb.add_theme_font_size_override("font_size", 12)
 		fb.text = str(c_pair[2] if save.lang == "en" else c_pair[1])
 		fb.pressed.connect(func() -> void:
 			ach_filter = cid
@@ -3206,8 +3375,11 @@ func _populate_ach_tab() -> void:
 		f_row.add_child(fb)
 	opt_body_vbox.add_child(f_row)
 
+	var avail_ach_w: float = _calc_scroll_target_width(opt_scroll_clip, options_panel)
+	var ach_col_w: float = clampf((avail_ach_w - 24.0) * 0.5, 220.0, 460.0)
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.mouse_filter = Control.MOUSE_FILTER_PASS
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
@@ -3221,10 +3393,12 @@ func _populate_ach_tab() -> void:
 		var aid: String = str(a.get("id", ""))
 		var got: bool = bool(save.achievements.get(aid, false))
 		var card: PanelContainer = PanelContainer.new()
+		card.custom_minimum_size = Vector2(maxf(200.0, ach_col_w - 8.0), 0.0)
 		card.mouse_filter = Control.MOUSE_FILTER_PASS
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.add_theme_stylebox_override("panel", _make_flat_box(Color("#0c183c") if got else Color("#070d22"), Color("#fde047") if got else Color("#1e293b"), 1, 8, 10, 8))
 		var hb: HBoxContainer = HBoxContainer.new()
+		hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hb.mouse_filter = Control.MOUSE_FILTER_PASS
 		hb.add_theme_constant_override("separation", 8)
 		var ic: TextureRect = TextureRect.new()
@@ -3240,10 +3414,13 @@ func _populate_ach_tab() -> void:
 		tvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var rc_card: int = int(a.get("rewardCoins", SaveManager.get_ach_reward_coins(aid)))
 		var title_hb: HBoxContainer = HBoxContainer.new()
+		title_hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var tl: Label = Label.new()
 		tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tl.custom_minimum_size = Vector2(80.0, 0.0)
+		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tl.text = str(a.get("enTitle" if save.lang == "en" else "zhTitle", aid))
 		tl.add_theme_font_size_override("font_size", 13)
 		tl.add_theme_color_override("font_color", Color("#fde047") if got else Color("#94a3b8"))
@@ -3256,6 +3433,8 @@ func _populate_ach_tab() -> void:
 		title_hb.add_child(rl)
 		tvb.add_child(title_hb)
 		var dl: Label = Label.new()
+		dl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		dl.custom_minimum_size = Vector2(80.0, 0.0)
 		dl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		dl.text = str(a.get("enDesc" if save.lang == "en" else "zhDesc", ""))
@@ -3277,11 +3456,15 @@ func _populate_lore_tab() -> void:
 		["true_finale", "100关根源 (7)", "LV.100 ROOT (7)"],
 		["arcadia", "晴空终章 (9)", "S3 ARCADIA (9)"]
 	]
+	c_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for lt in lore_tabs:
 		var lkey: String = str(lt[0])
 		var b: Button = Button.new()
 		b.mouse_filter = Control.MOUSE_FILTER_PASS
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = true
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.add_theme_font_size_override("font_size", 12)
 		b.text = str(lt[2] if save.lang == "en" else lt[1])
 		var active_l: bool = (lore_cat == lkey)
 		b.add_theme_stylebox_override("normal", _make_flat_box(Color("#1d2b64") if active_l else Color("#09112c"), Color("#00f5ff") if active_l else Color("#334155"), 2 if active_l else 1, 6, 6, 4))
@@ -3293,10 +3476,15 @@ func _populate_lore_tab() -> void:
 		c_row.add_child(b)
 	opt_body_vbox.add_child(c_row)
 
+	var avail_vbox_w: float = _calc_scroll_target_width(opt_scroll_clip, options_panel)
+	var col_w: float = clampf((avail_vbox_w - 64.0) * 0.5, 210.0, 380.0)
+	var col_h: float = roundf(col_w * 9.0 / 16.0)
+
 	var datasets: Dictionary = meta.get("loreDatasets", {})
 	var items: Array = datasets.get(lore_cat, [])
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.mouse_filter = Control.MOUSE_FILTER_PASS
 	grid.add_theme_constant_override("h_separation", 10)
 	grid.add_theme_constant_override("v_separation", 10)
@@ -3311,14 +3499,16 @@ func _populate_lore_tab() -> void:
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.add_theme_stylebox_override("panel", _make_flat_box(Color("#0a1436"), Color("#38bdf8") if unlocked_cg else Color("#1e293b"), 1, 8, 10, 8))
 		var vb_i: VBoxContainer = VBoxContainer.new()
+		vb_i.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		vb_i.mouse_filter = Control.MOUSE_FILTER_PASS
 		vb_i.add_theme_constant_override("separation", 6)
 
 		var thumb: TextureRect = TextureRect.new()
-		thumb.custom_minimum_size = Vector2(352.0, 198.0)
+		thumb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		thumb.custom_minimum_size = Vector2(col_w, col_h)
 		thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		thumb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if unlocked_cg else CanvasItem.TEXTURE_FILTER_NEAREST
+		thumb.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		thumb.texture = _tex(str(item.get("img", ""))) if unlocked_cg else _tex("ui_level_plate")
 		if not unlocked_cg:
@@ -3326,8 +3516,11 @@ func _populate_lore_tab() -> void:
 		vb_i.add_child(thumb)
 
 		var ep_l: Label = Label.new()
+		ep_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		ep_l.custom_minimum_size = Vector2(100.0, 0.0)
+		ep_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ep_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		ep_l.text = str(item.get("enEp" if save.lang == "en" else "zhEp", "")) if unlocked_cg else (_tr("[锁] 通关第 %d 关解锁该 CG" % req_lv, "[锁] Clear Stage %d to unlock CG" % req_lv))
+		ep_l.text = str(item.get("enEp" if save.lang == "en" else "zhEp", "")) if unlocked_cg else (_tr("%s 通关第 %d 关解锁该 CG" % [_tr("[锁]", "[LOCK]"), req_lv], "%s Clear Stage %d to unlock CG" % [_tr("[锁]", "[LOCK]"), req_lv]))
 		ep_l.add_theme_font_size_override("font_size", 13)
 		ep_l.add_theme_color_override("font_color", Color("#fde047") if unlocked_cg else Color("#64748b"))
 		vb_i.add_child(ep_l)
@@ -3352,54 +3545,70 @@ func _populate_lore_tab() -> void:
 
 # --- 4C. DEATH TAUNT MODAL (With Non-Spoiling Observation Prompt on First Death!) ---
 func _build_death_modal() -> void:
-	death_panel = _center_card(612.0, 368.0, Color("#fb7185"))
+	death_panel = _center_card(640.0, 368.0, Color("#fb7185"))
 	var vb: VBoxContainer = VBoxContainer.new()
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_theme_constant_override("separation", 8)
 	death_panel.add_child(vb)
 
 	death_banner_rect = TextureRect.new()
-	death_banner_rect.custom_minimum_size = Vector2(320.0, 70.0)
+	death_banner_rect.custom_minimum_size = Vector2(260.0, 66.0)
 	death_banner_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	death_banner_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	death_banner_rect.texture = _tex("death_taunt_banner")
 	vb.add_child(death_banner_rect)
 
 	death_cause_lbl = Label.new()
+	death_cause_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	death_cause_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	death_cause_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	death_cause_lbl.custom_minimum_size = Vector2(360.0, 0.0)
 	death_cause_lbl.add_theme_font_size_override("font_size", 16)
 	death_cause_lbl.add_theme_color_override("font_color", Color("#fb7185"))
 	vb.add_child(death_cause_lbl)
 
 	death_taunt_lbl = Label.new()
+	death_taunt_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	death_taunt_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	death_taunt_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	death_taunt_lbl.custom_minimum_size = Vector2(500.0, 50.0)
+	death_taunt_lbl.custom_minimum_size = Vector2(240.0, 44.0)
 	death_taunt_lbl.add_theme_font_size_override("font_size", 14)
 	death_taunt_lbl.add_theme_color_override("font_color", Color("#f1f5f9"))
 	vb.add_child(death_taunt_lbl)
 
 	death_obs_tip_lbl = Label.new()
+	death_obs_tip_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	death_obs_tip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	death_obs_tip_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	death_obs_tip_lbl.custom_minimum_size = Vector2(360.0, 0.0)
+	death_obs_tip_lbl.max_lines_visible = 2
 	death_obs_tip_lbl.add_theme_font_size_override("font_size", 12)
 	death_obs_tip_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 	vb.add_child(death_obs_tip_lbl)
 
 	death_stat_lbl = Label.new()
+	death_stat_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	death_stat_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	death_stat_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	death_stat_lbl.custom_minimum_size = Vector2(360.0, 0.0)
 	death_stat_lbl.add_theme_font_size_override("font_size", 12)
 	death_stat_lbl.add_theme_color_override("font_color", Color("#94a3b8"))
 	vb.add_child(death_stat_lbl)
 
 	var btn_row: HBoxContainer = HBoxContainer.new()
+	btn_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	btn_row.add_theme_constant_override("separation", 10)
+	btn_row.add_theme_constant_override("separation", 8)
 	vb.add_child(btn_row)
 
 	btn_death_retry = Button.new()
-	btn_death_retry.custom_minimum_size = Vector2(156.0, 40.0)
-	btn_death_retry.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 2, 8, 12, 6))
+	btn_death_retry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_death_retry.custom_minimum_size = Vector2(106.0, 38.0)
+	btn_death_retry.clip_text = true
+	btn_death_retry.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	btn_death_retry.add_theme_font_size_override("font_size", 13)
+	btn_death_retry.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 2, 8, 8, 5))
 	btn_death_retry.pressed.connect(func() -> void:
 		audio.play_named("coin", 1.06)
 		close_all_modals(true)
@@ -3408,15 +3617,23 @@ func _build_death_modal() -> void:
 	btn_row.add_child(btn_death_retry)
 
 	btn_death_hint = Button.new()
-	btn_death_hint.custom_minimum_size = Vector2(174.0, 40.0)
+	btn_death_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_death_hint.custom_minimum_size = Vector2(114.0, 38.0)
+	btn_death_hint.clip_text = true
+	btn_death_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	btn_death_hint.add_theme_font_size_override("font_size", 13)
 	btn_death_hint.pressed.connect(func() -> void:
 		_on_hud_hint_pressed()
 	)
 	btn_row.add_child(btn_death_hint)
 
-	var btn_death_fresh: Button = Button.new()
-	btn_death_fresh.custom_minimum_size = Vector2(108.0, 40.0)
-	btn_death_fresh.text = "↺ 起点重开"
+	btn_death_fresh = Button.new()
+	btn_death_fresh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_death_fresh.custom_minimum_size = Vector2(104.0, 38.0)
+	btn_death_fresh.clip_text = true
+	btn_death_fresh.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	btn_death_fresh.add_theme_font_size_override("font_size", 13)
+	btn_death_fresh.text = _tr("↺ 起点重开", "↺ FROM START")
 	btn_death_fresh.pressed.connect(func() -> void:
 		audio.play_named("block", 1.06)
 		close_all_modals(true)
@@ -3425,7 +3642,11 @@ func _build_death_modal() -> void:
 	btn_row.add_child(btn_death_fresh)
 
 	btn_death_hall = Button.new()
-	btn_death_hall.custom_minimum_size = Vector2(130.0, 40.0)
+	btn_death_hall.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_death_hall.custom_minimum_size = Vector2(96.0, 38.0)
+	btn_death_hall.clip_text = true
+	btn_death_hall.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	btn_death_hall.add_theme_font_size_override("font_size", 13)
 	btn_death_hall.pressed.connect(func() -> void:
 		audio.play_named("block", 1.04)
 		open_level_select_modal()
@@ -3452,12 +3673,15 @@ func _build_hint_modal() -> void:
 
 	hint_title_lbl = Label.new()
 	hint_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hint_title_lbl.add_theme_font_size_override("font_size", 17)
+	hint_title_lbl.clip_text = true
+	hint_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	hint_title_lbl.add_theme_font_size_override("font_size", 16)
 	hint_title_lbl.add_theme_color_override("font_color", Color("#fde047"))
 	hdr.add_child(hint_title_lbl)
 
 	btn_hint_xray = Button.new()
-	btn_hint_xray.custom_minimum_size = Vector2(166.0, 32.0)
+	btn_hint_xray.custom_minimum_size = Vector2(142.0, 32.0)
+	btn_hint_xray.add_theme_font_size_override("font_size", 12)
 	btn_hint_xray.pressed.connect(func() -> void:
 		var next_x: bool = not bool(_eng_get("xray_level", false))
 		_eng_set_if_has("xray_level", next_x)
@@ -3490,6 +3714,9 @@ func _build_hint_modal() -> void:
 		var tb: Button = Button.new()
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tb.custom_minimum_size = Vector2(0.0, 32.0)
+		tb.clip_text = true
+		tb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		tb.add_theme_font_size_override("font_size", 13)
 		var cap_tid: int = t_id
 		tb.pressed.connect(func() -> void:
 			audio.play_named("hint_popup", 0.96 + float(cap_tid) * 0.06)
@@ -3502,6 +3729,10 @@ func _build_hint_modal() -> void:
 		hint_tier_btns[t_id] = tb
 
 	hint_medal_note_lbl = Label.new()
+	hint_medal_note_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hint_medal_note_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_medal_note_lbl.custom_minimum_size = Vector2(360.0, 0.0)
+	hint_medal_note_lbl.max_lines_visible = 2
 	hint_medal_note_lbl.add_theme_font_size_override("font_size", 11)
 	hint_medal_note_lbl.add_theme_color_override("font_color", Color("#94a3b8"))
 	vb.add_child(hint_medal_note_lbl)
@@ -3516,13 +3747,16 @@ func _build_hint_modal() -> void:
 	mid_hb.add_child(hint_blueprint)
 
 	hint_illust_rect = TextureRect.new()
-	hint_illust_rect.custom_minimum_size = Vector2(204.0, 158.0)
+	hint_illust_rect.custom_minimum_size = Vector2(184.0, 138.0)
 	hint_illust_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hint_illust_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	mid_hb.add_child(hint_illust_rect)
 
 	hint_quote_lbl = Label.new()
+	hint_quote_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint_quote_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_quote_lbl.custom_minimum_size = Vector2(360.0, 0.0)
+	hint_quote_lbl.max_lines_visible = 2
 	hint_quote_lbl.add_theme_font_size_override("font_size", 12)
 	hint_quote_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 	vb.add_child(hint_quote_lbl)
@@ -3533,9 +3767,7 @@ func _build_hint_modal() -> void:
 	hint_scroll_clip.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	hint_scroll_clip.mouse_filter = Control.MOUSE_FILTER_PASS
 	hint_scroll_clip.resized.connect(func() -> void:
-		if hint_steps_vbox != null:
-			hint_steps_vbox.size.x = maxf(200.0, hint_scroll_clip.size.x - 14.0)
-			_apply_smooth_scroll("hint", hint_scroll_y)
+		_sync_hint_vbox_layout()
 	)
 	hint_scroll_clip.draw.connect(func() -> void:
 		_draw_custom_scrollbar(hint_scroll_clip, hint_steps_vbox, hint_scroll_y, Color("#fde047"))
@@ -3550,7 +3782,7 @@ func _build_hint_modal() -> void:
 	hint_scroll_clip.add_child(hint_steps_vbox)
 
 	btn_hint_resume = Button.new()
-	btn_hint_resume.custom_minimum_size = Vector2(230.0, 38.0)
+	btn_hint_resume.custom_minimum_size = Vector2(230.0, 34.0)
 	btn_hint_resume.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	btn_hint_resume.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 2, 8, 16, 5))
 	btn_hint_resume.pressed.connect(func() -> void:
@@ -3572,14 +3804,7 @@ func _record_hint_tier_usage(tier: int) -> void:
 	_eng_call("set_hint_tier_used", [max_hint_tier_this_attempt])
 
 func _sync_hint_vbox_layout() -> void:
-	if hint_scroll_clip == null or hint_steps_vbox == null:
-		return
-	var target_w: float = maxf(200.0, (hint_scroll_clip.size.x if hint_scroll_clip.size.x > 50.0 else 796.0) - 14.0)
-	hint_steps_vbox.custom_minimum_size.x = target_w
-	hint_steps_vbox.size.x = target_w
-	hint_steps_vbox.reset_size()
-	hint_steps_vbox.size.x = target_w
-	_apply_smooth_scroll("hint", hint_scroll_y)
+	_sync_scroll_vbox_geometry(hint_scroll_clip, hint_steps_vbox, hint_panel, "hint", true)
 
 func _refresh_hint_contents() -> void:
 	var lv: Dictionary = _cur_lv_data()
@@ -3608,10 +3833,14 @@ func _refresh_hint_contents() -> void:
 		"Full Hint active for this run (never blocks clear/unlock; affects Silver/Gold challenge medal)." if used_full else "Light Hint keeps Silver Medal eligibility; expand Medium or Full Route ①②③④⑤ anytime without blocking clear/unlock."
 	)
 
+	hint_blueprint.set_lang(save.lang)
 	var hpack: Dictionary = hint_blueprint.get_progressive_hints(save.lang)
 	var p_tags: Array = hpack.get("pitfall_tags", [])
 	var tag_prefix: String = ("[" + " / ".join(p_tags) + "]  ") if not p_tags.is_empty() else ""
-	hint_quote_lbl.text = "◈ " + tag_prefix + str(lv.get("subtitleEn" if save.lang == "en" else "subtitle", ""))
+	var sub_disp: String = str(lv.get("subtitleEn", "")).strip_edges() if save.lang == "en" else str(lv.get("subtitle", "")).strip_edges()
+	if sub_disp == "" and save.lang == "en":
+		sub_disp = str(lv.get("nameEn", "")).strip_edges()
+	hint_quote_lbl.text = "◈ " + tag_prefix + sub_disp
 
 	var ill_key: String = str(lv.get("hintIllust", ""))
 	if ill_key != "" and textures.has(ill_key) and cur_t >= HintBlueprintView.TIER_MEDIUM:
@@ -3625,6 +3854,7 @@ func _refresh_hint_contents() -> void:
 		ch.queue_free()
 
 	var l_lbl: Label = Label.new()
+	l_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l_lbl.text = _tr("【轻提示 · 观察焦点】", "[LIGHT · OBSERVATION] ") + str(hpack.get("light", ""))
@@ -3634,6 +3864,7 @@ func _refresh_hint_contents() -> void:
 
 	if cur_t >= HintBlueprintView.TIER_MEDIUM:
 		var m_lbl: Label = Label.new()
+		m_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		m_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		m_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		m_lbl.text = _tr("【中提示 · 规则机制】", "[MEDIUM · HIDDEN RULE] ") + str(hpack.get("medium", ""))
@@ -3645,6 +3876,7 @@ func _refresh_hint_contents() -> void:
 		var steps: Array = hpack.get("full", [])
 		for i in range(steps.size()):
 			var slb: Label = Label.new()
+			slb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			slb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			slb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			slb.text = str(steps[i])
@@ -3689,7 +3921,8 @@ func _build_clear_modal() -> void:
 	modal_backdrop.add_child(clear_panel)
 
 	var root_c: Control = Control.new()
-	root_c.custom_minimum_size = Vector2(664.0, 412.0)
+	clear_root_c = root_c
+	root_c.custom_minimum_size = Vector2(656.0, 404.0)
 	root_c.mouse_filter = Control.MOUSE_FILTER_PASS
 	clear_panel.add_child(root_c)
 
@@ -3715,6 +3948,9 @@ func _build_clear_modal() -> void:
 	root_c.add_child(vb)
 
 	clear_title_lbl = Label.new()
+	clear_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	clear_title_lbl.clip_text = true
+	clear_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	clear_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clear_title_lbl.add_theme_font_size_override("font_size", 24)
 	clear_title_lbl.add_theme_color_override("font_color", Color("#fef08a"))
@@ -3723,8 +3959,11 @@ func _build_clear_modal() -> void:
 	vb.add_child(clear_title_lbl)
 
 	clear_sub_lbl = Label.new()
+	clear_sub_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	clear_sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clear_sub_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	clear_sub_lbl.custom_minimum_size = Vector2(360.0, 0.0)
+	clear_sub_lbl.max_lines_visible = 2
 	clear_sub_lbl.add_theme_font_size_override("font_size", 14)
 	clear_sub_lbl.add_theme_color_override("font_color", Color("#a5f3fc"))
 	clear_sub_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
@@ -3737,14 +3976,17 @@ func _build_clear_modal() -> void:
 
 	# Animated 5-Star Pop-In, Halo & Sparkle Canvas (Replaces bloated 4-medal dots!)
 	clear_medals_canvas = Control.new()
-	clear_medals_canvas.custom_minimum_size = Vector2(520.0, 96.0)
+	clear_medals_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	clear_medals_canvas.custom_minimum_size = Vector2(360.0, 88.0)
 	clear_medals_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clear_medals_canvas.draw.connect(_draw_clear_animated_stars)
 	vb.add_child(clear_medals_canvas)
 
 	clear_stats_lbl = Label.new()
+	clear_stats_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	clear_stats_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clear_stats_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	clear_stats_lbl.custom_minimum_size = Vector2(360.0, 0.0)
 	clear_stats_lbl.add_theme_font_size_override("font_size", 13)
 	clear_stats_lbl.add_theme_color_override("font_color", Color("#fde047"))
 	clear_stats_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
@@ -3762,7 +4004,7 @@ func _build_clear_modal() -> void:
 	var nxt_hov: StyleBox = _make_tex_btn_style("ui_clear_btn_next", Color(1.18, 1.22, 1.12, 1.0))
 
 	btn_clear_replay = Button.new()
-	btn_clear_replay.custom_minimum_size = Vector2(142.0, 46.0)
+	btn_clear_replay.custom_minimum_size = Vector2(124.0, 44.0)
 	btn_clear_replay.add_theme_stylebox_override("normal", sub_norm)
 	btn_clear_replay.add_theme_stylebox_override("hover", sub_hov)
 	btn_clear_replay.add_theme_stylebox_override("pressed", sub_hov)
@@ -3777,7 +4019,7 @@ func _build_clear_modal() -> void:
 	brow.add_child(btn_clear_replay)
 
 	btn_clear_hall = Button.new()
-	btn_clear_hall.custom_minimum_size = Vector2(142.0, 46.0)
+	btn_clear_hall.custom_minimum_size = Vector2(124.0, 44.0)
 	btn_clear_hall.add_theme_stylebox_override("normal", sub_norm)
 	btn_clear_hall.add_theme_stylebox_override("hover", sub_hov)
 	btn_clear_hall.add_theme_stylebox_override("pressed", sub_hov)
@@ -3791,7 +4033,7 @@ func _build_clear_modal() -> void:
 	brow.add_child(btn_clear_hall)
 
 	btn_clear_next = Button.new()
-	btn_clear_next.custom_minimum_size = Vector2(214.0, 46.0)
+	btn_clear_next.custom_minimum_size = Vector2(192.0, 44.0)
 	btn_clear_next.add_theme_stylebox_override("normal", nxt_norm)
 	btn_clear_next.add_theme_stylebox_override("hover", nxt_hov)
 	btn_clear_next.add_theme_stylebox_override("pressed", nxt_hov)
@@ -3802,7 +4044,7 @@ func _build_clear_modal() -> void:
 	brow.add_child(btn_clear_next)
 
 func _draw_clear_animated_stars() -> void:
-	var w: float = maxf(480.0, clear_medals_canvas.size.x)
+	var w: float = maxf(360.0, clear_medals_canvas.size.x)
 	var h: float = maxf(84.0, clear_medals_canvas.size.y)
 	var cy: float = h * 0.50
 	var spacing: float = 78.0
@@ -3900,6 +4142,7 @@ func _build_cg_modal() -> void:
 	cg_ep_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cg_ep_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	cg_ep_lbl.clip_text = true
+	cg_ep_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	cg_ep_lbl.add_theme_font_size_override("font_size", 14)
 	cg_ep_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
 	top_hb.add_child(cg_ep_lbl)
@@ -3916,10 +4159,13 @@ func _build_cg_modal() -> void:
 	vb.add_child(top_hb)
 
 	var art_frame: PanelContainer = PanelContainer.new()
+	art_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	art_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	art_frame.add_theme_stylebox_override("panel", _make_flat_box(Color("#020617"), Color("#38bdf8"), 2, 8, 4, 3))
 	cg_art_rect = TextureRect.new()
-	cg_art_rect.custom_minimum_size = Vector2(712.0, 400.0)
+	cg_art_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cg_art_rect.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	cg_art_rect.custom_minimum_size = Vector2(320.0, 180.0)
 	cg_art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cg_art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	cg_art_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -3927,11 +4173,12 @@ func _build_cg_modal() -> void:
 	vb.add_child(art_frame)
 
 	var bot_hb: HBoxContainer = HBoxContainer.new()
+	bot_hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bot_hb.add_theme_constant_override("separation", 10)
 	cg_cap_lbl = Label.new()
 	cg_cap_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cg_cap_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	cg_cap_lbl.custom_minimum_size = Vector2(540.0, 38.0)
+	cg_cap_lbl.custom_minimum_size = Vector2(200.0, 36.0)
 	cg_cap_lbl.add_theme_font_size_override("font_size", 12)
 	cg_cap_lbl.add_theme_color_override("font_color", Color("#e2e8f0"))
 	bot_hb.add_child(cg_cap_lbl)
@@ -4030,24 +4277,31 @@ func _build_exit_modal() -> void:
 	exit_panel.add_child(vb)
 
 	exit_title_lbl = Label.new()
+	exit_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	exit_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	exit_title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	exit_title_lbl.custom_minimum_size = Vector2(320.0, 0.0)
 	exit_title_lbl.add_theme_font_size_override("font_size", 19)
 	exit_title_lbl.add_theme_color_override("font_color", Color("#00f5ff"))
 	vb.add_child(exit_title_lbl)
 
 	exit_desc_lbl = Label.new()
+	exit_desc_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	exit_desc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	exit_desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	exit_desc_lbl.custom_minimum_size = Vector2(320.0, 0.0)
 	exit_desc_lbl.add_theme_font_size_override("font_size", 13)
 	vb.add_child(exit_desc_lbl)
 
 	var brow: HBoxContainer = HBoxContainer.new()
+	brow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	brow.alignment = BoxContainer.ALIGNMENT_CENTER
-	brow.add_theme_constant_override("separation", 10)
+	brow.add_theme_constant_override("separation", 8)
 	vb.add_child(brow)
 
 	btn_exit_standby = Button.new()
-	btn_exit_standby.custom_minimum_size = Vector2(124.0, 40.0)
+	btn_exit_standby.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_exit_standby.custom_minimum_size = Vector2(108.0, 38.0)
 	btn_exit_standby.pressed.connect(func() -> void:
 		close_all_modals(false)
 		standby_mode = true
@@ -4056,7 +4310,8 @@ func _build_exit_modal() -> void:
 	brow.add_child(btn_exit_standby)
 
 	btn_exit_quit = Button.new()
-	btn_exit_quit.custom_minimum_size = Vector2(124.0, 40.0)
+	btn_exit_quit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_exit_quit.custom_minimum_size = Vector2(108.0, 38.0)
 	btn_exit_quit.add_theme_stylebox_override("normal", _make_flat_box(Color("#4c0519"), Color("#fb7185"), 2, 8, 10, 6))
 	btn_exit_quit.pressed.connect(func() -> void:
 		request_quit_app.emit()
@@ -4064,7 +4319,8 @@ func _build_exit_modal() -> void:
 	brow.add_child(btn_exit_quit)
 
 	btn_exit_cancel = Button.new()
-	btn_exit_cancel.custom_minimum_size = Vector2(106.0, 40.0)
+	btn_exit_cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_exit_cancel.custom_minimum_size = Vector2(96.0, 38.0)
 	btn_exit_cancel.pressed.connect(func() -> void:
 		audio.play_named("block", 1.0)
 		close_all_modals(true)
@@ -4113,6 +4369,7 @@ func _open_exclusive(modal_name: String, panel: PanelContainer) -> void:
 	active_modal = modal_name
 	modal_backdrop.visible = true
 	panel.visible = true
+	_relayout_responsive_modals(false)
 
 func show_title_screen() -> void:
 	in_game = false
@@ -4188,7 +4445,7 @@ func open_death_modal(cause_key: String) -> void:
 		)
 		death_obs_tip_lbl.add_theme_color_override("font_color", Color("#fde047"))
 		btn_death_hint.text = _tr("★ 查看本关提示", "★ VIEW HINT")
-		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#3b2a08"), Color("#fde047"), 2, 8, 12, 6))
+		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#3b2a08"), Color("#fde047"), 2, 8, 8, 5))
 	else:
 		var rem_d: int = maxi(1, 5 - max_d)
 		death_obs_tip_lbl.text = _tr(
@@ -4197,9 +4454,11 @@ func open_death_modal(cause_key: String) -> void:
 		)
 		death_obs_tip_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 		btn_death_hint.text = _tr("◆ 提示 (%d/5解锁)" % max_d, "◆ HINT (%d/5)" % max_d)
-		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#0f172a"), Color("#475569"), 1, 8, 12, 6))
+		btn_death_hint.add_theme_stylebox_override("normal", _make_flat_box(Color("#0f172a"), Color("#475569"), 1, 8, 8, 5))
 	death_stat_lbl.text = _tr("本局失误：%d 次  |  本关累计最高：%d 次" % [att_d, max_d], "Attempt Fails: %d  |  Stage Max: %d" % [att_d, max_d])
 	btn_death_retry.text = _tr("↻ 立即重来 (R)", "↻ RETRY (R)")
+	if btn_death_fresh != null:
+		btn_death_fresh.text = _tr("↺ 起点重开", "↺ FROM START")
 	btn_death_hall.text = _tr("▦ 选关大厅", "▦ STAGES")
 
 func open_hint_modal() -> void:
@@ -4305,6 +4564,10 @@ func refresh_language_and_assets() -> void:
 	_sync_hint_button_lock_visual()
 	_set_btn_badge(btn_hud_gear, "CFG" if is_en else "设置")
 	standby_veil.text = "◈ STANDBY MODE · Tap Anywhere to Resume" if is_en else "◈ 静音待机中 · 轻触屏幕任意位置唤醒哥查德"
+	if btn_death_fresh != null:
+		btn_death_fresh.text = _tr("↺ 起点重开", "↺ FROM START")
+	if hint_blueprint != null:
+		hint_blueprint.set_lang(save.lang)
 	last_hud_sig = ""
 	last_pad_sig = ""
 	if active_modal == "hall":
