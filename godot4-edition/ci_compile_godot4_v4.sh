@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# 《哥查德的大冒险 · GODCHARD ADVENTURE》v5.3.0 一键无头导入、冒烟校验、全平台编译与 GitHub 发布脚本
+# 《哥查德的大冒险 · GODCHARD ADVENTURE》v5.4.0 一键无头导入、冒烟校验、全平台编译与 GitHub 发布脚本
 # 适用引擎：Godot 4.2.2-stable (GL Compatibility)
 # ==============================================================================
 
@@ -48,7 +48,7 @@ assert len(gd_files) >= 20, f"Expected >=20 GDScript modules, got {len(gd_files)
 for gp in gd_files:
     txt = open(gp, "r", encoding="utf-8").read()
     assert ":=" not in txt, f"Forbidden ':=' found in {gp}"
-print(f"[AUDIT v5.3.0 PASS] 150 stages, {len(meta['assets'])} textures (incl. 34 HD 1280x720 CGs), {len(meta['bgmFiles'])} BGMs, {len(meta['sfxFiles'])} SFXs, {len(gd_files)} GDScript files verified!")
+print(f"[AUDIT v5.4.0 PASS] 150 stages, {len(meta['assets'])} textures (incl. 34 HD 1280x720 CGs), {len(meta['bgmFiles'])} BGMs, {len(meta['sfxFiles'])} SFXs, {len(gd_files)} GDScript files verified!")
 PY_AUDIT
 
 echo "=== [2/8] 准备 Godot 4.2.2-stable 编译器与官方导出模板 ==="
@@ -93,8 +93,8 @@ if grep -E "SCRIPT ERROR:|Parse Error:" "$SMOKE_LOG"; then
   exit 1
 fi
 
-echo "=== [4/8] 导出 Android 强制横屏正式签名版 (.apk v5.3.0) ==="
-OUT_APK="$DIST_DIR/GodchardAdventure-Android-v5.3.0-release.apk"
+echo "=== [4/8] 导出 Android 强制横屏正式签名版 (.apk v5.4.0) ==="
+OUT_APK="$DIST_DIR/GodchardAdventure-Android-v5.4.0-release.apk"
 SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
 if [ -d "$SDK_ROOT" ] && command -v keytool >/dev/null 2>&1; then
   mkdir -p "$HOME/.android" "$HOME/.config/godot"
@@ -151,8 +151,8 @@ config_version=5
 [application]
 
 config/name="哥查德的大冒险"
-config/version="5.3.0"
-config/description="GODCHARD ADVENTURE · v5.3.0 全150关高清序章CG与防死关精修正式版（电脑桌面原生版）"
+config/version="5.4.0"
+config/description="GODCHARD ADVENTURE · v5.4.0 全150关高清序章CG与防死关精修正式版（电脑桌面原生版）"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.2", "GL Compatibility")
 config/icon="res://icon.png"
@@ -200,7 +200,7 @@ test -f "$PC_STAGE/GodchardAdventure.exe"
 test -f "$PC_STAGE/GodchardAdventure.pck"
 
 cat > "$PC_STAGE/README_运行与键位说明.txt" <<'EOF'
-《哥查德的大冒险 · GODCHARD ADVENTURE》v5.3.0 电脑桌面原生版 (Windows x64)
+《哥查德的大冒险 · GODCHARD ADVENTURE》v5.4.0 电脑桌面原生版 (Windows x64)
 =============================================================================
 1. 运行方式：请保持 GodchardAdventure.exe 与 GodchardAdventure.pck 位于同一文件夹，双击 GodchardAdventure.exe 启动（首次进入第1关自动播放6幕1280x720高清序章CG，桌面端默认隐藏手机虚拟触控键）。
 2. 键位操作：
@@ -213,7 +213,7 @@ cat > "$PC_STAGE/README_运行与键位说明.txt" <<'EOF'
    - R：快速重开本关    Esc：暂停/选关大厅    F3：调试诊断面板    F11：全屏切换
 EOF
 
-OUT_PC_ZIP="$DIST_DIR/GodchardAdventure-PC-Windows-x64-v5.3.0.zip"
+OUT_PC_ZIP="$DIST_DIR/GodchardAdventure-PC-Windows-x64-v5.4.0.zip"
 (cd "$WORK_DIR/pc_win64" && zip -rq "$OUT_PC_ZIP" GodchardAdventure_PC_Win64)
 
 echo "=== [6/8] 导出 Linux x86_64 电脑桌面原生版 ==="
@@ -221,10 +221,10 @@ LIN_STAGE="$WORK_DIR/linux_x64/GodchardAdventure_Linux_x64"
 mkdir -p "$LIN_STAGE"
 "$GODOT_BIN" --headless --path "$WORK_DIR/project" --export-release "Linux/X11" "$LIN_STAGE/GodchardAdventure.x86_64"
 chmod +x "$LIN_STAGE/GodchardAdventure.x86_64"
-OUT_LIN_ZIP="$DIST_DIR/GodchardAdventure-Linux-x86_64-v5.3.0.zip"
+OUT_LIN_ZIP="$DIST_DIR/GodchardAdventure-Linux-x86_64-v5.4.0.zip"
 (cd "$WORK_DIR/linux_x64" && zip -rq "$OUT_LIN_ZIP" GodchardAdventure_Linux_x64)
 
-echo "=== [7/8] 同步 v5.3.0 源码与正式安装包至 GitHub 仓库及 Releases (彻底删除 v5.2.0 及更早旧包) ==="
+echo "=== [7/8] 同步 v5.4.0 源码与正式安装包至 GitHub 仓库及 Releases (彻底删除 v5.2.0 及更早旧包) ==="
 if [ "${GITHUB_ACTIONS:-false}" = "true" ] && [ -d "$REPO_ROOT/.git" ]; then
   cd "$REPO_ROOT"
   BR="${GITHUB_REF_NAME:-main}"
@@ -241,28 +241,28 @@ if [ "${GITHUB_ACTIONS:-false}" = "true" ] && [ -d "$REPO_ROOT/.git" ]; then
   rm -f godot4-edition/v520_*.py godot4-edition/upgrade_v511.py
 
   cat > README.md <<'EOF_README'
-# 《哥查德的大冒险 · GODCHARD ADVENTURE》v5.3.0
+# 《哥查德的大冒险 · GODCHARD ADVENTURE》v5.4.0
 
-基于 **Godot 4.2.2-stable (`GL Compatibility`)** 构建的 150 关高密度反套路平台解谜冒险正式版（`v5.3.0`，`version/code=530`）。
+基于 **Godot 4.2.2-stable (`GL Compatibility`)** 构建的 150 关高密度反套路平台解谜冒险正式版（`v5.4.0`，`version/code=540`）。
 
-## 最新正式版安装包下载（v5.3.0 · 旧版 v5.2.0 及更早包已全部清理）
-- **Android 手机横屏正式签名版 (`.apk`)**：[`apk/GodchardAdventure-Android-v5.3.0-release.apk`](apk/GodchardAdventure-Android-v5.3.0-release.apk)
-- **Windows x64 电脑桌面原生版 (`.zip`)**：[`pc/GodchardAdventure-PC-Windows-x64-v5.3.0.zip`](pc/GodchardAdventure-PC-Windows-x64-v5.3.0-release.zip)
-- **全平台 GitHub Releases（含 Android / Windows x64 / Linux x86_64）**：[Releases · `v5.3.0`](../../releases/tag/v5.3.0)
+## 最新正式版安装包下载（v5.4.0 · 旧版 v5.3.0 及更早包已全部清理）
+- **Android 手机横屏正式签名版 (`.apk`)**：[`apk/GodchardAdventure-Android-v5.4.0-release.apk`](apk/GodchardAdventure-Android-v5.4.0-release.apk)
+- **Windows x64 电脑桌面原生版 (`.zip`)**：[`pc/GodchardAdventure-PC-Windows-x64-v5.4.0.zip`](pc/GodchardAdventure-PC-Windows-x64-v5.4.0-release.zip)
+- **全平台 GitHub Releases（含 Android / Windows x64 / Linux x86_64）**：[Releases · `v5.4.0`](../../releases/tag/v5.4.0)
 
-## v5.3.0 全套原生九宫格贴图 UI 重制、顶头跳跃零瞬移与第 28 关及全 150 关真解谜闭环说明
+## v5.4.0 全套原生九宫格贴图 UI 重制、顶头跳跃零瞬移与第 28 关及全 150 关真解谜闭环说明
 1. **彻底淘汰全界面 `StyleBoxFlat` 线条框，重制商业级原生九宫格贴图 UI**：全新绘制主界面 21:9/16:9 满月魔剑动态主视觉、金属水晶翼剑徽章 Logo 与 6 枚中英浮雕主菜单按钮，并将选关大厅、设置、CG 图鉴、商城、成就、战败、三级提示与退出弹窗全面升级为 `StyleBoxTexture` 九宫格黑曜金边/绯红铜边原生贴图组件；三级提示蓝图升级为实景贴图微缩战术沙盘，关卡内防弹玻璃与时滞气泡升级为原生水晶/时计贴图。
 2. **根治第 28 关（倒计时三兄弟）“怪消失 + 二号钟幽灵桥 + 悖论门误杀 + 40s 限时过紧”**：修复 `_step_s1_enemy` 在 32 位浮点 `Rect2` 下触碰高玻璃墙时的 `0.0px` 贴边攀墙越界瞬移漏洞并为破窗追兵增设解谜区防逃逸束缚；修复 `Sector1And2Mechanics.is_signal_bridge_on()` 忽略 `bridge_on` 导致的可见信号桥漏空 Bug；将未开启的 `paradox_gate` 从即死激光门改为非致命实体阻挡 + 悖论接触标记，放宽本关解谜时限。
 3. **根治全关卡“头顶有障碍，跳跃就会回到原地”水平瞬移 Bug**：修复 Y 轴撞顶 `0.0px` 零间距在 32 位浮点下产生 `1 ULP` 重叠、进而被次帧前置 X 轴碰撞误判为侧墙并水平弹飞至天花板边缘的底层缺陷（补齐 `+0.5px` 撞顶分离间隙、`1.2px` X 轴纵向探针内缩与正反重力四向对称 MTV 解嵌，全 150 关 608 处高空天花板实测 `0` 水平回弹）。
 4. **三路智能体全 150 关源码级真通关闭环审计 + Xvfb 真 OpenGL (`opengl3`) 回归验证**：全量核验并修复 001–150 关机关信号组、逻辑图动作动词与全 15 章 Boss 破甲事件分支，并在 CI 实机渲染冒烟测试中加入第 28 关追兵破窗/搭桥/悖论门与顶头跳跃零瞬移强断言。
 EOF_README
-  sed -i 's|GodchardAdventure-PC-Windows-x64-v5.3.0-release.zip|GodchardAdventure-PC-Windows-x64-v5.3.0.zip|g' README.md
+  sed -i 's|GodchardAdventure-PC-Windows-x64-v5.4.0-release.zip|GodchardAdventure-PC-Windows-x64-v5.4.0.zip|g' README.md
 
   git rm -rf --ignore-unmatch apk pc web android-webview || true
   rm -rf apk pc web android-webview
   git add README.md godot4-edition
   git add -u apk pc web android-webview 2>/dev/null || true
-  git commit -m "Sync verified Godot 4.2.2 v5.3.0 full 150-stage source & HD Prologue CGs [skip ci]" || true
+  git commit -m "Sync verified Godot 4.2.2 v5.4.0 full 150-stage source & HD Prologue CGs [skip ci]" || true
   git pull --rebase origin "$BR" || true
   git push origin "HEAD:$BR"
 
@@ -273,9 +273,9 @@ EOF_README
       git rm -rf --ignore-unmatch apk pc 2>/dev/null || true
       rm -rf apk pc
       mkdir -p apk
-      cp "$OUT_APK" apk/GodchardAdventure-Android-v5.3.0-release.apk
+      cp "$OUT_APK" apk/GodchardAdventure-Android-v5.4.0-release.apk
       mkdir -p godot4-edition/config && cp -f "$PROJ_DIR/config/godchard_release.keystore" godot4-edition/config/godchard_release.keystore && git add -A apk godot4-edition/config
-      git commit -m "Publish verified v5.3.0 Android sensorLandscape APK [skip ci]" || true
+      git commit -m "Publish verified v5.4.0 Android sensorLandscape APK [skip ci]" || true
       git pull --rebase origin "$BR" || true
       git push origin "HEAD:$BR"
     fi
@@ -286,16 +286,16 @@ EOF_README
     echo "[INFO] Built Windows x64 ZIP size: ${PC_SZ} bytes"
     if [ "$PC_SZ" -lt 99500000 ]; then
       mkdir -p pc
-      cp "$OUT_PC_ZIP" pc/GodchardAdventure-PC-Windows-x64-v5.3.0.zip
+      cp "$OUT_PC_ZIP" pc/GodchardAdventure-PC-Windows-x64-v5.4.0.zip
       git add -A pc
-      git commit -m "Publish verified v5.3.0 Windows x64 Desktop ZIP [skip ci]" || true
+      git commit -m "Publish verified v5.4.0 Windows x64 Desktop ZIP [skip ci]" || true
       git pull --rebase origin "$BR" || true
       git push origin "HEAD:$BR"
     fi
   fi
 
-  cat > "$WORK_DIR/notes_v530.md" <<'EOF_NOTES'
-### 《哥查德的大冒险 · GODCHARD ADVENTURE》v5.3.0 正式版（全量纯正高阶像素风(Hi-Bit Pixel Art)203张贴图重制 · 11章无缝像素视差画卷 · 高辨识度23帧像素主角 · 旧版 v5.2.0 安装包已彻底清理 · 旧版 v5.2.0 安装包已彻底清理）
+  cat > "$WORK_DIR/notes_v540.md" <<'EOF_NOTES'
+### 《哥查德的大冒险 · GODCHARD ADVENTURE》v5.4.0 正式版（全量纯正高阶像素风(Hi-Bit Pixel Art)203张贴图重制 · 11章无缝像素视差画卷 · 高辨识度23帧像素主角 · 旧版 v5.3.0 安装包已彻底清理 · 旧版 v5.3.0 安装包已彻底清理）
 
 1. **全界面原生九宫格贴图 UI 重制（彻底告别程序员线条框）**：
    - 全新绘制主界面手绘满月魔剑原画背景、水晶翼剑金属徽章 Logo 与中英双语精雕按钮；
@@ -317,11 +317,11 @@ EOF_NOTES
     for OLD_TAG in $(gh release list --limit 30 --json tagName -q '.[].tagName' 2>/dev/null || true); do
       gh release delete "$OLD_TAG" --yes --cleanup-tag 2>/dev/null || true
     done
-    gh release create v5.3.0 "${REL_FILES[@]}" \
-      --title "Godchard Adventure v5.3.0 · 全量高阶像素风(Hi-Bit Pixel Art)美术重制+全150关真通关闭环正式版（Android .apk + Windows x64 + Linux）" \
-      --notes-file "$WORK_DIR/notes_v530.md"
+    gh release create v5.4.0 "${REL_FILES[@]}" \
+      --title "Godchard Adventure v5.4.0 · 全量高阶像素风(Hi-Bit Pixel Art)美术重制+全150关真通关闭环正式版（Android .apk + Windows x64 + Linux）" \
+      --notes-file "$WORK_DIR/notes_v540.md"
   fi
 fi
 
-echo "=== [8/8] v5.3.0 全平台编译与发布完成！产物清单如下 ==="
+echo "=== [8/8] v5.4.0 全平台编译与发布完成！产物清单如下 ==="
 ls -lh "$DIST_DIR"

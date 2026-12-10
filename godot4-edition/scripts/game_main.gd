@@ -115,22 +115,14 @@ func _is_signal_group_on(grp: String) -> bool:
 	return false
 
 func _check_signal_bridge_on(s: Dictionary) -> bool:
-	if s.has("bridge_on"):
-		return bool(s["bridge_on"])
-	var grp: String = str(s.get("group", ""))
-	var inv: bool = bool(s.get("invert", false))
-	var sig: bool = _is_signal_group_on(grp)
-	return (not sig) if inv else sig
+	var sg: Variant = _eng_get("signal_groups", {})
+	var sg_d: Dictionary = (sg as Dictionary) if typeof(sg) == TYPE_DICTIONARY else {}
+	return Sector1And2Mechanics.is_signal_bridge_on(s, sg_d)
 
 func _check_signal_gate_open(s: Dictionary) -> bool:
-	if s.has("gate_open"):
-		return bool(s["gate_open"])
-	var grp: String = str(s.get("group", s.get("unlockGroup", "")))
-	if grp == "":
-		return false
-	var inv: bool = bool(s.get("invert", false))
-	var sig: bool = _is_signal_group_on(grp)
-	return (not sig) if inv else sig
+	var sg: Variant = _eng_get("signal_groups", {})
+	var sg_d: Dictionary = (sg as Dictionary) if typeof(sg) == TYPE_DICTIONARY else {}
+	return Sector1And2Mechanics.is_signal_gate_open(s, sg_d)
 
 func _check_solid_collidable(s: Dictionary) -> bool:
 	if bool(s.get("broken", false)):
@@ -1515,7 +1507,6 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		var qy: float = sy + (sh - q_side) * 0.5 + bob_q
 		var qr: Rect2 = Rect2(qx, qy, q_side, q_side)
 		var q_key: String = ("qblock_used" if (used_q and textures.has("qblock_used") and lv_id < 101) else ("s3_qblock" if lv_id >= 101 else "qblock"))
-		c.draw_rect(qr.grow(-2.0), Color(0.04, 0.08, 0.20, alpha_mul), true)
 		var qtint: Color = Color(0.62, 0.65, 0.74, alpha_mul) if used_q else base_tint
 		_safe_draw_tex(c, _tex(q_key), qr, false, qtint)
 		if not used_q:
@@ -1655,7 +1646,6 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		var v_shaking: bool = float(s.get("vanish_timer", -1.0)) >= 0.0
 		var v_off: float = sin(t_sec * 55.0) * 3.0 if v_shaking else sin(t_sec * 4.2 + sx * 0.05) * 1.5
 		var vr: Rect2 = Rect2(sx + (v_off if v_shaking else 0.0), sy + (0.0 if v_shaking else v_off), sw, sh)
-		c.draw_rect(vr.grow(-1.0), Color(0.04, 0.08, 0.20, alpha_mul), true)
 		_draw_3slice_horiz_on(c, _tex("s3_float_grass" if lv_id >= 101 else "plat_vanish_hover"), Rect2(vr.position.x, vr.position.y, vr.size.x, maxf(sh, 34.0)), 34.0, 26.0, base_tint)
 	elif st == "s3_tall_pipe":
 		var tp_tex: Texture2D = _tex("s3_pipe_tall")
@@ -1672,7 +1662,6 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		var db_sk: String = str(s.get("skin", "stone"))
 		_draw_uv_tiled_on(c, _tex("s3_wood_crate" if (db_sk == "wood" or db_sk == "crate") else "s3_stone_brick"), db_r, 48.0, 48.0, base_tint)
 	elif st == "s3_slide_turf":
-		c.draw_rect(r.grow(-1.0), Color(0.22, 0.15, 0.09, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("s3_float_grass"), r, 96.0, sh, base_tint)
 	elif st == "conveyor":
 		var stop_c: bool = _is_signal_group_on(str(s.get("stop_group", "")))
@@ -1710,7 +1699,6 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			if chevs.size() >= 2:
 				c.draw_multiline(chevs, ch_col, 2.4)
 	elif st == "rail_plat":
-		c.draw_rect(r.grow(-1.0), Color(0.04, 0.08, 0.20, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("s2_rail_plat"), r, 128.0, sh, base_tint)
 	elif st == "phase_plat":
 		var p_st: String = str(s.get("phase_state", "solid"))
@@ -1744,16 +1732,22 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			g_open = t_sec >= float(s.get("open_time", 5.0))
 		if not g_open:
 			_draw_uv_tiled_on(c, _tex("s2_beat_gate" if lv_id >= 51 else "laser_gate"), r, sw, 64.0, base_tint)
+			var req_g: int = int(s.get("req_count", s.get("reqCount", 1)))
+			if st == "signal_gate" and req_g > 1 and font_main != null:
+				var sg_map: Variant = _eng_get("signal_groups", {})
+				var cur_g: int = int((sg_map as Dictionary).get(str(s.get("group", "")), 0)) if typeof(sg_map) == TYPE_DICTIONARY else 0
+				var badge_y: float = clampf(sy + sh * 0.5 - 10.0, 24.0, 480.0)
+				c.draw_rect(Rect2(sx + sw * 0.5 - 19.0, badge_y, 38.0, 18.0), Color(0.05, 0.03, 0.14, 0.94 * alpha_mul), true)
+				c.draw_rect(Rect2(sx + sw * 0.5 - 19.0, badge_y, 38.0, 18.0), Color("#fb7185"), false, 1.5)
+				c.draw_string(font_main, Vector2(sx + sw * 0.5 - 18.0, badge_y + 13.0), "%d/%d" % [cur_g, req_g], HORIZONTAL_ALIGNMENT_CENTER, 36.0, 11, Color("#fde047"))
 	elif st == "shy_brick":
 		var shy_on: bool = bool(s.get("shy_solid", true))
 		if shy_on:
 			c.draw_rect(r.grow(-1.0), Color(0.06, 0.08, 0.20, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("s2_shy_brick"), r, 48.0, 48.0, Color(1.0, 1.0, 1.0, (1.0 if shy_on else 0.26) * alpha_mul))
 	elif st == "piston":
-		c.draw_rect(r.grow(-1.0), Color(0.05, 0.08, 0.20, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("s2_piston_head"), r, sw, 48.0, base_tint)
 	elif st == "ceiling_crusher":
-		c.draw_rect(r.grow(-1.0), Color(0.08, 0.05, 0.16, alpha_mul), true)
 		_safe_draw_tex(c, _tex("s2_ceiling_crusher"), r, false, base_tint)
 	elif st == "moving_pit":
 		var mp_locked: bool = _is_signal_group_on(str(s.get("lock_group", "")))
@@ -2058,7 +2052,6 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	# --- Sector 2 Cyber / Meta Entities ---
 	elif et == "piston":
 		c.draw_rect(Rect2(ex + ew * 0.36, float(e.get("base_y", ey)) - 10.0, ew * 0.28, (ey - float(e.get("base_y", ey))) + 14.0), Color(0.20, 0.25, 0.33, tint.a), true)
-		c.draw_rect(r.grow(-1.0), Color(0.05, 0.08, 0.20, tint.a), true)
 		_draw_uv_tiled_on(c, _tex("s2_piston_head"), r, ew, 48.0, tint)
 	elif et == "signal_node":
 		if bool(e.get("hidden_with_popup", false)):
@@ -2531,13 +2524,24 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 		var ant_r: float = 24.0 + sin(t_sec * 9.0) * 2.5
 		_draw_safe_arc_on(c, Vector2(cx, py + ph * 0.5), ant_r, t_sec * 3.0, t_sec * 3.0 + TAU * 0.78, 20, Color(0.29, 0.87, 0.50, 0.75), 2.0)
 
+	var phase_rem: float = float(p.get("phase_walk_timer", 0.0))
+	if phase_rem > 0.0:
+		var ph_r: float = 24.0 + sin(t_sec * 14.0) * 3.0
+		c.draw_circle(Vector2(cx, py + ph * 0.5), ph_r, Color(0.56, 0.28, 0.98, 0.22))
+		_draw_safe_arc_on(c, Vector2(cx, py + ph * 0.5), ph_r + 2.0, t_sec * 4.5, t_sec * 4.5 + PI * 1.4, 22, Color("#00f5ff"), 2.0)
+		if font_main != null:
+			c.draw_rect(Rect2(cx - 28.0, py - 24.0, 56.0, 14.0), Color(0.05, 0.03, 0.18, 0.90), true)
+			c.draw_rect(Rect2(cx - 28.0, py - 24.0, 56.0 * clampf(phase_rem / 5.0, 0.0, 1.0), 14.0), Color(0.0, 0.96, 1.0, 0.35), true)
+			c.draw_string(font_main, Vector2(cx - 27.0, py - 13.0), "穿透 %.1fs" % phase_rem if save.lang != "en" else "PH %.1fs" % phase_rem, HORIZONTAL_ALIGNMENT_CENTER, 54.0, 10, Color("#67e8f9"))
 	var h_tint: Color = Color.WHITE
-	if float(p.get("golden_timer", 0.0)) > 0.0:
+	if phase_rem > 0.0:
+		h_tint = Color(0.68, 1.12, 1.32, 0.54 + 0.16 * sin(t_sec * 18.0))
+	elif float(p.get("golden_timer", 0.0)) > 0.0:
 		h_tint = Color(1.25, 1.14, 0.58, 1.0)
 	elif is_sheathed:
 		h_tint = Color(0.88, 1.06, 0.96, 1.0)
 	elif float(p.get("poison_timer", 0.0)) > 0.0:
-		h_tint = Color(0.78, 1.14, 0.72, 1.0)
+		h_tint = Color(0.82, 0.62, 1.18, 1.0) if (float(p["poison_timer"]) < 2.0 and int(t_sec * 14.0) % 2 == 0) else Color(0.72, 1.16, 0.68, 1.0)
 	elif float(p.get("invuln_timer", 0.0)) > 0.0 and int(t_sec * 20.0) % 2 == 0:
 		h_tint.a = 0.55
 
@@ -2710,11 +2714,19 @@ func _draw_hero_poison_vfx(c: Control, center: Vector2, head_y: float, rem_t: fl
 		var b_col: Color = Color("#a855f7") if (bi % 2 == 0) else Color("#4ade80")
 		c.draw_circle(Vector2(bx_b, by_b), br_b, Color(b_col.r, b_col.g, b_col.b, (1.0 - ph_b) * 0.78))
 		_draw_safe_arc_on(c, Vector2(bx_b, by_b), br_b, 0.0, TAU, 10, Color(0.92, 1.0, 0.92, (1.0 - ph_b) * 0.85), 1.0)
-	# Sleek 8px circular countdown ring above head
-	var ratio_p: float = clampf(rem_t / 12.0, 0.0, 1.0)
-	var ring_c: Vector2 = Vector2(center.x, head_y - 12.0)
-	_draw_safe_arc_on(c, ring_c, 6.5, 0.0, TAU, 18, Color(0.08, 0.04, 0.16, 0.75), 2.4)
-	_draw_safe_arc_on(c, ring_c, 6.5, -PI * 0.5, -PI * 0.5 + TAU * ratio_p, 18, Color("#c084fc") if ratio_p > 0.3 else Color("#fb7185"), 2.4)
+	# High-urgency pixel lethal venom countdown bar above head (`☠ X.Xs`)!
+	var p_dict_v: Dictionary = _eng_get("player", {})
+	var max_pt: float = maxf(2.0, float(p_dict_v.get("poison_max", 5.5)))
+	var ratio_p: float = clampf(rem_t / max_pt, 0.0, 1.0)
+	var urgent_p: bool = rem_t <= 2.2
+	var bar_c_p: Color = Color("#fb7185") if (urgent_p and int(t_sec * 16.0) % 2 == 0) else (Color("#f43f5e") if urgent_p else Color("#a3e635"))
+	var bx_p: float = center.x - 30.0
+	var by_p: float = head_y - 24.0
+	c.draw_rect(Rect2(bx_p - 1.0, by_p - 1.0, 62.0, 15.0), Color(0.06, 0.02, 0.12, 0.94), true)
+	c.draw_rect(Rect2(bx_p, by_p + 10.0, 60.0 * ratio_p, 3.0), bar_c_p, true)
+	c.draw_rect(Rect2(bx_p - 1.0, by_p - 1.0, 62.0, 15.0), bar_c_p, false, 1.2)
+	if font_main != null:
+		c.draw_string(font_main, Vector2(bx_p, by_p + 9.0), "☠ %.1fs" % rem_t, HORIZONTAL_ALIGNMENT_CENTER, 60.0, 10, Color("#fef08a") if urgent_p else Color("#d9f99d"))
 
 func _draw_hero_carried_mote_vfx(c: Control, shoulder: Vector2, facing: int, item_t: String, t_sec: float) -> void:
 	var orb_pos: Vector2 = shoulder + Vector2(-float(facing) * 22.0, -6.0 + sin(t_sec * 5.2) * 3.5)
@@ -3137,15 +3149,105 @@ func _run_ci_smoke_test() -> void:
 		get_tree().quit(1)
 		return
 
-	# Restore clean fresh-install state after Stage 28 test
+	# 8. v5.4.0 Regression Suite:
+	#    (a) Stage 57 Multi-Signal Gate Visibility (`1/2` closed & rendered -> `2/2` open)
+	#    (b) 5.0s Timed Consumables (`wall_phase` full-obstacle pass-through + `sky_wings` 5.0s auto-expiry + HUD icon slot visibility)
+	#    (c) Achievement Coin Rewards (+25 / +40 / +65 / +120 G)
+	#    (d) 5.5s Lethal Poison Death (`pending_death_cause == "poison"` at `0.0s`)
 	save.reset_progress_keep_prefs()
+	if not save.unlock_ach("first_clear") or save.coins != 25:
+		push_error("[SMOKE FAIL] Achievement coin reward mismatch on first_clear! coins=" + str(save.coins))
+		get_tree().quit(1)
+		return
+	if not save.unlock_ach("true_godhard") or save.coins != 145:
+		push_error("[SMOKE FAIL] Achievement coin reward mismatch on true_godhard! coins=" + str(save.coins))
+		get_tree().quit(1)
+		return
+
+	save.unlock_up_to_stage(58)
+	_on_start_stage(57)
+	var gate57: Dictionary = engine.find_obj_by_uuid("lv057_center_dual_gate")
+	if gate57.is_empty():
+		push_error("[SMOKE FAIL] Stage 57 missing lv057_center_dual_gate!")
+		get_tree().quit(1)
+		return
+	engine.signal_groups["g57_dual_cnt"] = 1
+	if _check_signal_gate_open(gate57) or not Sector1And2Mechanics.is_solid_collidable(gate57, engine.active_layer, engine.signal_groups):
+		push_error("[SMOKE FAIL] Stage 57 1/2 signal gate diverged or turned invisible while still solid!")
+		get_tree().quit(1)
+		return
+	engine.signal_groups["g57_dual_cnt"] = 2
+	if (not _check_signal_gate_open(gate57)) or Sector1And2Mechanics.is_solid_collidable(gate57, engine.active_layer, engine.signal_groups):
+		push_error("[SMOKE FAIL] Stage 57 2/2 signal gate did not open at reqCount=2!")
+		get_tree().quit(1)
+		return
+
+	# Test 5.0s `wall_phase` passing unimpeded through closed lethal laser gate + thick wall & expiring cleanly after 5.0s
+	engine.signal_groups["g57_dual_cnt"] = 1
+	save.coins = 500
+	var b_ph: Dictionary = shop.buy_one("wall_phase")
+	var b_fl: Dictionary = shop.buy_one("sky_wings")
+	ui.refresh_hud()
+	if not bool(b_ph.get("ok", false)) or not bool(b_fl.get("ok", false)) or not ui.hud_shop_hbox.visible:
+		push_error("[SMOKE FAIL] Purchased shop items did not appear on gameplay HUD bar!")
+		get_tree().quit(1)
+		return
+	var p57: Dictionary = _eng_get("player", {})
+	p57["x"] = float(gate57["x"]) - 36.0
+	p57["y"] = GridMath.gy_to_py(2.0, 0.0) - float(p57["h"])
+	ui._on_hud_item_slot_pressed("wall_phase")
+	if float(p57.get("phase_walk_timer", 0.0)) < 4.9:
+		push_error("[SMOKE FAIL] wall_phase HUD trigger did not start 5.0s timer!")
+		get_tree().quit(1)
+		return
+	for pf_i in range(32):
+		engine.step_frame(0.016, { "right": true })
+	if bool(p57.get("dead", false)) or float(p57["x"]) <= float(gate57["x"]) + float(gate57["w"]):
+		push_error("[SMOKE FAIL] 5.0s wall_phase failed to pass unimpeded through closed lethal laser gate! x=" + str(p57["x"]) + " gate_x=" + str(gate57["x"]))
+		get_tree().quit(1)
+		return
+	# Advance remaining >5.0s and verify both wall_phase and 5.0s sky_wings expire cleanly
+	p57["x"] = GridMath.gx_to_px(2.5)
+	p57["y"] = GridMath.gy_to_py(2.0, 0.0) - float(p57["h"])
+	ui._on_hud_item_slot_pressed("sky_wings")
+	if not bool(p57.get("has_flight", false)):
+		push_error("[SMOKE FAIL] 5.0s sky_wings HUD trigger did not activate flight!")
+		get_tree().quit(1)
+		return
+	for exp_i in range(330):
+		engine.step_frame(0.01667, {})
+	if float(p57.get("phase_walk_timer", 0.0)) > 0.01 or bool(p57.get("has_wall_phase", false)) or bool(p57.get("has_flight", false)):
+		push_error("[SMOKE FAIL] 5.0s timed consumables did not auto-expire after 5.0s! ph=" + str(p57.get("phase_walk_timer")) + " fl=" + str(p57.get("has_flight")) + " dead=" + str(p57.get("dead")) + " timers=" + str(shop.active_timers))
+		get_tree().quit(1)
+		return
+
+	# Test 5.5s Lethal Poison genuinely killing player at 0.0s
+	_on_start_stage(51)
+	var p_psn: Dictionary = _eng_get("player", {})
+	engine.apply_poison_infection(5.5)
+	if absf(float(p_psn.get("poison_timer", 0.0)) - 5.5) > 0.1:
+		push_error("[SMOKE FAIL] Poison infection did not start at 5.5s!")
+		get_tree().quit(1)
+		return
+	for ps_i in range(360):
+		engine.step_frame(0.01667, {})
+		if bool(p_psn.get("dead", false)):
+			break
+	if not bool(p_psn.get("dead", false)) or str(_eng_get("pending_death_cause", "")) != "poison":
+		push_error("[SMOKE FAIL] 5.5s poison mismatch! lv=" + str(_eng_get("lv_id", -1)) + " x=" + str(p_psn.get("x")) + " pt=" + str(p_psn.get("poison_timer")) + " dead=" + str(p_psn.get("dead", false)) + " cause=" + str(_eng_get("pending_death_cause", "")))
+		get_tree().quit(1)
+		return
+
+	# Restore clean fresh-install state after v5.4.0 tests
+	save.reset_progress_keep_prefs()
+	ui.refresh_hud()
 	for sp_clean2 in [SaveManager.PRIMARY_SAVE_PATH, SaveManager.BACKUP_SAVE_PATH, SaveManager.TEMP_SAVE_PATH, SaveManager.SAVE_PATH]:
 		if FileAccess.file_exists(sp_clean2):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(sp_clean2))
 
-	if ui.hud_tl_vbox.visible or ui.btn_hud_grid.visible or ui.btn_hud_next.visible:
-		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible in gameplay!")
+	if ui.hud_tl_vbox.visible or ui.btn_hud_grid.visible or ui.btn_hud_next.visible or ui.hud_shop_hbox.visible:
+		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible on fresh 0-stock state!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.3.0 | 150/150 levels + Stage 28 puzzle + Ceiling 0-snapback + Native 9-Slice UI verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.4.0 | 150/150 levels + Stage 57 2/2 gate + 5.0s Phase/Flight HUD + Ach Coins + 5.5s Lethal Poison verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
 	get_tree().quit(0)

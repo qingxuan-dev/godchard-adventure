@@ -130,7 +130,11 @@ var subtitle_overlay_canvas: Control
 var btn_hud_next: Button
 var btn_hud_reset: Button
 var btn_hud_hint: Button
+var btn_hud_shop: Button
 var btn_hud_gear: Button
+var hud_shop_hbox: HBoxContainer
+var hud_shop_slots: Dictionary = {}
+var last_shop_bar_sig: String = ""
 
 # High-Speed Multi-Touch & Vector Gamepad State
 var touch_overlay: Control
@@ -463,8 +467,10 @@ func sync_safe_area_and_layout() -> void:
 	if hud_tl_vbox != null:
 		hud_tl_vbox.position = Vector2(safe_left, safe_top)
 		hud_tl_vbox.visible = false
+	if hud_shop_hbox != null:
+		hud_shop_hbox.position = Vector2(safe_left, safe_top)
 	if hud_tr_hbox != null:
-		hud_tr_hbox.offset_left = -(safe_right + 190.0)
+		hud_tr_hbox.offset_left = -(safe_right + 250.0)
 		hud_tr_hbox.offset_right = -safe_right
 		hud_tr_hbox.offset_top = safe_top
 		hud_tr_hbox.offset_bottom = safe_top + 52.0
@@ -772,10 +778,19 @@ func _build_hud_view() -> void:
 	hud_tl_vbox.visible = false
 	btn_hud_grid.visible = false
 
+	# Top-Left Active Purchased Consumable Item HUD Bar (appears immediately whenever any item is bought or running!)
+	hud_shop_hbox = HBoxContainer.new()
+	hud_shop_hbox.position = Vector2(safe_left, safe_top)
+	hud_shop_hbox.add_theme_constant_override("separation", 8)
+	hud_shop_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_shop_hbox.visible = false
+	hud_view.add_child(hud_shop_hbox)
+	_build_hud_shop_item_slots()
+
 	hud_tr_hbox = HBoxContainer.new()
 	hud_tr_hbox.anchor_left = 1.0
 	hud_tr_hbox.anchor_right = 1.0
-	hud_tr_hbox.offset_left = -(safe_right + 190.0)
+	hud_tr_hbox.offset_left = -(safe_right + 250.0)
 	hud_tr_hbox.offset_right = -safe_right
 	hud_tr_hbox.offset_top = safe_top
 	hud_tr_hbox.offset_bottom = safe_top + 52.0
@@ -788,6 +803,10 @@ func _build_hud_view() -> void:
 	btn_hud_next.visible = false
 	btn_hud_next.pressed.connect(_on_hud_next_pressed)
 	hud_tr_hbox.add_child(btn_hud_next)
+
+	btn_hud_shop = _make_icon_slot_button("ui_coin_hud", 50.0, Color("#fbbf24"), "商城")
+	btn_hud_shop.pressed.connect(_on_hud_shop_pressed)
+	hud_tr_hbox.add_child(btn_hud_shop)
 
 	btn_hud_reset = _make_icon_slot_button("ui_restart", 50.0, Color("#4ade80"), "重开")
 	btn_hud_reset.pressed.connect(_on_hud_reset_pressed)
@@ -1033,6 +1052,139 @@ func _on_hud_hint_pressed() -> void:
 	audio.play_named("hint_popup", 1.02)
 	open_hint_modal()
 
+func _build_hud_shop_item_slots() -> void:
+	hud_shop_slots.clear()
+	if hud_shop_hbox == null or shop == null:
+		return
+	for ch in hud_shop_hbox.get_children():
+		ch.queue_free()
+	var item_order: Array[String] = [
+		"aegis_shield", "bomb_pack", "wall_phase", "sky_wings",
+		"golden_body", "bullet_plus", "sword_plus", "map_lens"
+	]
+	for iid in item_order:
+		var cat_it: Dictionary = shop.get_catalog_item(iid)
+		var ic_key: String = str(cat_it.get("icon", "ui_coin_hud"))
+		var b: Button = _make_icon_slot_button(ic_key, 48.0, Color("#fde047"), "")
+		b.visible = false
+		var bar_bg: ColorRect = ColorRect.new()
+		bar_bg.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		bar_bg.offset_left = 5.0
+		bar_bg.offset_right = -5.0
+		bar_bg.offset_top = 4.0
+		bar_bg.offset_bottom = 8.0
+		bar_bg.color = Color(0.02, 0.06, 0.14, 0.85)
+		bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar_bg.visible = false
+		b.add_child(bar_bg)
+		var bar_fill: ColorRect = ColorRect.new()
+		bar_fill.position = Vector2(5.0, 4.0)
+		bar_fill.size = Vector2(38.0, 4.0)
+		bar_fill.color = Color("#00f5ff")
+		bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar_fill.visible = false
+		b.add_child(bar_fill)
+		var bind_id: String = iid
+		b.pressed.connect(func() -> void: _on_hud_item_slot_pressed(bind_id))
+		hud_shop_hbox.add_child(b)
+		hud_shop_slots[iid] = {
+			"btn": b,
+			"bar_bg": bar_bg,
+			"bar_fill": bar_fill
+		}
+
+func _on_hud_shop_pressed() -> void:
+	if active_modal == "options" and options_tab == "shop":
+		close_all_modals()
+	else:
+		open_options_modal("shop")
+
+func _on_hud_item_slot_pressed(iid: String) -> void:
+	if shop == null or not in_game:
+		return
+	var p_now: Dictionary = _player_dict()
+	if p_now.is_empty() or bool(p_now.get("dead", false)):
+		return
+	if iid == "bomb_pack" and int(p_now.get("bombs", 0)) > 0:
+		touch_latched_press["bomb"] = true
+		audio.play_named("shoot", 1.05)
+		refresh_hud()
+		return
+	var res: Dictionary = shop.consume_for_current_stage(iid, p_now, true)
+	if bool(res.get("ok", false)):
+		var cat_d: Dictionary = shop.get_catalog_item(iid)
+		var nm_s: String = str(cat_d.get("enShort" if save.lang == "en" else "zhShort", iid))
+		audio.play_named("shield_up", 1.12)
+		if bool(res.get("timed", false)):
+			push_toast(_tr("⚡ 已激活一次性计时道具【%s】· 持续 5.0 秒！" % nm_s, "⚡ %s ACTIVE FOR 5.0s!" % nm_s), str(cat_d.get("icon", "ui_hint")), "#00f5ff")
+		else:
+			push_toast(_tr("★ 已启用一次性道具【%s】！" % nm_s, "★ %s DEPLOYED!" % nm_s), str(cat_d.get("icon", "ui_hint")), "#4ade80")
+		_eng_set_if_has("hud_dirty", true)
+		refresh_hud()
+	else:
+		audio.play_named("block", 0.95)
+
+func _sync_hud_shop_bar() -> void:
+	if hud_shop_hbox == null or shop == null:
+		return
+	if hud_shop_slots.is_empty():
+		_build_hud_shop_item_slots()
+	var p: Dictionary = _player_dict()
+	var any_vis: bool = false
+	for iid_v in hud_shop_slots.keys():
+		var iid: String = str(iid_v)
+		var slot: Dictionary = hud_shop_slots[iid]
+		var b: Button = slot["btn"]
+		var bar_bg: ColorRect = slot["bar_bg"]
+		var bar_fill: ColorRect = slot["bar_fill"]
+		var stock: int = shop.get_stock(iid)
+		var rem_t: float = shop.get_item_timer(iid)
+		var is_timed: bool = shop.is_timed_item(iid)
+		var show_slot: bool = false
+		var badge_s: String = ""
+		var active_glow: bool = false
+		if iid == "aegis_shield":
+			var sh_on: bool = (not p.is_empty()) and bool(p.get("shield", false)) and bool(p.get("from_shop_shield", false))
+			if sh_on:
+				show_slot = true
+				active_glow = true
+				badge_s = ("ON+%d" % stock) if stock > 0 else (_tr("护体", "ON"))
+			elif stock > 0:
+				show_slot = true
+				badge_s = "x%d" % stock
+		elif iid == "bomb_pack":
+			var b_armed: int = int(p.get("bombs", 0)) if not p.is_empty() else 0
+			if b_armed > 0 and (bool(p.get("shop_bomb_pending", false)) or stock > 0):
+				show_slot = true
+				active_glow = true
+				badge_s = _tr("投x%d" % b_armed, "B:%d" % b_armed)
+			elif stock > 0:
+				show_slot = true
+				badge_s = "x%d" % stock
+		elif is_timed:
+			if rem_t > 0.02:
+				show_slot = true
+				active_glow = true
+				badge_s = "%.1fs" % rem_t
+			elif stock > 0:
+				show_slot = true
+				badge_s = "x%d" % stock
+		b.visible = show_slot
+		if show_slot:
+			any_vis = true
+			_set_btn_badge(b, badge_s)
+			if is_timed and rem_t > 0.02:
+				bar_bg.visible = true
+				bar_fill.visible = true
+				var ratio: float = clampf(rem_t / ShopSystem.TIMED_ITEM_DURATION, 0.0, 1.0)
+				bar_fill.size.x = roundf(38.0 * ratio)
+				bar_fill.color = Color("#fb7185") if rem_t < 1.5 else Color("#00f5ff")
+			else:
+				bar_bg.visible = false
+				bar_fill.visible = false
+			b.modulate = Color(1.16, 1.14, 0.96, 1.0) if active_glow else Color.WHITE
+	hud_shop_hbox.visible = in_game and any_vis
+
 func _on_hud_gear_pressed() -> void:
 	audio.play_named("block", 1.0)
 	open_options_modal("config")
@@ -1164,6 +1316,7 @@ func refresh_hud() -> void:
 			else:
 				pc.visible = false
 
+	_sync_hud_shop_bar()
 	if hud_bars_canvas != null:
 		hud_bars_canvas.queue_redraw()
 
@@ -1260,7 +1413,7 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 		pad_buttons.append({ "action": "slash", "tex": "ui_btn_melee", "rect": Rect2(sx, top_mid_y, act_sz, act_sz), "label": "", "cluster": "action" })
 		pad_buttons.append({
 			"action": "sheathe",
-			"tex": "icon_sword",
+			"tex": "ui_btn_sheathe",
 			"rect": Rect2(ix, iy, sub_sz, sub_sz),
 			"label": sh_lbl,
 			"cluster": "action",
@@ -1293,7 +1446,10 @@ func _point_hits_any_slider(pt: Vector2) -> bool:
 	return false
 
 func _point_hits_any_hud_button(pt: Vector2) -> bool:
-	var btns: Array = [btn_hud_grid, btn_hud_next, btn_hud_reset, btn_hud_hint, btn_hud_gear]
+	var btns: Array = [btn_hud_grid, btn_hud_next, btn_hud_shop, btn_hud_reset, btn_hud_hint, btn_hud_gear]
+	for sl_v in hud_shop_slots.values():
+		var sld: Dictionary = sl_v
+		btns.append(sld.get("btn", null))
 	for b_var in btns:
 		var b: Button = b_var
 		if b != null and b.is_visible_in_tree() and b.get_global_rect().grow(10.0).has_point(pt):
@@ -1306,10 +1462,16 @@ func _try_secondary_finger_hud_tap(pt: Vector2) -> bool:
 	var pairs: Array = [
 		[btn_hud_grid, Callable(self, "_on_hud_grid_pressed")],
 		[btn_hud_next, Callable(self, "_on_hud_next_pressed")],
+		[btn_hud_shop, Callable(self, "_on_hud_shop_pressed")],
 		[btn_hud_reset, Callable(self, "_on_hud_reset_pressed")],
 		[btn_hud_hint, Callable(self, "_on_hud_hint_pressed")],
 		[btn_hud_gear, Callable(self, "_on_hud_gear_pressed")]
 	]
+	for iid_k in hud_shop_slots.keys():
+		var sl_d: Dictionary = hud_shop_slots[iid_k]
+		var sb: Button = sl_d.get("btn", null)
+		var bind_k: String = str(iid_k)
+		pairs.append([sb, func() -> void: _on_hud_item_slot_pressed(bind_k)])
 	for pr in pairs:
 		var b: Button = pr[0]
 		if b != null and b.is_visible_in_tree() and b.get_global_rect().grow(10.0).has_point(pt):
@@ -2898,7 +3060,7 @@ func _populate_shop_tab() -> void:
 	coin_lb.add_theme_color_override("font_color", Color("#fde047"))
 	top_hb.add_child(coin_lb)
 	var rule_lb: Label = Label.new()
-	rule_lb.text = _tr("【一次性消耗品】购买增加库存；在关卡内点击“使用”消耗1个且仅当前单局生效，过关或重开绝不跨关残留。", "[1-Use Consumables] Buy adds +1 stock; Use spends 1 for this attempt only — never persists to next stage.")
+	rule_lb.text = _tr("【一次性主动道具】购买后直接显示在局内左上角快捷栏！护盾/炸弹为单次触发消耗品；穿透(5秒无视一切障碍)、飞行(5秒自由飞行)等其余道具均为5秒计时一次性道具！", "[1-Use Active Items] Bought items appear on the top-left gameplay HUD! Shield/Bombs are 1-use event items; Phase, Flight & others are 5.0s timed 1-use items!")
 	rule_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rule_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rule_lb.add_theme_font_size_override("font_size", 12)
@@ -2928,7 +3090,7 @@ func _populate_shop_tab() -> void:
 		var iid: String = str(it.get("id", ""))
 		var price: int = maxi(25, int(it.get("price", 80)))
 		var stock: int = shop.get_stock(iid)
-		var used_here: bool = shop.has_used_in_stage(iid)
+		var used_here: bool = (not shop.can_consume_now(iid, p_cur, in_game)) and ((iid == "aegis_shield" and bool(p_cur.get("shield", false))) or (shop.is_timed_item(iid) and shop.get_item_timer(iid) > 0.05))
 
 		var row_pc: PanelContainer = PanelContainer.new()
 		row_pc.add_theme_stylebox_override("panel", _make_flat_box(Color("#081332"), Color("#4ade80") if used_here else Color("#1e3a8a"), 1, 8, 10, 8))
@@ -3015,7 +3177,16 @@ func _populate_ach_tab() -> void:
 	f_row.mouse_filter = Control.MOUSE_FILTER_PASS
 	f_row.add_theme_constant_override("separation", 8)
 	var sum_lb: Label = Label.new()
-	sum_lb.text = _tr("已解锁成就：%d / %d" % [unlocked_cnt, ach_list.size()], "Unlocked: %d / %d" % [unlocked_cnt, ach_list.size()])
+	var earned_bounty: int = 0
+	var total_bounty: int = 0
+	for ab_v in ach_list:
+		var ab_d: Dictionary = ab_v
+		var ab_id: String = str(ab_d.get("id", ""))
+		var ab_rc: int = int(ab_d.get("rewardCoins", SaveManager.get_ach_reward_coins(ab_id)))
+		total_bounty += ab_rc
+		if bool(save.achievements.get(ab_id, false)):
+			earned_bounty += ab_rc
+	sum_lb.text = _tr("已解锁：%d / %d  ·  成就赏金：%d / %d 金币" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty], "Unlocked: %d/%d · Bounty: %d/%d G" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty])
 	sum_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sum_lb.add_theme_color_override("font_color", Color("#fde047"))
 	sum_lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -3067,12 +3238,23 @@ func _populate_ach_tab() -> void:
 		var tvb: VBoxContainer = VBoxContainer.new()
 		tvb.mouse_filter = Control.MOUSE_FILTER_PASS
 		tvb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var rc_card: int = int(a.get("rewardCoins", SaveManager.get_ach_reward_coins(aid)))
+		var title_hb: HBoxContainer = HBoxContainer.new()
+		title_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var tl: Label = Label.new()
 		tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tl.text = str(a.get("enTitle" if save.lang == "en" else "zhTitle", aid))
 		tl.add_theme_font_size_override("font_size", 13)
-		tl.add_theme_color_override("font_color", Color("#fde047") if got else Color("#64748b"))
-		tvb.add_child(tl)
+		tl.add_theme_color_override("font_color", Color("#fde047") if got else Color("#94a3b8"))
+		title_hb.add_child(tl)
+		var rl: Label = Label.new()
+		rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		rl.text = _tr("+%d金币✓" % rc_card if got else "赏金+%dG" % rc_card, "+%dG ✓" % rc_card if got else "+%dG" % rc_card)
+		rl.add_theme_font_size_override("font_size", 11)
+		rl.add_theme_color_override("font_color", Color("#4ade80") if got else Color("#fbbf24"))
+		title_hb.add_child(rl)
+		tvb.add_child(title_hb)
 		var dl: Label = Label.new()
 		dl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -4117,6 +4299,8 @@ func refresh_language_and_assets() -> void:
 	btn_exit_img.texture_normal = _tex("btn_exit_en" if is_en else "btn_exit_zh")
 	_set_btn_badge(btn_hud_grid, "MAP" if is_en else "选关")
 	_set_btn_badge(btn_hud_next, "NXT" if is_en else "下关")
+	if btn_hud_shop != null:
+		_set_btn_badge(btn_hud_shop, "SHP" if is_en else "商城")
 	_set_btn_badge(btn_hud_reset, "RST" if is_en else "重开")
 	_sync_hint_button_lock_visual()
 	_set_btn_badge(btn_hud_gear, "CFG" if is_en else "设置")
@@ -4182,7 +4366,8 @@ func push_ach_toast(ach_id: String) -> void:
 	ach_toast_icon = icon_s
 	ach_toast_timer = 3.2
 	ach_toast_icon_rect.texture = _tex(icon_s)
-	ach_toast_lbl.text = _tr("★ 解锁成就：%s" % title_s, "★ ACHIEVEMENT: %s" % title_s)
+	var rc_toast: int = SaveManager.get_ach_reward_coins(ach_id)
+	ach_toast_lbl.text = _tr("★ 解锁成就：%s（赏金 +%d 金币！）" % [title_s, rc_toast], "★ ACHIEVEMENT: %s (+%d COINS!)" % [title_s, rc_toast])
 	ach_toast_panel.visible = true
 
 func step_ui(dt: float) -> void:
@@ -4267,7 +4452,7 @@ func step_ui(dt: float) -> void:
 		var need_refresh: bool = bool(_eng_get("hud_dirty", false))
 		if float(_eng_get("timer_left", -1.0)) >= 0.0:
 			need_refresh = true
-		if float(p_chk.get("golden_timer", 0.0)) > 0.0:
+		if float(p_chk.get("golden_timer", 0.0)) > 0.0 or (shop != null and not shop.active_timers.is_empty()):
 			need_refresh = true
 		if need_refresh:
 			_eng_set_if_has("hud_dirty", false)

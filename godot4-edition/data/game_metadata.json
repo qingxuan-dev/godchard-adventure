@@ -1,5 +1,5 @@
 {
-  "version": "5.3.0",
+  "version": "5.4.0",
   "assets": {
     "ach_alchemy": "assets/ach_alchemy.png",
     "ach_blades": "assets/ach_blades.png",
@@ -464,7 +464,9 @@
     "ui_slot_square": "assets/ui_slot_square.png",
     "ui_btn_close_x": "assets/ui_btn_close_x.png",
     "v2_glass_bulkhead": "assets/v2_glass_bulkhead.png",
-    "v2_time_bubble": "assets/v2_time_bubble.png"
+    "v2_time_bubble": "assets/v2_time_bubble.png",
+    "ui_btn_sheathe": "assets/ui_btn_sheathe.png",
+    "s3_shop_lens": "assets/s3_shop_lens.png"
   },
   "bgmFiles": {
     "title": "audio/bgm_title.ogg",
@@ -9068,67 +9070,108 @@
   },
   "shopCatalog": [
     {
-      "id": "bomb_pack",
-      "price": 100,
-      "icon": "bomb",
-      "zhName": "高爆炸弹补给包",
-      "enName": "ALCHEMY BOMB PACK",
-      "zhDesc": "【每关限用1次】在本关配发 1 枚高爆破墙炸弹，轰开裂纹石墙与强敌（同关重生不补发）。",
-      "enDesc": "[1 Use / Stage] Grants 1 Alchemy Bomb in this stage to blast walls & foes (no refill on retry)."
-    },
-    {
       "id": "aegis_shield",
-      "price": 150,
+      "price": 60,
+      "timed": false,
+      "duration": 0.0,
       "icon": "icon_shield",
       "zhName": "圣光护盾发生器",
-      "enName": "AEGIS SHIELD CORE",
-      "zhDesc": "【每关限用1次】在本关披挂 1 次能量护盾，弹反抵消一次陷阱或怪物致命伤（同关重生不复原）。",
-      "enDesc": "[1 Use / Stage] Deploys 1 Energy Shield in this stage to parry 1 lethal hit (no refill on retry)."
+      "enName": "AEGIS SHIELD",
+      "zhShort": "护盾",
+      "enShort": "SHIELD",
+      "zhDesc": "【一次性非计时道具】购买后显示在局内左上道具栏；点击激活 1 层能量护盾，抵挡一次陷阱或怪物致命伤后碎裂消失。",
+      "enDesc": "[1-Use Shield] Appears on HUD once bought; tap to deploy 1 Energy Shield that blocks 1 lethal hit."
     },
     {
-      "id": "bullet_plus",
-      "price": 220,
-      "icon": "s3_shop_bullet",
-      "zhName": "烈焰超导子弹强化",
-      "enName": "SUPER FLAME BULLETS",
-      "zhDesc": "【每关限用1次】本关激活 1 次大口径烈焰弹：双倍伤害、碎脆壁并打落刀云（阵亡或关闭后本关耗尽）。",
-      "enDesc": "[1 Use / Stage] Activates Flame Bullets once in this stage (spent for the stage upon death or unequip)."
-    },
-    {
-      "id": "sword_plus",
-      "price": 300,
-      "icon": "s3_shop_sword",
-      "zhName": "破魔圣剑·剑气强化",
-      "enName": "EXCALIBUR WAVE+",
-      "zhDesc": "【每关限用1次】本关激活 1 次破魔剑气强化：拓宽剑域、6点伤害并斩出黄金剑波（阵亡或关闭后本关耗尽）。",
-      "enDesc": "[1 Use / Stage] Activates Excalibur Wave+ once in this stage (spent for the stage upon death or unequip)."
-    },
-    {
-      "id": "golden_body",
-      "price": 380,
-      "icon": "s3_shop_gold",
-      "zhName": "不灭金身圣衣",
-      "enName": "GOLDEN INVINCIBILITY",
-      "zhDesc": "【每关限用1次】本关限开 1 次 10 秒黄金金身（按[G]或遇险自动护体；注意：落入深坑依然会死）！",
-      "enDesc": "[1 Use / Stage] 10s Golden Invincibility once per stage ([G] or auto-guard; falling into pits still kills)!"
+      "id": "bomb_pack",
+      "price": 50,
+      "timed": false,
+      "duration": 0.0,
+      "icon": "bomb",
+      "zhName": "高爆炼金炸弹包",
+      "enName": "ALCHEMY BOMBS",
+      "zhShort": "炸弹",
+      "enShort": "BOMB",
+      "zhDesc": "【一次性非计时道具】购买后显示在局内左上道具栏；点击消耗1包获得 2 枚破墙高爆炸弹，用尽即消失。",
+      "enDesc": "[1-Use Bomb Pack] Appears on HUD once bought; tap to arm 2 high-explosive bombs (consumed on use)."
     },
     {
       "id": "wall_phase",
-      "price": 480,
+      "price": 110,
+      "timed": true,
+      "duration": 5.0,
       "icon": "s3_shop_phase",
-      "zhName": "幻影穿墙术",
-      "enName": "PHANTOM WALL-PHASE",
-      "zhDesc": "【每关限用1次】本关激活 1 次灵体穿墙：水平穿过薄石墙与高管且不漏地板（阵亡或关闭后本关耗尽）。",
-      "enDesc": "[1 Use / Stage] Activates horizontal Wall-Phase once in this stage (spent upon death or unequip)."
+      "zhName": "虚空穿透斗篷（5秒）",
+      "enName": "VOID PHASE (5.0s)",
+      "zhShort": "穿透5s",
+      "enShort": "PHASE",
+      "zhDesc": "【一次性计时道具·5秒】点击局内图标立即进入 5.0 秒灵体穿透态：无视并直接穿过任何墙壁、激光门、尖刺、电锯与一切障碍物！",
+      "enDesc": "[1-Use Timed · 5.0s] Tap HUD icon for 5.0s full phase-walk through ANY wall, gate, spike, or obstacle!"
     },
     {
       "id": "sky_wings",
-      "price": 600,
+      "price": 120,
+      "timed": true,
+      "duration": 5.0,
       "icon": "icon_wing",
-      "zhName": "苍穹炼金飞翼",
-      "enName": "CELESTIAL FLIGHT WINGS",
-      "zhDesc": "【每关限用1次】本关激活 1 次空中连跳振翅飞行能力（阵亡或关闭后本关次数耗尽，下一关恢复）。",
-      "enDesc": "[1 Use / Stage] Activates Celestial Flight Wings once in this stage (resets on the next stage)."
+      "zhName": "苍穹喷气飞翼（5秒）",
+      "enName": "SKY WINGS (5.0s)",
+      "zhShort": "飞行5s",
+      "enShort": "FLY",
+      "zhDesc": "【一次性计时道具·5秒】点击局内图标立即展开 5.0 秒满燃推进飞翼：空中自由连跳振翅飞越深渊，5秒倒计时归零即销毁。",
+      "enDesc": "[1-Use Timed · 5.0s] Tap HUD icon for 5.0s unlimited mid-air flight propulsion; consumed when 5.0s expires."
+    },
+    {
+      "id": "golden_body",
+      "price": 95,
+      "timed": true,
+      "duration": 5.0,
+      "icon": "s3_shop_gold",
+      "zhName": "不灭金身圣衣（5秒）",
+      "enName": "GOLDEN AEGIS (5.0s)",
+      "zhShort": "金身5s",
+      "enShort": "GOLD",
+      "zhDesc": "【一次性计时道具·5秒】点击局内图标立即开启 5.0 秒黄金霸体无敌并瞬间净化剧毒（落入无底深渊除外），5秒后耗尽。",
+      "enDesc": "[1-Use Timed · 5.0s] Tap HUD icon for 5.0s Golden Invincibility & instant poison purge (pits still kill)."
+    },
+    {
+      "id": "bullet_plus",
+      "price": 75,
+      "timed": true,
+      "duration": 5.0,
+      "icon": "s3_shop_bullet",
+      "zhName": "烈焰超载弹幕（5秒）",
+      "enName": "OVERDRIVE SHOT (5.0s)",
+      "zhShort": "超载5s",
+      "enShort": "SHOT+",
+      "zhDesc": "【一次性计时道具·5秒】点击局内图标开启 5.0 秒烈焰穿透弹强化：高速贯穿破脆壁并击落暗刃云，5秒后耗尽。",
+      "enDesc": "[1-Use Timed · 5.0s] Tap HUD icon for 5.0s piercing flame shots that shatter brittle walls & blade clouds."
+    },
+    {
+      "id": "sword_plus",
+      "price": 85,
+      "timed": true,
+      "duration": 5.0,
+      "icon": "s3_shop_sword",
+      "zhName": "破魔圣剑觉醒（5秒）",
+      "enName": "EXCALIBUR BURST (5.0s)",
+      "zhShort": "圣剑5s",
+      "enShort": "SWORD+",
+      "zhDesc": "【一次性计时道具·5秒】点击局内图标开启 5.0 秒破魔重剑：超大剑域双倍暴击并斩出黄金剑气，5秒后耗尽。",
+      "enDesc": "[1-Use Timed · 5.0s] Tap HUD icon for 5.0s giant critical Excalibur slashes & golden blade waves."
+    },
+    {
+      "id": "map_lens",
+      "price": 55,
+      "timed": true,
+      "duration": 5.0,
+      "icon": "s3_shop_lens",
+      "zhName": "全息透视透镜（5秒）",
+      "enName": "X-RAY LENS (5.0s)",
+      "zhShort": "透视5s",
+      "enShort": "X-RAY",
+      "zhDesc": "【一次性计时道具·5秒】点击局内图标开启 5.0 秒全图战术透视：高亮显形隐形砖、伪墙、暗刃云与拟态假旗，5秒后耗尽。",
+      "enDesc": "[1-Use Timed · 5.0s] Tap HUD icon for 5.0s X-Ray reveal of invisible blocks, fake walls, blade clouds & mimics."
     }
   ],
   "achievements": [
@@ -9139,7 +9182,8 @@
       "zhTitle": "反向破局",
       "zhDesc": "识破第 01 关反向套路拿下首胜。",
       "enTitle": "THINK BACKWARDS",
-      "enDesc": "Outsmart Stage 01 and claim your first win."
+      "enDesc": "Outsmart Stage 01 and claim your first win.",
+      "rewardCoins": 25
     },
     {
       "id": "clear_5",
@@ -9148,7 +9192,8 @@
       "zhTitle": "初涉险境",
       "zhDesc": "累计实打实通关 5 个关卡。",
       "enTitle": "WARMING UP",
-      "enDesc": "Genuinely clear at least 5 stages."
+      "enDesc": "Genuinely clear at least 5 stages.",
+      "rewardCoins": 25
     },
     {
       "id": "ch1_clear",
@@ -9157,7 +9202,8 @@
       "zhTitle": "入门地狱毕业",
       "zhDesc": "通关第一章全部关卡（第 01–10 关）。",
       "enTitle": "CHAPTER 1 MASTER",
-      "enDesc": "Clear all stages in Chapter 1 (Lv.01–10)."
+      "enDesc": "Clear all stages in Chapter 1 (Lv.01–10).",
+      "rewardCoins": 65
     },
     {
       "id": "mid_survivor",
@@ -9166,7 +9212,8 @@
       "zhTitle": "深渊受苦家",
       "zhDesc": "累计实打实通关达到 15 个关卡。",
       "enTitle": "ABYSS SURVIVOR",
-      "enDesc": "Genuinely clear at least 15 stages."
+      "enDesc": "Genuinely clear at least 15 stages.",
+      "rewardCoins": 40
     },
     {
       "id": "ch2_clear",
@@ -9175,7 +9222,8 @@
       "zhTitle": "道具大师毕业",
       "zhDesc": "通关第二章全部关卡（第 11–20 关）。",
       "enTitle": "CHAPTER 2 MASTER",
-      "enDesc": "Clear all stages in Chapter 2 (Lv.11–20)."
+      "enDesc": "Clear all stages in Chapter 2 (Lv.11–20).",
+      "rewardCoins": 65
     },
     {
       "id": "clear_25",
@@ -9184,7 +9232,8 @@
       "zhTitle": "半程不屈者",
       "zhDesc": "完成全游戏半程，累计通关 25 个关卡。",
       "enTitle": "HALFWAY HERO",
-      "enDesc": "Reach the halfway mark by clearing 25 stages."
+      "enDesc": "Reach the halfway mark by clearing 25 stages.",
+      "rewardCoins": 65
     },
     {
       "id": "lv30_citadel",
@@ -9193,7 +9242,8 @@
       "zhTitle": "三层要塞征服者",
       "zhDesc": "攻克第 30 关超长立体关卡「三层垂直要塞」。",
       "enTitle": "CITADEL BREAKER",
-      "enDesc": "Conquer Stage 30 Tri-Deck Citadel."
+      "enDesc": "Conquer Stage 30 Tri-Deck Citadel.",
+      "rewardCoins": 65
     },
     {
       "id": "ch3_clear",
@@ -9202,7 +9252,8 @@
       "zhTitle": "深渊阶段毕业",
       "zhDesc": "通关第三章全部关卡（第 21–30 关）。",
       "enTitle": "CHAPTER 3 MASTER",
-      "enDesc": "Clear all stages in Chapter 3 (Lv.21–30)."
+      "enDesc": "Clear all stages in Chapter 3 (Lv.21–30).",
+      "rewardCoins": 65
     },
     {
       "id": "lv35_paradox",
@@ -9211,7 +9262,8 @@
       "zhTitle": "跨越悖论神殿",
       "zhDesc": "破解三道时间沙漏涵洞，通关第 35 关「时间悖论」。",
       "enTitle": "PARADOX TAMER",
-      "enDesc": "Master all 3 hourglasses to clear Stage 35."
+      "enDesc": "Master all 3 hourglasses to clear Stage 35.",
+      "rewardCoins": 65
     },
     {
       "id": "lv38_highway",
@@ -9220,7 +9272,8 @@
       "zhTitle": "极速甩尾王",
       "zhDesc": "在机甲巨骷髅追击下通关第 38 关高速长廊。",
       "enTitle": "HIGHWAY OUTRUNNER",
-      "enDesc": "Outrun the Mecha-Skull Boss in Stage 38."
+      "enDesc": "Outrun the Mecha-Skull Boss in Stage 38.",
+      "rewardCoins": 65
     },
     {
       "id": "lv40_museum",
@@ -9229,7 +9282,8 @@
       "zhTitle": "恶意馆长终结者",
       "zhDesc": "连闯六大展馆机关，攻克第 40 关「恶意博物馆」。",
       "enTitle": "MUSEUM CURATOR",
-      "enDesc": "Conquer all 6 halls of Stage 40 Grand Museum."
+      "enDesc": "Conquer all 6 halls of Stage 40 Grand Museum.",
+      "rewardCoins": 65
     },
     {
       "id": "ch4_clear",
@@ -9238,7 +9292,8 @@
       "zhTitle": "恶意升华毕业",
       "zhDesc": "通关第四章全部关卡（第 31–40 关）。",
       "enTitle": "CHAPTER 4 MASTER",
-      "enDesc": "Clear all stages in Chapter 4 (Lv.31–40)."
+      "enDesc": "Clear all stages in Chapter 4 (Lv.31–40).",
+      "rewardCoins": 65
     },
     {
       "id": "clear_45",
@@ -9247,7 +9302,8 @@
       "zhTitle": "终局前夜",
       "zhDesc": "累计通关达到 45 个关卡，直逼天台王座。",
       "enTitle": "DAWN OF FINALE",
-      "enDesc": "Clear 45 stages and approach the final spire."
+      "enDesc": "Clear 45 stages and approach the final spire.",
+      "rewardCoins": 65
     },
     {
       "id": "lv48_duel",
@@ -9256,7 +9312,8 @@
       "zhTitle": "暴打无良主策",
       "zhDesc": "顶住空投与追踪花双重夹击，通关第 48 关「作者对决」。",
       "enTitle": "DEV DEFEATED",
-      "enDesc": "Beat the shameless creator in Stage 48."
+      "enDesc": "Beat the shameless creator in Stage 48.",
+      "rewardCoins": 65
     },
     {
       "id": "lv49_penult",
@@ -9265,7 +9322,8 @@
       "zhTitle": "三轮轮回破壁人",
       "zhDesc": "通关第 49 关三轮递增循环要塞。",
       "enTitle": "LOOP BREAKER",
-      "enDesc": "Survive all 3 escalating loops in Stage 49."
+      "enDesc": "Survive all 3 escalating loops in Stage 49.",
+      "rewardCoins": 65
     },
     {
       "id": "true_godhard",
@@ -9274,7 +9332,8 @@
       "zhTitle": "哥查德真神",
       "zhDesc": "通关全部 50 关，在纯白空房间夺回逻辑核心！",
       "enTitle": "TRUE GODCHARD",
-      "enDesc": "Clear all 50 stages and reclaim the Logic Core!"
+      "enDesc": "Clear all 50 stages and reclaim the Logic Core!",
+      "rewardCoins": 120
     },
     {
       "id": "iq_250",
@@ -9283,7 +9342,8 @@
       "zhTitle": "五星完美天才",
       "zhDesc": "任意关卡零失误一次过关，斩获五星完美评价。",
       "enTitle": "5-STAR GENIUS",
-      "enDesc": "Clear any stage with 0 fails (★★★★★)."
+      "enDesc": "Clear any stage with 0 fails (★★★★★).",
+      "rewardCoins": 40
     },
     {
       "id": "stars_3_x5",
@@ -9292,7 +9352,8 @@
       "zhTitle": "五星连珠",
       "zhDesc": "累计在 5 个关卡中拿下五星完美评价。",
       "enTitle": "5 PERFECT STAGES",
-      "enDesc": "Earn 5-star perfect ratings on 5 stages."
+      "enDesc": "Earn 5-star perfect ratings on 5 stages.",
+      "rewardCoins": 40
     },
     {
       "id": "stars_3_x10",
@@ -9301,7 +9362,8 @@
       "zhTitle": "十全智者",
       "zhDesc": "累计在 10 个关卡中拿下五星完美评价。",
       "enTitle": "10 PERFECT STAGES",
-      "enDesc": "Earn 5-star perfect ratings on 10 stages."
+      "enDesc": "Earn 5-star perfect ratings on 10 stages.",
+      "rewardCoins": 65
     },
     {
       "id": "stars_3_x20",
@@ -9310,7 +9372,8 @@
       "zhTitle": "赛博最强大脑",
       "zhDesc": "累计在 20 个关卡中拿下五星完美评价。",
       "enTitle": "20 PERFECT STAGES",
-      "enDesc": "Earn 5-star perfect ratings on 20 stages."
+      "enDesc": "Earn 5-star perfect ratings on 20 stages.",
+      "rewardCoins": 65
     },
     {
       "id": "stars_3_x35",
@@ -9319,7 +9382,8 @@
       "zhTitle": "零失误大宗师",
       "zhDesc": "累计在 35 个关卡中拿下五星完美评价。",
       "enTitle": "35 PERFECT STAGES",
-      "enDesc": "Earn 5-star perfect ratings on 35 stages."
+      "enDesc": "Earn 5-star perfect ratings on 35 stages.",
+      "rewardCoins": 120
     },
     {
       "id": "stars_3_all50",
@@ -9328,7 +9392,8 @@
       "zhTitle": "250星满贯神话",
       "zhDesc": "全 50 关全部达成五星完美大满贯！",
       "enTitle": "250-STAR MYTH",
-      "enDesc": "Achieve 5-star perfection across all 50 stages!"
+      "enDesc": "Achieve 5-star perfection across all 50 stages!",
+      "rewardCoins": 120
     },
     {
       "id": "total_stars_30",
@@ -9337,7 +9402,8 @@
       "zhTitle": "星光收集者",
       "zhDesc": "全存档累计收集达到 30 颗通关星星。",
       "enTitle": "30 STARS COLLECTED",
-      "enDesc": "Collect 30 total stars across stages."
+      "enDesc": "Collect 30 total stars across stages.",
+      "rewardCoins": 40
     },
     {
       "id": "total_stars_75",
@@ -9346,7 +9412,8 @@
       "zhTitle": "璀璨星河",
       "zhDesc": "全存档累计收集达到 75 颗通关星星。",
       "enTitle": "75 STARS COLLECTED",
-      "enDesc": "Collect 75 total stars across stages."
+      "enDesc": "Collect 75 total stars across stages.",
+      "rewardCoins": 65
     },
     {
       "id": "total_stars_120",
@@ -9355,7 +9422,8 @@
       "zhTitle": "星冕大魔导",
       "zhDesc": "全存档累计收集达到 120 颗通关星星。",
       "enTitle": "120 STARS COLLECTED",
-      "enDesc": "Collect 120 total stars across stages."
+      "enDesc": "Collect 120 total stars across stages.",
+      "rewardCoins": 65
     },
     {
       "id": "zero_iq_clear",
@@ -9364,7 +9432,8 @@
       "zhTitle": "智商归零亦通关",
       "zhDesc": "本关智商扣至 0 或负数后依然头铁闯过终点。",
       "enTitle": "ZERO-IQ VICTORY",
-      "enDesc": "Clear a stage with 0 or negative IQ remaining."
+      "enDesc": "Clear a stage with 0 or negative IQ remaining.",
+      "rewardCoins": 40
     },
     {
       "id": "neg_500_clear",
@@ -9373,7 +9442,8 @@
       "zhTitle": "负 500 智商战神",
       "zhDesc": "单关智商跌破 -500 仍不放弃并最终过关！",
       "enTitle": "-500 IQ BERSERKER",
-      "enDesc": "Clear a stage after dropping to -500 IQ or below!"
+      "enDesc": "Clear a stage after dropping to -500 IQ or below!",
+      "rewardCoins": 65
     },
     {
       "id": "speed_clear",
@@ -9382,7 +9452,8 @@
       "zhTitle": "闪电速通客",
       "zhDesc": "单次尝试在 15 秒内干净利落通关任意关卡。",
       "enTitle": "SPEEDRUNNER",
-      "enDesc": "Clear any stage in under 15 seconds."
+      "enDesc": "Clear any stage in under 15 seconds.",
+      "rewardCoins": 40
     },
     {
       "id": "toxic_alchemist",
@@ -9391,7 +9462,8 @@
       "zhTitle": "以毒攻毒炼金师",
       "zhDesc": "中毒状态下触碰骷髅红花，反向合成破墙炸弹。",
       "enTitle": "TOXIC ALCHEMIST",
-      "enDesc": "Touch a lethal flower while poisoned to brew a bomb."
+      "enDesc": "Touch a lethal flower while poisoned to brew a bomb.",
+      "rewardCoins": 40
     },
     {
       "id": "antidote_gold",
@@ -9400,7 +9472,8 @@
       "zhTitle": "百毒不侵金身",
       "zhDesc": "中毒后踩中解毒底座，化身无敌金身横扫花海。",
       "enTitle": "ANTIDOTE AEGIS",
-      "enDesc": "Step on an Antidote Pad while poisoned for invincibility."
+      "enDesc": "Step on an Antidote Pad while poisoned for invincibility.",
+      "rewardCoins": 40
     },
     {
       "id": "domino_bomber",
@@ -9409,7 +9482,8 @@
       "zhTitle": "多米诺爆破专家",
       "zhDesc": "引爆地面连锁炸弹群，连锁轰塌重型堡垒墙。",
       "enTitle": "DOMINO DEMOLITION",
-      "enDesc": "Trigger a chain-bomb domino blast."
+      "enDesc": "Trigger a chain-bomb domino blast.",
+      "rewardCoins": 40
     },
     {
       "id": "mirror_bounce",
@@ -9418,7 +9492,8 @@
       "zhTitle": "小心流弹！",
       "zhDesc": "发射剑波或火焰弹在镜面墙上触发高速反弹。",
       "enTitle": "RICOCHET ALERT",
-      "enDesc": "Bounce a projectile off a reflective mirror wall."
+      "enDesc": "Bounce a projectile off a reflective mirror wall.",
+      "rewardCoins": 40
     },
     {
       "id": "mirror_bankshot",
@@ -9427,7 +9502,8 @@
       "zhTitle": "台球大师破晶门",
       "zhDesc": "用镜面折射回弹的超速弹击碎正面免疫的晶化闸门。",
       "enTitle": "BANK-SHOT SNIPER",
-      "enDesc": "Shatter a prism door using a mirror-reflected shot."
+      "enDesc": "Shatter a prism door using a mirror-reflected shot.",
+      "rewardCoins": 40
     },
     {
       "id": "missile_rider",
@@ -9436,7 +9512,8 @@
       "zhTitle": "导弹顺风车",
       "zhDesc": "精准踩在飞行导弹背部搭顺风车飞跃深渊。",
       "enTitle": "MISSILE SURFER",
-      "enDesc": "Surf safely on the back of a live missile."
+      "enDesc": "Surf safely on the back of a live missile.",
+      "rewardCoins": 40
     },
     {
       "id": "grav_walker",
@@ -9445,7 +9522,8 @@
       "zhTitle": "牛顿的眼泪",
       "zhDesc": "踩中反重力红箭头，倒立吸附在天花板上奔跑。",
       "enTitle": "GRAVITY DEFIER",
-      "enDesc": "Flip gravity and walk upside-down on the ceiling."
+      "enDesc": "Flip gravity and walk upside-down on the ceiling.",
+      "rewardCoins": 40
     },
     {
       "id": "time_rewinder",
@@ -9454,7 +9532,8 @@
       "zhTitle": "时间刺客",
       "zhDesc": "触碰时间沙漏回溯至 2.4 秒前的位置并开启激光门。",
       "enTitle": "TIME REWINDER",
-      "enDesc": "Rewind 2.4s via an Hourglass to unlock a laser gate."
+      "enDesc": "Rewind 2.4s via an Hourglass to unlock a laser gate.",
+      "rewardCoins": 40
     },
     {
       "id": "clock_stopper",
@@ -9463,7 +9542,8 @@
       "zhTitle": "时间冻结者",
       "zhDesc": "击碎齿轮时停钟或停表金钟改写关卡时间法则。",
       "enTitle": "CHRONO SHATTERER",
-      "enDesc": "Shoot a gear or golden clock to stop or freeze time."
+      "enDesc": "Shoot a gear or golden clock to stop or freeze time.",
+      "rewardCoins": 40
     },
     {
       "id": "light_keeper",
@@ -9472,7 +9552,8 @@
       "zhTitle": "暗夜守灯人",
       "zhDesc": "在黑夜视野关卡中击碎灯塔钟重新点亮全场。",
       "enTitle": "LIGHTHOUSE KEEPER",
-      "enDesc": "Shoot a Lighthouse Clock to banish darkness."
+      "enDesc": "Shoot a Lighthouse Clock to banish darkness.",
+      "rewardCoins": 40
     },
     {
       "id": "shield_saver",
@@ -9481,7 +9562,8 @@
       "zhTitle": "护盾救我狗命",
       "zhDesc": "用能量护盾成功抵挡一次尖刺、怪物或反弹弹致命伤。",
       "enTitle": "SAVED BY SHIELD",
-      "enDesc": "Block a lethal hit with your energy shield."
+      "enDesc": "Block a lethal hit with your energy shield.",
+      "rewardCoins": 40
     },
     {
       "id": "multi_jumper",
@@ -9490,7 +9572,8 @@
       "zhTitle": "踏空飞燕",
       "zhDesc": "在半空中施展二段跳或三段跳二次拔高。",
       "enTitle": "MULTI-JUMPER",
-      "enDesc": "Perform a mid-air double or triple jump."
+      "enDesc": "Perform a mid-air double or triple jump.",
+      "rewardCoins": 40
     },
     {
       "id": "cyber_wings",
@@ -9499,7 +9582,8 @@
       "zhTitle": "赛博飞翼",
       "zhDesc": "拾取飞翼道具在夜空中自由振翅滑翔。",
       "enTitle": "CYBER WINGS",
-      "enDesc": "Acquire Cyber Wings and fly freely."
+      "enDesc": "Acquire Cyber Wings and fly freely.",
+      "rewardCoins": 40
     },
     {
       "id": "pipe_traveler",
@@ -9508,7 +9592,8 @@
       "zhTitle": "下水道观光客",
       "zhDesc": "钻入赛博传送管道完成跨区域空间跃迁。",
       "enTitle": "PIPE WARPER",
-      "enDesc": "Warp through a cyber teleportation pipe."
+      "enDesc": "Warp through a cyber teleportation pipe.",
+      "rewardCoins": 40
     },
     {
       "id": "shuttle_rider",
@@ -9517,7 +9602,8 @@
       "zhTitle": "云霄升降客",
       "zhDesc": "搭乘水平穿梭板或垂直升降梯跨越深谷高台。",
       "enTitle": "CYBER COMMUTER",
-      "enDesc": "Ride a moving shuttle or vertical cyber-elevator."
+      "enDesc": "Ride a moving shuttle or vertical cyber-elevator.",
+      "rewardCoins": 40
     },
     {
       "id": "gem_knight",
@@ -9526,7 +9612,8 @@
       "zhTitle": "皇家护宝使",
       "zhDesc": "按严格顺序集齐宝石献给挑剔的公主并获准放行。",
       "enTitle": "ROYAL GEM KNIGHT",
-      "enDesc": "Deliver gems in exact order to satisfy the Princess."
+      "enDesc": "Deliver gems in exact order to satisfy the Princess.",
+      "rewardCoins": 40
     },
     {
       "id": "first_blood",
@@ -9535,7 +9622,8 @@
       "zhTitle": "初交学费",
       "zhDesc": "首次在关卡中阵亡，痛失人生第一个 50 点智商。",
       "enTitle": "TUITION PAID",
-      "enDesc": "Die for the first time and lose 50 IQ."
+      "enDesc": "Die for the first time and lose 50 IQ.",
+      "rewardCoins": 25
     },
     {
       "id": "five_deaths",
@@ -9544,7 +9632,8 @@
       "zhTitle": "策划的怜悯",
       "zhDesc": "单关失败满 5 次，触发墨镜赛博猫的通关攻略弹窗。",
       "enTitle": "DEV'S PITY",
-      "enDesc": "Fail 5 times in one stage to summon the walkthrough."
+      "enDesc": "Fail 5 times in one stage to summon the walkthrough.",
+      "rewardCoins": 25
     },
     {
       "id": "deaths_25",
@@ -9553,7 +9642,8 @@
       "zhTitle": "百折不挠",
       "zhDesc": "全存档累计阵亡达到 25 次，愈挫愈勇。",
       "enTitle": "25 FAILS VETERAN",
-      "enDesc": "Accumulate 25 total deaths across your crusade."
+      "enDesc": "Accumulate 25 total deaths across your crusade.",
+      "rewardCoins": 40
     },
     {
       "id": "deaths_60",
@@ -9562,7 +9652,8 @@
       "zhTitle": "墓碑批发商",
       "zhDesc": "全存档累计阵亡达到 60 次，墓碑铺满哥查德。",
       "enTitle": "60 GRAVESTONES",
-      "enDesc": "Accumulate 60 total deaths across all stages."
+      "enDesc": "Accumulate 60 total deaths across all stages.",
+      "rewardCoins": 65
     },
     {
       "id": "deaths_100",
@@ -9571,7 +9662,8 @@
       "zhTitle": "智商欠费 VIP",
       "zhDesc": "全存档累计阵亡达到 100 次，墨镜猫起立敬礼！",
       "enTitle": "100 FAILS LEGEND",
-      "enDesc": "Hit 100 total deaths—the Cyber-Cat salutes you!"
+      "enDesc": "Hit 100 total deaths—the Cyber-Cat salutes you!",
+      "rewardCoins": 65
     },
     {
       "id": "fake_flag",
@@ -9580,7 +9672,8 @@
       "zhTitle": "……想得美！",
       "zhDesc": "亲身体验假终点旗帜 0.5 秒欢呼后的光速打脸。",
       "enTitle": "SIKE! FAKE FLAG",
-      "enDesc": "Fall for a fake goal flag celebration trap."
+      "enDesc": "Fall for a fake goal flag celebration trap.",
+      "rewardCoins": 25
     },
     {
       "id": "teleport_troll",
@@ -9589,7 +9682,8 @@
       "zhTitle": "一夜回到解放前",
       "zhDesc": "误触回城假旗被瞬间传送回关卡起点。",
       "enTitle": "BACK TO SPAWN",
-      "enDesc": "Touch a warp-trap flag and get sent back to start."
+      "enDesc": "Touch a warp-trap flag and get sent back to start.",
+      "rewardCoins": 25
     },
     {
       "id": "shy_flag_chase",
@@ -9598,7 +9692,8 @@
       "zhTitle": "别跑啊终点旗！",
       "zhDesc": "伸手摸旗时触发害羞真旗的瞬移躲闪！",
       "enTitle": "COME BACK HERE!",
-      "enDesc": "Make a shy real goal flag hop away from you!"
+      "enDesc": "Make a shy real goal flag hop away from you!",
+      "rewardCoins": 25
     },
     {
       "id": "goblin_scam",
@@ -9607,7 +9702,8 @@
       "zhTitle": "黑店受害者",
       "zhDesc": "在奸商门店乖乖掏金币购物结果被当场坑杀。",
       "enTitle": "NO REFUNDS!",
-      "enDesc": "Pay coins at a shady shop only to get blown up."
+      "enDesc": "Pay coins at a shady shop only to get blown up.",
+      "rewardCoins": 25
     },
     {
       "id": "sign_betrayal",
@@ -9616,7 +9712,8 @@
       "zhTitle": "绝不信路牌",
       "zhDesc": "被藏刀路牌背刺或被高空坠落路牌砸扁一次。",
       "enTitle": "TRUST NO SIGNPOST",
-      "enDesc": "Get betrayed by a knife signpost or falling sign."
+      "enDesc": "Get betrayed by a knife signpost or falling sign.",
+      "rewardCoins": 25
     },
     {
       "id": "shadow_crash",
@@ -9625,7 +9722,8 @@
       "zhTitle": "死于过去的自己",
       "zhDesc": "在残影关卡撞上 1.8 秒前的紫色残影同归于尽。",
       "enTitle": "PARADOX CRASH",
-      "enDesc": "Collide with your own 1.8s-delayed shadow clone."
+      "enDesc": "Collide with your own 1.8s-delayed shadow clone.",
+      "rewardCoins": 25
     },
     {
       "id": "comic_reader",
@@ -9634,7 +9732,8 @@
       "zhTitle": "哥查德秘史读者",
       "zhDesc": "在系统终端翻阅完 6 幕《哥查德冒险连环画》。",
       "enTitle": "LORE HISTORIAN",
-      "enDesc": "View all 6 panels of the Godchard visual comic."
+      "enDesc": "View all 6 panels of the Godchard visual comic.",
+      "rewardCoins": 25
     },
     {
       "id": "s2_enter",
@@ -9643,7 +9742,8 @@
       "zhTitle": "踏入根源层",
       "zhDesc": "通关第 51 关，正式开启第二板块「根源覆写」征程。",
       "enTitle": "INTO THE ROOT",
-      "enDesc": "Clear Stage 51 and begin Sector 2: Root Override."
+      "enDesc": "Clear Stage 51 and begin Sector 2: Root Override.",
+      "rewardCoins": 25
     },
     {
       "id": "ch6_clear",
@@ -9652,7 +9752,8 @@
       "zhTitle": "信号断层突破",
       "zhDesc": "击败信号风暴核心，通关第六章全部关卡（51–60）。",
       "enTitle": "SIGNAL RESTORED",
-      "enDesc": "Defeat Signal Storm Core & clear Chapter 6 (51–60)."
+      "enDesc": "Defeat Signal Storm Core & clear Chapter 6 (51–60).",
+      "rewardCoins": 65
     },
     {
       "id": "lv67_mech",
@@ -9661,7 +9762,8 @@
       "zhTitle": "拆机甲像拆快递",
       "zhDesc": "按模块顺序拆毁第 67 关重组机甲护卫。",
       "enTitle": "MECH DISMANTLER",
-      "enDesc": "Dismantle the Reassembly Mech in Stage 67."
+      "enDesc": "Dismantle the Reassembly Mech in Stage 67.",
+      "rewardCoins": 65
     },
     {
       "id": "ch7_clear",
@@ -9670,7 +9772,8 @@
       "zhTitle": "钢铁王冠粉碎者",
       "zhDesc": "击败机械统御者，通关第七章全部关卡（61–70）。",
       "enTitle": "IRON CROWN BROKEN",
-      "enDesc": "Defeat Mecha Sovereign & clear Chapter 7 (61–70)."
+      "enDesc": "Defeat Mecha Sovereign & clear Chapter 7 (61–70).",
+      "rewardCoins": 65
     },
     {
       "id": "ch8_clear",
@@ -9679,7 +9782,8 @@
       "zhTitle": "穿越像素之墙",
       "zhDesc": "击破裂界核心，通关第八章全部关卡（71–80）。",
       "enTitle": "BEYOND THE PIXELS",
-      "enDesc": "Shatter Fracture Core & clear Chapter 8 (71–80)."
+      "enDesc": "Shatter Fracture Core & clear Chapter 8 (71–80).",
+      "rewardCoins": 65
     },
     {
       "id": "lv88_pursuit",
@@ -9688,7 +9792,8 @@
       "zhTitle": "甩开钟表死神",
       "zhDesc": "在第 88 关钟骷髅三段高速追猎中全身而退。",
       "enTitle": "OUTRUN TIME ITSELF",
-      "enDesc": "Survive Chrono-Skull Pursuit in Stage 88."
+      "enDesc": "Survive Chrono-Skull Pursuit in Stage 88.",
+      "rewardCoins": 65
     },
     {
       "id": "ch9_clear",
@@ -9697,7 +9802,8 @@
       "zhTitle": "时间线归一者",
       "zhDesc": "击败时间统御者，通关第九章全部关卡（81–90）。",
       "enTitle": "TIMELINE CONVERGED",
-      "enDesc": "Defeat Chrono Regent & clear Chapter 9 (81–90)."
+      "enDesc": "Defeat Chrono Regent & clear Chapter 9 (81–90).",
+      "rewardCoins": 65
     },
     {
       "id": "lv98_arena",
@@ -9706,7 +9812,8 @@
       "zhTitle": "掀翻管理员办公室",
       "zhDesc": "攻破四角根源终端，赢下第 98 关管理员竞技场。",
       "enTitle": "OFFICE EVICTION",
-      "enDesc": "Conquer Administrator Arena in Stage 98."
+      "enDesc": "Conquer Administrator Arena in Stage 98.",
+      "rewardCoins": 65
     },
     {
       "id": "godchard_100",
@@ -9715,7 +9822,8 @@
       "zhTitle": "百关根源真神",
       "zhDesc": "击败管理员 NULL，通关完整 100 关解锁真结局！",
       "enTitle": "ROOT OVERRIDE GOD",
-      "enDesc": "Defeat NULL and clear all 100 stages for the True Ending!"
+      "enDesc": "Defeat NULL and clear all 100 stages for the True Ending!",
+      "rewardCoins": 120
     },
     {
       "id": "stars_5_x60",
@@ -9724,7 +9832,8 @@
       "zhTitle": "六十星辉宗师",
       "zhDesc": "累计在 60 个关卡中斩获五星完美评价。",
       "enTitle": "60 PERFECT STAGES",
-      "enDesc": "Achieve 5-star perfection on 60 stages."
+      "enDesc": "Achieve 5-star perfection on 60 stages.",
+      "rewardCoins": 120
     },
     {
       "id": "total_stars_300",
@@ -9733,7 +9842,8 @@
       "zhTitle": "三百星河霸主",
       "zhDesc": "全存档累计收集达到 300 颗通关星星。",
       "enTitle": "300 STARS LEGEND",
-      "enDesc": "Collect 300 total stars across Sector 1 & 2."
+      "enDesc": "Collect 300 total stars across Sector 1 & 2.",
+      "rewardCoins": 120
     },
     {
       "id": "signal_hacker",
@@ -9742,7 +9852,8 @@
       "zhTitle": "光纤信号黑客",
       "zhDesc": "用剑波激活青色信号节点接通光纤门锁。",
       "enTitle": "SIGNAL HACKER",
-      "enDesc": "Activate a fiber-optic Signal Node with a sword wave."
+      "enDesc": "Activate a fiber-optic Signal Node with a sword wave.",
+      "rewardCoins": 40
     },
     {
       "id": "polarity_pro",
@@ -9751,7 +9862,8 @@
       "zhTitle": "磁极调度大师",
       "zhDesc": "切换蓝/橙双极磁场驱动金属方块搭桥开路。",
       "enTitle": "POLARITY ENGINEER",
-      "enDesc": "Switch magnetic polarity to move a Polarity Block."
+      "enDesc": "Switch magnetic polarity to move a Polarity Block.",
+      "rewardCoins": 40
     },
     {
       "id": "layer_walker",
@@ -9760,7 +9872,8 @@
       "zhTitle": "双层裂界行者",
       "zhDesc": "通过双环切层终端在前景层与背景层之间自由穿梭。",
       "enTitle": "DUAL-LAYER WALKER",
-      "enDesc": "Shift cleanly between Foreground and Background layers."
+      "enDesc": "Shift cleanly between Foreground and Background layers.",
+      "rewardCoins": 40
     },
     {
       "id": "chrono_drifter",
@@ -9769,7 +9882,8 @@
       "zhTitle": "子弹时间漫步",
       "zhDesc": "踏入局部时间减速泡，在慢速弹幕与机关间从容穿行。",
       "enTitle": "TIME BUBBLE DRIFTER",
-      "enDesc": "Step inside a Time Bubble while hazards slow to a crawl."
+      "enDesc": "Step inside a Time Bubble while hazards slow to a crawl.",
+      "rewardCoins": 40
     },
     {
       "id": "shard_hunter",
@@ -9778,7 +9892,18 @@
       "zhTitle": "裂界记忆收藏家",
       "zhDesc": "在第二板块隐藏支线中收集至少 3 枚记忆碎片。",
       "enTitle": "MEMORY COLLECTOR",
-      "enDesc": "Collect at least 3 hidden Memory Shards in Sector 2."
+      "enDesc": "Collect at least 3 hidden Memory Shards in Sector 2.",
+      "rewardCoins": 40
+    },
+    {
+      "id": "godchard_150",
+      "cat": "prog",
+      "icon": "ach_grand50",
+      "zhTitle": "百五晴空至高神",
+      "zhDesc": "通关全部 150 关高密度恶意大冒险，登顶晴空圣殿王座！",
+      "enTitle": "150-STAGE ARCADIA SUPREME",
+      "enDesc": "Conquer all 150 kaizo stages and claim the Arcadia Solar Throne!",
+      "rewardCoins": 120
     }
   ],
   "loreDatasets": {
@@ -10651,8 +10776,8 @@
       "en": "× CAUSE: ABYSS FALL"
     },
     "poison": {
-      "zh": "× 死因：剧毒发作攻心",
-      "en": "× CAUSE: VENOM TIMEOUT"
+      "zh": "× 死因：剧毒攻心毒发身亡",
+      "en": "× CAUSE: LETHAL VENOM TIMEOUT"
     },
     "timer": {
       "zh": "× 死因：限时耗尽超时",
@@ -10864,8 +10989,12 @@
     ],
     "poison": [
       {
-        "zh": "剧毒倒计时走完都没找到红花或解毒台？全身发紫躺平咯！",
-        "en": "Let the poison timer tick all the way to zero? Purple is NOT your color!"
+        "zh": "5.5秒剧毒倒计时走完啦！看见头顶闪烁的毒骷髅还不快冲向解毒台或开金身道具喵！",
+        "en": "5.5s lethal poison hit 0.0s! Sprint to an Antidote Pad or pop Golden Aegis before venom claims you!"
+      },
+      {
+        "zh": "贪吃路边紫蘑菇又被毒雾蹭了一下？毒素叠加会直接加速毒发暴毙哦！",
+        "en": "Stacking poison shaves precious seconds off your life clock—watch those purple spores!"
       }
     ],
     "timer": [

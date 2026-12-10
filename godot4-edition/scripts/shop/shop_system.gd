@@ -1,9 +1,15 @@
 class_name ShopSystem
 extends RefCounted
 
+const TIMED_ITEM_DURATION: float = 5.0
+const TIMED_IDS: Array[String] = [
+	"wall_phase", "sky_wings", "golden_body", "bullet_plus", "sword_plus", "map_lens"
+]
+
 var save: SaveManager
 var catalog: Array = []
 var stage_used: Dictionary = {}
+var active_timers: Dictionary = {}
 var stage_stall_purchases: Array = []
 var map_lens_active: bool = false
 var siphoned_stage_coins: int = 0
@@ -21,27 +27,38 @@ func _ensure_map_lens_in_catalog() -> void:
 			return
 	catalog.append({
 		"id": "map_lens",
-		"price": 60,
-		"icon": "ui_hint",
-		"zhName": "战术透视透镜",
-		"enName": "TACTICAL MAP LENS",
-		"zhDesc": "【单次消耗品】仅在当前单关生效：透视隐藏电路、配重刻度与管道回声，过关或死亡即失效。",
-		"enDesc": "[1-Use Consumable] Current stage attempt only: reveals hidden wires, scales & pipe echoes."
+		"price": 55,
+		"timed": true,
+		"duration": 5.0,
+		"icon": "s3_shop_lens",
+		"zhName": "全息透视透镜（5秒）",
+		"enName": "X-RAY LENS (5.0s)",
+		"zhShort": "透视5s",
+		"enShort": "X-RAY",
+		"zhDesc": "【一次性计时道具·5秒】点击局内图标开启 5.0 秒全图战术透视：显形隐形砖、伪墙、暗刃云与假旗。",
+		"enDesc": "[1-Use Timed · 5.0s] Tap HUD icon for 5.0s X-Ray reveal of invisible blocks, fake walls & mimics."
 	})
 
 func is_unlocked() -> bool:
-	if save == null:
-		return false
-	return save.is_stage_cleared(50)
+	return save != null
+
+func is_timed_item(item_id: String) -> bool:
+	return item_id in TIMED_IDS
+
+func get_item_timer(item_id: String) -> float:
+	return maxf(0.0, float(active_timers.get(item_id, 0.0)))
 
 func reset_for_new_stage() -> void:
 	stage_used.clear()
+	active_timers.clear()
 	stage_stall_purchases.clear()
 	map_lens_active = false
 	siphoned_stage_coins = 0
 	active_debt_tags = 0
 
 func has_used_in_stage(item_id: String) -> bool:
+	if is_timed_item(item_id):
+		return get_item_timer(item_id) > 0.0
 	return bool(stage_used.get(item_id, false))
 
 func mark_used_in_stage(item_id: String) -> void:
@@ -61,18 +78,20 @@ func is_equipped(item_id: String) -> bool:
 func is_active(item_id: String) -> bool:
 	return is_unlocked() and has_used_in_stage(item_id)
 
-func buy_one(item_id: String) -> Dictionary:
-	if save == null or not is_unlocked():
-		return { "ok": false, "reason": "locked" }
-	var found: Dictionary = {}
+func get_catalog_item(item_id: String) -> Dictionary:
 	for it_var in catalog:
 		var it: Dictionary = it_var
 		if str(it.get("id", "")) == item_id:
-			found = it
-			break
+			return it
+	return {}
+
+func buy_one(item_id: String) -> Dictionary:
+	if save == null:
+		return { "ok": false, "reason": "locked" }
+	var found: Dictionary = get_catalog_item(item_id)
 	if found.is_empty():
 		return { "ok": false, "reason": "missing" }
-	var price: int = maxi(25, int(found.get("price", 80)))
+	var price: int = maxi(20, int(found.get("price", 80)))
 	if save.coins < price:
 		return { "ok": false, "reason": "no_coins", "price": price }
 	save.coins -= price
@@ -80,25 +99,46 @@ func buy_one(item_id: String) -> Dictionary:
 	save.persist()
 	return { "ok": true, "action": "bought", "stock": get_stock(item_id), "item": found }
 
+func can_consume_now(item_id: String, p: Dictionary, in_game: bool) -> bool:
+	if save == null or not in_game or p.is_empty() or bool(p.get("dead", false)):
+		return false
+	if get_stock(item_id) <= 0:
+		return false
+	if item_id == "aegis_shield":
+		return not bool(p.get("shield", false))
+	if item_id == "bomb_pack":
+		return true
+	if is_timed_item(item_id):
+		return get_item_timer(item_id) <= 0.05
+	return not has_used_in_stage(item_id)
+
 func consume_for_current_stage(item_id: String, p: Dictionary, in_game: bool) -> Dictionary:
-	if save == null or not is_unlocked():
+	if save == null:
 		return { "ok": false, "reason": "locked" }
 	if not in_game or p.is_empty() or bool(p.get("dead", false)):
 		return { "ok": false, "reason": "not_in_stage" }
-	if has_used_in_stage(item_id):
-		return { "ok": false, "reason": "already_used_this_stage" }
 	var cur_stock: int = get_stock(item_id)
 	if cur_stock <= 0:
 		return { "ok": false, "reason": "no_stock" }
+	if item_id == "aegis_shield" and bool(p.get("shield", false)):
+		return { "ok": false, "reason": "shield_already_active" }
+	if is_timed_item(item_id) and get_item_timer(item_id) > 0.05:
+		return { "ok": false, "reason": "timer_already_running" }
 
 	save.shop_stock[item_id] = cur_stock - 1
 	mark_used_in_stage(item_id)
 	save.persist()
 	_grant_single_attempt_effect(item_id, p)
-	return { "ok": true, "action": "consumed", "stock": get_stock(item_id) }
+	return {
+		"ok": true,
+		"action": "consumed",
+		"stock": get_stock(item_id),
+		"timed": is_timed_item(item_id),
+		"duration": TIMED_ITEM_DURATION if is_timed_item(item_id) else 0.0
+	}
 
 func buy_or_toggle(item_id: String, player: Dictionary, in_game: bool) -> Dictionary:
-	if get_stock(item_id) > 0 and in_game and not player.is_empty() and not bool(player.get("dead", false)) and not has_used_in_stage(item_id):
+	if can_consume_now(item_id, player, in_game):
 		return consume_for_current_stage(item_id, player, in_game)
 	return buy_one(item_id)
 
@@ -111,30 +151,117 @@ func _grant_single_attempt_effect(item_id: String, p: Dictionary) -> void:
 	elif item_id == "aegis_shield":
 		p["shield"] = true
 		p["from_shop_shield"] = true
+	elif item_id == "wall_phase":
+		active_timers["wall_phase"] = TIMED_ITEM_DURATION
+		p["phase_walk_timer"] = TIMED_ITEM_DURATION
+		p["has_wall_phase"] = true
+	elif item_id == "sky_wings":
+		active_timers["sky_wings"] = TIMED_ITEM_DURATION
+		p["shop_flight_timer"] = TIMED_ITEM_DURATION
+		p["has_flight"] = true
+		p["from_shop_flight"] = true
+		p["max_wing_fuel"] = 100.0
+		p["wing_fuel"] = 100.0
+	elif item_id == "golden_body":
+		active_timers["golden_body"] = TIMED_ITEM_DURATION
+		p["golden_timer"] = TIMED_ITEM_DURATION
+		p["invuln_timer"] = maxf(float(p.get("invuln_timer", 0.0)), TIMED_ITEM_DURATION)
+		p["poison_timer"] = 0.0
+		p["gold_charges"] = 0
 	elif item_id == "bullet_plus":
+		active_timers["bullet_plus"] = TIMED_ITEM_DURATION
+		p["shop_bullet_timer"] = TIMED_ITEM_DURATION
 		p["bullet_up"] = true
 		p["from_shop_bullet"] = true
 	elif item_id == "sword_plus":
+		active_timers["sword_plus"] = TIMED_ITEM_DURATION
+		p["shop_sword_timer"] = TIMED_ITEM_DURATION
 		p["sword_up"] = true
-	elif item_id == "golden_body":
-		p["gold_charges"] = 1
-		p["golden_timer"] = 0.0
-	elif item_id == "wall_phase":
-		p["has_wall_phase"] = true
-		p["wall_phase_charges"] = 1
-	elif item_id == "sky_wings":
-		p["has_flight"] = true
-		p["from_shop_flight"] = true
-		p["max_wing_fuel"] = 75.0
-		p["wing_fuel"] = 75.0
+		p["from_shop_sword"] = true
 	elif item_id == "map_lens":
+		active_timers["map_lens"] = TIMED_ITEM_DURATION
 		map_lens_active = true
 		p["map_lens"] = true
 
+func step_timers(dt: float, p: Dictionary, eng: RefCounted = null) -> bool:
+	if active_timers.is_empty():
+		return false
+	var any_active_or_changed: bool = false
+	var keys: Array = active_timers.keys()
+	for k_var in keys:
+		var iid: String = str(k_var)
+		var prev_t: float = float(active_timers.get(iid, 0.0))
+		if prev_t <= 0.0:
+			active_timers.erase(iid)
+			continue
+		any_active_or_changed = true
+		var next_t: float = maxf(0.0, prev_t - dt)
+		if next_t <= 0.0:
+			active_timers.erase(iid)
+			_expire_timed_effect(iid, p, eng)
+		else:
+			active_timers[iid] = next_t
+			_sync_running_timed_effect(iid, next_t, p)
+	return any_active_or_changed
+
+func _sync_running_timed_effect(iid: String, rem: float, p: Dictionary) -> void:
+	if p.is_empty():
+		return
+	if iid == "wall_phase":
+		p["phase_walk_timer"] = rem
+		p["has_wall_phase"] = true
+	elif iid == "sky_wings":
+		p["shop_flight_timer"] = rem
+		p["has_flight"] = true
+		p["from_shop_flight"] = true
+		p["wing_fuel"] = 100.0
+	elif iid == "golden_body":
+		p["golden_timer"] = rem
+		p["invuln_timer"] = maxf(float(p.get("invuln_timer", 0.0)), rem)
+	elif iid == "bullet_plus":
+		p["shop_bullet_timer"] = rem
+		p["bullet_up"] = true
+	elif iid == "sword_plus":
+		p["shop_sword_timer"] = rem
+		p["sword_up"] = true
+	elif iid == "map_lens":
+		map_lens_active = true
+		p["map_lens"] = true
+
+func _expire_timed_effect(iid: String, p: Dictionary, eng: RefCounted) -> void:
+	if p.is_empty():
+		if iid == "map_lens":
+			map_lens_active = false
+		return
+	if iid == "wall_phase":
+		p["phase_walk_timer"] = 0.0
+		p["has_wall_phase"] = false
+		if eng != null and eng.has_method("depenetrate_after_phase_walk"):
+			eng.depenetrate_after_phase_walk()
+	elif iid == "sky_wings":
+		p["shop_flight_timer"] = 0.0
+		if bool(p.get("from_shop_flight", false)):
+			p["has_flight"] = false
+			p["from_shop_flight"] = false
+	elif iid == "golden_body":
+		p["golden_timer"] = 0.0
+	elif iid == "bullet_plus":
+		p["shop_bullet_timer"] = 0.0
+		if bool(p.get("from_shop_bullet", false)):
+			p["bullet_up"] = false
+			p["from_shop_bullet"] = false
+	elif iid == "sword_plus":
+		p["shop_sword_timer"] = 0.0
+		if bool(p.get("from_shop_sword", false)):
+			p["sword_up"] = false
+			p["from_shop_sword"] = false
+	elif iid == "map_lens":
+		map_lens_active = false
+		p["map_lens"] = false
+
 func apply_stage_buffs(_p: Dictionary) -> void:
-	# Shop items are strictly single-use consumables!
-	# Starting a new stage or respawning NEVER auto-carries shop buffs from earlier stages!
 	stage_used.clear()
+	active_timers.clear()
 	map_lens_active = false
 
 func trigger_golden_body(p: Dictionary) -> bool:
@@ -144,8 +271,10 @@ func trigger_golden_body(p: Dictionary) -> bool:
 		return false
 	p["gold_charges"] = int(p["gold_charges"]) - 1
 	mark_used_in_stage("golden_body")
-	p["golden_timer"] = 4.5
-	p["invuln_timer"] = maxf(float(p.get("invuln_timer", 0.0)), 4.5)
+	active_timers["golden_body"] = TIMED_ITEM_DURATION
+	p["golden_timer"] = TIMED_ITEM_DURATION
+	p["invuln_timer"] = maxf(float(p.get("invuln_timer", 0.0)), TIMED_ITEM_DURATION)
+	p["poison_timer"] = 0.0
 	return true
 
 func buy_stage_stall_item(stall: Dictionary, player: Dictionary, world_state: RefCounted = null) -> Dictionary:

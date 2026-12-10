@@ -66,7 +66,12 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"flight_energy": 100.0,
 		"max_wing_fuel": 100.0,
 		"from_shop_flight": false,
+		"shop_flight_timer": 0.0,
 		"has_wall_phase": false,
+		"phase_walk_timer": 0.0,
+		"shop_bullet_timer": 0.0,
+		"shop_sword_timer": 0.0,
+		"from_shop_sword": false,
 		"shield": bool(props.get("startShield", false)) or ("shield" in abilities),
 		"shield_cache": "",
 		"shield_tag": "",
@@ -87,7 +92,7 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"gold_charges": 0,
 		"golden_timer": 0.0,
 		"poison_timer": 0.0,
-		"poison_max": 3.0,
+		"poison_max": 5.5,
 		"antidote_window": 0.0,
 		"antidote_max": 6.0,
 		"plant_cure_window": 0.0,
@@ -524,10 +529,8 @@ static func step_movement_and_actions(
 			p["spring_trail_timer"] = 0.0
 			p["vy"] = FLIGHT_FLAP_VY * float(p["grav_dir"])
 			if bool(p.get("from_shop_flight", false)):
-				p["wing_fuel"] = maxf(0.0, float(p.get("wing_fuel", 75.0)) - 25.0)
-				if float(p["wing_fuel"]) <= 0.5:
-					p["has_flight"] = false
-					p["from_shop_flight"] = false
+				# Timed 5.0s Flight Consumable: full thrust throughout the 5.0s countdown!
+				p["wing_fuel"] = 100.0
 			elif bool(props.get("wingShadowFuel", false)) or bool(props.get("limitedWingFuel", false)):
 				var drain: float = clampf(960.0 / maxf(24.0, eng.world_state.shadow_length_px), 6.0, 28.0)
 				p["wing_fuel"] = maxf(0.0, float(p["wing_fuel"]) - drain)

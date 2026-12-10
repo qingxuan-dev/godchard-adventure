@@ -47,6 +47,7 @@ func setup(p_textures: Dictionary, p_font: Font) -> void:
 	textures = p_textures
 	font = p_font
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	clip_contents = true
 	custom_minimum_size = Vector2(460.0, 158.0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if textures.has("ui_card_plate"):
@@ -501,14 +502,15 @@ func _draw() -> void:
 				var t1: float = float(si + 0.58) / float(segs)
 				var q0: Vector2 = p0.lerp(mid, t0).lerp(mid.lerp(p1, t0), t0)
 				var q1: Vector2 = p0.lerp(mid, t1).lerp(mid.lerp(p1, t1), t1)
-				dash_lines.append(q0)
-				dash_lines.append(q1)
+				if q0.x >= 12.0 and q0.x <= w - 12.0 and q1.x >= 12.0 and q1.x <= w - 12.0 and q0.y >= 14.0 and q0.y <= h - 14.0 and q1.y >= 14.0 and q1.y <= h - 14.0:
+					dash_lines.append(q0)
+					dash_lines.append(q1)
 		if dash_lines.size() >= 2:
 			draw_multiline(dash_lines, Color("#fde047"), 2.3)
 
 		for ri2 in range(1, route_pts.size()):
 			var p_step: Vector2 = route_pts[ri2]
-			if font != null and ri2 - 1 < CIRCLED_NUMS.size():
+			if font != null and ri2 - 1 < CIRCLED_NUMS.size() and p_step.x >= 16.0 and p_step.x <= w - 16.0 and p_step.y >= 18.0 and p_step.y <= h - 16.0:
 				draw_circle(p_step, 8.2, Color(0.08, 0.06, 0.16, 0.95))
 				_safe_arc(p_step, 8.2, Color("#fde047"), 1.6)
 				draw_string(font, p_step + Vector2(-6.5, 4.0), CIRCLED_NUMS[ri2 - 1], HORIZONTAL_ALIGNMENT_CENTER, 13.0, 10, Color("#fef08a"))

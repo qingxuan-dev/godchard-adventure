@@ -54,7 +54,7 @@ static func is_signal_gate_open(s: Dictionary, signal_groups: Dictionary) -> boo
 	var raw_val: Variant = signal_groups.get(grp, false) if grp != "" else false
 	var active: bool = false
 	if typeof(raw_val) == TYPE_INT or typeof(raw_val) == TYPE_FLOAT:
-		active = int(raw_val) >= int(s.get("req_count", 1))
+		active = int(raw_val) >= int(s.get("req_count", s.get("reqCount", 1)))
 	else:
 		active = bool(raw_val)
 	return (not active) if bool(s.get("invert", false)) else active
@@ -66,7 +66,7 @@ static func is_signal_bridge_on(s: Dictionary, signal_groups: Dictionary) -> boo
 	var raw_val: Variant = signal_groups.get(grp, false) if grp != "" else false
 	var active: bool = false
 	if typeof(raw_val) == TYPE_INT or typeof(raw_val) == TYPE_FLOAT:
-		active = int(raw_val) >= 1
+		active = int(raw_val) >= int(s.get("req_count", s.get("reqCount", 1)))
 	else:
 		active = bool(raw_val)
 	return (not active) if bool(s.get("invert", false)) else active

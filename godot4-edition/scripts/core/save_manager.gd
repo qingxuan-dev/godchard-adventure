@@ -36,6 +36,8 @@ var shop_owned: Dictionary = {}
 var shop_equipped: Dictionary = {}
 var magic_sword_unlocked: bool = false
 var achievements: Dictionary = {}
+var ach_rewarded: Dictionary = {}
+var last_ach_reward: int = 0
 var shards: Dictionary = {}
 var stats: Dictionary = {}
 var mid_stage_session: Dictionary = {}
@@ -206,6 +208,10 @@ func _apply_loaded_dictionary(d: Dictionary, is_mobile_default: bool) -> void:
 	magic_sword_unlocked = bool(d.get("magic_sword_unlocked", false)) or is_stage_cleared(50)
 	if typeof(d.get("achievements", null)) == TYPE_DICTIONARY:
 		achievements = d["achievements"].duplicate(true)
+	if typeof(d.get("ach_rewarded", null)) == TYPE_DICTIONARY:
+		ach_rewarded = d["ach_rewarded"].duplicate(true)
+	else:
+		ach_rewarded = {}
 	if typeof(d.get("shards", null)) == TYPE_DICTIONARY:
 		shards = d["shards"].duplicate(true)
 	if typeof(d.get("stats", null)) == TYPE_DICTIONARY:
@@ -266,6 +272,7 @@ func build_save_payload() -> Dictionary:
 		"shop_equipped": shop_equipped,
 		"magic_sword_unlocked": magic_sword_unlocked,
 		"achievements": achievements,
+		"ach_rewarded": ach_rewarded,
 		"shards": shards,
 		"stats": stats,
 		"mid_stage_session": mid_stage_session,
@@ -485,10 +492,32 @@ func mark_stage_cleared(stage_id: int, attempt_deaths: int, extra: Dictionary = 
 		)
 	}
 
+static func get_ach_reward_coins(ach_id: String) -> int:
+	if ach_id in ["true_godhard", "godchard_100", "godchard_150", "stars_3_x35", "stars_3_all50", "stars_5_x60", "total_stars_300"]:
+		return 120
+	if ach_id in [
+		"ch1_clear", "ch2_clear", "ch3_clear", "ch4_clear", "ch6_clear", "ch7_clear", "ch8_clear", "ch9_clear",
+		"clear_25", "clear_45", "lv30_citadel", "lv35_paradox", "lv38_highway", "lv40_museum", "lv48_duel", "lv49_penult",
+		"lv67_mech", "lv88_pursuit", "lv98_arena", "deaths_60", "deaths_100", "neg_500_clear",
+		"stars_3_x10", "stars_3_x20", "total_stars_75", "total_stars_120"
+	]:
+		return 65
+	if ach_id in [
+		"first_blood", "first_clear", "five_deaths", "fake_flag", "sign_betrayal", "goblin_scam",
+		"teleport_troll", "shy_flag_chase", "shadow_crash", "comic_reader", "clear_5", "s2_enter"
+	]:
+		return 25
+	return 40
+
 func unlock_ach(ach_id: String) -> bool:
 	if bool(achievements.get(ach_id, false)):
 		return false
 	achievements[ach_id] = true
+	var rc: int = get_ach_reward_coins(ach_id)
+	if not ach_rewarded.has(ach_id):
+		coins = maxi(0, coins + rc)
+		ach_rewarded[ach_id] = rc
+	last_ach_reward = rc
 	persist()
 	return true
 
@@ -559,6 +588,19 @@ func retro_sync_achievements() -> Array[String]:
 		newly.append("total_stars_75")
 	if total_stars >= 120 and unlock_ach("total_stars_120"):
 		newly.append("total_stars_120")
+	if c150 >= 150 and unlock_ach("godchard_150"):
+		newly.append("godchard_150")
+	# Retroactively credit coin rewards once for any previously unlocked achievements
+	var retro_dirty: bool = false
+	for ak_v in achievements.keys():
+		var ak: String = str(ak_v)
+		if bool(achievements[ak]) and not ach_rewarded.has(ak):
+			var rc_old: int = get_ach_reward_coins(ak)
+			coins = maxi(0, coins + rc_old)
+			ach_rewarded[ak] = rc_old
+			retro_dirty = true
+	if retro_dirty:
+		persist()
 	return newly
 
 func reset_progress_keep_prefs() -> void:
@@ -577,6 +619,8 @@ func reset_progress_keep_prefs() -> void:
 	shop_equipped.clear()
 	magic_sword_unlocked = false
 	achievements.clear()
+	ach_rewarded.clear()
+	last_ach_reward = 0
 	shards.clear()
 	stats.clear()
 	mid_stage_session.clear()

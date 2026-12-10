@@ -1199,6 +1199,8 @@ func kill_player(ignore_shield: bool = true, cause: String = "general") -> void:
 	if player.is_empty() or bool(player.get("dead", false)) or fake_phase > 0:
 		return
 	var is_pit_or_reset: bool = (cause == "abyss" or cause == "tactical_reset")
+	if (not is_pit_or_reset) and cause != "timer" and cause != "poison" and float(player.get("phase_walk_timer", 0.0)) > 0.0:
+		return
 	if not is_pit_or_reset and (float(player.get("invuln_timer", 0.0)) > 0.0 or float(player.get("golden_timer", 0.0)) > 0.0):
 		return
 	if is_pit_or_reset:
@@ -1242,6 +1244,14 @@ func kill_player(ignore_shield: bool = true, cause: String = "general") -> void:
 		return
 
 	player["dead"] = true
+	if shop != null:
+		shop.active_timers.clear()
+		shop.map_lens_active = false
+	player["phase_walk_timer"] = 0.0
+	player["has_wall_phase"] = false
+	if bool(player.get("from_shop_flight", false)):
+		player["has_flight"] = false
+		player["from_shop_flight"] = false
 	grave_pos = Vector2(float(player["x"]) - 10.0, minf(GridMath.WORLD_ORIGIN_Y - 46.0, float(player["y"]) - 6.0))
 	has_grave = true
 	emit_sfx("die")
@@ -1283,6 +1293,8 @@ func kill_player(ignore_shield: bool = true, cause: String = "general") -> void:
 	hud_dirty = true
 
 func trigger_fake_flag(flag_ent: Dictionary) -> void:
+	if float(player.get("phase_walk_timer", 0.0)) > 0.0:
+		return
 	if fake_phase > 0:
 		return
 	anti_troll_disqualified = true
@@ -1392,6 +1404,54 @@ func _record_consumed_alchemy(ent: Dictionary) -> void:
 	clone["ambush_active"] = false
 	consumed_alchemy_pool.append(clone)
 
+const POISON_LETHAL_SEC: float = 5.5
+
+func apply_poison_infection(dur: float = POISON_LETHAL_SEC) -> void:
+	if player.is_empty() or bool(player.get("dead", false)) or fake_phase > 0:
+		return
+	if float(player.get("golden_timer", 0.0)) > 0.0 or float(player.get("antidote_window", 0.0)) > 0.0:
+		return
+	var cur_pt: float = float(player.get("poison_timer", 0.0))
+	if cur_pt > 0.05:
+		player["poison_timer"] = maxf(0.25, cur_pt - 1.35)
+		add_float_text(float(player["x"]), float(player["y"]) - 14.0, "☠ 剧毒加深 -1.4s!", "#fb7185")
+	else:
+		var use_d: float = maxf(2.0, dur)
+		player["poison_max"] = use_d
+		player["poison_timer"] = use_d
+		add_float_text(float(player["x"]), float(player["y"]) - 14.0, "☠ 中毒! %.1fs毒发!" % use_d, "#a3e635")
+	emit_sfx("poison")
+	hud_dirty = true
+
+func depenetrate_after_phase_walk() -> void:
+	if player.is_empty() or bool(player.get("dead", false)):
+		return
+	var act_s: Array = _collect_active_solids()
+	var pw_d: float = float(player["w"])
+	var ph_d: float = float(player["h"])
+	var px0: float = float(player["x"])
+	var py0: float = float(player["y"])
+	if not _rect_hits_any_active_solid(Rect2(px0, py0, pw_d, ph_d), act_s, {}):
+		player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.55)
+		return
+	var bnd: Dictionary = lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 })
+	var min_x_p: float = GridMath.gx_to_px(float(bnd.get("minX", -2.0)))
+	var max_x_p: float = GridMath.gx_to_px(float(bnd.get("maxX", 60.0))) - pw_d
+	var fdir: float = 1.0 if int(player.get("facing", 1)) >= 0 else -1.0
+	for step_px in [12.0, 24.0, 38.0, 54.0, 72.0, 96.0, 124.0, 156.0, 196.0]:
+		for sgn in [fdir, -fdir]:
+			var tx: float = clampf(px0 + sgn * step_px, min_x_p, max_x_p)
+			if not _rect_hits_any_active_solid(Rect2(tx, py0, pw_d, ph_d), act_s, {}):
+				player["x"] = tx
+				player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.65)
+				return
+		var ty_up: float = py0 - step_px
+		if not _rect_hits_any_active_solid(Rect2(px0, ty_up, pw_d, ph_d), act_s, {}):
+			player["y"] = ty_up
+			player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.65)
+			return
+	player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.85)
+
 func grant_loot(loot_type: String, bx: float, by: float) -> void:
 	var lt: String = loot_type
 	if lt == "random":
@@ -1443,7 +1503,7 @@ func grant_loot(loot_type: String, bx: float, by: float) -> void:
 	elif lt == "empty":
 		emit_sfx("block")
 	elif lt == "poison":
-		player["poison_timer"] = 12.0
+		apply_poison_infection(POISON_LETHAL_SEC)
 		emit_sfx("poison")
 		emit_toast("剧毒缠身 · 触骷髅花炼炸弹！", "POISONED · TOUCH FLOWER FOR BOMB!", "icon_poison", "#c084fc")
 	elif lt == "antidote":
@@ -1792,6 +1852,7 @@ func step_frame(raw_dt: float, inp: Dictionary) -> void:
 	for step_i in range(sub_steps):
 		var step_inp: Dictionary = inp
 		if step_i > 0:
+			_step_inp_buf.clear()
 			for k_in in inp.keys():
 				_step_inp_buf[k_in] = inp[k_in]
 			step_inp = _step_inp_buf
@@ -1976,9 +2037,17 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		player["afterimage_timer"] = 0.038 if float(player.get("spring_trail_timer", 0.0)) > 0.0 else 0.055
 		var tr_c: Color = Color("#facc15") if float(player.get("spring_trail_timer", 0.0)) > 0.0 else (Color("#c084fc") if float(player["grav_dir"]) < 0.0 else (Color("#4ade80") if float(player["invuln_timer"]) > 0.0 else Color("#00f5ff")))
 		add_afterimage(tr_c)
+	if shop != null and shop.step_timers(dt, player, self):
+		hud_dirty = true
 	if float(player["poison_timer"]) > 0.0:
-		player["poison_timer"] = float(player["poison_timer"]) - dt
-		if float(player["poison_timer"]) <= 0.0:
+		var prev_pt: float = float(player["poison_timer"])
+		player["poison_timer"] = prev_pt - dt
+		var cur_pt_now: float = float(player["poison_timer"])
+		if (prev_pt > 3.0 and cur_pt_now <= 3.0) or (prev_pt > 2.0 and cur_pt_now <= 2.0) or (prev_pt > 1.0 and cur_pt_now <= 1.0):
+			emit_sfx("clock_gear")
+			hud_dirty = true
+		if cur_pt_now <= 0.0:
+			player["poison_timer"] = 0.0
 			kill_player(true, "poison")
 			return
 
@@ -2166,7 +2235,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		# Inset Y probe by 1.2px so grazing a floor or ceiling bonk boundary NEVER triggers false X-axis wall snapback!
 		var p_probe_x: Rect2 = Rect2(p_rect_x.position.x, p_rect_x.position.y + 1.2, p_rect_x.size.x, maxf(4.0, p_rect_x.size.y - 2.4))
 		if GridMath.aabb_overlap(p_probe_x, sr_x):
-			if bool(player.get("has_wall_phase", false)) and (float(player["y"]) + float(player["h"]) > float(s_x["y"]) + 10.0) and float(s_x["w"]) <= GridMath.TILE * 3.4:
+			if float(player.get("phase_walk_timer", 0.0)) > 0.0 or bool(player.get("has_wall_phase", false)):
 				continue
 			var over_lintel: float = (sr_x.position.y + sr_x.size.y) - p_rect_x.position.y
 			var over_ledge: float = (p_rect_x.position.y + p_rect_x.size.y) - sr_x.position.y
@@ -2283,6 +2352,16 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		if not GridMath.aabb_overlap(p_rect_y, sr_y):
 			continue
 		var st_y: String = str(s_y.get("t", ""))
+		if float(player.get("phase_walk_timer", 0.0)) > 0.0 or bool(player.get("has_wall_phase", false)):
+			if st_y in ["signal_gate", "beat_gate", "paradox_gate", "timed_gate", "poison_fog_door", "glass_panel", "ceiling_crusher", "piston", "destructible", "mirror", "wood_crate", "invis"]:
+				continue
+			var g_pos_ph: bool = float(player["grav_dir"]) > 0.0
+			var landing_from_above: bool = (g_pos_ph and float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin) or ((not g_pos_ph) and float(player["vy"]) <= 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin)
+			if not landing_from_above:
+				continue
+			var is_elevated_deck: bool = (float(s_y["y"]) + float(s_y["h"])) < (GridMath.WORLD_ORIGIN_Y - 16.0)
+			if bool(inp.get("down", false)) and is_elevated_deck:
+				continue
 
 		if (st_y == "invis" or st_y == "qblock") and not bool(s_y.get("revealed", false)):
 			var g_pos_y: bool = float(player["grav_dir"]) > 0.0
@@ -3238,15 +3317,21 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				return
 		elif et == "cloud_knife":
 			if not (bool(e.get("rule_swap", false)) and rule_phase_b):
-				emit_sfx("cloud_blade")
-				kill_player(true, "cloud_knife")
-				return
+				if bool(e.get("poison", false)):
+					if float(e.get("poison_touch_cd", 0.0)) <= 0.0:
+						e["poison_touch_cd"] = 0.85
+						apply_poison_infection(float(e.get("poisonDur", e.get("poison_dur", POISON_LETHAL_SEC))))
+				else:
+					emit_sfx("cloud_blade")
+					kill_player(true, "cloud_knife")
+					return
 		elif et == "spikes":
+			if bool(e.get("poison", false)) and float(player.get("poison_timer", 0.0)) <= 0.05:
+				apply_poison_infection(float(e.get("poisonDur", e.get("poison_dur", POISON_LETHAL_SEC))))
 			kill_player(false, "spike")
 			return
 		elif et == "poison_item":
-			player["poison_timer"] = 12.0
-			emit_sfx("poison")
+			apply_poison_infection(float(e.get("poisonDur", e.get("poison_dur", POISON_LETHAL_SEC))))
 			_record_consumed_alchemy(e)
 			entities.remove_at(i)
 			hud_dirty = true
