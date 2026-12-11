@@ -291,7 +291,7 @@ func _sync_stage_box_rect() -> void:
 	if stage_box == null:
 		return
 	var vp: Vector2 = get_viewport_rect().size
-	var vw: float = maxf(960.0, vp.x)
+	var vw: float = maxf(640.0, vp.x)
 	var vh: float = maxf(540.0, vp.y)
 	stage_box.position = Vector2.ZERO
 	stage_box.size = Vector2(vw, vh)
@@ -587,7 +587,7 @@ func _gather_gameplay_input(_dt: float) -> Dictionary:
 
 	var p_cur: Dictionary = _eng_get("player", {})
 	var airborne_now: bool = (not p_cur.is_empty()) and (not bool(p_cur.get("on_ground", true)))
-	var gp_pressed: bool = airborne_now and down_pressed and int(p_cur.get("jumps_left", 0)) <= 0
+	var gp_pressed: bool = airborne_now and down_pressed and int(p_cur.get("jumps_left", 0)) <= 0 and not (bool(engine.player.get("has_flight", false)) and float(engine.player.get("wing_fuel", 0.0)) > 0.0)
 	var unified_interact: bool = interact_pressed or (down_pressed and not gp_pressed)
 	var unified_interact_held: bool = interact_held or down_now
 
@@ -768,7 +768,7 @@ func _is_in_zen_sanctuary(props: Dictionary) -> bool:
 
 func _draw() -> void:
 	var vp_rect: Rect2 = get_viewport_rect()
-	var vw: float = maxf(960.0, vp_rect.size.x)
+	var vw: float = maxf(640.0, vp_rect.size.x)
 	var vh: float = maxf(540.0, vp_rect.size.y)
 
 	var lv_data: Dictionary = _eng_get("lv_data", {})
@@ -1079,8 +1079,9 @@ func _draw_stage_world() -> void:
 	if ui == null or not ui.in_game or lv_data.is_empty():
 		return
 
-	var vw: float = maxf(960.0, stage_box.size.x)
+	var vw: float = maxf(640.0, stage_box.size.x)
 	var vh: float = maxf(540.0, stage_box.size.y)
+	var world_y_shift: float = roundf(maxf(0.0, vh - 540.0) * 0.5)
 	var props: Dictionary = lv_data.get("props", {})
 	var is_zen: bool = _is_in_zen_sanctuary(props)
 	var t_sec: float = float(_eng_get("time_elapsed", 0.0))
@@ -1095,7 +1096,7 @@ func _draw_stage_world() -> void:
 		var prog: float = shk_t / maxf(0.05, float(_eng_get("shake_dur", 0.2)))
 		var mag: float = float(_eng_get("shake_mag", 0.0)) * prog * prog * shk_scale
 		shk = Vector2(sin(t_sec * 68.0) * mag, cos(t_sec * 53.0) * mag * 0.7)
-	var cam_off: Vector2 = Vector2(-roundf(cam_x) + shk.x, -roundf(cam_y) + shk.y)
+	var cam_off: Vector2 = Vector2(-roundf(cam_x) + shk.x, -roundf(cam_y) + world_y_shift + shk.y)
 
 	stage_box.draw_set_transform(cam_off, 0.0, Vector2.ONE)
 
@@ -1174,7 +1175,7 @@ func _draw_stage_world() -> void:
 	var player: Dictionary = _eng_get("player", {})
 	if is_blackout and not player.is_empty():
 		var px_s: float = float(player["x"]) + 14.0 - cam_x
-		var py_s: float = float(player["y"]) + 21.0 - cam_y
+		var py_s: float = float(player["y"]) + 21.0 - cam_y + world_y_shift
 		var rad: float = 290.0 if float(_eng_get("light_burst_timer", 0.0)) > 0.0 else 108.0
 		_draw_spotlight_mask(stage_box, vw, vh, Vector2(px_s, py_s), rad)
 
@@ -1390,6 +1391,40 @@ func _draw_force_fields_on(c: Control, vw: float, vh: float, cam_off: Vector2) -
 			var ring_r: float = mrad * (1.0 - fposmod(t_sec * 0.9, 1.0))
 			_draw_safe_arc_on(c, Vector2(mcx, mcy), maxf(8.0, ring_r), 0.0, TAU, 36, Color(0.76, 0.52, 0.98, 0.26), 1.5)
 
+func _compute_unoccluded_ground_spans(self_s: Dictionary, sx: float, sw: float, bot_y: float) -> Array:
+	var spans: Array = [Vector2(sx, sx + sw)]
+	var all_solids: Array = _eng_get("solids", [])
+	for s2_var in all_solids:
+		if typeof(s2_var) != TYPE_DICTIONARY:
+			continue
+		var s2: Dictionary = s2_var
+		if is_same(s2, self_s) or bool(s2.get("broken", false)):
+			continue
+		var u_y: float = float(s2.get("y", 0.0))
+		var u_h: float = float(s2.get("h", 0.0))
+		if u_y >= bot_y - 4.0 and u_y + u_h > bot_y + 12.0:
+			var cut_l: float = float(s2.get("x", 0.0)) - 1.0
+			var cut_r: float = float(s2.get("x", 0.0)) + float(s2.get("w", 0.0)) + 1.0
+			var next_spans: Array = []
+			for sp_v in spans:
+				var sp: Vector2 = sp_v
+				if cut_r <= sp.x + 2.0 or cut_l >= sp.y - 2.0:
+					next_spans.append(sp)
+				else:
+					if cut_l - sp.x >= 8.0:
+						next_spans.append(Vector2(sp.x, cut_l))
+					if sp.y - cut_r >= 8.0:
+						next_spans.append(Vector2(cut_r, sp.y))
+			spans = next_spans
+			if spans.is_empty():
+				break
+	var valid_out: Array = []
+	for v_sp in spans:
+		var v2: Vector2 = v_sp
+		if v2.y - v2.x >= 8.0:
+			valid_out.append(v2)
+	return valid_out
+
 func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off: Vector2) -> void:
 	var sx: float = float(s.get("x", 0.0))
 	var sw: float = float(s.get("w", 40.0))
@@ -1474,7 +1509,6 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			c.draw_circle(m_center + out_dir * 148.0, 3.5, Color(0.99, 0.88, 0.28, 0.78 * alpha_mul))
 
 		else:
-			c.draw_rect(r, Color(0.06, 0.14, 0.28, alpha_mul), true)
 			_draw_uv_tiled_on(c, _tex("mirror_wall"), r, sw, 40.0, base_tint)
 		return
 
@@ -1571,21 +1605,46 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 
 		var tile_seed: int = absi(int(roundf(sx / 48.0)) * 7 + lv_id * 13)
 		var is_ground_foundation: bool = (sy + sh >= GridMath.WORLD_ORIGIN_Y - 36.0) and (sh >= 56.0) and (sw >= 136.0) and (st != "fake_wall")
+		var vh_solid: float = maxf(540.0, c.size.y)
+		var wy_shift_solid: float = roundf(maxf(0.0, vh_solid - 540.0) * 0.5)
+		var world_bot_fill_y: float = float(_eng_get("cam_y", 0.0)) - wy_shift_solid + vh_solid + 24.0
+		var can_ext_down: bool = (st == "solid") and (sy + sh >= GridMath.WORLD_ORIGIN_Y - 4.0) and (world_bot_fill_y > sy + sh + 1.0) and (absf(float(s.get("move_dy_px", s.get("dy_px", 0.0)))) < 0.5)
+		var down_spans: Array = _compute_unoccluded_ground_spans(s, sx, sw, sy + sh) if can_ext_down else []
 		if lv_id >= 101:
 			var skin3: String = str(s.get("skin", ""))
 			if skin3 == "wood" or skin3 == "crate":
 				c.draw_rect(r.grow(-1.0), Color(0.28, 0.16, 0.08, f_alpha), true)
 				_draw_uv_tiled_on(c, _tex("s3_wood_crate"), r, 48.0, 48.0, f_tint)
+				for dsp_v in down_spans:
+					var dsp: Vector2 = dsp_v
+					var er_w: Rect2 = Rect2(dsp.x, sy + sh, dsp.y - dsp.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(er_w.grow(-1.0), Color(0.28, 0.16, 0.08, f_alpha), true)
+					_draw_uv_tiled_on(c, _tex("s3_wood_crate"), er_w, 48.0, 48.0, f_tint)
 			elif skin3 == "stone" or (not is_ground_foundation and sh > 44.0):
 				# Classic Syobon/Mario clean 48x48 stone masonry blocks for all elevated walls, steps & pillars!
 				c.draw_rect(r.grow(-1.0), Color(0.20, 0.22, 0.26, f_alpha), true)
 				_draw_uv_tiled_on(c, _tex("s3_stone_brick"), r, 48.0, 48.0, f_tint)
 				c.draw_rect(r, Color(0.08, 0.09, 0.14, 0.85 * f_alpha), false, 1.5)
+				for dsp_v2 in down_spans:
+					var dsp2: Vector2 = dsp_v2
+					var er_st: Rect2 = Rect2(dsp2.x, sy + sh, dsp2.y - dsp2.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(er_st.grow(-1.0), Color(0.20, 0.22, 0.26, f_alpha), true)
+					_draw_uv_tiled_on(c, _tex("s3_stone_brick"), er_st, 48.0, 48.0, f_tint)
+					c.draw_rect(er_st, Color(0.08, 0.09, 0.14, 0.85 * f_alpha), false, 1.5)
 			elif is_ground_foundation or skin3 == "grass":
 				c.draw_rect(Rect2(sx + 1.0, sy + 6.0, maxf(2.0, sw - 2.0), maxf(4.0, sh - 7.0)), Color(0.32, 0.18, 0.10, f_alpha), true)
 				var top_h3: float = minf(42.0, sh)
 				if sh > top_h3 + 1.0:
 					_draw_uv_tiled_on(c, _tex("s3_ground_dirt"), Rect2(sx, sy + top_h3, sw, sh - top_h3), 96.0, 48.0, f_tint)
+				for dsp_v3 in down_spans:
+					var dsp3: Vector2 = dsp_v3
+					var er_g3: Rect2 = Rect2(dsp3.x, sy + sh, dsp3.y - dsp3.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(Rect2(er_g3.position.x + 1.0, er_g3.position.y, maxf(2.0, er_g3.size.x - 2.0), er_g3.size.y), Color(0.32, 0.18, 0.10, f_alpha), true)
+					_draw_uv_tiled_on(c, _tex("s3_ground_dirt"), er_g3, 96.0, 48.0, f_tint)
+					if dsp3.x <= sx + 1.5:
+						c.draw_line(Vector2(sx + 1.0, sy + sh), Vector2(sx + 1.0, world_bot_fill_y), Color(0.14, 0.08, 0.04, 0.90 * f_alpha), 2.0)
+					if dsp3.y >= sx + sw - 1.5:
+						c.draw_line(Vector2(sx + sw - 1.0, sy + sh), Vector2(sx + sw - 1.0, world_bot_fill_y), Color(0.14, 0.08, 0.04, 0.90 * f_alpha), 2.0)
 				_draw_uv_tiled_on(c, _tex("s3_ground_top"), Rect2(sx, sy, sw, top_h3), 128.0, top_h3, f_tint)
 				# Clean pixel cliff border on left & right chasm edges
 				c.draw_line(Vector2(sx + 1.0, sy + 2.0), Vector2(sx + 1.0, sy + sh), Color(0.14, 0.08, 0.04, 0.90 * f_alpha), 2.0)
@@ -1593,6 +1652,11 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 			else:
 				# 3-slice cohesive floating grass island (rounded left & right island caps, zero sawtooth seams!)
 				_draw_3slice_horiz_on(c, _tex("s3_float_grass"), Rect2(sx, sy, sw, maxf(sh, 34.0)), 32.0, 26.0, f_tint)
+				for dsp_v4 in down_spans:
+					var dsp4: Vector2 = dsp_v4
+					var er_g4: Rect2 = Rect2(dsp4.x, sy + sh, dsp4.y - dsp4.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(er_g4.grow(-1.0), Color(0.32, 0.18, 0.10, f_alpha), true)
+					_draw_uv_tiled_on(c, _tex("s3_ground_dirt"), er_g4, 96.0, 48.0, f_tint)
 		else:
 			var is_s2: bool = (lv_id >= 51)
 			var skin_s: String = str(s.get("skin", ""))
@@ -1602,16 +1666,32 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 				var col_pal: Array = ["s2_plat_column"] if (use_purple or is_s2) else ["plat_column"]
 				_draw_alternating_tiled_on(c, col_pal, r, sw, 96.0, f_tint, tile_seed)
 				c.draw_rect(r, Color(0.06, 0.08, 0.18, 0.92 * f_alpha), false, 1.5)
+				for dsp_c in down_spans:
+					var dspc: Vector2 = dsp_c
+					var er_col: Rect2 = Rect2(dspc.x, sy + sh, dspc.y - dspc.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(er_col.grow(-1.0), Color(0.05, 0.06, 0.14, f_alpha), true)
+					_draw_alternating_tiled_on(c, col_pal, er_col, er_col.size.x, 96.0, f_tint, tile_seed)
 			elif sh <= 44.0 and not is_ground_foundation:
 				# True 3-slice beveled cyber catwalk deck (intact left & right beveled caps at ANY width!)
 				var deck_tex: Texture2D = _tex("s2_plat_float_deck" if (is_s2 or use_purple) else "plat_float_deck")
 				_draw_3slice_horiz_on(c, deck_tex, Rect2(sx, sy, sw, maxf(sh, 34.0)), 38.0, 28.0, f_tint)
+				var brick_ext_k: String = "plat_wide" if (is_s2 or use_purple) else "plat_medium"
+				for dsp_d in down_spans:
+					var dspd: Vector2 = dsp_d
+					var er_dk: Rect2 = Rect2(dspd.x, sy + sh, dspd.y - dspd.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(er_dk.grow(-1.0), Color(0.06, 0.07, 0.16, f_alpha), true)
+					_draw_uv_tiled_on(c, _tex(brick_ext_k), er_dk, 48.0, 48.0, f_tint)
 			elif not is_ground_foundation:
 				# Classic Syobon/Adventure modular 48x48 dark-indigo steel bricks for ALL elevated blocks & ground steps!
 				c.draw_rect(r.grow(-1.0), Color(0.06, 0.07, 0.16, f_alpha), true)
 				var brick_key: String = "plat_wide" if (is_s2 or use_purple) else "plat_medium"
 				_draw_uv_tiled_on(c, _tex(brick_key), r, 48.0, 48.0, f_tint)
 				c.draw_rect(r, Color(0.04, 0.05, 0.14, 0.92 * f_alpha), false, 1.5)
+				for dsp_b in down_spans:
+					var dspb: Vector2 = dsp_b
+					var er_br: Rect2 = Rect2(dspb.x, sy + sh, dspb.y - dspb.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(er_br.grow(-1.0), Color(0.06, 0.07, 0.16, f_alpha), true)
+					_draw_uv_tiled_on(c, _tex(brick_key), er_br, 48.0, 48.0, f_tint)
 			else:
 				# 3-slice framed full-height (192x96) ground bays with sealed right cliff stanchion!
 				c.draw_rect(Rect2(sx + 1.0, sy + 2.0, maxf(2.0, sw - 2.0), maxf(2.0, sh - 3.0)), Color(0.05, 0.065, 0.14, f_alpha), true)
@@ -1621,6 +1701,11 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 				var top_h: float = minf(sh, 96.0)
 				if sh > top_h + 2.0:
 					_draw_3slice_ground_bays_on(c, sub_pal, Rect2(sx, sy + top_h, sw, sh - top_h), 192.0, 96.0, 16.0, bay_tint, tile_seed)
+				for dsp_f in down_spans:
+					var dspf: Vector2 = dsp_f
+					var er_fd: Rect2 = Rect2(dspf.x, sy + sh, dspf.y - dspf.x, world_bot_fill_y - (sy + sh))
+					c.draw_rect(Rect2(er_fd.position.x + 1.0, er_fd.position.y, maxf(2.0, er_fd.size.x - 2.0), er_fd.size.y), Color(0.05, 0.065, 0.14, f_alpha), true)
+					_draw_3slice_ground_bays_on(c, sub_pal, er_fd, 192.0, 96.0, 16.0, bay_tint, tile_seed + 1)
 				_draw_3slice_ground_bays_on(c, top_pal, Rect2(sx, sy, sw, top_h), 192.0, 96.0, 16.0, bay_tint, tile_seed)
 
 			if sw >= 44.0 and not world_frozen:
@@ -1638,7 +1723,6 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 		return
 
 	if st == "destructible":
-		c.draw_rect(r.grow(-1.0), Color(0.05, 0.08, 0.18, alpha_mul), true)
 		var dk: String = "s3_stone_cracked" if lv_id >= 101 else "plat_copper_destruct"
 		_draw_uv_tiled_on(c, _tex(dk), r, 96.0 if lv_id < 101 else 48.0, 64.0 if lv_id < 101 else 48.0, base_tint)
 		var wp: float = 0.55 + 0.40 * absf(sin(t_sec * 4.2))
@@ -1742,8 +1826,6 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 				c.draw_string(font_main, Vector2(sx + sw * 0.5 - 18.0, badge_y + 13.0), "%d/%d" % [cur_g, req_g], HORIZONTAL_ALIGNMENT_CENTER, 36.0, 11, Color("#fde047"))
 	elif st == "shy_brick":
 		var shy_on: bool = bool(s.get("shy_solid", true))
-		if shy_on:
-			c.draw_rect(r.grow(-1.0), Color(0.06, 0.08, 0.20, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("s2_shy_brick"), r, 48.0, 48.0, Color(1.0, 1.0, 1.0, (1.0 if shy_on else 0.26) * alpha_mul))
 	elif st == "piston":
 		_draw_uv_tiled_on(c, _tex("s2_piston_head"), r, sw, 48.0, base_tint)
@@ -1782,12 +1864,15 @@ func _draw_solid_on(c: Control, s: Dictionary, vw: float, is_zen: bool, cam_off:
 	elif st in ["time_slice_plat", "null_block"]:
 		var col_on: bool = _check_solid_collidable(s)
 		var gold_immortal: bool = bool(s.get("gold_safe", false)) or str(s.get("subType", "")) == "gold_immortal"
-		var base_a: float = (0.66 if st == "time_slice_plat" else 0.72) * (1.0 if col_on else 0.22) * alpha_mul
-		var fill_g: Color = Color(0.99, 0.85, 0.28, base_a) if (st == "time_slice_plat" or gold_immortal) else Color(0.75, 0.52, 0.99, base_a)
-		c.draw_rect(r, fill_g, true)
-		c.draw_rect(r, Color("#fde047") if gold_immortal else Color(1.0, 1.0, 1.0, 0.85 if col_on else 0.25), false, 1.8)
+		var vis_a: float = (0.95 if col_on else 0.30) * alpha_mul
+		if st == "time_slice_plat":
+			var ts_tex_k: String = "s2_phase_warn" if col_on else "s2_phase_ghost"
+			_draw_uv_tiled_on(c, _tex(ts_tex_k), r, 144.0, maxf(24.0, sh), Color(1.12, 0.96, 0.45, vis_a))
+		elif gold_immortal:
+			_draw_uv_tiled_on(c, _tex("tile_gold_hazard"), r, 48.0, maxf(24.0, sh), Color(1.08, 0.98, 0.62, vis_a))
+		else:
+			_draw_uv_tiled_on(c, _tex("tile_magenta_brick"), r, 48.0, maxf(24.0, sh), Color(1.04, 0.82, 1.16, vis_a))
 	else:
-		c.draw_rect(r.grow(-1.0), Color(0.05, 0.08, 0.18, alpha_mul), true)
 		_draw_uv_tiled_on(c, _tex("platform_copper"), r, 128.0, 42.0, base_tint)
 
 func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> void:
@@ -1968,11 +2053,10 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	elif et == "poop":
 		_safe_draw_tex(c, _tex("poop"), r, false, tint)
 	elif et == "pipe":
-		c.draw_rect(Rect2(ex + 6.0, ey + 4.0, ew - 12.0, eh - 4.0), Color(0.05, 0.24, 0.15, tint.a), true)
 		_safe_draw_tex(c, _tex("pipe"), r, false, tint)
 		var is_loop_p: bool = bool(e.get("loop_pipe", false)) or str(e.get("echo", "")) == "double"
-		var rim_g: float = 0.28 + 0.24 * sin(t_sec * 4.0 + ex)
-		c.draw_rect(Rect2(ex + 8.0, ey + 3.0, ew - 16.0, 3.0), (Color("#c084fc") if (is_loop_p and xray_on) else Color(0.29, 0.87, 0.50, rim_g * tint.a)), true)
+		if is_loop_p and xray_on:
+			_draw_safe_arc_on(c, Vector2(ex + ew * 0.5, ey + eh * 0.5), minf(ew, eh) * 0.36, 0.0, TAU, 20, Color(0.75, 0.52, 0.99, 0.78 * tint.a), 1.8)
 	elif et == "launcher":
 		var ldir_v: float = float(e.get("dir", 1.0))
 		var rec_x: float = float(e.get("recoil", 0.0)) * (-ldir_v) * 5.0
@@ -2216,20 +2300,27 @@ func _draw_entity_on(c: Control, e: Dictionary, vw: float, cam_off: Vector2) -> 
 	elif et in ["time_bubble", "heat_vent", "cool_pad"]:
 		if et == "heat_vent" and _is_signal_group_on(str(e.get("offGroup", ""))):
 			return
-		var zc: Color = Color(0.38, 0.75, 1.0, 0.18)
-		if et == "heat_vent":
-			var hp_st: String = str(e.get("heat_phase", "rest"))
-			zc = Color(0.98, 0.25, 0.18, 0.36) if hp_st == "erupt" else (Color(0.98, 0.80, 0.08, 0.26) if hp_st == "warn" else Color(0.98, 0.38, 0.18, 0.18))
-			if hp_st == "erupt":
-				c.draw_rect(Rect2(ex, ey - 3.4 * GridMath.TILE, ew, 3.4 * GridMath.TILE), Color(0.98, 0.32, 0.16, 0.22 * tint.a), true)
-		elif et == "time_bubble":
+		if et == "time_bubble":
 			var tb_r: float = float(e.get("radius_px", ew * 0.5))
 			var tb_c: Vector2 = Vector2(ex + ew * 0.5, ey + eh * 0.5)
 			var pulse_tb: float = 1.0 + sin(t_sec * 2.6) * 0.025
 			var d_sz: float = tb_r * 2.0 * pulse_tb
 			_draw_sprite_on(c, _tex("v2_time_bubble"), Rect2(tb_c.x - d_sz * 0.5, tb_c.y - d_sz * 0.5, d_sz, d_sz), false, false, Color(1.0, 1.0, 1.0, 0.86 * tint.a), t_sec * 0.22, cam_off)
 			return
-		c.draw_rect(r, zc, true)
+		elif et == "heat_vent":
+			var hp_st: String = str(e.get("heat_phase", "rest"))
+			var hv_tint: Color = Color(1.25, 0.52, 0.36, 0.96 * tint.a) if hp_st == "erupt" else (Color(1.15, 0.92, 0.44, 0.92 * tint.a) if hp_st == "warn" else Color(0.92, 0.68, 0.54, 0.86 * tint.a))
+			_draw_uv_tiled_on(c, _tex("s2_mag_orange"), r, 48.0, maxf(18.0, eh), hv_tint)
+			if hp_st == "erupt":
+				var plume_h: float = 3.4 * GridMath.TILE
+				for vi in range(4):
+					var vp_p: float = fposmod(t_sec * 1.6 + float(vi) * 0.25, 1.0)
+					var vy_p: float = ey - vp_p * plume_h
+					var va_p: float = (1.0 - vp_p) * 0.62 * tint.a
+					c.draw_line(Vector2(ex + 8.0, vy_p + 5.0), Vector2(ex + ew * 0.5, vy_p - 4.0), Color(1.0, 0.45, 0.20, va_p), 2.2)
+					c.draw_line(Vector2(ex + ew * 0.5, vy_p - 4.0), Vector2(ex + ew - 8.0, vy_p + 5.0), Color(1.0, 0.45, 0.20, va_p), 2.2)
+		else:
+			_draw_uv_tiled_on(c, _tex("tile_cyan_ice"), r, 48.0, maxf(18.0, eh), Color(0.92, 1.06, 1.18, 0.94 * tint.a))
 	elif et == "s2_enemy":
 		if _is_signal_group_on(str(e.get("offGroup", ""))):
 			return
@@ -2530,9 +2621,10 @@ func _draw_hero_on(c: Control, cam_off: Vector2) -> void:
 		c.draw_circle(Vector2(cx, py + ph * 0.5), ph_r, Color(0.56, 0.28, 0.98, 0.22))
 		_draw_safe_arc_on(c, Vector2(cx, py + ph * 0.5), ph_r + 2.0, t_sec * 4.5, t_sec * 4.5 + PI * 1.4, 22, Color("#00f5ff"), 2.0)
 		if font_main != null:
-			c.draw_rect(Rect2(cx - 28.0, py - 24.0, 56.0, 14.0), Color(0.05, 0.03, 0.18, 0.90), true)
-			c.draw_rect(Rect2(cx - 28.0, py - 24.0, 56.0 * clampf(phase_rem / 5.0, 0.0, 1.0), 14.0), Color(0.0, 0.96, 1.0, 0.35), true)
-			c.draw_string(font_main, Vector2(cx - 27.0, py - 13.0), "穿透 %.1fs" % phase_rem if save.lang != "en" else "PH %.1fs" % phase_rem, HORIZONTAL_ALIGNMENT_CENTER, 54.0, 10, Color("#67e8f9"))
+			var ph_bar_y: float = (py - 42.0) if (float(p.get("poison_timer", 0.0)) > 0.0) else (py - 24.0)
+			c.draw_rect(Rect2(cx - 28.0, ph_bar_y, 56.0, 14.0), Color(0.05, 0.03, 0.18, 0.90), true)
+			c.draw_rect(Rect2(cx - 28.0, ph_bar_y, 56.0 * clampf(phase_rem / 5.0, 0.0, 1.0), 14.0), Color(0.0, 0.96, 1.0, 0.35), true)
+			c.draw_string(font_main, Vector2(cx - 27.0, ph_bar_y + 11.0), "穿透 %.1fs" % phase_rem if save.lang != "en" else "PH %.1fs" % phase_rem, HORIZONTAL_ALIGNMENT_CENTER, 54.0, 10, Color("#67e8f9"))
 	var h_tint: Color = Color.WHITE
 	if phase_rem > 0.0:
 		h_tint = Color(0.68, 1.12, 1.32, 0.54 + 0.16 * sin(t_sec * 18.0))
@@ -3422,11 +3514,11 @@ func _run_ci_smoke_test() -> void:
 		if FileAccess.file_exists(sp_clean2):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(sp_clean2))
 
-	if ui.hud_tl_vbox.visible or ui.btn_hud_grid.visible or ui.btn_hud_next.visible or ui.hud_shop_hbox.visible:
-		push_error("[SMOKE FAIL] Non-minimalist HUD widgets still visible on fresh 0-stock state!")
+	if (not ui.hud_tl_vbox.visible) or ui.hud_tl_vbox.get_global_rect().end.x >= 290.0 or ui.btn_hud_grid.visible or ui.btn_hud_next.visible or ui.hud_shop_hbox.visible:
+		push_error("[SMOKE FAIL] HUD top-left compact brief or 0-stock item bar state invalid!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.5.0 | 150/150 levels + Stage 58 real climb/bomb-feed/grid-blast + Adaptive Bilingual UI Zero-Overflow (16:9 & 20:9) + 5.0s Timed HUD + Ach Coins + 5.5s Poison verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.6.0 | 150/150 levels + Stage 58 real climb/bomb-feed/grid-blast + Adaptive Bilingual UI Zero-Overflow (16:9 & 20:9) + 5.0s Timed HUD + Ach Coins + 5.5s Poison verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
 	get_tree().quit(0)
 
 func _find_overflowing_control(root: Node, max_right_x: float) -> String:

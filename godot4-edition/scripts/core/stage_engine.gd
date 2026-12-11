@@ -35,6 +35,7 @@ var filled_slot_keys: Dictionary = {}
 var consumed_carry_keys: Dictionary = {}
 var purified_save_keys: Dictionary = {}
 var fired_logic_ids: Dictionary = {}
+var collected_coin_keys: Dictionary = {}
 
 var active_layer: int = 0
 var signal_groups: Dictionary = {}
@@ -129,6 +130,8 @@ var ach_queue: Array[String] = []
 func _init(p_levels: Array = [], p_save: SaveManager = null, p_shop: ShopSystem = null) -> void:
 	save = p_save if p_save != null else SaveManager.new(false)
 	shop = p_shop if p_shop != null else ShopSystem.new(save, [])
+	if shop != null and shop.has_method("bind_engine"):
+		shop.bind_engine(self)
 	event_bus = EventBus.new()
 	world_state = WorldState.new()
 	boss_sm = BossStateMachine.new()
@@ -259,6 +262,7 @@ func start_stage(stage_id: int) -> void:
 	consumed_carry_keys = {}
 	purified_save_keys = {}
 	fired_logic_ids = {}
+	collected_coin_keys = {}
 	last_safe_gx = -999.0
 	last_safe_gy = -999.0
 	auto_save_timer = 0.0
@@ -271,17 +275,45 @@ func start_stage(stage_id: int) -> void:
 			active_checkpoint = _safe_dup_dict(ms.get("active_checkpoint", {}))
 		elif float(ms.get("safe_gx", -999.0)) > -900.0 and float(ms.get("safe_gy", -999.0)) > -900.0:
 			var bounds_ms: Dictionary = _safe_dup_dict(lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 }))
+			var ms_gems: Array = (ms["collected_gems"] as Array).duplicate(true) if typeof(ms.get("collected_gems", null)) == TYPE_ARRAY else []
+			var ms_weights: Array = (ms["placed_weights"] as Array).duplicate(true) if typeof(ms.get("placed_weights", null)) == TYPE_ARRAY else []
 			active_checkpoint = {
 				"x": clampf(float(ms.get("safe_gx", 2.0)), float(bounds_ms.get("minX", -2.0)) + 0.5, float(bounds_ms.get("maxX", 60.0)) - 1.0),
 				"y": clampf(float(ms.get("safe_gy", 2.0)), -2.0, 24.0),
 				"layer": int(ms.get("layer", 0)),
+				"bullet_up": bool(ms.get("bullet_up", false)),
+				"sword_up": bool(ms.get("sword_up", false)),
+				"has_flight": bool(ms.get("has_flight", false)),
+				"start_jumps": int(ms.get("start_jumps", ms.get("max_jumps", 1))),
+				"max_jumps": int(ms.get("max_jumps", 1)),
+				"bombs": int(ms.get("bombs", 0)),
+				"carried_coins": int(ms.get("carried_coins", 0)),
+				"has_spore_key": bool(ms.get("has_spore_key", false)),
+				"has_fake_coin": bool(ms.get("has_fake_coin", false)),
+				"has_receipt": bool(ms.get("has_receipt", false)),
+				"has_debt_tag": bool(ms.get("has_debt_tag", false)),
+				"revive_debt": bool(ms.get("revive_debt", false)),
+				"xray_level": bool(ms.get("xray_level", false)),
+				"collected_gems": ms_gems,
+				"princess_satisfied": bool(ms.get("princess_satisfied", false)),
+				"placed_weights": ms_weights,
+				"crate_positions": _safe_dup_dict(ms.get("crate_positions", {})),
+				"latched_scales": _safe_dup_dict(ms.get("latched_scales", {})),
+				"collected_coin_keys": _safe_dup_dict(ms.get("collected_coin_keys", {})),
+				"filled_slot_keys": _safe_dup_dict(ms.get("filled_slot_keys", {})),
+				"consumed_carry_keys": _safe_dup_dict(ms.get("consumed_carry_keys", {})),
+				"purified_save_keys": _safe_dup_dict(ms.get("purified_save_keys", {})),
+				"carrying_item_key": str(ms.get("carrying_item_key", "")),
+				"seq_progress": _safe_dup_dict(ms.get("seq_progress", {})),
 				"signal_groups": _safe_dup_dict(ms.get("signal_groups", {})),
 				"polarity_groups": _safe_dup_dict(ms.get("polarity_groups", {})),
 				"s3_valves": _safe_dup_dict(ms.get("s3_valves", {})),
 				"s3_sundial_phase": bool(ms.get("s3_sundial_phase", false)),
+				"s3_boss_defeated": bool(ms.get("s3_boss_defeated", false)),
 				"broken_solid_keys": _safe_dup_dict(ms.get("broken_solid_keys", {})),
 				"fired_logic_ids": _safe_dup_dict(ms.get("fired_logic_ids", {})),
-				"world_state": _safe_dup_dict(ms.get("world_state", {}))
+				"world_state": _safe_dup_dict(ms.get("world_state", {})),
+				"boss_sm": _safe_dup_dict(ms.get("boss_sm", {}))
 			}
 		revealed_invis_keys = _safe_dup_dict(ms.get("revealed_invis_keys", {}))
 		attempt_deaths = int(ms.get("attempt_deaths", 0))
@@ -303,6 +335,7 @@ func manual_fresh_restart() -> void:
 	consumed_carry_keys = {}
 	purified_save_keys = {}
 	fired_logic_ids = {}
+	collected_coin_keys = {}
 	loop_progress = 1
 	anti_troll_disqualified = false
 	anti_troll_earned = true
@@ -320,7 +353,10 @@ func reset_attempt() -> void:
 	if lv_data.is_empty():
 		return
 	var props: Dictionary = lv_data.get("props", {}) if typeof(lv_data.get("props", null)) == TYPE_DICTIONARY else {}
-	princess_perm_order = _shuffle_gem_order() if bool(props.get("randomGemOrder", false)) else ["red", "green", "blue"]
+	if not active_checkpoint.is_empty() and typeof(active_checkpoint.get("princess_perm_order", null)) == TYPE_ARRAY and not (active_checkpoint["princess_perm_order"] as Array).is_empty():
+		princess_perm_order = (active_checkpoint["princess_perm_order"] as Array).duplicate(true)
+	else:
+		princess_perm_order = _shuffle_gem_order() if bool(props.get("randomGemOrder", false)) else ["red", "green", "blue"]
 	time_elapsed = 0.0
 	move_time = 0.0
 	hit_stop_timer = 0.0
@@ -347,8 +383,8 @@ func reset_attempt() -> void:
 	has_grave = false
 	paradox_unlocked = false
 	light_burst_timer = 0.0
-	princess_satisfied = false
-	collected_gems = []
+	princess_satisfied = bool(active_checkpoint.get("princess_satisfied", false)) if not active_checkpoint.is_empty() else false
+	collected_gems = (active_checkpoint["collected_gems"] as Array).duplicate(true) if (not active_checkpoint.is_empty() and typeof(active_checkpoint.get("collected_gems", null)) == TYPE_ARRAY) else []
 	bullets = []
 	enemy_shots = []
 	bombs = []
@@ -371,6 +407,8 @@ func reset_attempt() -> void:
 	consumed_carry_keys = _safe_dup_dict(active_checkpoint.get("consumed_carry_keys", {})) if not active_checkpoint.is_empty() else {}
 	broken_solid_keys = _safe_dup_dict(active_checkpoint.get("broken_solid_keys", {})) if not active_checkpoint.is_empty() else {}
 	fired_logic_ids = _safe_dup_dict(active_checkpoint.get("fired_logic_ids", {})) if not active_checkpoint.is_empty() else {}
+	collected_coin_keys = _safe_dup_dict(active_checkpoint.get("collected_coin_keys", {})) if not active_checkpoint.is_empty() else {}
+	xray_level = bool(active_checkpoint.get("xray_level", false)) if not active_checkpoint.is_empty() else false
 
 	world_state.reset_for_attempt(props, active_checkpoint)
 
@@ -506,6 +544,31 @@ func reset_attempt() -> void:
 					"x": GridMath.gx_to_px(fx), "y": GridMath.gy_to_py(2.0, 0.88),
 					"w": 0.82 * GridMath.TILE, "h": 0.88 * GridMath.TILE, "layer": -1
 				})
+
+	if not active_checkpoint.is_empty():
+		if typeof(active_checkpoint.get("placed_weights", null)) == TYPE_ARRAY:
+			var pw_arr: Array = active_checkpoint["placed_weights"]
+			for pw_v in pw_arr:
+				if typeof(pw_v) == TYPE_DICTIONARY:
+					entities.append((pw_v as Dictionary).duplicate(true))
+		if carrying_item.is_empty() and typeof(active_checkpoint.get("carrying_item_snapshot", null)) == TYPE_DICTIONARY:
+			var snap_ci: Dictionary = active_checkpoint["carrying_item_snapshot"]
+			if not snap_ci.is_empty():
+				var ci_dup: Dictionary = snap_ci.duplicate(true)
+				ci_dup["carried"] = true
+				entities.append(ci_dup)
+				carrying_item = ci_dup
+				player["carrying_signal_battery"] = (str(ci_dup.get("t", "")) == "signal_battery")
+		if typeof(lv_data.get("logic_graph", null)) == TYPE_ARRAY:
+			var lg_chk: Array = lv_data["logic_graph"]
+			for lg_e_v in lg_chk:
+				if typeof(lg_e_v) == TYPE_DICTIONARY:
+					var lg_e: Dictionary = lg_e_v
+					var lg_id: String = str(lg_e.get("id", ""))
+					if lg_id != "" and bool(fired_logic_ids.get(lg_id, false)) and str(lg_e.get("action", "")) == "dispense_magic_sword":
+						player["sword_up"] = true
+						player["from_shop_sword"] = false
+		player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.2)
 
 	update_camera(1.0)
 	hud_dirty = true
@@ -683,6 +746,10 @@ func _spawn_core_obj(o: Dictionary, idx: int) -> void:
 			ent["h"] = 1.35 * GridMath.TILE
 			ent["echo_cd"] = 0.0
 		elif t in ["coin", "gem", "powerup"]:
+			if t == "gem" and (str(o.get("color", "red")) in collected_gems or princess_satisfied):
+				return
+			if t == "coin" and bool(collected_coin_keys.get(key, false)):
+				return
 			ent["x"] = GridMath.gx_to_px(ox) + 6.0
 			ent["y"] = GridMath.gy_to_py(oy, 0.8)
 			ent["w"] = 0.75 * GridMath.TILE
@@ -810,6 +877,8 @@ func _does_logic_event_match(edge_evt: String, runtime_evt: String) -> bool:
 		return true
 	if runtime_evt == "on_kill" and edge_evt in ["on_kill", "on_defeat"]:
 		return true
+	if runtime_evt == "on_swallow_bomb_detonate" and (edge_evt in ["on_swallow_bomb_detonate", "on_kill", "on_defeat", "on_detonate", "on_break", "on_activate"]):
+		return true
 	if runtime_evt == "on_shield_drop" and edge_evt in ["on_shield_drop", "on_shield_placed", "on_shield_hung"]:
 		return true
 	if runtime_evt == "on_buy_map_lens" and edge_evt in ["on_buy_map_lens", "on_insert_fake_coin"]:
@@ -868,6 +937,10 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 				world_frozen = true
 			continue
 
+		if action == "respawn_poison":
+			_respawn_poison_by_uuid(targ_uid)
+			continue
+
 		var target_obj: Dictionary = find_obj_by_uuid(targ_uid)
 		if not target_obj.is_empty():
 			var tt: String = str(target_obj.get("t", ""))
@@ -899,9 +972,10 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			if target_obj.has("target_h_px") and target_obj.has("foot_y"):
 				target_obj["h"] = float(target_obj["target_h_px"])
 				target_obj["y"] = float(target_obj["foot_y"]) - float(target_obj["h"])
-		elif action in ["ignite_base_fuse", "ignite_vault_charge", "drop_crack_expose_charge"]:
+		elif action in ["ignite_fuse_chain", "ignite_base_fuse", "ignite_vault_charge", "drop_crack_expose_charge"] or action.begins_with("ignite_"):
 			if float(target_obj.get("fuse", -1.0)) < 0.0:
-				target_obj["fuse"] = 0.75
+				target_obj["fuse"] = 0.28 if action == "ignite_fuse_chain" else 0.75
+				unlock_ach("domino_bomber")
 		elif action in ["open", "unlock", "open_gate", "root_override_complete"] or "open_" in action or action.begins_with("unlock_"):
 			target_obj["gate_open"] = true
 			target_obj["unlocked"] = true
@@ -920,6 +994,10 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			if "wings" in action and not player.is_empty():
 				player["has_flight"] = true
 				player["wing_fuel"] = 100.0
+				player["from_shop_flight"] = false
+				player["shop_flight_timer"] = 0.0
+				if shop != null:
+					shop.active_timers.erase("sky_wings")
 			fire_logic_event(targ_uid, "on_shatter", context)
 		elif action in ["drop_as_slope", "tilt_tower_form_slope", "drop_lever_ramp"]:
 			target_obj["revealed"] = true
@@ -959,10 +1037,15 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			target_obj["revealed"] = true
 		elif action == "dispense_magic_sword" and not player.is_empty():
 			player["sword_up"] = true
+			player["from_shop_sword"] = false
+			player["shop_sword_timer"] = 0.0
+			if shop != null:
+				shop.active_timers.erase("sword_plus")
 			if save != null:
 				save.magic_sword_unlocked = true
 		elif action == "grant_alchemy_bomb" and not player.is_empty():
-			player["bombs"] = int(player.get("bombs", 0)) + 1
+			if not bool(context.get("already_crafted_inline", false)):
+				player["bombs"] = int(player.get("bombs", 0)) + 1
 		elif action == "disarm_cloud" or action.begins_with("drop_blades"):
 			target_obj["disarmed"] = true
 		elif action == "tame_flag" or action.begins_with("pacify"):
@@ -1030,6 +1113,10 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			player["has_spore_key"] = true
 		elif action in ["full_wing_boost", "extend_shadow_fuel_max"] and not player.is_empty():
 			player["has_flight"] = true
+			player["from_shop_flight"] = false
+			player["shop_flight_timer"] = 0.0
+			if shop != null:
+				shop.active_timers.erase("sky_wings")
 			player["max_wing_fuel"] = 140.0
 			player["wing_fuel"] = 140.0
 		elif action.begins_with("disable_") or action.begins_with("jam_") or action.begins_with("blind_"):
@@ -1047,21 +1134,80 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			if fb_grp != "" and ("unlock" in action or "open" in action or "clear" in action or "confirm" in action):
 				signal_groups[fb_grp] = true
 
+func _export_placed_weights_snapshot() -> Array:
+	var out_w: Array = []
+	for ew_v in entities:
+		var ew: Dictionary = ew_v
+		var ewt: String = str(ew.get("t", ""))
+		if (ewt == "coin" and bool(ew.get("placed_weight", false))) or (ewt == "powerup" and str(ew.get("kind", "")) == "shield_weight"):
+			out_w.append(ew.duplicate(true))
+	return out_w
+
+func _export_crate_positions_snapshot() -> Dictionary:
+	var out_c: Dictionary = {}
+	for sc_v in solids:
+		var sc: Dictionary = sc_v
+		if str(sc.get("t", "")) in ["wood_crate", "tanuki_log"] and not bool(sc.get("broken", false)):
+			var sk: String = str(sc.get("key", ""))
+			if sk != "":
+				out_c[sk] = { "x": float(sc["x"]), "y": float(sc["y"]) }
+	return out_c
+
+func _export_latched_scales_snapshot() -> Dictionary:
+	var out_s: Dictionary = {}
+	for ss_v in solids:
+		var ss: Dictionary = ss_v
+		if str(ss.get("t", "")) == "weight_scale":
+			var ssk: String = str(ss.get("key", ""))
+			var ug_s: String = str(ss.get("unlock_group", ""))
+			var is_bal: bool = int(ss.get("current_weight", 0)) == int(ss.get("target_weight", 2)) or bool(ss.get("ever_balanced", false)) or (ug_s != "" and bool(signal_groups.get(ug_s, false)))
+			if ssk != "" and is_bal:
+				out_s[ssk] = true
+	return out_s
+
+func _get_persistable_bombs_count() -> int:
+	var raw_b: int = int(player.get("bombs", 0))
+	if shop != null and shop.pending_bomb_refund:
+		raw_b = maxi(0, raw_b - int(player.get("shop_bonus_bombs", 0)))
+	return maxi(0, raw_b)
+
 func save_checkpoint_at(gx: float, gy: float) -> void:
+	var saved_jumps: int = 1 if bool(player.get("from_shop_jump", false)) else int(player.get("max_jumps", 1))
+	var ci_key: String = str(carrying_item.get("key", "")) if not carrying_item.is_empty() else ""
+	var ci_snap: Dictionary = carrying_item.duplicate(true) if not carrying_item.is_empty() else {}
 	active_checkpoint = {
 		"x": gx, "y": gy,
 		"bullet_up": bool(player.get("bullet_up", false)) and not bool(player.get("from_shop_bullet", false)),
-		"max_jumps": 1 if bool(player.get("from_shop_jump", false)) else int(player.get("max_jumps", 1)),
+		"sword_up": bool(player.get("sword_up", false)) and not bool(player.get("from_shop_sword", false)),
+		"start_jumps": saved_jumps,
+		"max_jumps": saved_jumps,
 		"has_flight": bool(player.get("has_flight", false)) and not bool(player.get("from_shop_flight", false)),
+		"bombs": _get_persistable_bombs_count(),
+		"carried_coins": int(player.get("carried_coins", 0)),
+		"has_spore_key": bool(player.get("has_spore_key", false)),
+		"has_fake_coin": bool(player.get("has_fake_coin", false)),
+		"has_receipt": bool(player.get("has_receipt", false)),
+		"has_debt_tag": bool(player.get("has_debt_tag", false)),
+		"revive_debt": bool(player.get("revive_debt", false)),
+		"xray_level": xray_level and not (shop != null and shop.get_item_timer("map_lens") > 0.0),
+		"collected_gems": collected_gems.duplicate(true),
+		"princess_satisfied": princess_satisfied,
+		"princess_perm_order": princess_perm_order.duplicate(true),
+		"placed_weights": _export_placed_weights_snapshot(),
+		"crate_positions": _export_crate_positions_snapshot(),
+		"latched_scales": _export_latched_scales_snapshot(),
+		"collected_coin_keys": collected_coin_keys.duplicate(true),
 		"layer": active_layer,
 		"signal_groups": signal_groups.duplicate(true),
 		"polarity_groups": polarity_groups.duplicate(true),
 		"s3_valves": s3_valves.duplicate(true),
 		"s3_sundial_phase": s3_sundial_phase,
+		"s3_boss_defeated": s3_boss_defeated,
 		"seq_progress": seq_progress.duplicate(true),
 		"filled_slot_keys": filled_slot_keys.duplicate(true),
 		"consumed_carry_keys": consumed_carry_keys.duplicate(true),
-		"carrying_item_key": str(carrying_item.get("key", "")) if not carrying_item.is_empty() else "",
+		"carrying_item_key": ci_key,
+		"carrying_item_snapshot": ci_snap,
 		"broken_solid_keys": broken_solid_keys.duplicate(true),
 		"purified_save_keys": purified_save_keys.duplicate(true),
 		"fired_logic_ids": fired_logic_ids.duplicate(true),
@@ -1079,6 +1225,7 @@ func flush_mid_stage_save() -> void:
 		return
 	if not pending_win_result.is_empty():
 		return
+	var saved_jumps_ms: int = 1 if bool(player.get("from_shop_jump", false)) else int(player.get("max_jumps", 1))
 	var session_d: Dictionary = {
 		"lv_id": lv_id,
 		"attempt_deaths": attempt_deaths,
@@ -1086,14 +1233,40 @@ func flush_mid_stage_save() -> void:
 		"safe_gx": last_safe_gx,
 		"safe_gy": last_safe_gy,
 		"active_checkpoint": active_checkpoint.duplicate(true),
+		"bullet_up": bool(player.get("bullet_up", false)) and not bool(player.get("from_shop_bullet", false)),
+		"sword_up": bool(player.get("sword_up", false)) and not bool(player.get("from_shop_sword", false)),
+		"start_jumps": saved_jumps_ms,
+		"max_jumps": saved_jumps_ms,
+		"has_flight": bool(player.get("has_flight", false)) and not bool(player.get("from_shop_flight", false)),
+		"bombs": _get_persistable_bombs_count(),
+		"carried_coins": int(player.get("carried_coins", 0)),
+		"has_spore_key": bool(player.get("has_spore_key", false)),
+		"has_fake_coin": bool(player.get("has_fake_coin", false)),
+		"has_receipt": bool(player.get("has_receipt", false)),
+		"has_debt_tag": bool(player.get("has_debt_tag", false)),
+		"revive_debt": bool(player.get("revive_debt", false)),
+		"xray_level": xray_level and not (shop != null and shop.get_item_timer("map_lens") > 0.0),
+		"collected_gems": collected_gems.duplicate(true),
+		"princess_satisfied": princess_satisfied,
+		"placed_weights": _export_placed_weights_snapshot(),
+		"crate_positions": _export_crate_positions_snapshot(),
+		"latched_scales": _export_latched_scales_snapshot(),
+		"collected_coin_keys": collected_coin_keys.duplicate(true),
+		"filled_slot_keys": filled_slot_keys.duplicate(true),
+		"consumed_carry_keys": consumed_carry_keys.duplicate(true),
+		"purified_save_keys": purified_save_keys.duplicate(true),
+		"carrying_item_key": str(carrying_item.get("key", "")) if not carrying_item.is_empty() else "",
+		"seq_progress": seq_progress.duplicate(true),
 		"revealed_invis_keys": revealed_invis_keys.duplicate(true),
 		"broken_solid_keys": broken_solid_keys.duplicate(true),
 		"signal_groups": signal_groups.duplicate(true),
 		"polarity_groups": polarity_groups.duplicate(true),
 		"s3_valves": s3_valves.duplicate(true),
 		"s3_sundial_phase": s3_sundial_phase,
+		"s3_boss_defeated": s3_boss_defeated,
 		"fired_logic_ids": fired_logic_ids.duplicate(true),
-		"world_state": world_state.export_checkpoint_snapshot()
+		"world_state": world_state.export_checkpoint_snapshot(),
+		"boss_sm": boss_sm.export_checkpoint_snapshot()
 	}
 	save.save_mid_stage_session(session_d)
 
@@ -1196,39 +1369,46 @@ func try_trigger_golden_body(auto_saved: bool = false) -> bool:
 		return true
 	return false
 
-func kill_player(ignore_shield: bool = true, cause: String = "general") -> void:
+func kill_player(ignore_shield: bool = false, cause: String = "general") -> void:
 	if player.is_empty() or bool(player.get("dead", false)) or fake_phase > 0:
 		return
 	var is_pit_or_reset: bool = (cause == "abyss" or cause == "tactical_reset")
-	if (not is_pit_or_reset) and cause != "timer" and cause != "poison" and float(player.get("phase_walk_timer", 0.0)) > 0.0:
+	var is_unshieldable: bool = (is_pit_or_reset or cause == "timer")
+	if (not is_unshieldable) and cause != "poison" and (float(player.get("phase_walk_timer", 0.0)) > 0.0 or bool(player.get("has_wall_phase", false))):
 		return
-	if not is_pit_or_reset and (float(player.get("invuln_timer", 0.0)) > 0.0 or float(player.get("golden_timer", 0.0)) > 0.0):
+	if (not is_unshieldable) and (float(player.get("golden_timer", 0.0)) > 0.0 or (cause != "poison" and float(player.get("invuln_timer", 0.0)) > 0.0)):
 		return
 	if is_pit_or_reset:
 		player["golden_timer"] = 0.0
 		player["invuln_timer"] = 0.0
 
-	if not is_pit_or_reset and bool(player.get("immortal_charm", false)):
+	if not is_unshieldable and bool(player.get("immortal_charm", false)):
 		player["immortal_charm"] = false
-		player["invuln_timer"] = 1.4
+		player["poison_timer"] = 0.0
+		player["heat_meter"] = 0.0
+		player["invuln_timer"] = 1.5
 		emit_sfx("shield_parry")
 		emit_toast("免死金牌已抵消致命事件！", "IMMORTAL CHARM CONSUMED!", "ui_btn_gold", "#fde047")
 		hud_dirty = true
 		return
 
-	if not is_pit_or_reset and cause != "timer" and cause != "fake_flag" and cause != "shop" and int(player.get("gold_charges", 0)) > 0 and float(player.get("golden_timer", 0.0)) <= 0.0:
+	if not is_unshieldable and cause != "fake_flag" and cause != "shop" and int(player.get("gold_charges", 0)) > 0 and float(player.get("golden_timer", 0.0)) <= 0.0:
 		if try_trigger_golden_body(true):
 			return
 
-	var shield_allowed: bool = (not ignore_shield) and TrapRegistry.can_shield_block(cause, "", str(player.get("shield_cache", "")))
-	if not is_pit_or_reset and shield_allowed and bool(player.get("shield", false)):
+	var shield_allowed: bool = (not ignore_shield) and (not is_unshieldable)
+	if shield_allowed and bool(player.get("shield", false)):
 		player["shield"] = false
 		player["shield_cache"] = cause
-		if bool(player.get("from_shop_shield", false)) and shop != null:
-			player["from_shop_shield"] = false
-			shop.mark_used_in_stage("aegis_shield")
+		player["heat_meter"] = 0.0
+		player["poison_timer"] = 0.0
+		player["antidote_window"] = maxf(float(player.get("antidote_window", 0.0)), 1.50)
+		player["from_shop_shield"] = false
+		if shop != null:
+			shop.confirm_shield_consumed()
 		var assist_extra: float = 0.35 if (save != null and bool(save.assist_mode)) else 0.0
-		player["invuln_timer"] = 1.25 + assist_extra
+		player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.50 + assist_extra)
+		player["vx"] = -float(player.get("facing", 1)) * 190.0
 		player["vy"] = -250.0 * float(player["grav_dir"])
 		spring_impulse_scale(1.28, 0.75)
 		emit_sfx("shield_parry")
@@ -1311,6 +1491,7 @@ func trigger_fake_flag(flag_ent: Dictionary) -> void:
 		player["y"] = GridMath.gy_to_py(float(sp.get("y", 2.0)), 0.0) - 42.0
 		player["vx"] = 0.0
 		player["vy"] = 0.0
+		player["poison_timer"] = 0.0
 		add_shock_ring(float(player["x"]) + 14.0, float(player["y"]) + 20.0, Color("#c084fc"), 44.0, 0.30)
 		emit_toast("回城假旗陷阱！已获得进度保留，快观察左侧线索！", "WARP TRAP FLAG! PROGRESS KEPT!", "ui_skull", "#c084fc")
 		fire_logic_event(str(flag_ent.get("uuid", "")), "on_loop", {})
@@ -1353,6 +1534,10 @@ func trigger_level_win() -> void:
 		reset_attempt()
 		return
 
+	if not player.is_empty():
+		player["poison_timer"] = 0.0
+	if shop != null and shop.has_method("clear_pending_refunds_on_win"):
+		shop.clear_pending_refunds_on_win()
 	emit_sfx("real_win")
 	if used_full_hint and hints_used_tier < 3:
 		hints_used_tier = 3
@@ -1407,11 +1592,112 @@ func _record_consumed_alchemy(ent: Dictionary) -> void:
 
 const POISON_LETHAL_SEC: float = 5.5
 
-func apply_poison_infection(dur: float = POISON_LETHAL_SEC) -> void:
+func _read_poison_duration(e: Dictionary) -> float:
+	if e.has("poisonDuration"):
+		return float(e["poisonDuration"])
+	if e.has("poisonDur"):
+		return float(e["poisonDur"])
+	if e.has("poison_dur"):
+		return float(e["poison_dur"])
+	if e.has("poisonTimer"):
+		return float(e["poisonTimer"])
+	return POISON_LETHAL_SEC
+
+func _respawn_poison_by_uuid(target_uid: String) -> bool:
+	var spawned_any: bool = false
+	for ci in range(consumed_alchemy_pool.size() - 1, -1, -1):
+		var c_item: Dictionary = consumed_alchemy_pool[ci]
+		var c_uid: String = str(c_item.get("uuid", c_item.get("key", "")))
+		if (target_uid == "" and str(c_item.get("t", "")) == "poison_item") or (target_uid != "" and c_uid == target_uid):
+			consumed_alchemy_pool.remove_at(ci)
+			if find_obj_by_uuid(c_uid).is_empty():
+				entities.append(c_item)
+				spawned_any = true
+	if not spawned_any and target_uid != "" and find_obj_by_uuid(target_uid).is_empty():
+		var objs_src: Array = lv_data.get("objs", [])
+		for idx_s in range(objs_src.size()):
+			if typeof(objs_src[idx_s]) == TYPE_DICTIONARY:
+				var o_src: Dictionary = objs_src[idx_s]
+				if str(o_src.get("uuid", "")) == target_uid:
+					_spawn_core_obj(o_src, idx_s)
+					spawned_any = true
+					break
+	return spawned_any
+
+func interact_crafting_station(e: Dictionary) -> void:
+	if e.is_empty() or player.is_empty() or bool(player.get("dead", false)):
+		return
+	e["cooldown"] = 0.70
+	var uid_c: String = str(e.get("uuid", e.get("key", "")))
+	var recipe: String = str(e.get("recipe", ""))
+	fire_logic_event(uid_c, "on_interact", { "recipe": recipe })
+	if recipe == "reset_poison_state":
+		player["antidote_window"] = 0.0
+		player["antidote_short_window"] = 0.0
+		player["plant_cure_window"] = 0.0
+		_respawn_poison_by_uuid("")
+		var objs_p: Array = lv_data.get("objs", [])
+		for idx_p in range(objs_p.size()):
+			if typeof(objs_p[idx_p]) == TYPE_DICTIONARY:
+				var op: Dictionary = objs_p[idx_p]
+				if str(op.get("t", "")) == "poison_item" and bool(op.get("respawnOnReset", false)):
+					var p_uid: String = str(op.get("uuid", "%d_%d" % [lv_id, idx_p]))
+					if find_obj_by_uuid(p_uid).is_empty() and absf(GridMath.gx_to_px(float(op.get("x", 0.0))) - float(e["x"])) < 12.0 * GridMath.TILE:
+						_spawn_core_obj(op, idx_p)
+		emit_sfx("coin")
+		emit_toast("毒泉已重置抗毒状态并复活毒菇补给！", "TOXIN SPRING RESET · POISON MUSHROOM RESPAWNED!", "icon_poison", "#c084fc")
+		hud_dirty = true
+	elif recipe == "amanita+flower->bomb":
+		if not consumed_alchemy_pool.is_empty() and int(player.get("bombs", 0)) <= 0:
+			while not consumed_alchemy_pool.is_empty():
+				var ref_it: Dictionary = consumed_alchemy_pool.pop_back()
+				if find_obj_by_uuid(str(ref_it.get("uuid", ref_it.get("key", "")))).is_empty():
+					entities.append(ref_it)
+			emit_sfx("coin")
+			emit_toast("炼金合成台已重聚毒菇与骷髅花原料！", "ALCHEMY STATION REFILLED INGREDIENTS!", "ach_alchemy", "#c084fc")
+			hud_dirty = true
+	elif recipe == "reset_zone_items":
+		var rec_coins: int = 0
+		for rci in range(entities.size() - 1, -1, -1):
+			var rce: Dictionary = entities[rci]
+			if str(rce.get("t", "")) == "coin" and bool(rce.get("placed_weight", false)):
+				entities.remove_at(rci)
+				rec_coins += 1
+		if rec_coins > 0:
+			player["carried_coins"] = int(player.get("carried_coins", 0)) + rec_coins
+			emit_sfx("coin")
+			emit_toast("道具回收台已归还配重金币 +%d！" % rec_coins, "RECYCLED PLACED COINS +%d!" % rec_coins, "ui_coin_hud", "#fde047")
+			hud_dirty = true
+
+func _is_poison_timer_paused() -> bool:
+	if world_frozen or not pending_win_result.is_empty():
+		return true
+	if fake_phase > 0 or float(player.get("celebrate_freeze_timer", 0.0)) > 0.0:
+		return true
+	if empty_room_still_time > 0.0:
+		return true
+	if boss_sm != null and bool(boss_sm.state.get("active", false)):
+		var bkey_p: String = str(boss_sm.state.get("boss_key", ""))
+		if bkey_p in ["lv100_null", "lv150_solaris"] and float(boss_sm.state.get("calm_wait_timer", 0.0)) > 0.0:
+			return true
+		var pflags_p: Dictionary = boss_sm.state.get("puzzle_flags", {}) if typeof(boss_sm.state.get("puzzle_flags", null)) == TYPE_DICTIONARY else {}
+		if bkey_p == "lv100_null":
+			if int(pflags_p.get("calm_lit", 0)) >= 2 and not bool(pflags_p.get("null_self_deleting", false)) and absf(float(player.get("vx", 0.0))) < 8.0 and bool(player.get("on_ground", false)):
+				return true
+		elif bkey_p == "lv150_solaris" and int(boss_sm.state.get("phase", 1)) >= 5:
+			var is_dusk_p: bool = (world_state.sundial_phase_name == WorldState.PHASE_DUSK) or s3_sundial_phase
+			if not bool(pflags_p.get("throne_core_open", false)) and is_dusk_p and bool(player.get("sheathed", false)) and absf(float(player.get("vx", 0.0))) < 10.0 and bool(player.get("on_ground", false)):
+				return true
+	return false
+
+func apply_poison_infection(dur: float = POISON_LETHAL_SEC, is_puzzle_source: bool = true) -> void:
 	if player.is_empty() or bool(player.get("dead", false)) or fake_phase > 0:
 		return
 	if float(player.get("golden_timer", 0.0)) > 0.0 or float(player.get("antidote_window", 0.0)) > 0.0:
 		return
+	if not is_puzzle_source:
+		if float(player.get("phase_walk_timer", 0.0)) > 0.0 or bool(player.get("has_wall_phase", false)) or float(player.get("golden_timer", 0.0)) > 0.0 or float(player.get("invuln_timer", 0.0)) > 0.0:
+			return
 	var cur_pt: float = float(player.get("poison_timer", 0.0))
 	if cur_pt > 0.05:
 		player["poison_timer"] = maxf(0.25, cur_pt - 1.35)
@@ -1424,6 +1710,112 @@ func apply_poison_infection(dur: float = POISON_LETHAL_SEC) -> void:
 	emit_sfx("poison")
 	hud_dirty = true
 
+func _get_abyss_y_limits() -> Vector2:
+	var bounds_d: Dictionary = lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 })
+	var min_by: float = float(bounds_d.get("minY", -2.0))
+	var max_by: float = float(bounds_d.get("maxY", 15.0))
+	var abyss_kill_py: float = maxf(GridMath.WORLD_ORIGIN_Y + 95.0, GridMath.gy_to_py(min_by, 0.0) + 95.0)
+	var abyss_top_py: float = minf(GridMath.WORLD_ORIGIN_Y - 13.0 * GridMath.TILE, GridMath.gy_to_py(max_by, 0.0) - 96.0)
+	return Vector2(abyss_top_py, abyss_kill_py)
+
+func _rect_hits_any_lethal_hazard(test_r: Rect2) -> bool:
+	var probe_r: Rect2 = test_r.grow(2.0)
+	for s_hz_v in solids:
+		var s_hz: Dictionary = s_hz_v
+		if bool(s_hz.get("broken", false)) or not Sector1And2Mechanics.is_in_active_layer(s_hz, active_layer):
+			continue
+		var st_hz: String = str(s_hz.get("t", ""))
+		var sr_hz: Rect2 = Rect2(float(s_hz["x"]), float(s_hz["y"]), float(s_hz["w"]), float(s_hz["h"]))
+		if st_hz == "signal_gate" and not bool(s_hz.get("harmlessWall", false)) and not Sector1And2Mechanics.is_signal_gate_open(s_hz, signal_groups):
+			if GridMath.aabb_overlap(probe_r, sr_hz):
+				return true
+		elif st_hz == "timed_gate" and not bool(s_hz.get("harmlessWall", false)) and time_elapsed < float(s_hz.get("open_time", 5.0)):
+			if GridMath.aabb_overlap(probe_r, sr_hz):
+				return true
+		elif st_hz == "beat_gate" and not bool(s_hz.get("harmlessWall", false)) and not bool(s_hz.get("is_open", false)) and not bool(s_hz.get("gate_open", false)):
+			if GridMath.aabb_overlap(probe_r, sr_hz):
+				return true
+		elif st_hz == "s3_cloud" and str(s_hz.get("mode", "")) != "fake_cloud" and not Sector3Arcadia.is_cloud_safe(s_hz, s3_sundial_phase):
+			if GridMath.aabb_overlap(probe_r, sr_hz):
+				return true
+	for e_hz_v in entities:
+		var e_hz: Dictionary = e_hz_v
+		if not Sector1And2Mechanics.is_in_active_layer(e_hz, active_layer):
+			continue
+		var et_hz: String = str(e_hz.get("t", ""))
+		var off_g_hz: String = str(e_hz.get("offGroup", ""))
+		if off_g_hz != "" and bool(signal_groups.get(off_g_hz, false)):
+			continue
+		if et_hz in ["spikes", "saw_track", "electric_arc", "piston", "cloud_knife", "amanita", "enemy", "s2_enemy", "s2_boss", "s3_boss", "s3_manju", "s3_ladybug", "s3_mole", "s3_tanuki"]:
+			var er_hz: Rect2 = Rect2(float(e_hz.get("x", 0.0)), float(e_hz.get("y", 0.0)), float(e_hz.get("w", 0.0)), float(e_hz.get("h", 0.0)))
+			if er_hz.size.x > 0.0 and GridMath.aabb_overlap(probe_r, er_hz):
+				return true
+		elif et_hz == "poop" and not (str(e_hz.get("sub_type", e_hz.get("mode", "lethal"))) in ["slip_boost", "spring_shell", "sticky_push"]):
+			var er_p: Rect2 = Rect2(float(e_hz.get("x", 0.0)), float(e_hz.get("y", 0.0)), float(e_hz.get("w", 0.0)), float(e_hz.get("h", 0.0)))
+			if GridMath.aabb_overlap(probe_r, er_p):
+				return true
+		elif et_hz in ["flower", "white_flower", "s3_flower"] and not (str(e_hz.get("mode", "")) in ["polite", "polite_reflect"]):
+			var er_f: Rect2 = Rect2(float(e_hz.get("x", 0.0)), float(e_hz.get("y", 0.0)), float(e_hz.get("w", 0.0)), float(e_hz.get("h", 0.0)))
+			if GridMath.aabb_overlap(probe_r, er_f):
+				return true
+		elif et_hz == "s3_bush" and str(e_hz.get("mode", "")) != "safe":
+			var er_b: Rect2 = Rect2(float(e_hz.get("x", 0.0)), float(e_hz.get("y", 0.0)), float(e_hz.get("w", 0.0)), float(e_hz.get("h", 0.0)))
+			if GridMath.aabb_overlap(probe_r, er_b):
+				return true
+		elif et_hz in ["mimic_flag", "s3_mimic_flag"] and not bool(e_hz.get("tamed", false)):
+			var er_mf: Rect2 = Rect2(float(e_hz.get("x", 0.0)), float(e_hz.get("y", 0.0)), float(e_hz.get("w", 0.0)), float(e_hz.get("h", 0.0)))
+			if GridMath.aabb_overlap(probe_r, er_mf):
+				return true
+		elif et_hz == "mimic_chest" and not (bool(e_hz.get("fed_bomb", false)) or bool(e_hz.get("swallowed_bomb", false))):
+			var er_mc: Rect2 = Rect2(float(e_hz.get("x", 0.0)), float(e_hz.get("y", 0.0)), float(e_hz.get("w", 0.0)), float(e_hz.get("h", 0.0)))
+			if GridMath.aabb_overlap(probe_r, er_mc):
+				return true
+	return false
+
+func _has_foothold_within_4_tiles(test_r: Rect2, active_solids_arr: Array, g_dir: float) -> bool:
+	var reach_px: float = 4.0 * GridMath.TILE
+	var foot_probe: Rect2 = (
+		Rect2(test_r.position.x + 2.0, test_r.position.y + test_r.size.y, maxf(4.0, test_r.size.x - 4.0), reach_px)
+		if g_dir > 0.0
+		else Rect2(test_r.position.x + 2.0, test_r.position.y - reach_px, maxf(4.0, test_r.size.x - 4.0), reach_px)
+	)
+	for sf_v in active_solids_arr:
+		var sf: Dictionary = sf_v
+		var sft: String = str(sf.get("t", ""))
+		if sft in ["signal_gate", "beat_gate", "paradox_gate", "timed_gate", "poison_fog_door", "ceiling_crusher", "piston"]:
+			continue
+		if (sft == "invis" or sft == "qblock") and not bool(sf.get("revealed", false)) and not bool(sf.get("step_reveal", false)):
+			continue
+		if GridMath.aabb_overlap(foot_probe, Rect2(float(sf["x"]), float(sf["y"]), float(sf["w"]), float(sf["h"]))):
+			return true
+	return false
+
+func _has_deeper_floor_support(px: float, pw: float, cur_s: Dictionary, active_solids_arr: Array, g_dir: float, y_lims: Vector2) -> bool:
+	var cur_y: float = float(cur_s["y"])
+	var cur_bot: float = cur_y + float(cur_s["h"])
+	for oth_v in active_solids_arr:
+		var oth: Dictionary = oth_v
+		if is_same(oth, cur_s):
+			continue
+		var ot: String = str(oth.get("t", ""))
+		if ot in ["signal_gate", "beat_gate", "paradox_gate", "timed_gate", "poison_fog_door", "ceiling_crusher", "piston"]:
+			continue
+		if (ot == "invis" or ot == "qblock") and not bool(oth.get("revealed", false)) and not bool(oth.get("step_reveal", false)):
+			continue
+		var ox0: float = float(oth["x"])
+		var ox1: float = ox0 + float(oth["w"])
+		if minf(px + pw, ox1) - maxf(px, ox0) < 6.0:
+			continue
+		var oy0: float = float(oth["y"])
+		var oy1: float = oy0 + float(oth["h"])
+		if g_dir > 0.0:
+			if oy0 > cur_y + 6.0 and oy0 <= y_lims.y - 24.0:
+				return true
+		else:
+			if oy1 < cur_bot - 6.0 and oy1 >= y_lims.x + 24.0:
+				return true
+	return false
+
 func depenetrate_after_phase_walk() -> void:
 	if player.is_empty() or bool(player.get("dead", false)):
 		return
@@ -1432,26 +1824,69 @@ func depenetrate_after_phase_walk() -> void:
 	var ph_d: float = float(player["h"])
 	var px0: float = float(player["x"])
 	var py0: float = float(player["y"])
-	if not _rect_hits_any_active_solid(Rect2(px0, py0, pw_d, ph_d), act_s, {}):
-		player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.55)
-		return
+	var gdir: float = float(player.get("grav_dir", 1.0))
+	var y_lims: Vector2 = _get_abyss_y_limits()
+	var min_y_ok: float = y_lims.x + 28.0
+	var max_y_ok: float = y_lims.y - 56.0
 	var bnd: Dictionary = lv_data.get("bounds", { "minX": -2.0, "maxX": 60.0 })
 	var min_x_p: float = GridMath.gx_to_px(float(bnd.get("minX", -2.0)))
 	var max_x_p: float = GridMath.gx_to_px(float(bnd.get("maxX", 60.0))) - pw_d
+
+	var cur_r: Rect2 = Rect2(px0, py0, pw_d, ph_d)
+	if py0 >= min_y_ok and py0 <= max_y_ok and (not _rect_hits_any_active_solid(cur_r, act_s, {})) and (not _rect_hits_any_lethal_hazard(cur_r)) and (bool(player.get("on_ground", false)) or bool(player.get("has_flight", false)) or _has_foothold_within_4_tiles(cur_r, act_s, gdir)):
+		player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.0)
+		return
+
 	var fdir: float = 1.0 if int(player.get("facing", 1)) >= 0 else -1.0
-	for step_px in [12.0, 24.0, 38.0, 54.0, 72.0, 96.0, 124.0, 156.0, 196.0]:
-		for sgn in [fdir, -fdir]:
-			var tx: float = clampf(px0 + sgn * step_px, min_x_p, max_x_p)
-			if not _rect_hits_any_active_solid(Rect2(tx, py0, pw_d, ph_d), act_s, {}):
-				player["x"] = tx
-				player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.65)
+	var dirs_8: Array[Vector2] = [
+		Vector2(fdir, 0.0),
+		Vector2(-fdir, 0.0),
+		Vector2(0.0, -gdir),
+		Vector2(fdir, -gdir).normalized(),
+		Vector2(-fdir, -gdir).normalized(),
+		Vector2(fdir, gdir).normalized(),
+		Vector2(-fdir, gdir).normalized(),
+		Vector2(0.0, gdir)
+	]
+	var found_air_pos: bool = false
+	var best_air_pos: Vector2 = Vector2(px0, py0)
+	var rad_i: int = 12
+	while rad_i <= 384:
+		var r_px: float = float(rad_i)
+		for d_vec in dirs_8:
+			var cx: float = clampf(px0 + d_vec.x * r_px, min_x_p, max_x_p)
+			var cy: float = py0 + d_vec.y * r_px
+			if cy < min_y_ok or cy > max_y_ok:
+				continue
+			var cand_r: Rect2 = Rect2(cx, cy, pw_d, ph_d)
+			if _rect_hits_any_active_solid(cand_r, act_s, {}):
+				continue
+			if _rect_hits_any_lethal_hazard(cand_r):
+				continue
+			if _has_foothold_within_4_tiles(cand_r, act_s, gdir):
+				player["x"] = cx
+				player["y"] = cy
+				player["vy"] = 0.0
+				player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.0)
 				return
-		var ty_up: float = py0 - step_px
-		if not _rect_hits_any_active_solid(Rect2(px0, ty_up, pw_d, ph_d), act_s, {}):
-			player["y"] = ty_up
-			player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.65)
-			return
-	player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 0.85)
+			elif (not found_air_pos) and bool(player.get("has_flight", false)):
+				found_air_pos = true
+				best_air_pos = Vector2(cx, cy)
+		rad_i += 12
+
+	if found_air_pos:
+		player["x"] = best_air_pos.x
+		player["y"] = best_air_pos.y
+		player["vy"] = 0.0
+		player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.0)
+		return
+
+	var safe_back: Vector2 = player.get("last_phase_safe_pos", Vector2(px0, py0)) if typeof(player.get("last_phase_safe_pos", null)) == TYPE_VECTOR2 else Vector2(px0, py0)
+	player["x"] = clampf(safe_back.x, min_x_p, max_x_p)
+	player["y"] = clampf(safe_back.y, min_y_ok, max_y_ok)
+	player["vx"] = 0.0
+	player["vy"] = 0.0
+	player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.0)
 
 func grant_loot(loot_type: String, bx: float, by: float) -> void:
 	var lt: String = loot_type
@@ -1521,6 +1956,9 @@ func grant_loot(loot_type: String, bx: float, by: float) -> void:
 	elif lt == "bullet_up":
 		player["bullet_up"] = true
 		player["from_shop_bullet"] = false
+		player["shop_bullet_timer"] = 0.0
+		if shop != null:
+			shop.active_timers.erase("bullet_plus")
 		emit_sfx("coin")
 		emit_toast("烈焰剑波强化 · 可破脆壁与折射追击！", "FLAME WAVE UPGRADED!", "icon_sword", "#ff2a85")
 	elif lt == "spring_shoe" or lt == "double_jump":
@@ -1539,6 +1977,9 @@ func grant_loot(loot_type: String, bx: float, by: float) -> void:
 		player["has_flight"] = true
 		player["wing_fuel"] = 100.0
 		player["from_shop_flight"] = false
+		player["shop_flight_timer"] = 0.0
+		if shop != null:
+			shop.active_timers.erase("sky_wings")
 		emit_sfx("coin")
 		unlock_ach("cyber_wings")
 		emit_toast("赛博飞翼 · 连按跳跃滑翔 / 下键收翼！", "CYBER WINGS EQUIPPED!", "icon_wing", "#00f5ff")
@@ -1558,7 +1999,7 @@ func collect_gem(col_name: String) -> void:
 			if idx_g < req_arr.size() and str(req_arr[idx_g]) != col_name:
 				collected_gems.clear()
 				emit_sfx("fake_buzz")
-				kill_player(true, "wrong_gem")
+				kill_player(false, "wrong_gem")
 				return
 	if not (col_name in collected_gems):
 		collected_gems.append(col_name)
@@ -1623,14 +2064,28 @@ func perform_melee_slash() -> void:
 			enemy_shots.remove_at(si)
 			hit_any = true
 
-	# Lv150 Phase 3 & Throne Core slash checks
+	# Lv150 Phase 3 & Throne Core slash checks (require <= 180px proximity to SOLARIS or lv150_throne_core_lock!)
 	if boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv150_solaris":
 		if GridMath.aabb_overlap(slash_box, world_state.shadow_rect):
 			boss_sm.on_boss_hit(self, {}, 3, { "is_melee": true, "target_part": "shadow" })
 			hit_any = true
 		if bool(boss_sm.state["puzzle_flags"].get("throne_core_open", false)):
-			boss_sm.on_boss_hit(self, {}, 34, { "is_melee": true, "target_part": "throne_core" })
-			hit_any = true
+			var p_ctr_150: Vector2 = Vector2(float(player["x"]) + float(player["w"]) * 0.5, float(player["y"]) + float(player["h"]) * 0.5)
+			var near_throne_core: bool = false
+			var core_lock_d: Dictionary = find_obj_by_uuid("lv150_throne_core_lock")
+			if not core_lock_d.is_empty():
+				var cl_c: Vector2 = Vector2(float(core_lock_d["x"]) + float(core_lock_d.get("w", 48.0)) * 0.5, float(core_lock_d["y"]) + float(core_lock_d.get("h", 48.0)) * 0.5)
+				if p_ctr_150.distance_to(cl_c) <= 180.0:
+					near_throne_core = true
+			if not near_throne_core:
+				var sol_d: Dictionary = boss_sm._find_boss_entity(self)
+				if not sol_d.is_empty():
+					var sol_c: Vector2 = Vector2(float(sol_d["x"]) + float(sol_d.get("w", 96.0)) * 0.5, float(sol_d["y"]) + float(sol_d.get("h", 96.0)) * 0.5)
+					if p_ctr_150.distance_to(sol_c) <= 180.0:
+						near_throne_core = true
+			if near_throne_core:
+				boss_sm.on_boss_hit(self, {}, 34, { "is_melee": true, "target_part": "throne_core" })
+				hit_any = true
 
 	for s_var in solids:
 		var s: Dictionary = s_var
@@ -1667,6 +2122,8 @@ func perform_melee_slash() -> void:
 			shatter_fake_wall(s, dir)
 			hit_any = true
 		elif st == "destructible" and bool(s.get("bullet_break", false)) and not bool(s.get("mirror_break", false)) and not bool(s.get("broken", false)):
+			if str(s.get("role", "")) == "golden_throne_core" and boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv150_solaris" and not bool(boss_sm.state.get("puzzle_flags", {}).get("throne_core_open", false)):
+				continue
 			s["broken"] = true
 			broken_solid_keys[str(s["key"])] = true
 			emit_sfx("boom")
@@ -1842,7 +2299,7 @@ func step_frame(raw_dt: float, inp: Dictionary) -> void:
 			emit_sfx("fake_buzz")
 		elif fake_phase == 2 and fake_timer >= 0.68:
 			fake_phase = 0
-			kill_player(true, "fake_flag")
+			kill_player(false, "fake_flag")
 		return
 
 	if hit_stop_timer > 0.0:
@@ -2041,7 +2498,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		add_afterimage(tr_c)
 	if shop != null and shop.step_timers(dt, player, self):
 		hud_dirty = true
-	if float(player["poison_timer"]) > 0.0:
+	if float(player["poison_timer"]) > 0.0 and not _is_poison_timer_paused():
 		var prev_pt: float = float(player["poison_timer"])
 		player["poison_timer"] = prev_pt - dt
 		var cur_pt_now: float = float(player["poison_timer"])
@@ -2049,9 +2506,31 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			emit_sfx("clock_gear")
 			hud_dirty = true
 		if cur_pt_now <= 0.0:
-			player["poison_timer"] = 0.0
-			kill_player(true, "poison")
-			return
+			if float(player.get("golden_timer", 0.0)) > 0.0:
+				player["poison_timer"] = 0.0
+				hud_dirty = true
+			elif bool(player.get("shield", false)):
+				player["shield"] = false
+				player["poison_timer"] = 0.0
+				player["heat_meter"] = 0.0
+				player["antidote_window"] = maxf(float(player.get("antidote_window", 0.0)), 1.50)
+				player["from_shop_shield"] = false
+				if shop != null:
+					shop.confirm_shield_consumed()
+				player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.25)
+				emit_sfx("shield_parry")
+				shield_flash_timer = 0.28 * (save.screen_flash_scale if save != null else 1.0)
+				var p_scx: float = float(player["x"]) + float(player["w"]) * 0.5
+				var p_scy: float = float(player["y"]) + float(player["h"]) * 0.5
+				add_shock_ring(p_scx, p_scy, Color("#00f5ff"), 60.0, 0.32)
+				spawn_particles(p_scx, p_scy, Color("#00f5ff"), 18, 1.15)
+				emit_toast("能量护盾已净化致命毒发！", "AEGIS SHIELD PURIFIED LETHAL TOXIN!", "icon_shield", "#00f5ff")
+				unlock_ach("shield_saver")
+				hud_dirty = true
+			else:
+				player["poison_timer"] = 0.0
+				kill_player(true, "poison")
+				return
 
 	# Anti-softlock alchemy supply auto-regen (gated cleanly so zero O(N) scan runs when pool is empty!)
 	if not consumed_alchemy_pool.is_empty() and int(player["bombs"]) <= 0 and bombs.is_empty() and float(player["poison_timer"]) <= 0.0 and float(player["antidote_window"]) <= 0.0:
@@ -2355,15 +2834,52 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			continue
 		var st_y: String = str(s_y.get("t", ""))
 		if float(player.get("phase_walk_timer", 0.0)) > 0.0 or bool(player.get("has_wall_phase", false)):
-			if st_y in ["signal_gate", "beat_gate", "paradox_gate", "timed_gate", "poison_fog_door", "glass_panel", "ceiling_crusher", "piston", "destructible", "mirror", "wood_crate", "invis"]:
+			if st_y in ["signal_gate", "beat_gate", "paradox_gate", "timed_gate", "poison_fog_door", "ceiling_crusher", "piston"]:
 				continue
 			var g_pos_ph: bool = float(player["grav_dir"]) > 0.0
+			var y_lims_ph: Vector2 = _get_abyss_y_limits()
+			var has_deeper_floor: bool = _has_deeper_floor_support(float(player["x"]), float(player["w"]), s_y, active_solids, float(player["grav_dir"]), y_lims_ph)
 			var landing_from_above: bool = (g_pos_ph and float(player["vy"]) >= 0.0 and prev_y + float(player["h"]) <= float(s_y["y"]) + y_sweep_margin) or ((not g_pos_ph) and float(player["vy"]) <= 0.0 and prev_y >= float(s_y["y"]) + float(s_y["h"]) - y_sweep_margin)
-			if not landing_from_above:
-				continue
-			var is_elevated_deck: bool = (float(s_y["y"]) + float(s_y["h"])) < (GridMath.WORLD_ORIGIN_Y - 16.0)
-			if bool(inp.get("down", false)) and is_elevated_deck:
-				continue
+			if has_deeper_floor:
+				if st_y == "mirror":
+					continue
+				if not landing_from_above:
+					continue
+				var drop_through_req: bool = bool(inp.get("down", false)) if g_pos_ph else bool(inp.get("up", false))
+				if drop_through_req:
+					continue
+			else:
+				# Bottommost sole floor support at current X: NEVER skip support during wall_phase or crouch/down!
+				if (st_y == "invis" or st_y == "qblock") and not bool(s_y.get("revealed", false)):
+					s_y["revealed"] = true
+					revealed_invis_keys[str(s_y["key"])] = true
+				if not landing_from_above:
+					if g_pos_ph:
+						var surf_top_ph: float = float(s_y["y"]) - float(player["h"])
+						var max_foot_ph: float = minf(float(s_y["y"]) + float(s_y["h"]) - float(player["h"]) - 2.0, y_lims_ph.y - float(player["h"]) - 24.0)
+						if float(player["vy"]) > 0.0:
+							player["vy"] = 0.0
+						player["on_ground"] = true
+						if float(player["y"]) > max_foot_ph:
+							player["y"] = max_foot_ph
+						if float(player["y"]) - surf_top_ph <= 2.6 * GridMath.TILE:
+							player["y"] = move_toward(float(player["y"]), surf_top_ph, 360.0 * dt)
+						p_rect_y.position.y = float(player["y"])
+						landed_solid_ref = s_y
+						continue
+					else:
+						var surf_ceil_ph: float = float(s_y["y"]) + float(s_y["h"])
+						var min_head_ph: float = maxf(float(s_y["y"]) + 2.0, y_lims_ph.x + 28.0)
+						if float(player["vy"]) < 0.0:
+							player["vy"] = 0.0
+						player["on_ground"] = true
+						if float(player["y"]) < min_head_ph:
+							player["y"] = min_head_ph
+						if surf_ceil_ph - float(player["y"]) <= 2.6 * GridMath.TILE:
+							player["y"] = move_toward(float(player["y"]), surf_ceil_ph, 360.0 * dt)
+						p_rect_y.position.y = float(player["y"])
+						landed_solid_ref = s_y
+						continue
 
 		if (st_y == "invis" or st_y == "qblock") and not bool(s_y.get("revealed", false)):
 			var g_pos_y: bool = float(player["grav_dir"]) > 0.0
@@ -2550,7 +3066,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		if not bool(player.get("on_missile", false)) and (st_v == "fake_wall" or st_v == "fake_plat") and not bool(s_v.get("shattered", false)) and GridMath.aabb_overlap(p_rect, sr_v):
 			shatter_fake_wall(s_v, int(player["facing"]))
 		if st_v == "cloud_plat" and bool(s_v.get("rule_swap", false)) and rule_phase_b and GridMath.aabb_overlap(p_rect, sr_v):
-			kill_player(true, "cloud_knife")
+			kill_player(false, "cloud_knife")
 			return
 
 	# Pit / Abyss Check (Golden Body STILL dies immediately!)
@@ -2590,7 +3106,7 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 			}
 			# Lv129: If player sheathes sword, passing through shadow queue is non-hostile!
 			if not bool(player.get("sheathed", false)) and GridMath.aabb_overlap(p_rect, Rect2(float(shadow_clone["x"]) + 4.0, float(shadow_clone["y"]) + 4.0, float(shadow_clone["w"]) - 8.0, float(shadow_clone["h"]) - 8.0)):
-				kill_player(true, "shadow")
+				kill_player(false, "shadow")
 				return
 
 	if props.has("finalEmptyRoomX") and float(player["x"]) >= GridMath.gx_to_px(float(props["finalEmptyRoomX"])):
@@ -2625,6 +3141,12 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 		return
 
 	update_camera(dt)
+	var safe_ylims: Vector2 = _get_abyss_y_limits()
+	var cur_pr_safe: Rect2 = Rect2(float(player["x"]), float(player["y"]), float(player["w"]), float(player["h"]))
+	if float(player["y"]) >= safe_ylims.x + 28.0 and float(player["y"]) <= safe_ylims.y - 56.0:
+		if (not _rect_hits_any_active_solid(cur_pr_safe, active_solids, {})) and (not _rect_hits_any_lethal_hazard(cur_pr_safe)):
+			if bool(player.get("on_ground", false)) or _has_foothold_within_4_tiles(cur_pr_safe, active_solids, float(player.get("grav_dir", 1.0))):
+				player["last_phase_safe_pos"] = Vector2(float(player["x"]), float(player["y"]))
 	if bool(player["on_ground"]) and float(player["grav_dir"]) > 0.0 and not landed_solid_ref.is_empty() and str(landed_solid_ref.get("t", "")) == "solid" and float(landed_solid_ref.get("move_dx_px", 0.0)) == 0.0 and float(landed_solid_ref.get("move_dy_px", 0.0)) == 0.0:
 		last_safe_gx = GridMath.px_to_gx(float(player["x"]) - 11.0)
 		last_safe_gy = GridMath.py_to_gy(float(player["y"]) + float(player["h"]), 0.0)
@@ -2782,7 +3304,7 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 					b["vy"] = -absf(float(b.get("vy", -280.0))) * 0.85
 					b["bounce_count"] = int(b.get("bounce_count", 0)) + 1
 					emit_sfx("mirror_ping")
-				elif st == "destructible" and bool(s.get("bullet_break", false)):
+				elif st == "destructible" and bool(s.get("bullet_break", false)) and not (str(s.get("role", "")) == "golden_throne_core" and boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv150_solaris" and not bool(boss_sm.state.get("puzzle_flags", {}).get("throne_core_open", false))):
 					if bool(s.get("mirror_break", false)):
 						if bool(b.get("reflected", false)):
 							s["broken"] = true
@@ -2930,11 +3452,13 @@ func explode_at(cx: float, cy: float, radius: float, trap_self: bool) -> void:
 	add_shock_ring(cx, cy, Color("#fb923c"), radius * 0.85, 0.32)
 	spawn_particles(cx, cy, Color("#fb923c"), 26, 1.2)
 	if trap_self:
-		kill_player(true, "trap_bomb")
+		kill_player(false, "trap_bomb")
 		return
 	for s_var in solids:
 		var s: Dictionary = s_var
 		var st_ex: String = str(s.get("t", ""))
+		if str(s.get("role", "")) == "golden_throne_core" and boss_sm != null and str(boss_sm.state.get("boss_key", "")) == "lv150_solaris" and not bool(boss_sm.state.get("puzzle_flags", {}).get("throne_core_open", false)):
+			continue
 		if (st_ex == "destructible" or (st_ex == "glass_panel" and bool(s.get("ram_breakable", false)))) and not bool(s.get("broken", false)):
 			var sc: Vector2 = Rect2(float(s["x"]), float(s["y"]), float(s["w"]), float(s["h"])).get_center()
 			if sc.distance_to(Vector2(cx, cy)) <= radius + maxf(float(s["w"]), float(s["h"])) * 0.55:
@@ -2948,13 +3472,18 @@ func explode_at(cx: float, cy: float, radius: float, trap_self: bool) -> void:
 		var ec: Vector2 = Vector2(float(e.get("x", 0.0)) + float(e.get("w", 32.0)) * 0.5, float(e.get("y", 0.0)) + float(e.get("h", 32.0)) * 0.5)
 		if et == "s2_boss" and not bool(e.get("defeated", false)) and ec.distance_to(Vector2(cx, cy)) <= radius + 68.0:
 			Sector1And2Mechanics.damage_boss(self, e, false, false, true, 5)
-		elif et == "mimic_chest" and ec.distance_to(Vector2(cx, cy)) <= radius + 64.0:
+		elif et == "mimic_chest" and str(e.get("mode", "")) != "bomb_feed" and ec.distance_to(Vector2(cx, cy)) <= radius + 64.0:
 			if str(e.get("unlockGroup", "")) != "":
 				signal_groups[str(e["unlockGroup"])] = true
+			if str(e.get("onKillGroup", "")) != "":
+				signal_groups[str(e["onKillGroup"])] = true
 			if str(e.get("loot", "")) != "":
 				grant_loot(str(e["loot"]), float(e["x"]) + 24.0, float(e["y"]))
 			emit_sfx("enemy_kill")
+			var mc_dead_uid: String = str(e.get("uuid", ""))
 			entities.remove_at(mi)
+			if mc_dead_uid != "":
+				fire_logic_event(mc_dead_uid, "on_kill", {})
 	for cb_var in entities:
 		var cb: Dictionary = cb_var
 		if str(cb.get("t", "")) == "chain_bomb" and float(cb.get("fuse", -1.0)) < 0.0:
@@ -3009,8 +3538,11 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				var tx: float = float(e["x"]) + 20.0
 				var ty: float = float(e["y"]) + 20.0
 				var ts: bool = bool(e.get("trapSelf", false))
+				var cb_uid: String = str(e.get("uuid", ""))
 				entities.remove_at(i)
 				explode_at(tx, ty, 132.0, ts)
+				if cb_uid != "":
+					fire_logic_event(cb_uid, "on_detonate", {})
 				if bool(player.get("dead", false)):
 					return
 				continue
@@ -3203,7 +3735,7 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				else:
 					e["wire_timer"] = 0.0
 			elif smode == "knife" and GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 8.0, float(e["y"]) + 8.0, float(e["w"]) - 16.0, float(e["h"]) - 10.0)):
-				kill_player(true, "sign")
+				kill_player(false, "sign")
 				return
 			if not bool(e.get("passed_fired", false)) and absf((float(player["x"]) + 14.0) - (float(e["x"]) + float(e["w"]) * 0.5)) < 48.0 and absf((float(player["y"]) + 21.0) - (float(e["y"]) + float(e["h"]) * 0.5)) < 68.0:
 				e["passed_fired"] = true
@@ -3266,12 +3798,15 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				entities.remove_at(i)
 				hud_dirty = true
 			elif float(player["poison_timer"]) > 0.0:
+				var fl_uid_p: String = str(e.get("uuid", ""))
 				if fl_sub == "spore_giver":
 					player["has_spore_key"] = true
 					emit_sfx("coin")
 					emit_toast("毒态共鸣骷髅花 · 吐出【孢子通行钥匙】！", "TOXIN RESONANCE · SPORE KEY OBTAINED!", "v2_spore_key", "#4ade80")
 					_record_consumed_alchemy(e)
 					entities.remove_at(i)
+					if fl_uid_p != "":
+						fire_logic_event(fl_uid_p, "on_pickup", {})
 				else:
 					player["poison_timer"] = 0.0
 					player["bombs"] = int(player["bombs"]) + 1
@@ -3279,14 +3814,18 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 					_record_consumed_alchemy(e)
 					unlock_ach("toxic_alchemist")
 					entities.remove_at(i)
+					if fl_uid_p != "":
+						fire_logic_event(fl_uid_p, "on_pickup", { "already_crafted_inline": true })
 				hud_dirty = true
 			else:
-				kill_player(true, "flower")
+				kill_player(false, "flower")
 				return
 		elif et == "amanita":
 			if world_frozen:
 				continue
 			if float(player["antidote_window"]) > 0.0:
+				if float(player.get("phase_walk_timer", 0.0)) > 0.0 or bool(player.get("has_wall_phase", false)):
+					continue
 				player["bombs"] = int(player["bombs"]) + 1
 				emit_sfx("coin")
 				_record_consumed_alchemy(e)
@@ -3294,7 +3833,7 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				entities.remove_at(i)
 				hud_dirty = true
 			else:
-				kill_player(true, "amanita")
+				kill_player(false, "amanita")
 				return
 		elif et == "poop":
 			var pmode: String = str(e.get("sub_type", e.get("mode", "lethal")))
@@ -3315,28 +3854,48 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 			elif pmode == "sticky_push":
 				e["x"] = float(e["x"]) + signf(float(player["vx"])) * 95.0 * dt
 			else:
-				kill_player(true, "poop")
+				kill_player(false, "poop")
 				return
 		elif et == "cloud_knife":
+			if float(e.get("poison_touch_cd", 0.0)) > 0.0:
+				e["poison_touch_cd"] = maxf(0.0, float(e["poison_touch_cd"]) - dt)
 			if not (bool(e.get("rule_swap", false)) and rule_phase_b):
 				if bool(e.get("poison", false)):
-					if float(e.get("poison_touch_cd", 0.0)) <= 0.0:
-						e["poison_touch_cd"] = 0.85
-						apply_poison_infection(float(e.get("poisonDur", e.get("poison_dur", POISON_LETHAL_SEC))))
+					if float(player.get("phase_walk_timer", 0.0)) <= 0.0 and not bool(player.get("has_wall_phase", false)) and float(player.get("golden_timer", 0.0)) <= 0.0 and float(player.get("invuln_timer", 0.0)) <= 0.0:
+						if bool(player.get("shield", false)):
+							kill_player(false, "cloud_knife")
+							return
+						if float(e.get("poison_touch_cd", 0.0)) <= 0.0:
+							e["poison_touch_cd"] = 0.85
+							apply_poison_infection(_read_poison_duration(e), false)
 				else:
 					emit_sfx("cloud_blade")
-					kill_player(true, "cloud_knife")
+					kill_player(false, "cloud_knife")
 					return
 		elif et == "spikes":
-			if bool(e.get("poison", false)) and float(player.get("poison_timer", 0.0)) <= 0.05:
-				apply_poison_infection(float(e.get("poisonDur", e.get("poison_dur", POISON_LETHAL_SEC))))
 			kill_player(false, "spike")
+			if not bool(player.get("dead", false)) and bool(e.get("poison", false)) and float(player.get("poison_timer", 0.0)) <= 0.05:
+				apply_poison_infection(_read_poison_duration(e), false)
 			return
 		elif et == "poison_item":
-			apply_poison_infection(float(e.get("poisonDur", e.get("poison_dur", POISON_LETHAL_SEC))))
+			var pi_uid: String = str(e.get("uuid", ""))
+			apply_poison_infection(_read_poison_duration(e), true)
 			_record_consumed_alchemy(e)
 			entities.remove_at(i)
+			if pi_uid != "":
+				fire_logic_event(pi_uid, "on_pickup", {})
 			hud_dirty = true
+		elif et == "crafting":
+			if bool(inp.get("interact_pressed", false)) or bool(inp.get("down_pressed", false)):
+				interact_crafting_station(e)
+			elif str(e.get("recipe", "")) == "reset_poison_state" and float(e.get("cooldown", 0.0)) <= 0.0:
+				var has_consumed_psn: bool = false
+				for cp_it_v in consumed_alchemy_pool:
+					if str((cp_it_v as Dictionary).get("t", "")) == "poison_item":
+						has_consumed_psn = true
+						break
+				if float(player.get("antidote_window", 0.0)) > 0.0 or (has_consumed_psn and float(player.get("poison_timer", 0.0)) <= 0.0):
+					interact_crafting_station(e)
 		elif et == "antidote_pad":
 			if float(player["poison_timer"]) > 0.0:
 				player["poison_timer"] = 0.0
@@ -3371,17 +3930,23 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 			entities.remove_at(i)
 			hud_dirty = true
 		elif et == "spring":
-			if float(player["grav_dir"]) > 0.0 and float(player["vy"]) >= -25.0 and float(e.get("spring_anim", 0.0)) < 0.86:
-				player["y"] = minf(float(player["y"]), float(e["y"]) - float(player["h"]) + 10.0)
-				player["vy"] = -945.0
+			var sp_gdir: float = float(player["grav_dir"])
+			var sp_vy_ok: bool = (sp_gdir > 0.0 and float(player["vy"]) >= -25.0) or (sp_gdir < 0.0 and float(player["vy"]) <= 25.0)
+			if sp_vy_ok and float(e.get("spring_anim", 0.0)) < 0.86:
+				if sp_gdir > 0.0:
+					player["y"] = minf(float(player["y"]), float(e["y"]) - float(player["h"]) + 10.0)
+				else:
+					player["y"] = maxf(float(player["y"]), float(e["y"]) + float(e["h"]) - 10.0)
+				player["vy"] = -945.0 * sp_gdir
 				player["on_ground"] = false
 				player["coyote"] = 0.0
 				player["jumps_left"] = maxi(int(player["max_jumps"]), 2)
 				player["spring_trail_timer"] = 0.56
 				e["spring_anim"] = 1.0
 				spring_impulse_scale(0.68, 1.38)
-				add_shock_ring(float(e["x"]) + float(e["w"]) * 0.5, float(e["y"]) + 6.0, Color("#fde047"), 42.0, 0.26)
-				spawn_particles(float(e["x"]) + float(e["w"]) * 0.5, float(e["y"]) + 6.0, Color("#fde047"), 14, 1.05)
+				var sp_fx_y: float = (float(e["y"]) + 6.0) if sp_gdir > 0.0 else (float(e["y"]) + float(e["h"]) - 6.0)
+				add_shock_ring(float(e["x"]) + float(e["w"]) * 0.5, sp_fx_y, Color("#fde047"), 42.0, 0.26)
+				spawn_particles(float(e["x"]) + float(e["w"]) * 0.5, sp_fx_y, Color("#fde047"), 14, 1.05)
 				add_afterimage(Color("#facc15"))
 				emit_sfx("spring")
 		elif et == "gravity_pad":
@@ -3466,6 +4031,7 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				save.add_coins(1)
 			if bool(e.get("weighted", false)) or bool(e.get("placeable", false)) or bool(props.get("weightedCoins", false)):
 				player["carried_coins"] = int(player.get("carried_coins", 0)) + 1
+				collected_coin_keys[str(e.get("key", ""))] = true
 			emit_sfx("coin")
 			entities.remove_at(i)
 			hud_dirty = true
@@ -3492,9 +4058,27 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 			elif pk == "flight":
 				player["has_flight"] = true
 				player["wing_fuel"] = 100.0
+				player["from_shop_flight"] = false
+				player["shop_flight_timer"] = 0.0
+				if shop != null:
+					shop.active_timers.erase("sky_wings")
 				unlock_ach("cyber_wings")
 				add_shock_ring(float(e["x"]) + 18.0, float(e["y"]) + 18.0, Color("#67e8f9"), 42.0, 0.25)
 				emit_toast("★ 赛博飞翼已激活 · 连按跳跃升空！", "CYBER WINGS ACTIVE!", "icon_wing", "#67e8f9")
+			elif pk == "bullet_up" or pk == "bullet":
+				player["bullet_up"] = true
+				player["from_shop_bullet"] = false
+				player["shop_bullet_timer"] = 0.0
+				if shop != null:
+					shop.active_timers.erase("bullet_plus")
+				emit_toast("★ 强化剑波已激活！", "UPGRADED WAVE ACTIVE!", "icon_sword", "#ff2a85")
+			elif pk == "sword_up" or pk == "sword":
+				player["sword_up"] = true
+				player["from_shop_sword"] = false
+				player["shop_sword_timer"] = 0.0
+				if shop != null:
+					shop.active_timers.erase("sword_plus")
+				emit_toast("★ 破魔剑强化已激活！", "MAGIC SWORD UPGRADED!", "icon_sword", "#fde047")
 			elif pk == "wing_ring":
 				player["wing_fuel"] = 100.0
 				emit_toast("影环充能成功 · 飞翼续航回满！", "SHADOW RING RECHARGED WINGS!", "icon_wing", "#38bdf8")
@@ -3556,7 +4140,7 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				if save != null and save.coins >= pr:
 					save.add_coins(-pr)
 					emit_sfx("fake_buzz")
-					kill_player(true, "shop")
+					kill_player(false, "shop")
 					return
 				else:
 					player["has_fake_coin"] = true

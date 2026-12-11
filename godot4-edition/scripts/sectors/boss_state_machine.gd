@@ -158,6 +158,7 @@ func reset_empty() -> void:
 		"core_exposed": false,
 		"defeated": false,
 		"timer": 0.0,
+		"phase_timer": 0.0,
 		"calm_wait_timer": 0.0,
 		"recorded_jump_dx": 0.0,
 		"puzzle_flags": {},
@@ -204,7 +205,7 @@ func init_for_stage(eng: RefCounted, lv_id: int, lv_data: Dictionary, cp: Dictio
 		return
 
 	var meta: Dictionary = BOSS_CATALOG[bkey]
-	var max_hp: int = int(meta.get("hp", 9))
+	var max_hp: int = int(found_boss_ent.get("hp", meta.get("hp", 9)))
 	var max_armor: int = int(meta.get("armor", 3))
 	var max_p: int = int(meta.get("max_phase", 3))
 
@@ -224,6 +225,7 @@ func init_for_stage(eng: RefCounted, lv_id: int, lv_data: Dictionary, cp: Dictio
 		"core_exposed": max_armor <= 0,
 		"defeated": false,
 		"timer": 0.0,
+		"phase_timer": 0.0,
 		"calm_wait_timer": 0.0,
 		"recorded_jump_dx": 0.0,
 		"puzzle_flags": _build_initial_flags(bkey),
@@ -346,6 +348,8 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 		return
 	var bkey: String = str(state["boss_key"])
 	var flags: Dictionary = state["puzzle_flags"]
+	var prev_phase: int = int(state.get("phase", 1))
+	var _unused_payload: Dictionary = payload
 
 	if bkey == "lv010_grad":
 		if event_tag == "glass_shattered":
@@ -451,6 +455,22 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 				state["boss_armor"] = 0
 				state["core_exposed"] = true
 				eng.signal_groups["b70_side"] = true
+		elif event_tag in ["ground_wire_cut", "cut_ground", "do_not_cut_ground"]:
+			flags["ground_wire_intact"] = false
+			flags["cables_cut"] = 0
+			state["core_exposed"] = false
+			state["boss_armor"] = maxi(2, int(state["boss_armor"]))
+			eng.signal_groups["b70_side"] = false
+			eng.signal_groups["b70_cables"] = false
+			for f_id in ["lg_070_pwr_a_v44", "lg_070_pwr_b_v44"]:
+				eng.fired_logic_ids.erase(f_id)
+			for cn_v in eng.entities:
+				var cn: Dictionary = cn_v
+				if str(cn.get("uuid", "")) in ["lv070_power_cable_1", "lv070_power_cable_2"]:
+					cn["activated_once"] = false
+			eng.emit_sfx("fake_buzz")
+			eng.emit_toast("误断地线导致回路失衡重置 · 请保留地线并重切双电源缆！", "GROUND WIRE CUT · CABLES RESET! KEEP GND WIRE INTACT!", "s2_node_overload", "#f43f5e")
+			flags["ground_wire_intact"] = true
 
 	elif bkey == "lv067_blindbox":
 		if event_tag in ["left_shoulder_hit", "expose_back_wire"]:
@@ -616,17 +636,22 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 			flags["windmill_armor_broken"] = true
 			state["boss_armor"] = 4
 			state["phase"] = 2
+			state["phase_timer"] = 0.0
 		elif event_tag == "solaris_self_break_2" and not bool(flags.get("water_refract_broken", false)):
 			flags["water_refract_broken"] = true
 			state["boss_armor"] = 3
 			state["phase"] = 3
+			state["phase_timer"] = 0.0
 		elif event_tag == "solaris_shadow_hit" and not bool(flags.get("shadow_struck", false)):
 			flags["shadow_struck"] = true
+			state["boss_armor"] = 2
 			state["phase"] = 4
+			state["phase_timer"] = 0.0
 		elif event_tag == "solaris_self_break_3_4" and not bool(flags.get("wind_double_broken", false)):
 			flags["wind_double_broken"] = true
 			state["boss_armor"] = 1
 			state["phase"] = 5
+			state["phase_timer"] = 0.0
 			flags["final_flare_active"] = true
 		elif event_tag == "throne_core_struck" and bool(flags.get("throne_core_open", false)):
 			state["boss_armor"] = 0
@@ -635,6 +660,8 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 			eng.s3_boss_defeated = true
 			eng.trigger_level_win()
 
+	if int(state.get("phase", 1)) != prev_phase:
+		state["phase_timer"] = 0.0
 	state["hint_zh"] = _get_phase_hint_zh(bkey, int(state["phase"]))
 	state["hint_en"] = _get_phase_hint_en(bkey, int(state["phase"]))
 	eng.hud_dirty = true
@@ -647,6 +674,7 @@ func step_boss(eng: RefCounted, dt: float, world_dt: float) -> void:
 		return
 
 	state["timer"] = float(state.get("timer", 0.0)) + world_dt
+	state["phase_timer"] = float(state.get("phase_timer", 0.0)) + world_dt
 	var bkey: String = str(state["boss_key"])
 	var flags: Dictionary = state["puzzle_flags"]
 
@@ -682,12 +710,13 @@ func step_boss(eng: RefCounted, dt: float, world_dt: float) -> void:
 		var boss_ent: Dictionary = _find_boss_entity(eng)
 		var boss_x: float = float(boss_ent.get("x", float(p["x"]) + 180.0)) if not boss_ent.is_empty() else (float(p["x"]) + 180.0)
 		var ph_s: int = int(state["phase"])
+		var ph_t: float = float(state.get("phase_timer", 0.0))
 
-		if ph_s == 1 and float(state["timer"]) >= 4.2 and int(p.get("attack_count_stage", 0)) == 0:
+		if ph_s == 1 and ph_t >= 4.2 and int(p.get("attack_count_stage", 0)) == 0:
 			on_puzzle_event(eng, "solaris_self_break_1", {})
 		elif ph_s == 2 and eng.s3_valves.size() >= 3:
 			on_puzzle_event(eng, "solaris_self_break_2", {})
-		elif ph_s == 4 and float(state["timer"]) >= 11.0:
+		elif ph_s == 4 and ph_t >= 5.5:
 			on_puzzle_event(eng, "solaris_self_break_3_4", {})
 		elif ph_s >= 5 and not bool(flags.get("throne_core_open", false)):
 			var is_dusk: bool = (eng.world_state.sundial_phase_name == WorldState.PHASE_DUSK) or eng.s3_sundial_phase
@@ -703,7 +732,7 @@ func step_boss(eng: RefCounted, dt: float, world_dt: float) -> void:
 					state["core_exposed"] = true
 					eng.signal_groups["lv150_throne_core_open"] = true
 					eng.emit_sfx("real_win")
-					eng.emit_toast("☀ 日落耀斑已熄灭 · 王座核心暴露，出剑一击定乾坤！", "FLARE EXTINGUISHED · STRIKE THE THRONE CORE!", "s3_sundial_orb", "#fde047")
+					eng.emit_toast("☀ 日落耀斑已熄灭 · 王座核心暴露，近身出剑一击定乾坤！", "FLARE EXTINGUISHED · STRIKE THE THRONE CORE UP CLOSE!", "s3_sundial_orb", "#fde047")
 			else:
 				state["calm_wait_timer"] = maxf(0.0, float(state.get("calm_wait_timer", 0.0)) - dt * 0.5)
 
@@ -762,13 +791,33 @@ func on_boss_hit(eng: RefCounted, boss_ent: Dictionary, dmg: int, hit_meta: Dict
 			eng.emit_toast("SOLARIS 吸收剑能回复护甲 · 必须诱其自破五甲并在王座前收剑！", "SOLARIS ABSORBS ATTACKS · BAIT SELF-BREAK!", "s3_boss_150", "#fde047")
 			return true
 
-	# Standard puzzle-gated vulnerability check when armor remains
+	# Act 3 puzzle bosses (Lv.110 / Lv.120 / Lv.130 / Lv.140): strictly block direct HP sponge bypass until armor is broken!
+	if bkey in ["lv110_cloud_ram", "lv120_hydra_pipe", "lv130_kitsune_tanuki", "lv140_thunder_demon"]:
+		if int(state["boss_armor"]) > 0 and not bool(state.get("core_exposed", false)) and not reflected:
+			if not boss_ent.is_empty():
+				boss_ent["hit_flash"] = 0.14
+			eng.emit_sfx("armor_clang")
+			eng.add_float_text(float(boss_ent.get("x", 0.0)) + 16.0, float(boss_ent.get("y", 0.0)) - 14.0, "ARMORED!", "#94a3b8")
+			var cd_k: String = "s3_armor_clang_" + bkey
+			var last_t: float = float(eng.toast_cooldowns.get(cd_k, -99.0))
+			if eng.time_elapsed - last_t >= 1.6:
+				eng.toast_cooldowns[cd_k] = eng.time_elapsed
+				eng.emit_toast(
+					str(state.get("hint_zh", "护甲未破 · 请先利用关卡机关破除Boss护甲！")),
+					str(state.get("hint_en", "ARMOR INTACT · BREAK BOSS ARMOR VIA STAGE MECHANISM FIRST!")),
+					"icon_shield",
+					"#fde047"
+				)
+			return true
+
+	# Standard puzzle-gated vulnerability check when armor remains (Act 2 legacy signal-group fallback)
 	if int(state["boss_armor"]) > 0 and not bool(state.get("core_exposed", false)) and not reflected:
-		# Allow legacy Sector1And2Mechanics / Sector3Arcadia signal-group vulnerability to also break armor!
 		return false
 
-	if str(boss_ent.get("t", "")) == "s2_boss":
+	# Delegate single-application HP deduction to Sector1And2Mechanics / Sector3Arcadia so s2_boss & s3_boss NEVER take double damage!
+	if str(boss_ent.get("t", "")) in ["s2_boss", "s3_boss"]:
 		return false
+
 	var eff_dmg: int = maxi(1, dmg)
 	state["boss_hp"] = maxi(0, int(state["boss_hp"]) - eff_dmg)
 	if not boss_ent.is_empty():
@@ -789,3 +838,5 @@ func restore_checkpoint_snapshot(snap: Dictionary) -> void:
 	if snap.is_empty():
 		return
 	state = snap.duplicate(true)
+	if not state.has("phase_timer"):
+		state["phase_timer"] = 0.0

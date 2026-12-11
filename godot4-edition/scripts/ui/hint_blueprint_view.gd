@@ -49,15 +49,19 @@ func setup(p_textures: Dictionary, p_font: Font) -> void:
 	font = p_font
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	clip_contents = true
-	custom_minimum_size = Vector2(340.0, 154.0)
+	custom_minimum_size = Vector2(340.0, 138.0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	if textures.has("ui_card_plate"):
 		card_style = StyleBoxTexture.new()
 		card_style.texture = textures["ui_card_plate"]
-		card_style.texture_margin_left = 36.0
-		card_style.texture_margin_right = 36.0
-		card_style.texture_margin_top = 36.0
-		card_style.texture_margin_bottom = 36.0
+		card_style.texture_margin_left = 28.0
+		card_style.texture_margin_right = 28.0
+		card_style.texture_margin_top = 28.0
+		card_style.texture_margin_bottom = 28.0
+		card_style.content_margin_left = 18.0
+		card_style.content_margin_right = 18.0
+		card_style.content_margin_top = 14.0
+		card_style.content_margin_bottom = 14.0
 
 func set_lang(lang: String) -> void:
 	var norm_l: String = "en" if lang == "en" else "zh"
@@ -306,14 +310,14 @@ func _draw() -> void:
 	var w: float = maxf(200.0, size.x)
 	var h: float = maxf(110.0, size.y)
 
-	# 1. Native 9-slice sculpted slate-brass card frame instead of CAD lines!
+	# 1. Native 9-slice sculpted slate-brass card frame with generous inner inset clearing metal frame & rivets!
 	if card_style != null:
 		draw_style_box(card_style, Rect2(0.0, 0.0, w, h))
 	else:
 		draw_rect(Rect2(0.0, 0.0, w, h), Color("#0b1224"), true)
 
 	var lv_id: int = int(lv_data.get("id", 1))
-	var inner_r: Rect2 = Rect2(8.0, 8.0, w - 16.0, h - 16.0)
+	var inner_r: Rect2 = Rect2(16.0, 15.0, maxf(24.0, w - 32.0), maxf(24.0, h - 30.0))
 	if lv_id >= 101 and textures.has("s3_sky_bg_wide"):
 		draw_texture_rect(textures["s3_sky_bg_wide"], inner_r, false, Color(0.42, 0.48, 0.58, 0.55))
 	elif textures.has("cyber_skyline_bg_wide"):
@@ -341,16 +345,16 @@ func _draw() -> void:
 		if top_gy > max_gy and top_gy < 18.0:
 			max_gy = top_gy
 
-	var pad_x: float = 18.0
-	var pad_top: float = 24.0
-	var pad_bot: float = 18.0
-	var scale_x: float = (w - pad_x * 2.0) / view_span
-	var scale_y: float = (h - pad_top - pad_bot) / (max_gy + 1.4)
+	var pad_x: float = 22.0
+	var pad_top: float = 36.0
+	var pad_bot: float = 22.0
+	var scale_x: float = maxf(2.0, (w - pad_x * 2.0) / view_span)
+	var scale_y: float = maxf(2.0, (h - pad_top - pad_bot) / (max_gy + 1.4))
 
 	var uuid_screen_map: Dictionary = {}
 	var waypoints: Array[Vector2] = []
 	var observe_rings: Array[Vector2] = []
-	var real_goal: Vector2 = Vector2(w - 30.0, h * 0.5)
+	var real_goal: Vector2 = Vector2(w - 34.0, h * 0.5)
 	var has_goal: bool = false
 
 	var terrain_tex: String = "s3_stone_brick" if lv_id >= 101 else ("plat_wide" if lv_id >= 51 else "plat_medium")
@@ -369,20 +373,21 @@ func _draw() -> void:
 		var bx: float = pad_x + (ox_g - view_start) * scale_x
 		var bw: float = maxf(6.0, ow_g * scale_x)
 		var bh: float = maxf(6.0, oh_g * scale_y)
-		var by: float = h - pad_bot - (oy_g + oh_g) * scale_y
+		var by: float = clampf(h - pad_bot - (oy_g + oh_g) * scale_y, 16.0, h - 22.0)
 
 		var ouuid: String = str(o.get("uuid", ""))
 		if ouuid != "":
 			uuid_screen_map[ouuid] = Vector2(bx + bw * 0.5, by + bh * 0.5)
 
-		if bx + bw < 14.0 or bx > w - 14.0:
+		if bx + bw < 18.0 or bx > w - 18.0:
 			continue
-		var bx_c: float = clampf(bx, 14.0, w - 14.0)
-		var bw_c: float = clampf(bx + bw, 14.0, w - 14.0) - bx_c
+		var bx_c: float = clampf(bx, 18.0, w - 18.0)
+		var bw_c: float = clampf(bx + bw, 18.0, w - 18.0) - bx_c
 		if bw_c < 2.0:
 			continue
 		bx = bx_c
 		bw = bw_c
+		bh = minf(bh, maxf(4.0, h - 18.0 - by))
 
 		var r_obj: Rect2 = Rect2(bx, by, bw, bh)
 		if ot in [
@@ -419,14 +424,14 @@ func _draw() -> void:
 		elif ot == "invis":
 			if current_tier >= TIER_MEDIUM:
 				var ih: float = maxf(8.0, 0.85 * scale_y)
-				var iy: float = h - pad_bot - (oy_g + 0.85) * scale_y
+				var iy: float = clampf(h - pad_bot - (oy_g + 0.85) * scale_y, 18.0, h - 24.0)
 				_draw_mini_tex("plat_copper_destruct", Rect2(bx, iy, maxf(10.0, bw), ih), Color(0.65, 0.98, 1.0, 0.72))
 				waypoints.append(Vector2(bx + bw * 0.5, iy - 4.0))
 			else:
 				observe_rings.append(Vector2(bx + bw * 0.5, by))
 		elif ot == "qblock":
 			var qsz: float = clampf(scale_x * 0.95, 10.0, 16.0)
-			var qy: float = h - pad_bot - (oy_g + 0.95) * scale_y
+			var qy: float = clampf(h - pad_bot - (oy_g + 0.95) * scale_y, 18.0, h - 24.0)
 			_draw_mini_tex("s3_qblock" if lv_id >= 101 else "qblock", Rect2(bx, qy, qsz, qsz))
 		elif ot == "s3_cloud" or ot == "cloud" or ot == "cloud_knife":
 			observe_rings.append(r_obj.get_center())
@@ -440,7 +445,7 @@ func _draw() -> void:
 			"spore_key", "root_item", "root_slot", "patch_chip", "patch_slot", "signal_battery", "battery_slot"
 		]:
 			var ic_sz: float = 13.0
-			var wy: float = h - pad_bot - (oy_g + 1.0) * scale_y
+			var wy: float = clampf(h - pad_bot - (oy_g + 1.0) * scale_y, 20.0, h - 26.0)
 			var pt_c: Vector2 = Vector2(bx + ic_sz * 0.45, wy + ic_sz * 0.45)
 			observe_rings.append(pt_c)
 			var is_fake_v: bool = bool(o.get("fake", false)) or bool(o.get("s3Fake", false))
@@ -472,7 +477,7 @@ func _draw() -> void:
 			if not is_fake_v:
 				waypoints.append(Vector2(pt_c.x, wy))
 		elif ot == "flag" or ot == "s3_mimic_flag" or ot == "mimic_flag":
-			var fy: float = h - pad_bot - (oy_g + 1.6) * scale_y
+			var fy: float = clampf(h - pad_bot - (oy_g + 1.6) * scale_y, 20.0, h - 28.0)
 			var is_real_g: bool = _is_real_goal_bp(o)
 			if current_tier == TIER_LIGHT:
 				_draw_mini_tex("flag_idle", Rect2(bx - 2.0, fy - 2.0, 14.0, 16.0))
@@ -488,7 +493,7 @@ func _draw() -> void:
 			"s3_manju", "s3_mole", "s2_enemy", "enemy", "s3_boss", "s2_boss",
 			"enemy_boss", "peace_dove", "s3_sun"
 		]:
-			var hy: float = h - pad_bot - (oy_g + 1.0) * scale_y
+			var hy: float = clampf(h - pad_bot - (oy_g + 1.0) * scale_y, 20.0, h - 26.0)
 			if ot == "spikes":
 				_draw_mini_tex("spikes_red", Rect2(bx, hy + 3.0, maxf(8.0, bw), 8.0))
 			elif ot in ["enemy", "s2_enemy", "s3_ladybug", "s3_manju", "s3_mole", "s3_boss", "s2_boss", "enemy_boss"]:
@@ -501,8 +506,8 @@ func _draw() -> void:
 	# Hero miniature avatar at spawn point
 	var spawn_d: Dictionary = lv_data.get("spawn", { "x": 2.0, "y": 2.0 })
 	var start_pt: Vector2 = Vector2(
-		pad_x + (float(spawn_d.get("x", 2.0)) - view_start) * scale_x + 6.0,
-		h - pad_bot - (float(spawn_d.get("y", 2.0)) + 1.1) * scale_y
+		clampf(pad_x + (float(spawn_d.get("x", 2.0)) - view_start) * scale_x + 6.0, 24.0, w - 24.0),
+		clampf(h - pad_bot - (float(spawn_d.get("y", 2.0)) + 1.1) * scale_y, 28.0, h - 24.0)
 	)
 	draw_circle(start_pt, 8.5, Color(0.22, 0.88, 1.0, 0.25))
 	_draw_mini_tex("hero_idle1", Rect2(start_pt.x - 8.0, start_pt.y - 10.0, 16.0, 18.0))
@@ -512,7 +517,7 @@ func _draw() -> void:
 		var pulse_r: float = 9.5 + sin(anim_t * 4.2) * 2.2
 		var shown_rings: int = 0
 		for op in observe_rings:
-			if op.x >= 14.0 and op.x <= w - 14.0 and op.y >= 20.0 and op.y <= h - 14.0:
+			if op.x >= 20.0 and op.x <= w - 20.0 and op.y >= 26.0 and op.y <= h - 20.0:
 				_safe_arc(op, pulse_r, Color(1.0, 0.88, 0.36, 0.72), 1.6)
 				shown_rings += 1
 				if shown_rings >= 8:
@@ -553,7 +558,7 @@ func _draw() -> void:
 				var t1: float = float(si + 0.58) / float(segs)
 				var q0: Vector2 = p0.lerp(mid, t0).lerp(mid.lerp(p1, t0), t0)
 				var q1: Vector2 = p0.lerp(mid, t1).lerp(mid.lerp(p1, t1), t1)
-				if q0.x >= 18.0 and q0.x <= w - 18.0 and q1.x >= 18.0 and q1.x <= w - 18.0 and q0.y >= 16.0 and q0.y <= h - 16.0 and q1.y >= 16.0 and q1.y <= h - 16.0:
+				if q0.x >= 20.0 and q0.x <= w - 20.0 and q1.x >= 20.0 and q1.x <= w - 20.0 and q0.y >= 20.0 and q0.y <= h - 18.0 and q1.y >= 20.0 and q1.y <= h - 18.0:
 					dash_lines.append(q0)
 					dash_lines.append(q1)
 		if dash_lines.size() >= 2:
@@ -561,12 +566,12 @@ func _draw() -> void:
 
 		for ri2 in range(1, route_pts.size()):
 			var p_step: Vector2 = route_pts[ri2]
-			if font != null and ri2 - 1 < CIRCLED_NUMS.size() and p_step.x >= 16.0 and p_step.x <= w - 16.0 and p_step.y >= 18.0 and p_step.y <= h - 16.0:
+			if font != null and ri2 - 1 < CIRCLED_NUMS.size() and p_step.x >= 20.0 and p_step.x <= w - 20.0 and p_step.y >= 22.0 and p_step.y <= h - 20.0:
 				draw_circle(p_step, 8.2, Color(0.08, 0.06, 0.16, 0.95))
 				_safe_arc(p_step, 8.2, Color("#fde047"), 1.6)
 				draw_string(font, p_step + Vector2(-6.5, 4.0), CIRCLED_NUMS[ri2 - 1], HORIZONTAL_ALIGNMENT_CENTER, 13.0, 10, Color("#fef08a"))
 
-	# Top-left warm title plaque inside the tactical map (localized & dynamically sized!)
+	# Top-left warm title plaque inside the tactical map (inset past corner rivets & dynamically sized!)
 	if font != null:
 		var is_en_map: bool = (current_lang == "en")
 		var mode_tag: String = ""
@@ -575,16 +580,16 @@ func _draw() -> void:
 		else:
 			mode_tag = "◆ 沙盘微缩 · 关键线索定位" if current_tier == TIER_LIGHT else ("◆ 沙盘微缩 · 隐藏机关解析" if current_tier == TIER_MEDIUM else "◆ 沙盘微缩 · 完整通关路线 ①②③")
 		var measured_w: float = font.get_string_size(mode_tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
-		var base_tag_w: float = 236.0 if is_en_map else 214.0
-		var plaque_w: float = clampf(maxf(base_tag_w, measured_w + 20.0), 214.0, maxf(236.0, w - 20.0))
+		var base_tag_w: float = 246.0 if is_en_map else 224.0
+		var plaque_w: float = clampf(maxf(base_tag_w, measured_w + 28.0), 200.0, maxf(200.0, w - 36.0))
 		if textures.has("ui_btn_skin_gold"):
-			draw_texture_rect(textures["ui_btn_skin_gold"], Rect2(10.0, 9.0, plaque_w, 18.0), false, Color(0.85, 0.85, 0.92, 0.92))
+			draw_texture_rect(textures["ui_btn_skin_gold"], Rect2(18.0, 15.0, plaque_w, 20.0), false, Color(0.88, 0.88, 0.94, 0.94))
 		else:
-			draw_rect(Rect2(10.0, 9.0, plaque_w, 17.0), Color(0.06, 0.09, 0.20, 0.88), true)
-		draw_string(font, Vector2(18.0, 22.0), mode_tag, HORIZONTAL_ALIGNMENT_LEFT, plaque_w - 16.0, 10, accent_col)
+			draw_rect(Rect2(18.0, 15.0, plaque_w, 19.0), Color(0.06, 0.09, 0.20, 0.88), true)
+		draw_string(font, Vector2(30.0, 29.0), mode_tag, HORIZONTAL_ALIGNMENT_LEFT, plaque_w - 24.0, 10, accent_col)
 
 	if total_span > view_span + 1.0:
-		var bar_w: float = maxf(38.0, (view_span / total_span) * (w - 32.0))
-		var bar_x: float = 16.0 + pan_norm * (w - 32.0 - bar_w)
-		draw_rect(Rect2(16.0, h - 12.0, w - 32.0, 4.0), Color(1.0, 1.0, 1.0, 0.14), true)
-		draw_rect(Rect2(bar_x, h - 12.0, bar_w, 4.0), accent_col, true)
+		var bar_w: float = maxf(38.0, (view_span / total_span) * (w - 40.0))
+		var bar_x: float = 20.0 + pan_norm * (w - 40.0 - bar_w)
+		draw_rect(Rect2(20.0, h - 18.0, w - 40.0, 4.0), Color(1.0, 1.0, 1.0, 0.14), true)
+		draw_rect(Rect2(bar_x, h - 18.0, bar_w, 4.0), accent_col, true)

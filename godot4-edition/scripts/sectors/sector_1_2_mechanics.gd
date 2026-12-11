@@ -215,6 +215,13 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		var wsh: float = float(o.get("h", 0.75))
 		var wsx: float = GridMath.gx_to_px(ox)
 		var wsy: float = GridMath.gy_to_py(oy, wsh)
+		var ug_init: String = str(o.get("unlockGroup", o.get("unlock_group", o.get("group", ""))))
+		var cp_latched_ws: bool = false
+		if not eng.active_checkpoint.is_empty():
+			if typeof(eng.active_checkpoint.get("latched_scales", null)) == TYPE_DICTIONARY:
+				cp_latched_ws = bool((eng.active_checkpoint["latched_scales"] as Dictionary).get(key, false))
+			if not cp_latched_ws and ug_init != "" and bool(eng.signal_groups.get(ug_init, false)):
+				cp_latched_ws = true
 		eng.solids.append({
 			"uuid": key, "key": key, "t": "weight_scale",
 			"x": wsx, "y": wsy, "base_x": wsx, "base_y": wsy,
@@ -222,8 +229,10 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 			"target_weight": int(o.get("targetWeight", o.get("target_weight", 2))),
 			"max_weight": int(o.get("maxWeight", 5)),
 			"current_weight": 0,
+			"cp_latched": cp_latched_ws,
+			"ever_balanced": cp_latched_ws,
 			"linked_gate_uuid": str(o.get("linkedGateUuid", "")),
-			"unlock_group": str(o.get("unlockGroup", o.get("unlock_group", o.get("group", "")))),
+			"unlock_group": ug_init,
 			"layer": layer_val, "broken": false
 		})
 		return true
@@ -232,9 +241,15 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		var wch: float = float(o.get("h", 1.0))
 		var wcx: float = GridMath.gx_to_px(ox)
 		var wcy: float = GridMath.gy_to_py(oy, wch)
+		if not eng.active_checkpoint.is_empty() and typeof(eng.active_checkpoint.get("crate_positions", null)) == TYPE_DICTIONARY:
+			var cp_crates_wc: Dictionary = eng.active_checkpoint["crate_positions"]
+			if cp_crates_wc.has(key) and typeof(cp_crates_wc[key]) == TYPE_DICTIONARY:
+				var wc_saved: Dictionary = cp_crates_wc[key]
+				wcx = float(wc_saved.get("x", wcx))
+				wcy = float(wc_saved.get("y", wcy))
 		eng.solids.append({
 			"uuid": key, "key": key, "t": "wood_crate", "skin": "wood",
-			"x": wcx, "y": wcy, "base_x": wcx, "base_y": wcy,
+			"x": wcx, "y": wcy, "base_x": GridMath.gx_to_px(ox), "base_y": GridMath.gy_to_py(oy, wch),
 			"w": float(o.get("w", 1.0)) * GridMath.TILE, "h": wch * GridMath.TILE,
 			"pushable": bool(o.get("pushable", true)),
 			"gaze_move": bool(o.get("gazeMove", false)),
@@ -556,6 +571,8 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		elif not eng.active_checkpoint.is_empty() and str(eng.active_checkpoint.get("carrying_item_key", "")) == key:
 			ent["carried"] = true
 			eng.carrying_item = ent
+			if not eng.player.is_empty():
+				eng.player["carrying_signal_battery"] = (t == "signal_battery")
 	elif t in ["battery_slot", "root_slot", "patch_slot", "echo_pad", "echo_rec_pad"]:
 		ent["x"] = GridMath.gx_to_px(ox)
 		ent["y"] = GridMath.gy_to_py(oy, 0.85)
@@ -935,14 +952,48 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			var hphase: String = "off" if fan_off else ("warn" if cyc < 1.0 else ("erupt" if cyc < 2.7 else "rest"))
 			e["heat_phase"] = hphase
 			if hphase == "erupt":
-				var plume: Rect2 = Rect2(float(e["x"]), float(e["y"]) - 3.4 * GridMath.TILE, float(e["w"]), 3.6 * GridMath.TILE)
-				if GridMath.aabb_overlap(p_rect, plume):
-					p["vy"] = maxf(-440.0, float(p["vy"]) - 980.0 * dt)
-					p["wing_fuel"] = minf(float(p.get("max_wing_fuel", 100.0)), float(p.get("wing_fuel", 100.0)) + 45.0 * dt)
-					p["heat_meter"] = minf(100.0, float(p.get("heat_meter", 0.0)) + 46.0 * dt)
-					if float(p["heat_meter"]) >= 100.0:
-						eng.kill_player(false, "heat")
-						return
+				var g_dir_hv: float = float(p.get("grav_dir", 1.0))
+				var vx0_hv: float = float(e["x"])
+				var vw_hv: float = float(e["w"])
+				var vx1_hv: float = vx0_hv + vw_hv
+				var plume_top: float = float(e["y"]) - 3.4 * GridMath.TILE
+				var plume_bot: float = float(e["y"]) + 0.2 * GridMath.TILE
+				var px_ov0: float = maxf(vx0_hv, p_rect.position.x + 2.0)
+				var px_ov1: float = minf(vx1_hv, p_rect.position.x + p_rect.size.x - 2.0)
+				for hs_var in eng.solids:
+					var hs: Dictionary = hs_var
+					if bool(hs.get("broken", false)):
+						continue
+					var hst: String = str(hs.get("t", ""))
+					if hst in ["fake_wall", "fake_plat"]:
+						continue
+					if (hst == "invis" or hst == "qblock") and not bool(hs.get("revealed", false)):
+						continue
+					if not is_solid_collidable(hs, eng.active_layer, eng.signal_groups):
+						continue
+					if not Sector3Arcadia.is_solid_collidable(hs, eng.s3_sundial_phase):
+						continue
+					var hs_x0: float = float(hs["x"])
+					var hs_x1: float = hs_x0 + float(hs["w"])
+					var hs_bot: float = float(hs["y"]) + float(hs["h"])
+					if hs_bot <= float(e["y"]) + 10.0 and hs_bot > plume_top:
+						var vent_ov: float = minf(vx1_hv, hs_x1) - maxf(vx0_hv, hs_x0)
+						var player_col_ov: float = (minf(px_ov1, hs_x1) - maxf(px_ov0, hs_x0)) if px_ov1 > px_ov0 else 0.0
+						if vent_ov >= vw_hv * 0.48 or player_col_ov > 4.0:
+							plume_top = maxf(plume_top, hs_bot)
+				e["plume_top_y"] = plume_top
+				if plume_bot > plume_top + 2.0:
+					var plume: Rect2 = Rect2(vx0_hv, plume_top, vw_hv, plume_bot - plume_top)
+					if GridMath.aabb_overlap(p_rect, plume):
+						if g_dir_hv > 0.0:
+							p["vy"] = maxf(-440.0, float(p["vy"]) - 980.0 * g_dir_hv * dt)
+						else:
+							p["vy"] = minf(440.0, float(p["vy"]) - 980.0 * g_dir_hv * dt)
+						p["wing_fuel"] = minf(float(p.get("max_wing_fuel", 100.0)), float(p.get("wing_fuel", 100.0)) + 45.0 * dt)
+						p["heat_meter"] = minf(100.0, float(p.get("heat_meter", 0.0)) + 46.0 * dt)
+						if float(p["heat_meter"]) >= 100.0:
+							eng.kill_player(false, "heat")
+							return
 		elif et == "cool_pad":
 			var cbox: Rect2 = Rect2(float(e["x"]) - 4.0, float(e["y"]) - 16.0, float(e["w"]) + 8.0, float(e["h"]) + 20.0)
 			if GridMath.aabb_overlap(p_rect, cbox):
@@ -1002,13 +1053,26 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				var wer: Rect2 = Rect2(float(we.get("x", 0.0)), float(we.get("y", 0.0)), float(we.get("w", 24.0)), float(we.get("h", 24.0)))
 				if GridMath.aabb_overlap(scale_probe, wer):
 					w_total += maxi(1, int(we.get("weight", 1)))
+			for ws_sol_v in eng.solids:
+				var ws_sol: Dictionary = ws_sol_v
+				if is_same(ws_sol, s) or bool(ws_sol.get("broken", false)):
+					continue
+				if not is_in_active_layer(ws_sol, eng.active_layer):
+					continue
+				var wst: String = str(ws_sol.get("t", ""))
+				if wst in ["wood_crate", "tanuki_log"] or bool(ws_sol.get("pushable_block", false)):
+					var wsr: Rect2 = Rect2(float(ws_sol.get("x", 0.0)), float(ws_sol.get("y", 0.0)), float(ws_sol.get("w", 32.0)), float(ws_sol.get("h", 32.0)))
+					if GridMath.aabb_overlap(scale_probe, wsr):
+						w_total += maxi(1, int(ws_sol.get("weight", 2)))
 			s["current_weight"] = w_total
 			var prev_wsy: float = float(s["y"])
 			var target_wsy: float = float(s["base_y"]) + float(w_total - int(s["target_weight"])) * 16.0
 			s["y"] = move_toward(prev_wsy, target_wsy, 165.0 * dt)
 			if bool(p["on_ground"]) and GridMath.aabb_overlap(p_rect, scale_probe):
 				p["y"] = float(p["y"]) + (float(s["y"]) - prev_wsy)
-			var balanced: bool = w_total == int(s["target_weight"])
+			if w_total == int(s["target_weight"]):
+				s["ever_balanced"] = true
+			var balanced: bool = (w_total == int(s["target_weight"])) or (bool(s.get("cp_latched", false)) and w_total == 0)
 			var ug_ws: String = str(s.get("unlock_group", ""))
 			if ug_ws != "":
 				eng.signal_groups[ug_ws] = balanced
@@ -1343,6 +1407,8 @@ static func handle_bullet_hit(eng: RefCounted, b: Dictionary) -> bool:
 			if bool(e.get("fake", false)):
 				eng.emit_sfx("fake_buzz")
 				eng.emit_toast("伪信号节点 · 无光纤连接！", "DECOY NODE!", "cat_nav_taunt", "#ff2ab4")
+				if eng.has_method("fire_logic_event"):
+					eng.fire_logic_event(str(e.get("uuid", "")), "on_hit", { "fake": true })
 				return true
 			if str(e.get("mode", "")) == "reset":
 				var rgs: Array = e.get("resetGroups", [])
@@ -2010,7 +2076,7 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					eng.emit_toast("毒态转化黑心奖励 · 获得【债务标签】！", "TOXIN CONVERTED HEART TO DEBT TAG!", "s2_trojan_heart", "#4ade80")
 					continue
 				if th_m == "shoot_to_buff":
-					eng.kill_player(true, "trojan")
+					eng.kill_player(false, "trojan")
 					return
 				elif th_m == "debt_trap":
 					e["respawn_cd"] = 4.0
@@ -2033,15 +2099,20 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 		if et == "betray_spring":
 			if float(e.get("spring_anim", 0.0)) > 0.0:
 				e["spring_anim"] = maxf(0.0, float(e["spring_anim"]) - dt * 2.5)
-			if is_in_active_layer(e, eng.active_layer) and float(p["grav_dir"]) > 0.0 and float(p["vy"]) >= -25.0 and float(e.get("spring_anim", 0.0)) < 0.86:
+			var bs_gdir: float = float(p["grav_dir"])
+			var bs_vy_ok: bool = (bs_gdir > 0.0 and float(p["vy"]) >= -25.0) or (bs_gdir < 0.0 and float(p["vy"]) <= 25.0)
+			if is_in_active_layer(e, eng.active_layer) and bs_vy_ok and float(e.get("spring_anim", 0.0)) < 0.86:
 				if GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]), float(e["y"]), float(e["w"]), float(e["h"]))):
 					e["spring_anim"] = 1.0
 					e["revealed_evil"] = true
 					p["on_ground"] = false
 					p["coyote"] = 0.0
 					if bool(e.get("calibrated", false)):
-						p["y"] = minf(float(p["y"]), float(e["y"]) - float(p["h"]) + 10.0)
-						p["vy"] = -945.0
+						if bs_gdir > 0.0:
+							p["y"] = minf(float(p["y"]), float(e["y"]) - float(p["h"]) + 10.0)
+						else:
+							p["y"] = maxf(float(p["y"]), float(e["y"]) + float(e["h"]) - 10.0)
+						p["vy"] = -945.0 * bs_gdir
 						p["jumps_left"] = maxi(int(p.get("max_jumps", 1)), 2)
 						p["spring_trail_timer"] = 0.56
 						eng.spring_impulse_scale(0.68, 1.38)
@@ -2087,6 +2158,9 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 						e["vy"] = 0.0
 						e["y"] = float(e.get("ground_y", e["y"]))
 					var mc_ug: String = str(e.get("unlockGroup", e.get("unlock_group", "")))
+					var mc_okg: String = str(e.get("onKillGroup", ""))
+					if mc_okg != "":
+						eng.signal_groups[mc_okg] = true
 					var blasted_grid_arc: bool = false
 					if mc_ug != "":
 						eng.signal_groups[mc_ug] = true
@@ -2167,7 +2241,7 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				if bool(e.get("tamed", false)):
 					eng.trigger_level_win()
 				else:
-					eng.kill_player(true, "mimic_flag")
+					eng.kill_player(false, "mimic_flag")
 				return
 			continue
 
@@ -2287,6 +2361,7 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				if eng.carrying_item.is_empty():
 					e["carried"] = true
 					eng.carrying_item = e
+					p["carrying_signal_battery"] = (et == "signal_battery")
 					eng.emit_sfx("coin")
 					eng.hud_dirty = true
 		elif et in ["battery_slot", "root_slot", "patch_slot"]:
@@ -2305,6 +2380,7 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					eng.carrying_item["inserted"] = true
 					eng.carrying_item["x"] = -99999.0
 					eng.carrying_item = {}
+					p["carrying_signal_battery"] = false
 					if str(e.get("group", "")) != "":
 						eng.signal_groups[str(e["group"])] = true
 					if str(e.get("countGroup", "")) != "":

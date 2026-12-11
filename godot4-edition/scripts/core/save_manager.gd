@@ -51,6 +51,7 @@ var assist_mode: bool = false
 
 var recovered_from_backup: bool = false
 var last_load_status: String = "fresh_init"
+var _persisting_guard: bool = false
 
 func _init(is_mobile_default: bool = true) -> void:
 	pad_mode = "auto" if is_mobile_default else "hide"
@@ -295,7 +296,29 @@ func _write_text_file(path: String, content: String) -> bool:
 	f.close()
 	return true
 
+func _has_completed_comic_or_6_cgs() -> bool:
+	var seen_cnt: int = 0
+	for ck_v in seen_cgs.keys():
+		if bool(seen_cgs[ck_v]):
+			seen_cnt += 1
+	if seen_cnt >= 6:
+		return true
+	var intro_all: bool = (
+		bool(seen_cgs.get("story_p1", false))
+		and bool(seen_cgs.get("story_p2", false))
+		and bool(seen_cgs.get("story_p3", false))
+		and bool(seen_cgs.get("story_p4", false))
+		and bool(seen_cgs.get("story_p5", false))
+		and bool(seen_cgs.get("story_p6", false))
+	)
+	return intro_all
+
 func persist() -> void:
+	if (not _persisting_guard) and (not bool(achievements.get("comic_reader", false))) and _has_completed_comic_or_6_cgs():
+		_persisting_guard = true
+		unlock_ach("comic_reader")
+		_persisting_guard = false
+		return
 	var payload: Dictionary = build_save_payload()
 	var json_text: String = JSON.stringify(payload)
 	_write_text_file(PRIMARY_SAVE_PATH, json_text)
@@ -523,7 +546,32 @@ func unlock_ach(ach_id: String) -> bool:
 
 func retro_sync_achievements() -> Array[String]:
 	var newly: Array[String] = []
+	var legacy_ach_map: Dictionary = {
+		"s2_ch6": "ch6_clear",
+		"s2_ch7": "ch7_clear",
+		"s2_ch8": "ch8_clear",
+		"s2_ch9": "ch9_clear",
+		"s2_root100": "godchard_100"
+	}
+	var migrated_old: bool = false
+	for old_ak_v in legacy_ach_map.keys():
+		var old_ak: String = str(old_ak_v)
+		var new_ak: String = str(legacy_ach_map[old_ak])
+		if achievements.has(old_ak):
+			var was_on: bool = bool(achievements[old_ak])
+			achievements.erase(old_ak)
+			migrated_old = true
+			if was_on:
+				if ach_rewarded.has(old_ak) and not ach_rewarded.has(new_ak):
+					ach_rewarded[new_ak] = int(ach_rewarded[old_ak])
+				if unlock_ach(new_ak):
+					newly.append(new_ak)
+		if ach_rewarded.has(old_ak):
+			ach_rewarded.erase(old_ak)
+			migrated_old = true
+
 	var c50: int = get_cleared_count(50)
+	var c100: int = get_cleared_count(100)
 	var c150: int = get_cleared_count(150)
 	if is_stage_cleared(1) and unlock_ach("first_clear"):
 		newly.append("first_clear")
@@ -549,10 +597,20 @@ func retro_sync_achievements() -> Array[String]:
 		newly.append("lv49_penult")
 	if c50 >= 50 and unlock_ach("true_godhard"):
 		newly.append("true_godhard")
+	if is_stage_cleared(51) and unlock_ach("s2_enter"):
+		newly.append("s2_enter")
+	if is_stage_cleared(67) and unlock_ach("lv67_mech"):
+		newly.append("lv67_mech")
+	if is_stage_cleared(88) and unlock_ach("lv88_pursuit"):
+		newly.append("lv88_pursuit")
+	if is_stage_cleared(98) and unlock_ach("lv98_arena"):
+		newly.append("lv98_arena")
+	if c100 >= 100 and unlock_ach("godchard_100"):
+		newly.append("godchard_100")
 
 	var ch_pairs: Array = [
 		[1, 10, "ch1_clear"], [11, 20, "ch2_clear"], [21, 30, "ch3_clear"], [31, 40, "ch4_clear"],
-		[51, 60, "s2_ch6"], [61, 70, "s2_ch7"], [71, 80, "s2_ch8"], [81, 90, "s2_ch9"], [91, 100, "s2_root100"]
+		[51, 60, "ch6_clear"], [61, 70, "ch7_clear"], [71, 80, "ch8_clear"], [81, 90, "ch9_clear"]
 	]
 	for cp in ch_pairs:
 		var ok: bool = true
@@ -582,16 +640,41 @@ func retro_sync_achievements() -> Array[String]:
 		newly.append("stars_3_x35")
 	if five_star_cnt >= 50 and unlock_ach("stars_3_all50"):
 		newly.append("stars_3_all50")
+	if five_star_cnt >= 60 and unlock_ach("stars_5_x60"):
+		newly.append("stars_5_x60")
 	if total_stars >= 30 and unlock_ach("total_stars_30"):
 		newly.append("total_stars_30")
 	if total_stars >= 75 and unlock_ach("total_stars_75"):
 		newly.append("total_stars_75")
 	if total_stars >= 120 and unlock_ach("total_stars_120"):
 		newly.append("total_stars_120")
+	if total_stars >= 300 and unlock_ach("total_stars_300"):
+		newly.append("total_stars_300")
+	if _has_completed_comic_or_6_cgs() and unlock_ach("comic_reader"):
+		newly.append("comic_reader")
+
+	var shard_cnt: int = 0
+	for shk_v in shards.keys():
+		if bool(shards[shk_v]):
+			shard_cnt += 1
+	if shard_cnt >= 3 and unlock_ach("shard_hunter"):
+		newly.append("shard_hunter")
+
+	var tot_d_stat: int = int(stats.get("totalDeaths", 0))
+	if tot_d_stat >= 1 and unlock_ach("first_blood"):
+		newly.append("first_blood")
+	if tot_d_stat >= 25 and unlock_ach("deaths_25"):
+		newly.append("deaths_25")
+	if tot_d_stat >= 60 and unlock_ach("deaths_60"):
+		newly.append("deaths_60")
+	if tot_d_stat >= 100 and unlock_ach("deaths_100"):
+		newly.append("deaths_100")
+
 	if c150 >= 150 and unlock_ach("godchard_150"):
 		newly.append("godchard_150")
+
 	# Retroactively credit coin rewards once for any previously unlocked achievements
-	var retro_dirty: bool = false
+	var retro_dirty: bool = migrated_old
 	for ak_v in achievements.keys():
 		var ak: String = str(ak_v)
 		if bool(achievements[ak]) and not ach_rewarded.has(ak):

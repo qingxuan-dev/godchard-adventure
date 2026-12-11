@@ -8,7 +8,7 @@ static func init_attempt_state(eng: RefCounted, cp: Dictionary) -> void:
 		for k in cv.keys():
 			eng.s3_valves[str(k)] = bool(cv[k])
 	eng.s3_sundial_phase = bool(cp.get("s3_sundial_phase", false)) if not cp.is_empty() else false
-	eng.s3_boss_defeated = false
+	eng.s3_boss_defeated = bool(cp.get("s3_boss_defeated", false)) if not cp.is_empty() else false
 	eng.s3_trophy_respawns = []
 
 static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) -> bool:
@@ -121,11 +121,18 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		var tlh: float = float(o.get("h", 1.0))
 		var tlx: float = GridMath.gx_to_px(ox)
 		var tly: float = GridMath.gy_to_py(oy, tlh)
+		if not eng.active_checkpoint.is_empty() and typeof(eng.active_checkpoint.get("crate_positions", null)) == TYPE_DICTIONARY:
+			var cp_crates_tl: Dictionary = eng.active_checkpoint["crate_positions"]
+			if cp_crates_tl.has(key) and typeof(cp_crates_tl[key]) == TYPE_DICTIONARY:
+				var tl_saved: Dictionary = cp_crates_tl[key]
+				tlx = float(tl_saved.get("x", tlx))
+				tly = float(tl_saved.get("y", tly))
 		eng.solids.append({
 			"uuid": key, "key": key, "t": "tanuki_log", "skin": "tanuki_log",
-			"x": tlx, "y": tly, "base_x": tlx, "base_y": tly,
+			"x": tlx, "y": tly, "base_x": GridMath.gx_to_px(ox), "base_y": GridMath.gy_to_py(oy, tlh),
 			"w": float(o.get("w", 1.0)) * GridMath.TILE, "h": tlh * GridMath.TILE,
 			"pushable": true,
+			"weight": int(o.get("weight", 2)),
 			"layer": layer_val, "broken": false, "revealed": true
 		})
 		return true
@@ -280,6 +287,8 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		ent["hp"] = 2
 		ent["mode"] = str(o.get("fakeType", o.get("mode", "decoy")))
 	elif t == "s3_boss":
+		if eng.s3_boss_defeated or (eng.boss_sm != null and bool(eng.boss_sm.state.get("defeated", false))):
+			return true
 		var bh: float = float(o.get("h", 2.5))
 		ent["x"] = GridMath.gx_to_px(ox)
 		ent["y"] = GridMath.gy_to_py(oy, bh)
@@ -288,8 +297,14 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		ent["w"] = float(o.get("w", 2.5)) * GridMath.TILE
 		ent["h"] = bh * GridMath.TILE
 		ent["boss_kind"] = str(o.get("bossKey", o.get("bossKind", "solaris_painter")))
+		if "150" in str(ent["boss_kind"]) or "solaris" in str(ent["boss_kind"]):
+			ent["base_y"] = maxf(76.0, float(ent["base_y"]))
+			ent["y"] = maxf(28.0, float(ent["base_y"]))
+		elif "130" in str(ent["boss_kind"]) or "tanuki" in str(ent["boss_kind"]):
+			ent["x"] = minf(float(ent["x"]), GridMath.gx_to_px(63.0) - float(ent["w"]))
 		ent["max_hp"] = int(o.get("hp", 34 if ("150" in str(ent["boss_kind"]) or "solaris" in str(ent["boss_kind"])) else 26))
-		ent["hp"] = int(ent["max_hp"])
+		var saved_s3_hp: int = int(eng.boss_sm.state.get("boss_hp", ent["max_hp"])) if (eng.boss_sm != null and bool(eng.boss_sm.state.get("active", false))) else int(ent["max_hp"])
+		ent["hp"] = clampi(saved_s3_hp, 1, int(ent["max_hp"]))
 		ent["atk_timer"] = 1.6
 		ent["phase_clock"] = 0.0
 		ent["stun_timer"] = 0.0
@@ -761,6 +776,7 @@ static func disarm_or_damage_targets(eng: RefCounted, hit_box: Rect2, dmg: int, 
 					"base_y": float(e["base_y"]) + float(e["h"]) - log_h,
 					"w": log_w, "h": log_h,
 					"pushable": true,
+					"weight": 2,
 					"move_dx_px": 0.0, "move_dy_px": 0.0, "move_speed": 0.0,
 					"layer": -1, "broken": false, "revealed": true
 				})
@@ -803,13 +819,14 @@ static func disarm_or_damage_targets(eng: RefCounted, hit_box: Rect2, dmg: int, 
 				if blocked_by_sm:
 					hit_any = true
 					break
-			var eff_dmg: int = dmg
-			if ("pipe_kaiser" in str(e.get("boss_kind", "")) or "120" in str(e.get("boss_kind", ""))) and float(e.get("stun_timer", 0.0)) <= 0.0:
+			var eff_dmg: int = maxi(1, dmg)
+			var core_open_120: bool = eng.boss_sm != null and bool(eng.boss_sm.state.get("core_exposed", false))
+			if ("pipe_kaiser" in str(e.get("boss_kind", "")) or "120" in str(e.get("boss_kind", ""))) and float(e.get("stun_timer", 0.0)) <= 0.0 and not core_open_120:
 				eff_dmg = maxi(1, int(floor(float(dmg) * 0.35)))
 				eng.emit_toast("巨管九头蛇护甲减伤中 · 打两侧红阀门泄压破防！", "SPIN RED VALVES TO STUN!", "s3_valve_red", "#fde047")
-			e["hp"] = int(e.get("hp", 26)) - eff_dmg
+			e["hp"] = maxi(0, int(e.get("hp", 26)) - eff_dmg)
 			if eng.boss_sm != null and bool(eng.boss_sm.state.get("active", false)):
-				eng.boss_sm.state["boss_hp"] = maxi(0, int(e["hp"]))
+				eng.boss_sm.state["boss_hp"] = int(e["hp"])
 			e["hit_flash"] = 0.16
 			eng.emit_sfx("block")
 			eng.add_float_text(float(e["x"]) + float(e["w"]) * 0.4, float(e["y"]) - 10.0, "-%d" % eff_dmg, "#fde047")
@@ -825,7 +842,10 @@ static func disarm_or_damage_targets(eng: RefCounted, hit_box: Rect2, dmg: int, 
 				eng.spawn_particles(er.get_center().x, er.get_center().y, Color("#fde047"), 34)
 				eng.add_float_text(float(e["x"]) + 12.0, float(e["y"]) - 20.0, "BOSS CLEAR +30G!", "#fde047")
 				eng.emit_toast("守关巨兽已击溃 · 右侧凯旋终点旗已解封！", "BOSS DEFEATED · FLAG UNLOCKED!", "s3_flag_win", "#4ade80")
+				var buid_dead: String = str(e.get("uuid", ""))
 				eng.entities.remove_at(i)
+				if buid_dead != "" and eng.has_method("fire_logic_event"):
+					eng.fire_logic_event(buid_dead, "on_defeat", {})
 				eng.hud_dirty = true
 			hit_any = true
 			if not is_sword:
@@ -1161,15 +1181,22 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 			e["atk_timer"] = float(e.get("atk_timer", 1.6)) - world_dt
 			var bkind: String = str(e.get("boss_kind", ""))
 			var pc_b: float = float(e["phase_clock"])
-			if "cloud_ram" in bkind or "110" in bkind or "blade_archon" in bkind or "140" in bkind or "solaris" in bkind or "150" in bkind:
-				var span_b: float = 220.0 if ("solaris" in bkind or "150" in bkind) else 185.0
-				e["x"] = float(e["base_x"]) + sin(pc_b * 1.45) * span_b
-				e["y"] = float(e["base_y"]) + sin(pc_b * 2.7) * 48.0
+			if "solaris" in bkind or "150" in bkind:
+				e["x"] = float(e["base_x"]) + sin(pc_b * 1.45) * 220.0
+				var sol_base_y: float = maxf(76.0, float(e["base_y"]))
+				e["y"] = maxf(28.0, sol_base_y + sin(pc_b * 2.7) * 48.0)
+			elif "cloud_ram" in bkind or "110" in bkind or "blade_archon" in bkind or "140" in bkind:
+				e["x"] = float(e["base_x"]) + sin(pc_b * 1.45) * 185.0
+				e["y"] = maxf(24.0, float(e["base_y"]) + sin(pc_b * 2.7) * 48.0)
 			elif "pipe" in bkind or "120" in bkind:
 				e["x"] = float(e["base_x"]) + sin(pc_b * 1.1) * 110.0
 			elif "tanuki" in bkind or "130" in bkind:
-				e["x"] = float(e["base_x"]) + cos(pc_b * 1.7) * 165.0
-				e["y"] = float(e["base_y"]) - absf(sin(pc_b * 3.1)) * 55.0
+				var max_x_130: float = GridMath.gx_to_px(63.0) - float(e["w"])
+				var min_x_130: float = GridMath.gx_to_px(55.4)
+				var center_130: float = minf(float(e["base_x"]) - 96.0, (min_x_130 + max_x_130) * 0.5)
+				var span_130: float = maxf(36.0, minf(115.0, max_x_130 - center_130))
+				e["x"] = clampf(center_130 + cos(pc_b * 1.7) * span_130, min_x_130, max_x_130)
+				e["y"] = maxf(28.0, float(e["base_y"]) - absf(sin(pc_b * 3.1)) * 55.0)
 
 			var solaris_pacified: bool = (
 				eng.boss_sm != null

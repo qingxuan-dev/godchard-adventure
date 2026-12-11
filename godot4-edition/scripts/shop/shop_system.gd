@@ -14,11 +14,26 @@ var stage_stall_purchases: Array = []
 var map_lens_active: bool = false
 var siphoned_stage_coins: int = 0
 var active_debt_tags: int = 0
+var pending_shield_refund: bool = false
+var pending_bomb_refund: bool = false
+var _pending_bomb_refund_cnt: int = 0
+var _engine_ref: WeakRef = null
 
 func _init(p_save: SaveManager = null, p_catalog: Array = []) -> void:
 	save = p_save
 	catalog = p_catalog.duplicate(true)
 	_ensure_map_lens_in_catalog()
+
+func bind_engine(p_eng: RefCounted) -> void:
+	_engine_ref = weakref(p_eng) if p_eng != null else null
+
+func _get_engine() -> RefCounted:
+	if _engine_ref == null:
+		return null
+	var ref_obj: Variant = _engine_ref.get_ref()
+	if ref_obj != null and ref_obj is RefCounted:
+		return ref_obj as RefCounted
+	return null
 
 func _ensure_map_lens_in_catalog() -> void:
 	for it_var in catalog:
@@ -48,7 +63,46 @@ func is_timed_item(item_id: String) -> bool:
 func get_item_timer(item_id: String) -> float:
 	return maxf(0.0, float(active_timers.get(item_id, 0.0)))
 
+func _flush_pending_refunds(p: Dictionary = {}) -> void:
+	var refunded_any: bool = false
+	if pending_shield_refund:
+		pending_shield_refund = false
+		if save != null:
+			save.shop_stock["aegis_shield"] = get_stock("aegis_shield") + 1
+			refunded_any = true
+		if not p.is_empty():
+			p["from_shop_shield"] = false
+	if pending_bomb_refund:
+		var ref_cnt: int = maxi(1, _pending_bomb_refund_cnt)
+		pending_bomb_refund = false
+		_pending_bomb_refund_cnt = 0
+		if save != null:
+			save.shop_stock["bomb_pack"] = get_stock("bomb_pack") + ref_cnt
+			refunded_any = true
+		if not p.is_empty():
+			p["shop_bomb_pending"] = false
+			p["shop_bonus_bombs"] = 0
+	if refunded_any and save != null:
+		save.persist()
+
+func confirm_shield_consumed() -> void:
+	if pending_shield_refund:
+		pending_shield_refund = false
+		mark_used_in_stage("aegis_shield")
+
+func confirm_bomb_consumed() -> void:
+	if pending_bomb_refund:
+		pending_bomb_refund = false
+		_pending_bomb_refund_cnt = 0
+		mark_used_in_stage("bomb_pack")
+
+func clear_pending_refunds_on_win() -> void:
+	pending_shield_refund = false
+	pending_bomb_refund = false
+	_pending_bomb_refund_cnt = 0
+
 func reset_for_new_stage() -> void:
+	_flush_pending_refunds()
 	stage_used.clear()
 	active_timers.clear()
 	stage_stall_purchases.clear()
@@ -99,6 +153,29 @@ func buy_one(item_id: String) -> Dictionary:
 	save.persist()
 	return { "ok": true, "action": "bought", "stock": get_stock(item_id), "item": found }
 
+func _has_native_stage_ability(item_id: String, p: Dictionary) -> bool:
+	if item_id == "sky_wings":
+		return bool(p.get("has_flight", false)) and not bool(p.get("from_shop_flight", false))
+	if item_id == "bullet_plus":
+		return bool(p.get("bullet_up", false)) and not bool(p.get("from_shop_bullet", false))
+	if item_id == "sword_plus":
+		return bool(p.get("sword_up", false)) and not bool(p.get("from_shop_sword", false))
+	return false
+
+func _is_bomb_locked_by_battery(p: Dictionary) -> bool:
+	if bool(p.get("battery_locks_bomb", false)) and bool(p.get("carrying_signal_battery", false)):
+		return true
+	var eng: RefCounted = _get_engine()
+	if eng != null:
+		var lv_d: Variant = eng.get("lv_data")
+		var carry_d: Variant = eng.get("carrying_item")
+		if typeof(lv_d) == TYPE_DICTIONARY and typeof(carry_d) == TYPE_DICTIONARY:
+			var pr_d: Variant = (lv_d as Dictionary).get("props", {})
+			if typeof(pr_d) == TYPE_DICTIONARY and bool((pr_d as Dictionary).get("batteryLocksBomb", false)):
+				if not (carry_d as Dictionary).is_empty() and str((carry_d as Dictionary).get("t", "")) == "signal_battery":
+					return true
+	return false
+
 func can_consume_now(item_id: String, p: Dictionary, in_game: bool) -> bool:
 	if save == null or not in_game or p.is_empty() or bool(p.get("dead", false)):
 		return false
@@ -107,7 +184,9 @@ func can_consume_now(item_id: String, p: Dictionary, in_game: bool) -> bool:
 	if item_id == "aegis_shield":
 		return not bool(p.get("shield", false))
 	if item_id == "bomb_pack":
-		return true
+		return not _is_bomb_locked_by_battery(p)
+	if _has_native_stage_ability(item_id, p):
+		return false
 	if is_timed_item(item_id):
 		return get_item_timer(item_id) <= 0.05
 	return not has_used_in_stage(item_id)
@@ -122,6 +201,26 @@ func consume_for_current_stage(item_id: String, p: Dictionary, in_game: bool) ->
 		return { "ok": false, "reason": "no_stock" }
 	if item_id == "aegis_shield" and bool(p.get("shield", false)):
 		return { "ok": false, "reason": "shield_already_active" }
+	if item_id == "bomb_pack" and _is_bomb_locked_by_battery(p):
+		var eng_b: RefCounted = _get_engine()
+		if eng_b != null and eng_b.has_method("emit_toast"):
+			eng_b.emit_toast("手握信号电池期间无法使用商城炸弹包！请先按 [↓] 放下电池！", "CANNOT USE BOMB PACK WHILE CARRYING BATTERY!", "s2_battery", "#fde047")
+		return {
+			"ok": false,
+			"reason": "battery_locks_bomb",
+			"zh": "手握信号电池期间无法使用商城炸弹包！",
+			"en": "CANNOT USE BOMB PACK WHILE CARRYING BATTERY!"
+		}
+	if _has_native_stage_ability(item_id, p):
+		var eng_n: RefCounted = _get_engine()
+		if eng_n != null and eng_n.has_method("emit_toast"):
+			eng_n.emit_toast("当前已拥有该关卡原生能力，无需重复激活商城道具！", "NATIVE STAGE ABILITY ALREADY ACTIVE · NO STOCK DEDUCTED!", "ui_hint", "#fde047")
+		return {
+			"ok": false,
+			"reason": "native_ability_active",
+			"zh": "当前已拥有该关卡原生能力，不可重复激活！",
+			"en": "NATIVE ABILITY ALREADY ACTIVE!"
+		}
 	if is_timed_item(item_id) and get_item_timer(item_id) > 0.05:
 		return { "ok": false, "reason": "timer_already_running" }
 
@@ -140,6 +239,8 @@ func consume_for_current_stage(item_id: String, p: Dictionary, in_game: bool) ->
 func buy_or_toggle(item_id: String, player: Dictionary, in_game: bool) -> Dictionary:
 	if can_consume_now(item_id, player, in_game):
 		return consume_for_current_stage(item_id, player, in_game)
+	if in_game and get_stock(item_id) > 0 and (_has_native_stage_ability(item_id, player) or (item_id == "bomb_pack" and _is_bomb_locked_by_battery(player))):
+		return consume_for_current_stage(item_id, player, in_game)
 	return buy_one(item_id)
 
 func _grant_single_attempt_effect(item_id: String, p: Dictionary) -> void:
@@ -148,9 +249,13 @@ func _grant_single_attempt_effect(item_id: String, p: Dictionary) -> void:
 	if item_id == "bomb_pack":
 		p["bombs"] = int(p.get("bombs", 0)) + 2
 		p["shop_bomb_pending"] = true
+		p["shop_bonus_bombs"] = int(p.get("shop_bonus_bombs", 0)) + 2
+		pending_bomb_refund = true
+		_pending_bomb_refund_cnt += 1
 	elif item_id == "aegis_shield":
 		p["shield"] = true
 		p["from_shop_shield"] = true
+		pending_shield_refund = true
 	elif item_id == "wall_phase":
 		active_timers["wall_phase"] = TIMED_ITEM_DURATION
 		p["phase_walk_timer"] = TIMED_ITEM_DURATION
@@ -211,17 +316,28 @@ func _sync_running_timed_effect(iid: String, rem: float, p: Dictionary) -> void:
 		p["phase_walk_timer"] = rem
 		p["has_wall_phase"] = true
 	elif iid == "sky_wings":
+		if not bool(p.get("from_shop_flight", false)):
+			p["shop_flight_timer"] = 0.0
+			active_timers.erase("sky_wings")
+			return
 		p["shop_flight_timer"] = rem
 		p["has_flight"] = true
-		p["from_shop_flight"] = true
 		p["wing_fuel"] = 100.0
 	elif iid == "golden_body":
 		p["golden_timer"] = rem
 		p["invuln_timer"] = maxf(float(p.get("invuln_timer", 0.0)), rem)
 	elif iid == "bullet_plus":
+		if not bool(p.get("from_shop_bullet", false)):
+			p["shop_bullet_timer"] = 0.0
+			active_timers.erase("bullet_plus")
+			return
 		p["shop_bullet_timer"] = rem
 		p["bullet_up"] = true
 	elif iid == "sword_plus":
+		if not bool(p.get("from_shop_sword", false)):
+			p["shop_sword_timer"] = 0.0
+			active_timers.erase("sword_plus")
+			return
 		p["shop_sword_timer"] = rem
 		p["sword_up"] = true
 	elif iid == "map_lens":
@@ -259,7 +375,8 @@ func _expire_timed_effect(iid: String, p: Dictionary, eng: RefCounted) -> void:
 		map_lens_active = false
 		p["map_lens"] = false
 
-func apply_stage_buffs(_p: Dictionary) -> void:
+func apply_stage_buffs(p: Dictionary) -> void:
+	_flush_pending_refunds(p)
 	stage_used.clear()
 	active_timers.clear()
 	map_lens_active = false

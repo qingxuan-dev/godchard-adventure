@@ -132,9 +132,12 @@ var btn_hud_reset: Button
 var btn_hud_hint: Button
 var btn_hud_shop: Button
 var btn_hud_gear: Button
-var hud_shop_hbox: HBoxContainer
+var hud_shop_hbox: GridContainer
 var hud_shop_slots: Dictionary = {}
 var last_shop_bar_sig: String = ""
+var hud_touch_indices: Dictionary = {}
+var _hud_touch_handled_frame: int = -99
+var _pad_lbl_pill_sb: StyleBoxFlat = null
 
 # High-Speed Multi-Touch & Vector Gamepad State
 var touch_overlay: Control
@@ -445,11 +448,11 @@ func _on_self_resized() -> void:
 	sync_safe_area_and_layout()
 
 func sync_safe_area_and_layout() -> void:
-	var vp_sz: Vector2 = get_viewport_rect().size
-	var vw: float = maxf(640.0, vp_sz.x) if vp_sz.x > 100.0 else 960.0
-	var vh: float = maxf(420.0, vp_sz.y) if vp_sz.y > 100.0 else 540.0
+	var raw_sz: Vector2 = size if (size.x > 100.0 and size.y > 100.0) else get_viewport_rect().size
+	var vw: float = raw_sz.x if raw_sz.x > 100.0 else 960.0
+	var vh: float = raw_sz.y if raw_sz.y > 100.0 else 540.0
 
-	var min_h_pad: float = 34.0 if (is_mobile_platform or vw > 980.0) else 20.0
+	var min_h_pad: float = 34.0 if (is_mobile_platform or vw > 980.0) else (14.0 if vw < 860.0 else 20.0)
 	var min_top_pad: float = 18.0 if is_mobile_platform else 12.0
 	var min_bot_pad: float = 20.0 if is_mobile_platform else 18.0
 
@@ -474,22 +477,25 @@ func sync_safe_area_and_layout() -> void:
 	safe_top = maxf(min_top_pad, hw_top + 6.0)
 	safe_bottom = maxf(min_bot_pad, hw_bot + 6.0)
 
+	if title_safe_frame != null:
+		title_safe_frame.pivot_offset = Vector2(480.0, 270.0)
+		var t_sc: float = minf(1.0, minf(vw / 960.0, vh / 540.0))
+		title_safe_frame.scale = Vector2(t_sc, t_sc)
+
 	if hud_tl_vbox != null:
 		hud_tl_vbox.position = Vector2(safe_left, safe_top)
-		hud_tl_vbox.visible = false
+		hud_tl_vbox.visible = in_game
 	if hud_shop_hbox != null:
-		hud_shop_hbox.position = Vector2(safe_left, safe_top)
+		hud_shop_hbox.position = Vector2(safe_left, safe_top + 24.0)
 	if hud_tr_hbox != null:
-		hud_tr_hbox.offset_left = -(safe_right + 250.0)
+		hud_tr_hbox.offset_left = -(safe_right + 268.0)
 		hud_tr_hbox.offset_right = -safe_right
 		hud_tr_hbox.offset_top = safe_top
-		hud_tr_hbox.offset_bottom = safe_top + 52.0
+		hud_tr_hbox.offset_bottom = safe_top + 46.0
 
 	last_pad_sig = ""
 	if touch_overlay != null:
 		touch_overlay.queue_redraw()
-	if hud_tl_vbox != null:
-		hud_tl_vbox.visible = false
 	_sync_hint_button_lock_visual()
 	_relayout_responsive_modals(true)
 
@@ -516,18 +522,18 @@ func _make_9slice_style(tex_key: String, ml: float, mr: float, mt: float, mb: fl
 	sb.modulate_color = mod_col
 	return sb
 
-func _make_skin_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 10, pad_v: int = 5, mod_col: Color = Color.WHITE, compact: bool = true) -> StyleBox:
+func _make_skin_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 14, pad_v: int = 6, mod_col: Color = Color.WHITE, compact: bool = true) -> StyleBox:
 	var mlr: float = 18.0 if compact else 28.0
 	var mtb: float = 12.0 if compact else 16.0
-	return _make_9slice_style(skin_key, mlr, mlr, mtb, mtb, float(pad_h), float(pad_v), mod_col)
+	return _make_9slice_style(skin_key, mlr, mlr, mtb, mtb, maxf(14.0, float(pad_h)), maxf(5.0, float(pad_v)), mod_col)
 
-func _make_compact_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 10, pad_v: int = 5, mod_col: Color = Color.WHITE) -> StyleBox:
-	return _make_9slice_style(skin_key, 18.0, 18.0, 12.0, 12.0, float(pad_h), float(pad_v), mod_col)
+func _make_compact_btn_style(skin_key: String = "ui_btn_skin_cyan", pad_h: int = 14, pad_v: int = 6, mod_col: Color = Color.WHITE) -> StyleBox:
+	return _make_9slice_style(skin_key, 18.0, 18.0, 12.0, 12.0, maxf(14.0, float(pad_h)), maxf(5.0, float(pad_v)), mod_col)
 
-func _make_card_plate_style(pad_h: int = 12, pad_v: int = 8, mod_col: Color = Color.WHITE) -> StyleBox:
-	return _make_9slice_style("ui_card_plate", 24.0, 24.0, 24.0, 24.0, float(pad_h), float(pad_v), mod_col)
+func _make_card_plate_style(pad_h: int = 18, pad_v: int = 14, mod_col: Color = Color.WHITE) -> StyleBox:
+	return _make_9slice_style("ui_card_plate", 24.0, 24.0, 24.0, 24.0, maxf(18.0, float(pad_h)), maxf(14.0, float(pad_v)), mod_col)
 
-func _apply_skin_button(b: Button, skin_key: String = "ui_btn_skin_cyan", pad_h: int = 10, pad_v: int = 5, mod_col: Color = Color.WHITE) -> void:
+func _apply_skin_button(b: Button, skin_key: String = "ui_btn_skin_cyan", pad_h: int = 14, pad_v: int = 6, mod_col: Color = Color.WHITE) -> void:
 	if b == null:
 		return
 	b.add_theme_stylebox_override("normal", _make_skin_btn_style(skin_key, pad_h, pad_v, mod_col))
@@ -539,10 +545,10 @@ func _build_base_theme(f: Font) -> Theme:
 	var th: Theme = Theme.new()
 	th.default_font = f
 	th.default_font_size = 14
-	var sb_btn: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 10, 5, Color.WHITE)
-	var sb_hov: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 10, 5, Color(1.16, 1.16, 1.20, 1.0))
-	var sb_prs: StyleBox = _make_compact_btn_style("ui_btn_skin_gold", 10, 5, Color(1.04, 1.02, 0.98, 1.0))
-	var sb_dis: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 10, 5, Color(0.46, 0.50, 0.58, 0.70))
+	var sb_btn: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 14, 6, Color.WHITE)
+	var sb_hov: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 14, 6, Color(1.16, 1.16, 1.20, 1.0))
+	var sb_prs: StyleBox = _make_compact_btn_style("ui_btn_skin_gold", 14, 6, Color(1.04, 1.02, 0.98, 1.0))
+	var sb_dis: StyleBox = _make_compact_btn_style("ui_btn_skin_cyan", 14, 6, Color(0.46, 0.50, 0.58, 0.70))
 	th.set_stylebox("normal", "Button", sb_btn)
 	th.set_stylebox("hover", "Button", sb_hov)
 	th.set_stylebox("pressed", "Button", sb_prs)
@@ -599,32 +605,35 @@ func _make_icon_slot_button(icon_key: String, sz: float = 50.0, border_col: Colo
 	var tr: TextureRect = TextureRect.new()
 	tr.name = "IconRect"
 	tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var top_pad: float = 8.0 if badge_txt == "" else 6.0
-	var bot_pad: float = 8.0 if badge_txt == "" else 15.0
-	tr.offset_left = 8.0
+	var side_pad: float = 6.0 if sz <= 42.0 else 7.0
+	var top_pad: float = (6.0 if sz <= 42.0 else 7.0) if badge_txt == "" else (4.0 if sz <= 42.0 else 5.0)
+	var bot_pad: float = (6.0 if sz <= 42.0 else 7.0) if badge_txt == "" else (12.0 if sz <= 42.0 else 14.0)
+	tr.offset_left = side_pad
 	tr.offset_top = top_pad
-	tr.offset_right = -8.0
+	tr.offset_right = -side_pad
 	tr.offset_bottom = -bot_pad
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tr.texture = _tex(icon_key)
 	b.add_child(tr)
-	if badge_txt != "":
-		var bl: Label = Label.new()
-		bl.name = "BadgeLbl"
-		bl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		bl.offset_top = -16.0
-		bl.offset_bottom = -3.0
-		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		bl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		bl.add_theme_font_size_override("font_size", 10)
-		bl.add_theme_color_override("font_color", border_col.lightened(0.28))
-		bl.add_theme_color_override("font_outline_color", Color("#020617"))
-		bl.add_theme_constant_override("outline_size", 3)
-		bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bl.text = badge_txt
-		b.add_child(bl)
+	var bl: Label = Label.new()
+	bl.name = "BadgeLbl"
+	bl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bl.offset_left = 1.0
+	bl.offset_right = -1.0
+	bl.offset_top = -15.0 if sz <= 42.0 else -16.0
+	bl.offset_bottom = -2.0
+	bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	bl.add_theme_font_size_override("font_size", 10)
+	bl.add_theme_color_override("font_color", border_col.lightened(0.28))
+	bl.add_theme_color_override("font_outline_color", Color("#020617"))
+	bl.add_theme_constant_override("outline_size", 3)
+	bl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bl.text = badge_txt
+	bl.visible = (badge_txt != "")
+	b.add_child(bl)
 	return b
 
 # ==============================================================================
@@ -701,9 +710,9 @@ func _build_title_view() -> void:
 	ver_lbl.position = Vector2(64.0, 458.0)
 	ver_lbl.size = Vector2(268.0, 22.0)
 	ver_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var app_ver: String = str(ProjectSettings.get_setting("application/config/version", "5.5.0")).strip_edges()
+	var app_ver: String = str(ProjectSettings.get_setting("application/config/version", "5.6.0")).strip_edges()
 	if app_ver == "":
-		app_ver = "5.5.0"
+		app_ver = "5.6.0"
 	ver_lbl.text = "v%s · HI-BIT PIXEL EDITION" % app_ver
 	ver_lbl.add_theme_font_size_override("font_size", 11)
 	ver_lbl.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56, 0.88))
@@ -733,75 +742,99 @@ func _build_hud_view() -> void:
 
 	hud_tl_vbox = VBoxContainer.new()
 	hud_tl_vbox.position = Vector2(safe_left, safe_top)
-	hud_tl_vbox.add_theme_constant_override("separation", 4)
+	hud_tl_vbox.add_theme_constant_override("separation", 2)
 	hud_tl_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_view.add_child(hud_tl_vbox)
 
 	hud_tl_hbox = HBoxContainer.new()
-	hud_tl_hbox.add_theme_constant_override("separation", 8)
+	hud_tl_hbox.add_theme_constant_override("separation", 6)
 	hud_tl_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_tl_vbox.add_child(hud_tl_hbox)
 
-	btn_hud_grid = _make_icon_slot_button("ui_grid", 50.0, Color("#00f5ff"), "选关")
-	btn_hud_grid.pressed.connect(_on_hud_grid_pressed)
+	btn_hud_grid = _make_icon_slot_button("ui_grid", 44.0, Color("#00f5ff"), "选关")
+	btn_hud_grid.pressed.connect(func() -> void:
+		if Engine.get_process_frames() == _hud_touch_handled_frame:
+			return
+		_on_hud_grid_pressed()
+	)
+	btn_hud_grid.visible = false
 	hud_tl_hbox.add_child(btn_hud_grid)
 
-	var tl_info_vb: VBoxContainer = VBoxContainer.new()
-	tl_info_vb.add_theme_constant_override("separation", 3)
-	tl_info_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_tl_hbox.add_child(tl_info_vb)
+	var brief_pill: PanelContainer = PanelContainer.new()
+	brief_pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	brief_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var brief_sb: StyleBoxFlat = StyleBoxFlat.new()
+	brief_sb.bg_color = Color(0.02, 0.05, 0.16, 0.84)
+	brief_sb.border_color = Color(0.18, 0.82, 0.98, 0.65)
+	brief_sb.set_border_width_all(1)
+	brief_sb.set_corner_radius_all(6)
+	brief_sb.content_margin_left = 7.0
+	brief_sb.content_margin_right = 7.0
+	brief_sb.content_margin_top = 2.0
+	brief_sb.content_margin_bottom = 2.0
+	brief_pill.add_theme_stylebox_override("panel", brief_sb)
+	hud_tl_hbox.add_child(brief_pill)
+
+	var brief_row: HBoxContainer = HBoxContainer.new()
+	brief_row.add_theme_constant_override("separation", 6)
+	brief_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	brief_pill.add_child(brief_row)
 
 	hud_stage_title_lbl = Label.new()
-	hud_stage_title_lbl.add_theme_font_size_override("font_size", 12)
+	hud_stage_title_lbl.add_theme_font_size_override("font_size", 11)
 	hud_stage_title_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 	hud_stage_title_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
 	hud_stage_title_lbl.add_theme_constant_override("outline_size", 3)
 	hud_stage_title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tl_info_vb.add_child(hud_stage_title_lbl)
+	brief_row.add_child(hud_stage_title_lbl)
 
 	hud_buff_box = HBoxContainer.new()
-	hud_buff_box.add_theme_constant_override("separation", 5)
+	hud_buff_box.add_theme_constant_override("separation", 6)
 	hud_buff_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tl_info_vb.add_child(hud_buff_box)
+	brief_row.add_child(hud_buff_box)
 
 	hud_chip_pool.clear()
-	for _i in range(14):
+	for _i in range(4):
 		var pc: PanelContainer = PanelContainer.new()
 		pc.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pc.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 		pc.visible = false
 		var hb: HBoxContainer = HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 4)
+		hb.add_theme_constant_override("separation", 3)
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var tr: TextureRect = TextureRect.new()
-		tr.custom_minimum_size = Vector2(18.0, 18.0)
+		tr.custom_minimum_size = Vector2(14.0, 14.0)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(tr)
 		var lb: Label = Label.new()
-		lb.add_theme_font_size_override("font_size", 12)
-		lb.add_theme_color_override("font_color", Color("#f8fafc"))
+		lb.add_theme_font_size_override("font_size", 11)
+		lb.add_theme_color_override("font_color", Color("#fde047"))
+		lb.add_theme_color_override("font_outline_color", Color("#020617"))
+		lb.add_theme_constant_override("outline_size", 3)
 		lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		hb.add_child(lb)
 		pc.add_child(hb)
 		hud_buff_box.add_child(pc)
 		hud_chip_pool.append({ "panel": pc, "icon": tr, "label": lb, "border_hex": "" })
 
-	# Dynamic Status Bars Canvas (Poison/Antidote dual-window, Shadow Wing Fuel, Sun Heat)
+	# Dynamic Status Bars Canvas (kept hidden in compact HUD)
 	hud_bars_canvas = Control.new()
-	hud_bars_canvas.custom_minimum_size = Vector2(460.0, 44.0)
+	hud_bars_canvas.custom_minimum_size = Vector2(0.0, 0.0)
 	hud_bars_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_bars_canvas.draw.connect(_draw_hud_status_bars)
 	hud_bars_canvas.visible = false
 	hud_tl_vbox.add_child(hud_bars_canvas)
 	hud_tl_vbox.visible = false
-	btn_hud_grid.visible = false
 
-	# Top-Left Active Purchased Consumable Item HUD Bar (appears immediately whenever any item is bought or running!)
-	hud_shop_hbox = HBoxContainer.new()
-	hud_shop_hbox.position = Vector2(safe_left, safe_top)
-	hud_shop_hbox.add_theme_constant_override("separation", 8)
+	# Top-Left Active Purchased Consumable Item HUD Grid (40x40 slots, max 4 columns = 178px wide, placed at y = safe_top + 24px!)
+	hud_shop_hbox = GridContainer.new()
+	hud_shop_hbox.columns = 4
+	hud_shop_hbox.position = Vector2(safe_left, safe_top + 24.0)
+	hud_shop_hbox.add_theme_constant_override("h_separation", 6)
+	hud_shop_hbox.add_theme_constant_override("v_separation", 6)
 	hud_shop_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_shop_hbox.visible = false
 	hud_view.add_child(hud_shop_hbox)
@@ -810,34 +843,54 @@ func _build_hud_view() -> void:
 	hud_tr_hbox = HBoxContainer.new()
 	hud_tr_hbox.anchor_left = 1.0
 	hud_tr_hbox.anchor_right = 1.0
-	hud_tr_hbox.offset_left = -(safe_right + 250.0)
+	hud_tr_hbox.offset_left = -(safe_right + 268.0)
 	hud_tr_hbox.offset_right = -safe_right
 	hud_tr_hbox.offset_top = safe_top
-	hud_tr_hbox.offset_bottom = safe_top + 52.0
+	hud_tr_hbox.offset_bottom = safe_top + 46.0
 	hud_tr_hbox.alignment = BoxContainer.ALIGNMENT_END
-	hud_tr_hbox.add_theme_constant_override("separation", 10)
+	hud_tr_hbox.add_theme_constant_override("separation", 8)
 	hud_tr_hbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud_view.add_child(hud_tr_hbox)
 
-	btn_hud_next = _make_icon_slot_button("ui_next_lv", 50.0, Color("#38bdf8"), "下关")
+	btn_hud_next = _make_icon_slot_button("ui_next_lv", 44.0, Color("#38bdf8"), "下关")
 	btn_hud_next.visible = false
-	btn_hud_next.pressed.connect(_on_hud_next_pressed)
+	btn_hud_next.pressed.connect(func() -> void:
+		if Engine.get_process_frames() == _hud_touch_handled_frame:
+			return
+		_on_hud_next_pressed()
+	)
 	hud_tr_hbox.add_child(btn_hud_next)
 
-	btn_hud_shop = _make_icon_slot_button("ui_coin_hud", 50.0, Color("#fbbf24"), "商城")
-	btn_hud_shop.pressed.connect(_on_hud_shop_pressed)
+	btn_hud_shop = _make_icon_slot_button("ui_coin_hud", 44.0, Color("#fbbf24"), "商城")
+	btn_hud_shop.pressed.connect(func() -> void:
+		if Engine.get_process_frames() == _hud_touch_handled_frame:
+			return
+		_on_hud_shop_pressed()
+	)
 	hud_tr_hbox.add_child(btn_hud_shop)
 
-	btn_hud_reset = _make_icon_slot_button("ui_restart", 50.0, Color("#4ade80"), "重开")
-	btn_hud_reset.pressed.connect(_on_hud_reset_pressed)
+	btn_hud_reset = _make_icon_slot_button("ui_restart", 44.0, Color("#4ade80"), "重开")
+	btn_hud_reset.pressed.connect(func() -> void:
+		if Engine.get_process_frames() == _hud_touch_handled_frame:
+			return
+		_on_hud_reset_pressed()
+	)
 	hud_tr_hbox.add_child(btn_hud_reset)
 
-	btn_hud_hint = _make_icon_slot_button("ui_hint", 50.0, Color("#fde047"), "提示")
-	btn_hud_hint.pressed.connect(_on_hud_hint_pressed)
+	btn_hud_hint = _make_icon_slot_button("ui_hint", 44.0, Color("#fde047"), "提示")
+	btn_hud_hint.pressed.connect(func() -> void:
+		if Engine.get_process_frames() == _hud_touch_handled_frame:
+			return
+		_on_hud_hint_pressed()
+	)
 	hud_tr_hbox.add_child(btn_hud_hint)
 
-	btn_hud_gear = _make_icon_slot_button("ui_gear", 50.0, Color("#c084fc"), "设置")
-	btn_hud_gear.pressed.connect(_on_hud_gear_pressed)
+	btn_hud_gear = _make_icon_slot_button("ui_gear", 44.0, Color("#c084fc"), "设置")
+	btn_hud_gear.pressed.connect(func() -> void:
+		if Engine.get_process_frames() == _hud_touch_handled_frame:
+			return
+		_on_hud_gear_pressed()
+	)
 	hud_tr_hbox.add_child(btn_hud_gear)
 
 	var center_vbox: VBoxContainer = VBoxContainer.new()
@@ -967,10 +1020,19 @@ func push_visual_subtitle(
 func _draw_visual_subtitles() -> void:
 	if not save.visual_captions_on or active_subtitles.is_empty() or font_main == null:
 		return
-	var vw: float = maxf(960.0, size.x)
-	var vh: float = maxf(540.0, size.y)
-	# Positioned cleanly in upper-bottom-center above virtual controls so it never blocks character or buttons
-	var base_y: float = vh - maxf(24.0, safe_bottom) - (116.0 if is_touch_pad_visible() else 36.0)
+	var vp_sub: Vector2 = size if (size.x > 100.0 and size.y > 100.0) else get_viewport_rect().size
+	var vw: float = vp_sub.x if vp_sub.x > 100.0 else 960.0
+	var vh: float = vp_sub.y if vp_sub.y > 100.0 else 540.0
+	var pad_sc_sub: float = clampf(save.pad_scale, 0.70, 1.45)
+	# Positioned cleanly above virtual controls, dynamically scaling with pad_scale & avoiding button rects!
+	var base_y: float = vh - maxf(24.0, safe_bottom) - ((104.0 * pad_sc_sub + 18.0) if is_touch_pad_visible() else 36.0)
+	if is_touch_pad_visible():
+		var sub_l: float = vw * 0.5 - 240.0
+		var sub_r: float = vw * 0.5 + 240.0
+		for pb_v in pad_buttons:
+			var pbr: Rect2 = (pb_v as Dictionary).get("rect", Rect2())
+			if pbr.end.x > sub_l and pbr.position.x < sub_r:
+				base_y = minf(base_y, pbr.position.y - 34.0)
 	for i in range(active_subtitles.size()):
 		var sub: Dictionary = active_subtitles[active_subtitles.size() - 1 - i]
 		var life_r: float = clampf(float(sub.get("life", 0.0)) / maxf(0.15, float(sub.get("max_life", 1.8))), 0.0, 1.0)
@@ -1077,6 +1139,7 @@ func _build_hud_shop_item_slots() -> void:
 	if hud_shop_hbox == null or shop == null:
 		return
 	for ch in hud_shop_hbox.get_children():
+		hud_shop_hbox.remove_child(ch)
 		ch.queue_free()
 	var item_order: Array[String] = [
 		"aegis_shield", "bomb_pack", "wall_phase", "sky_wings",
@@ -1085,27 +1148,31 @@ func _build_hud_shop_item_slots() -> void:
 	for iid in item_order:
 		var cat_it: Dictionary = shop.get_catalog_item(iid)
 		var ic_key: String = str(cat_it.get("icon", "ui_coin_hud"))
-		var b: Button = _make_icon_slot_button(ic_key, 48.0, Color("#fde047"), "")
+		var b: Button = _make_icon_slot_button(ic_key, 40.0, Color("#fde047"), "")
 		b.visible = false
 		var bar_bg: ColorRect = ColorRect.new()
 		bar_bg.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-		bar_bg.offset_left = 5.0
-		bar_bg.offset_right = -5.0
-		bar_bg.offset_top = 4.0
-		bar_bg.offset_bottom = 8.0
+		bar_bg.offset_left = 4.0
+		bar_bg.offset_right = -4.0
+		bar_bg.offset_top = 3.0
+		bar_bg.offset_bottom = 6.0
 		bar_bg.color = Color(0.02, 0.06, 0.14, 0.85)
 		bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bar_bg.visible = false
 		b.add_child(bar_bg)
 		var bar_fill: ColorRect = ColorRect.new()
-		bar_fill.position = Vector2(5.0, 4.0)
-		bar_fill.size = Vector2(38.0, 4.0)
+		bar_fill.position = Vector2(4.0, 3.0)
+		bar_fill.size = Vector2(32.0, 3.0)
 		bar_fill.color = Color("#00f5ff")
 		bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bar_fill.visible = false
 		b.add_child(bar_fill)
 		var bind_id: String = iid
-		b.pressed.connect(func() -> void: _on_hud_item_slot_pressed(bind_id))
+		b.pressed.connect(func() -> void:
+			if Engine.get_process_frames() == _hud_touch_handled_frame:
+				return
+			_on_hud_item_slot_pressed(bind_id)
+		)
 		hud_shop_hbox.add_child(b)
 		hud_shop_slots[iid] = {
 			"btn": b,
@@ -1174,14 +1241,15 @@ func _sync_hud_shop_bar() -> void:
 				badge_s = "x%d" % stock
 		elif iid == "bomb_pack":
 			var b_armed: int = int(p.get("bombs", 0)) if not p.is_empty() else 0
-			if b_armed > 0 and (bool(p.get("shop_bomb_pending", false)) or stock > 0):
+			var has_shop_b: bool = b_armed > 0 and bool(p.get("shop_bomb_pending", false))
+			if has_shop_b:
 				show_slot = true
 				active_glow = true
-				badge_s = _tr("投x%d" % b_armed, "B:%d" % b_armed)
+				badge_s = ("%d+%d" % [b_armed, stock]) if stock > 0 else ("%d" % b_armed)
 			elif stock > 0:
 				show_slot = true
 				badge_s = "x%d" % stock
-		elif is_timed:
+		else:
 			if rem_t > 0.02:
 				show_slot = true
 				active_glow = true
@@ -1197,13 +1265,15 @@ func _sync_hud_shop_bar() -> void:
 				bar_bg.visible = true
 				bar_fill.visible = true
 				var ratio: float = clampf(rem_t / ShopSystem.TIMED_ITEM_DURATION, 0.0, 1.0)
-				bar_fill.size.x = roundf(38.0 * ratio)
+				bar_fill.size.x = roundf(32.0 * ratio)
 				bar_fill.color = Color("#fb7185") if rem_t < 1.5 else Color("#00f5ff")
 			else:
 				bar_bg.visible = false
 				bar_fill.visible = false
 			b.modulate = Color(1.16, 1.14, 0.96, 1.0) if active_glow else Color.WHITE
+	hud_shop_hbox.position = Vector2(safe_left, safe_top + 24.0)
 	hud_shop_hbox.visible = in_game and any_vis
+	hud_shop_hbox.reset_size()
 
 func _on_hud_gear_pressed() -> void:
 	audio.play_named("block", 1.0)
@@ -1212,107 +1282,39 @@ func _on_hud_gear_pressed() -> void:
 func refresh_hud() -> void:
 	var p: Dictionary = _player_dict()
 	if not in_game or p.is_empty():
+		if hud_tl_vbox != null:
+			hud_tl_vbox.visible = false
 		return
 
 	var lv_id: int = _cur_lv_id()
-	var lv: Dictionary = _cur_lv_data()
-	var st_title: String = str(lv.get("nameEn" if save.lang == "en" else "name", ""))
+	if hud_tl_vbox != null:
+		hud_tl_vbox.position = Vector2(safe_left, safe_top)
+		hud_tl_vbox.visible = true
+	if btn_hud_next != null:
+		btn_hud_next.visible = (lv_id < 150 and save.is_stage_cleared(lv_id))
 	if hud_stage_title_lbl != null:
-		var assist_tag: String = _tr(" [辅助]", " [ASSIST]") if save.assist_mode else ""
-		hud_stage_title_lbl.text = "LV.%03d · %s%s" % [lv_id, st_title, assist_tag]
+		var assist_tag: String = _tr("·辅", "·AST") if save.assist_mode else ""
+		hud_stage_title_lbl.text = "LV.%03d%s" % [lv_id, assist_tag]
 
+	# Compact single-line brief strictly bounded to x < 290px (never approaches Boss HP bar at x = 310..650!)
 	var items: Array = []
+	var t_left: float = float(_eng_get("timer_left", -1.0))
+	if t_left >= 0.0:
+		items.append(["clock_item", "%.1fs" % maxf(0.0, t_left), "#fb7185"])
+
 	var coin_weight: int = int(p.get("carried_coins", p.get("coin_weight", 0)))
-	var coin_lbl: String = ("%d (%+dkg)" % [save.coins, coin_weight]) if coin_weight > 0 else str(save.coins)
+	var coin_lbl: String = ("%d(%+dkg)" % [save.coins, coin_weight]) if coin_weight > 0 else ("%dG" % save.coins)
 	items.append(["coin_gold", coin_lbl, "#fde047"])
 
-	# Shield + Protection Category / Cache Tag (Master GDD 5.2 & Lv.011 / Lv.033)
-	if bool(p.get("shield", false)):
-		var sh_tag: String = str(p.get("shield_cache", p.get("shield_tag", "STD"))).to_upper()
-		if sh_tag == "NONE" or sh_tag == "":
-			sh_tag = "STD"
-		items.append(["shield_orb", sh_tag, "#38bdf8"])
-
-	if float(p.get("golden_timer", 0.0)) > 0.0:
-		items.append(["ui_btn_gold", "%.1fs" % float(p["golden_timer"]), "#fde047"])
-	elif int(p.get("gold_charges", 0)) > 0:
-		items.append(["ui_btn_gold", "x1", "#fde047"])
-
-	if int(p.get("max_jumps", 1)) >= 2 and not bool(p.get("has_flight", false)):
-		var j_txt: String = "x3▼" if int(p["max_jumps"]) >= 3 else ("x%d" % int(p["max_jumps"]))
-		items.append(["icon_spring", j_txt, "#4ade80"])
-
-	if bool(p.get("has_wall_phase", false)):
-		items.append(["hud_wall_phase", "PHASE", "#c084fc"])
-
-	# Sword + Active Sheathe Stance Badge (`收剑中/持剑`)
-	var sheathed_now: bool = _is_player_sheathed(p)
-	if sheathed_now:
-		items.append(["icon_sword", _tr("收剑中", "SHEATHED"), "#4ade80"])
-	elif _is_sword_enabled():
-		items.append(["sword_pickup", _tr("持剑+", "SWORD+") if bool(p.get("sword_up", false)) else _tr("持剑", "DRAWN"), "#00f5ff"])
-
-	if bool(p.get("bullet_up", false)):
-		items.append(["bullet_up", "FIRE+", "#fb923c"])
-
-	if int(p.get("bombs", 0)) > 0:
-		items.append(["bomb", "x%d" % int(p["bombs"]), "#f43f5e"])
-
-	# Persistent Gravity Direction Badge (↑ / ↓ / ← / → + material memory)
-	var g_vec: Variant = _ws_get("gravity_vec", Vector2(0.0, float(p.get("grav_dir", 1.0))))
-	var gv: Vector2 = (g_vec as Vector2) if typeof(g_vec) == TYPE_VECTOR2 else Vector2(0.0, float(p.get("grav_dir", 1.0)))
-	if gv.y < -0.2 or absf(gv.x) > 0.2:
-		var g_arrow: String = "↑" if gv.y < -0.2 else ("←" if gv.x < -0.2 else ("→" if gv.x > 0.2 else "↓"))
-		items.append(["gravity_pad", _tr("重力%s" % g_arrow, "GRAV%s" % g_arrow), "#fb7185"])
-
-	# Persistent Mirror / Brain-Split Input Reversal Badge
-	var is_mirrored: bool = bool(p.get("in_curse_mirror", false)) or float(p.get("reverse_curse_timer", 0.0)) > 0.0 or bool(_eng_get("mirror_input_active", false))
-	if is_mirrored:
-		items.append(["s2_curse_totem", _tr("⇄镜像反转", "⇄MIRROR"), "#f472b6"])
-
-	# Foreground / Background Layer Badge (`表层/里层`)
-	if _is_dual_layer_stage():
-		var act_l: int = int(_eng_get("active_layer", _ws_get("active_layer", 0)))
-		var l_txt: String = _tr("里层BG" if act_l == 1 else "表层FG", "BG-B" if act_l == 1 else "FG-A")
-		items.append(["s2_ui_layer_btn", l_txt, "#c084fc" if act_l == 1 else "#00f5ff"])
-
-	# Root Permission Badge (`READ` / `WRITE` / `ADMIN`)
 	var perm_s: String = str(_ws_get("root_permission", "NONE")).to_upper()
 	if perm_s != "" and perm_s != "NONE":
 		var perm_col: String = "#4ade80" if perm_s == "READ" else ("#fde047" if perm_s == "WRITE" else "#fb7185")
 		items.append(["s2_root_term", perm_s, perm_col])
-
-	# Carried Item Slot (Spore Key, Patch Chip, Root Key, Battery, Receipt, Gems)
-	var carry_d: Variant = _eng_get("carrying_item", {})
-	if typeof(carry_d) == TYPE_DICTIONARY and not (carry_d as Dictionary).is_empty():
-		var cd: Dictionary = carry_d
-		var ct: String = str(cd.get("t", cd.get("kind", "")))
-		var c_icon: String = "s2_battery"
-		var c_name: String = str(cd.get("badgeCode", "ITEM"))
-		if "spore" in ct:
-			c_icon = "v2_spore_key"
-			c_name = _tr("孢子钥", "SPORE")
-		elif "patch" in ct:
-			c_icon = "v2_patch_chip"
-			c_name = str(cd.get("patchId", "PATCH"))
-		elif ct == "root_item":
-			c_icon = "s2_root_key"
-			c_name = str(cd.get("badgeCode", "KEY"))
-		items.append([c_icon, c_name, "#fde047"])
-	elif bool(p.get("has_spore_key", false)):
-		items.append(["v2_spore_key", _tr("孢子钥", "SPORE"), "#4ade80"])
-	elif bool(p.get("has_receipt", false)):
-		items.append(["ui_hint", _tr("收据", "RECEIPT"), "#fde047"])
-
-	var gems_arr: Variant = _eng_get("collected_gems", [])
-	if typeof(gems_arr) == TYPE_ARRAY and not (gems_arr as Array).is_empty():
-		var ga: Array = gems_arr
-		var last_g: String = str(ga[ga.size() - 1])
-		items.append(["gem_" + last_g, "x%d" % ga.size(), "#fde047"])
-
-	var t_left: float = float(_eng_get("timer_left", -1.0))
-	if t_left >= 0.0:
-		items.append(["clock_item", "%.1fs" % maxf(0.0, t_left), "#fb7185"])
+	elif _is_dual_layer_stage():
+		var act_l: int = int(_eng_get("active_layer", _ws_get("active_layer", 0)))
+		items.append(["s2_ui_layer_btn", "BG" if act_l == 1 else "FG", "#c084fc" if act_l == 1 else "#00f5ff"])
+	elif _is_player_sheathed(p):
+		items.append(["icon_sword", _tr("收剑", "SHTH"), "#4ade80"])
 
 	var sig: String = str(items) + "|" + hud_stage_title_lbl.text
 	if sig != last_hud_sig:
@@ -1328,17 +1330,15 @@ func refresh_hud() -> void:
 				(slot["icon"] as TextureRect).texture = _tex(ic_k)
 				var lb: Label = slot["label"]
 				lb.text = tx_s
+				lb.add_theme_color_override("font_color", Color(c_hex))
 				lb.visible = (tx_s != "")
-				if str(slot["border_hex"]) != c_hex:
-					slot["border_hex"] = c_hex
-					pc.add_theme_stylebox_override("panel", _make_flat_box(Color(0.03, 0.07, 0.22, 0.90), Color(c_hex), 1, 8, 7, 3))
 				pc.visible = true
 			else:
 				pc.visible = false
+		if hud_tl_vbox != null:
+			hud_tl_vbox.reset_size()
 
 	_sync_hud_shop_bar()
-	if hud_bars_canvas != null:
-		hud_bars_canvas.queue_redraw()
 
 # ==============================================================================
 # 3. DUAL-END ANDROID TOUCH + PC KEYBOARD GAMEPAD (Sheathe `H`, Interact `F`, Layer `E`)
@@ -1366,9 +1366,10 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 		last_pad_sig = ""
 		return
 
-	var vw: float = maxf(960.0, size.x)
-	var vh: float = maxf(540.0, size.y)
-	var has_sword: bool = _is_sword_enabled()
+	var vp_pad: Vector2 = size if (size.x > 100.0 and size.y > 100.0) else get_viewport_rect().size
+	var vw: float = vp_pad.x if vp_pad.x > 100.0 else 960.0
+	var vh: float = vp_pad.y if vp_pad.y > 100.0 else 540.0
+	var has_sword: bool = _is_sword_enabled() or (_cur_lv_id() in [50, 62, 99, 100, 129, 135, 148, 150])
 	var sheathed_now: bool = _is_player_sheathed(p)
 	var has_layer: bool = _is_dual_layer_stage()
 	var b_cnt: int = int(p.get("bombs", 0))
@@ -1387,7 +1388,18 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 	last_pad_sig = sig
 	pad_buttons.clear()
 
-	var sc: float = clampf(save.pad_scale, 0.70, 1.45)
+	var pad_l: float = maxf(20.0, safe_left)
+	var pad_r: float = maxf(20.0, safe_right)
+	var min_top_y: float = safe_top + 118.0
+	var base_y: float = vh - maxf(16.0, safe_bottom)
+
+	# Scale safely so D-pad + Action clusters never collide horizontally or breach safe_top + 118px vertically!
+	var raw_sc: float = clampf(save.pad_scale, 0.70, 1.45)
+	var need_4col: bool = has_sword and ((1 if has_layer else 0) + (1 if b_cnt > 0 else 0) + (1 if g_on else 0) >= 3)
+	var unit_total_w: float = 258.0 + (284.0 if need_4col else 222.0) + 28.0
+	var max_sc_w: float = maxf(0.65, (vw - pad_l - pad_r) / unit_total_w)
+	var max_sc_h: float = maxf(0.65, (base_y - min_top_y) / 148.0)
+	var sc: float = minf(raw_sc, minf(max_sc_w, max_sc_h))
 	var swap: bool = save.pad_swap
 
 	var dpad_w: float = 80.0 * sc
@@ -1396,67 +1408,92 @@ func _ensure_pad_geometry(force: bool = false) -> void:
 	var jump_sz: float = 84.0 * sc
 	var act_sz: float = 64.0 * sc
 	var sub_sz: float = 54.0 * sc
-	var pad_l: float = maxf(26.0, safe_left)
-	var pad_r: float = maxf(26.0, safe_right)
-	var base_y: float = vh - maxf(18.0, safe_bottom)
 
 	var move_on_left: bool = not swap
-	var dpad_total_w: float = dpad_w * 2.0 + down_sz + 36.0 * sc
-	var left_x0: float = pad_l if move_on_left else (vw - pad_r - dpad_total_w)
-	var act_right_edge: float = (vw - pad_r) if move_on_left else (pad_l + jump_sz + act_sz + sub_sz + 32.0 * sc)
+	var dpad_total_w: float = dpad_w * 2.0 + down_sz + 32.0 * sc
+	var left_x0: float = pad_l if move_on_left else maxf(pad_l, vw - pad_r - dpad_total_w)
 
 	dpad_left_rect = Rect2(left_x0, base_y - dpad_h, dpad_w, dpad_h)
 	dpad_right_rect = Rect2(left_x0 + dpad_w + 8.0 * sc, base_y - dpad_h, dpad_w, dpad_h)
-	dpad_down_rect = Rect2(left_x0 + dpad_w * 2.0 + 36.0 * sc, base_y - down_sz, down_sz, down_sz)
+	dpad_down_rect = Rect2(left_x0 + dpad_w * 2.0 + 32.0 * sc, base_y - down_sz, down_sz, down_sz)
 	var dpad_lr_w: float = dpad_w * 2.0 + 8.0 * sc
-	dpad_zone_rect = Rect2(left_x0 - 18.0 * sc, base_y - dpad_h - 22.0 * sc, dpad_lr_w + 36.0 * sc, dpad_h + 40.0 * sc)
+	dpad_zone_rect = Rect2(left_x0 - 14.0 * sc, base_y - dpad_h - 18.0 * sc, dpad_lr_w + 28.0 * sc, dpad_h + 34.0 * sc)
 
 	pad_buttons.append({ "action": "left", "tex": "ui_btn_left", "rect": dpad_left_rect, "label": "", "cluster": "dpad" })
 	pad_buttons.append({ "action": "right", "tex": "ui_btn_right", "rect": dpad_right_rect, "label": "", "cluster": "dpad" })
 	pad_buttons.append({ "action": "down", "tex": "ui_pipe_down", "rect": dpad_down_rect, "label": "", "cluster": "dpad" })
 
-	var jx: float = act_right_edge - jump_sz
-	var jy: float = base_y - jump_sz
-	pad_buttons.append({ "action": "jump", "tex": "ui_btn_jump", "rect": Rect2(jx, jy, jump_sz, jump_sz), "label": "", "cluster": "action" })
-
-	var sx: float = jx - act_sz - 12.0 * sc
-	var sy: float = base_y - act_sz
-	pad_buttons.append({ "action": "shoot", "tex": "ui_btn_bullet", "rect": Rect2(sx, sy, act_sz, act_sz), "label": "", "cluster": "action" })
-
-	# D-Pad Down (`↓`) already handles all Pipe / Shop / Valve / Terminal / Pick-Place interactions — NO redundant `√` checkmark button!
-	var ix: float = sx - sub_sz - 10.0 * sc
-	var iy: float = base_y - sub_sz
-
-	# Sword Slash + Dedicated Sheathe Toggle (`H` / Touch Sheathe)
-	var top_mid_y: float = sy - act_sz - 9.0 * sc
-	if has_sword or _cur_lv_id() in [50, 62, 99, 100, 129, 135, 148, 150]:
-		pad_buttons.append({ "action": "slash", "tex": "ui_btn_melee", "rect": Rect2(sx, top_mid_y, act_sz, act_sz), "label": "", "cluster": "action" })
-		pad_buttons.append({
-			"action": "sheathe",
-			"tex": "ui_btn_sheathe",
-			"rect": Rect2(ix, iy, sub_sz, sub_sz),
-			"label": sh_lbl,
-			"cluster": "action",
-			"highlight": sheathed_now
-		})
-
-	var top_act_x: float = jx + (jump_sz - sub_sz) * 0.5
-	var top_act_y: float = jy - sub_sz - 9.0 * sc
+	var sub_specs: Array = []
 	if has_layer:
-		pad_buttons.append({ "action": "layer", "tex": "ui_btn_layer_touch", "rect": Rect2(top_act_x, top_act_y, sub_sz, sub_sz), "label": l_lbl, "cluster": "action" })
-		top_act_y -= (sub_sz + 8.0 * sc)
-
+		sub_specs.append({ "action": "layer", "tex": "ui_btn_layer_touch", "label": l_lbl })
 	if b_cnt > 0:
-		pad_buttons.append({ "action": "bomb", "tex": "ui_btn_bomb", "rect": Rect2(top_act_x, top_act_y, sub_sz, sub_sz), "label": str(b_cnt), "cluster": "action" })
-		top_act_y -= (sub_sz + 8.0 * sc)
-
+		sub_specs.append({ "action": "bomb", "tex": "ui_btn_bomb", "label": str(b_cnt) })
 	if g_on:
-		pad_buttons.append({ "action": "gold", "tex": "ui_btn_gold", "rect": Rect2(ix - sub_sz - 8.0 * sc, iy, sub_sz, sub_sz), "label": g_lbl, "cluster": "action" })
+		sub_specs.append({ "action": "gold", "tex": "ui_btn_gold", "label": g_lbl })
 
-	var min_ax: float = ix - sub_sz - 28.0 * sc
-	var max_ax: float = act_right_edge + 24.0 * sc
-	var min_ay: float = minf(top_act_y, top_mid_y - 24.0 * sc)
-	action_zone_rect = Rect2(min_ax, min_ay, max_ax - min_ax, vh - min_ay)
+	var jy: float = maxf(min_top_y, base_y - jump_sz)
+	var sy: float = maxf(min_top_y, base_y - act_sz)
+	var iy: float = maxf(min_top_y, base_y - sub_sz)
+	var row2_act_y: float = maxf(min_top_y, sy - act_sz - 8.0 * sc)
+	var row2_jump_sub_y: float = maxf(min_top_y, jy - sub_sz - 8.0 * sc)
+	var row2_sub_y: float = maxf(min_top_y, iy - sub_sz - 8.0 * sc)
+
+	if not swap:
+		# Standard layout: Action cluster anchored cleanly inside right edge `vw - pad_r`, compact 2-row grid!
+		var jx: float = vw - pad_r - jump_sz
+		var sx: float = jx - act_sz - 10.0 * sc
+		var ix: float = maxf(dpad_down_rect.end.x + 14.0, sx - sub_sz - 8.0 * sc)
+		pad_buttons.append({ "action": "jump", "tex": "ui_btn_jump", "rect": Rect2(jx, jy, jump_sz, jump_sz), "label": "", "cluster": "action" })
+		pad_buttons.append({ "action": "shoot", "tex": "ui_btn_bullet", "rect": Rect2(sx, sy, act_sz, act_sz), "label": "", "cluster": "action" })
+		var slots_std: Array[Vector2] = [Vector2(jx + (jump_sz - sub_sz) * 0.5, row2_jump_sub_y)]
+		if has_sword:
+			pad_buttons.append({ "action": "slash", "tex": "ui_btn_melee", "rect": Rect2(sx, row2_act_y, act_sz, act_sz), "label": "", "cluster": "action" })
+			pad_buttons.append({ "action": "sheathe", "tex": "ui_btn_sheathe", "rect": Rect2(ix, iy, sub_sz, sub_sz), "label": sh_lbl, "cluster": "action", "highlight": sheathed_now })
+			slots_std.append(Vector2(ix, row2_sub_y))
+			var gx_left: float = maxf(pad_l, maxf(dpad_down_rect.end.x + 12.0, ix - sub_sz - 8.0 * sc))
+			slots_std.append(Vector2(gx_left, iy))
+		else:
+			slots_std.append(Vector2(ix, iy))
+			slots_std.append(Vector2(ix, row2_sub_y))
+		for si_s in range(sub_specs.size()):
+			var sp_d: Dictionary = sub_specs[si_s]
+			var pos_s: Vector2 = slots_std[mini(si_s, slots_std.size() - 1)]
+			pad_buttons.append({ "action": sp_d["action"], "tex": sp_d["tex"], "rect": Rect2(pos_s.x, pos_s.y, sub_sz, sub_sz), "label": sp_d["label"], "cluster": "action" })
+	else:
+		# Swapped left-hand Action layout: strictly `x >= pad_l` and compact 2-row horizontal grid (`y >= safe_top + 118px`)!
+		var jx_l: float = pad_l
+		var sx_l: float = jx_l + jump_sz + 10.0 * sc
+		var ix_l: float = sx_l + act_sz + 8.0 * sc
+		pad_buttons.append({ "action": "jump", "tex": "ui_btn_jump", "rect": Rect2(jx_l, jy, jump_sz, jump_sz), "label": "", "cluster": "action" })
+		pad_buttons.append({ "action": "shoot", "tex": "ui_btn_bullet", "rect": Rect2(sx_l, sy, act_sz, act_sz), "label": "", "cluster": "action" })
+		var slots_swp: Array[Vector2] = [Vector2(jx_l + (jump_sz - sub_sz) * 0.5, row2_jump_sub_y)]
+		if has_sword:
+			pad_buttons.append({ "action": "slash", "tex": "ui_btn_melee", "rect": Rect2(sx_l, row2_act_y, act_sz, act_sz), "label": "", "cluster": "action" })
+			pad_buttons.append({ "action": "sheathe", "tex": "ui_btn_sheathe", "rect": Rect2(ix_l, iy, sub_sz, sub_sz), "label": sh_lbl, "cluster": "action", "highlight": sheathed_now })
+			slots_swp.append(Vector2(ix_l, row2_sub_y))
+			var gx_right: float = minf(left_x0 - sub_sz - 12.0, ix_l + sub_sz + 8.0 * sc)
+			slots_swp.append(Vector2(maxf(pad_l, gx_right), iy))
+		else:
+			slots_swp.append(Vector2(ix_l, iy))
+			slots_swp.append(Vector2(ix_l, row2_sub_y))
+		for si_w in range(sub_specs.size()):
+			var sp_w: Dictionary = sub_specs[si_w]
+			var pos_w: Vector2 = slots_swp[mini(si_w, slots_swp.size() - 1)]
+			pad_buttons.append({ "action": sp_w["action"], "tex": sp_w["tex"], "rect": Rect2(maxf(pad_l, pos_w.x), maxf(min_top_y, pos_w.y), sub_sz, sub_sz), "label": sp_w["label"], "cluster": "action" })
+
+	var act_bounds: Rect2 = Rect2()
+	var has_act_b: bool = false
+	for pb_chk_v in pad_buttons:
+		var pb_chk: Dictionary = pb_chk_v
+		if str(pb_chk.get("cluster", "")) == "action":
+			var pr_b: Rect2 = pb_chk["rect"]
+			act_bounds = pr_b if not has_act_b else act_bounds.merge(pr_b)
+			has_act_b = true
+	if has_act_b:
+		action_zone_rect = act_bounds.grow(16.0 * sc)
+		action_zone_rect.position.y = maxf(min_top_y - 8.0, action_zone_rect.position.y)
+	else:
+		action_zone_rect = Rect2()
 
 func _point_hits_any_slider(pt: Vector2) -> bool:
 	for sl in active_sliders:
@@ -1465,20 +1502,9 @@ func _point_hits_any_slider(pt: Vector2) -> bool:
 				return true
 	return false
 
-func _point_hits_any_hud_button(pt: Vector2) -> bool:
-	var btns: Array = [btn_hud_grid, btn_hud_next, btn_hud_shop, btn_hud_reset, btn_hud_hint, btn_hud_gear]
-	for sl_v in hud_shop_slots.values():
-		var sld: Dictionary = sl_v
-		btns.append(sld.get("btn", null))
-	for b_var in btns:
-		var b: Button = b_var
-		if b != null and b.is_visible_in_tree() and b.get_global_rect().grow(10.0).has_point(pt):
-			return true
-	return false
-
-func _try_secondary_finger_hud_tap(pt: Vector2) -> bool:
+func _find_hit_hud_button_pair(pt: Vector2) -> Array:
 	if not in_game or active_modal != "" or standby_mode:
-		return false
+		return []
 	var pairs: Array = [
 		[btn_hud_grid, Callable(self, "_on_hud_grid_pressed")],
 		[btn_hud_next, Callable(self, "_on_hud_next_pressed")],
@@ -1492,12 +1518,29 @@ func _try_secondary_finger_hud_tap(pt: Vector2) -> bool:
 		var sb: Button = sl_d.get("btn", null)
 		var bind_k: String = str(iid_k)
 		pairs.append([sb, func() -> void: _on_hud_item_slot_pressed(bind_k)])
+	var best_pair: Array = []
+	var best_dist: float = 999999.0
 	for pr in pairs:
 		var b: Button = pr[0]
-		if b != null and b.is_visible_in_tree() and b.get_global_rect().grow(10.0).has_point(pt):
-			var cb: Callable = pr[1]
-			cb.call()
-			return true
+		if b != null and b.is_visible_in_tree():
+			var gr: Rect2 = b.get_global_rect()
+			if gr.grow(3.0).has_point(pt):
+				var d: float = pt.distance_to(gr.get_center())
+				if d < best_dist:
+					best_dist = d
+					best_pair = pr
+	return best_pair
+
+func _point_hits_any_hud_button(pt: Vector2) -> bool:
+	return not _find_hit_hud_button_pair(pt).is_empty()
+
+func _try_secondary_finger_hud_tap(pt: Vector2) -> bool:
+	var hit_p: Array = _find_hit_hud_button_pair(pt)
+	if not hit_p.is_empty():
+		_hud_touch_handled_frame = Engine.get_process_frames()
+		var cb: Callable = hit_p[1]
+		cb.call()
+		return true
 	return false
 
 func _get_active_scroll_pair() -> Array:
@@ -1652,10 +1695,20 @@ func handle_priority_input(event: InputEvent) -> bool:
 
 		return false
 
-	if in_game and event is InputEventScreenTouch:
-		var st_sec: InputEventScreenTouch = event as InputEventScreenTouch
-		if st_sec.index > 0 and st_sec.pressed and _try_secondary_finger_hud_tap(st_sec.position):
-			return true
+	if in_game and active_modal == "" and not standby_mode:
+		if event is InputEventScreenTouch:
+			var st_hud: InputEventScreenTouch = event as InputEventScreenTouch
+			if st_hud.pressed:
+				if _try_secondary_finger_hud_tap(st_hud.position):
+					hud_touch_indices[st_hud.index] = true
+					return true
+			elif hud_touch_indices.has(st_hud.index):
+				hud_touch_indices.erase(st_hud.index)
+				return true
+		elif event is InputEventScreenDrag:
+			var sd_hud: InputEventScreenDrag = event as InputEventScreenDrag
+			if hud_touch_indices.has(sd_hud.index):
+				return true
 
 	if in_game and active_modal == "" and not standby_mode and is_touch_pad_visible():
 		if event is InputEventScreenTouch or event is InputEventScreenDrag:
@@ -1678,6 +1731,10 @@ func handle_unhandled_gameplay_input(event: InputEvent) -> bool:
 
 	if event is InputEventScreenTouch:
 		var st: InputEventScreenTouch = event as InputEventScreenTouch
+		if hud_touch_indices.has(st.index):
+			if not st.pressed:
+				hud_touch_indices.erase(st.index)
+			return true
 		if st.pressed:
 			if _point_hits_any_hud_button(st.position):
 				return false
@@ -1699,6 +1756,8 @@ func handle_unhandled_gameplay_input(event: InputEvent) -> bool:
 		touch_overlay.queue_redraw()
 	elif event is InputEventScreenDrag:
 		var sd: InputEventScreenDrag = event as InputEventScreenDrag
+		if hud_touch_indices.has(sd.index):
+			return true
 		if not touch_currs.has(sd.index):
 			if _point_hits_any_hud_button(sd.position):
 				return false
@@ -1852,6 +1911,7 @@ func _point_hits_action_btn(pt: Vector2) -> bool:
 	return false
 
 func clear_touch_inputs() -> void:
+	hud_touch_indices.clear()
 	touch_roles.clear()
 	touch_starts.clear()
 	touch_min_y.clear()
@@ -1918,13 +1978,23 @@ func _draw_touch_overlay() -> void:
 			touch_overlay.draw_texture_rect(tex, draw_r, false, tint)
 		var lbl_s: String = str(b.get("label", ""))
 		if lbl_s != "" and font_main != null:
-			touch_overlay.draw_rect(Rect2(draw_r.position.x + 2.0, draw_r.position.y + draw_r.size.y - 16.0, draw_r.size.x - 4.0, 14.0), Color(0.01, 0.03, 0.10, 0.78 * alpha_base), true)
+			if _pad_lbl_pill_sb == null:
+				_pad_lbl_pill_sb = StyleBoxFlat.new()
+				_pad_lbl_pill_sb.set_corner_radius_all(6)
+				_pad_lbl_pill_sb.set_border_width_all(1)
+			_pad_lbl_pill_sb.bg_color = Color(0.01, 0.03, 0.10, 0.84 * alpha_base)
+			_pad_lbl_pill_sb.border_color = Color(0.29, 0.87, 0.50, 0.65 * alpha_base) if hl_active else Color(0.99, 0.88, 0.28, 0.52 * alpha_base)
+			var tw_pad: float = font_main.get_string_size(lbl_s, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x
+			var cap_w: float = clampf(tw_pad + 10.0, 20.0, maxf(24.0, draw_r.size.x * 0.64))
+			var cap_x: float = roundf(draw_r.position.x + (draw_r.size.x - cap_w) * 0.5)
+			var cap_y: float = roundf(draw_r.position.y + draw_r.size.y - 15.0)
+			touch_overlay.draw_style_box(_pad_lbl_pill_sb, Rect2(cap_x, cap_y, cap_w, 13.0))
 			touch_overlay.draw_string(
 				font_main,
-				Vector2(draw_r.position.x + 2.0, draw_r.position.y + draw_r.size.y - 4.5),
+				Vector2(cap_x, cap_y + 10.0),
 				lbl_s,
 				HORIZONTAL_ALIGNMENT_CENTER,
-				draw_r.size.x - 4.0,
+				cap_w,
 				10,
 				Color("#4ade80") if hl_active else Color("#fde047")
 			)
@@ -1962,7 +2032,7 @@ func _center_card(w: float, h: float, border_col: Color) -> PanelContainer:
 	pc.offset_bottom = eff_h * 0.5
 	var use_crimson: bool = (border_col.r > 0.88 and border_col.g < 0.55)
 	var modal_tex: String = "ui_modal_crimson" if use_crimson else "ui_modal_royal"
-	pc.add_theme_stylebox_override("panel", _make_9slice_style(modal_tex, 86.0, 86.0, 70.0, 70.0, 28.0, 24.0, Color.WHITE))
+	pc.add_theme_stylebox_override("panel", _make_9slice_style(modal_tex, 86.0, 86.0, 70.0, 70.0, 42.0, 30.0, Color.WHITE))
 	pc.visible = false
 	modal_backdrop.add_child(pc)
 	return pc
@@ -1997,7 +2067,7 @@ func _calc_scroll_target_width(clip: Control, panel: PanelContainer) -> float:
 			pw = panel.size.x
 		elif span_w > 100.0:
 			pw = span_w
-	return maxf(240.0, roundf(pw - 56.0 - 18.0))
+	return maxf(240.0, roundf(pw - 84.0 - 18.0))
 
 func _sync_scroll_vbox_geometry(clip: Control, vbox: VBoxContainer, panel: PanelContainer, kind: String, schedule_verify: bool = true) -> void:
 	if clip == null or vbox == null:
@@ -2025,23 +2095,27 @@ func _verify_scroll_vbox_next_frame(kind: String) -> void:
 func _relayout_responsive_modals(refresh_open_content: bool = true) -> void:
 	if modal_backdrop == null:
 		return
-	var vp_sz: Vector2 = get_viewport_rect().size
-	var vw: float = maxf(640.0, vp_sz.x) if vp_sz.x > 100.0 else 960.0
-	var vh: float = maxf(420.0, vp_sz.y) if vp_sz.y > 100.0 else 540.0
-	var avail_w: float = maxf(640.0, vw - safe_left - safe_right - 16.0)
-	var avail_h: float = maxf(420.0, vh - safe_top - safe_bottom - 10.0)
+	var vp_sz: Vector2 = size if (size.x > 100.0 and size.y > 100.0) else get_viewport_rect().size
+	var vw: float = vp_sz.x if vp_sz.x > 100.0 else 960.0
+	var vh: float = vp_sz.y if vp_sz.y > 100.0 else 540.0
+	var avail_w: float = maxf(320.0, vw - safe_left - safe_right - 12.0)
+	var avail_h: float = maxf(280.0, vh - safe_top - safe_bottom - 8.0)
 	var cx_shift: float = roundf((safe_left - safe_right) * 0.5)
 	var cy_shift: float = roundf((safe_top - safe_bottom) * 0.5)
 
-	var lg_w: float = minf(clampf(avail_w, 680.0, 1060.0), maxf(640.0, vw - 12.0))
-	var lg_h: float = minf(clampf(avail_h, 430.0, 516.0), maxf(420.0, vh - 8.0))
+	var max_lg_w: float = maxf(320.0, minf(1060.0, vw - 10.0))
+	var min_lg_w: float = minf(680.0, max_lg_w)
+	var lg_w: float = clampf(avail_w, min_lg_w, max_lg_w)
+	var max_lg_h: float = maxf(280.0, minf(524.0, vh - 8.0))
+	var min_lg_h: float = minf(430.0, max_lg_h)
+	var lg_h: float = clampf(avail_h, min_lg_h, max_lg_h)
 	_set_modal_panel_bounds(hall_panel, lg_w, lg_h, cx_shift, cy_shift)
 	_set_modal_panel_bounds(options_panel, lg_w, lg_h, cx_shift, cy_shift)
 	_set_modal_panel_bounds(hint_panel, lg_w, lg_h, cx_shift, cy_shift)
 	_set_modal_panel_bounds(cg_panel, lg_w, lg_h, cx_shift, cy_shift)
 
-	var death_w: float = clampf(668.0, 560.0, avail_w)
-	var death_h: float = minf(396.0, avail_h)
+	var death_w: float = minf(668.0, avail_w)
+	var death_h: float = minf(408.0, avail_h)
 	_set_modal_panel_bounds(death_panel, death_w, death_h, cx_shift, cy_shift)
 
 	var clear_w: float = minf(668.0, avail_w)
@@ -2116,11 +2190,11 @@ func _draw_medal_pip(c: Control, center: Vector2, rad: float, tier_key: String, 
 func _build_hall_modal() -> void:
 	hall_panel = _center_card(884.0, 496.0, Color("#00f5ff"))
 	var vb: VBoxContainer = VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 8)
+	vb.add_theme_constant_override("separation", 6)
 	hall_panel.add_child(vb)
 
 	var hdr: HBoxContainer = HBoxContainer.new()
-	hdr.add_theme_constant_override("separation", 8)
+	hdr.add_theme_constant_override("separation", 6)
 	vb.add_child(hdr)
 
 	var grid_ic: TextureRect = TextureRect.new()
@@ -2131,9 +2205,10 @@ func _build_hall_modal() -> void:
 	hdr.add_child(grid_ic)
 
 	hall_title_lbl = Label.new()
-	hall_title_lbl.clip_text = true
-	hall_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	hall_title_lbl.custom_minimum_size = Vector2(96.0, 0.0)
+	hall_title_lbl.clip_text = false
+	hall_title_lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	hall_title_lbl.custom_minimum_size = Vector2(156.0, 0.0)
+	hall_title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hall_title_lbl.add_theme_font_size_override("font_size", 17)
 	hall_title_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
 	hdr.add_child(hall_title_lbl)
@@ -2156,7 +2231,8 @@ func _build_hall_modal() -> void:
 	hdr.add_child(spacer)
 
 	hall_mode_toggle_btn = Button.new()
-	hall_mode_toggle_btn.custom_minimum_size = Vector2(138.0, 34.0)
+	hall_mode_toggle_btn.custom_minimum_size = Vector2(132.0, 32.0)
+	hall_mode_toggle_btn.add_theme_font_size_override("font_size", 12)
 	hall_mode_toggle_btn.pressed.connect(func() -> void:
 		audio.play_named("coin", 1.06)
 		hall_view_mode = "chapters" if hall_view_mode == "stages" else "stages"
@@ -2167,14 +2243,16 @@ func _build_hall_modal() -> void:
 	hdr.add_child(hall_mode_toggle_btn)
 
 	hall_cg_shortcut_btn = Button.new()
-	hall_cg_shortcut_btn.custom_minimum_size = Vector2(110.0, 34.0)
+	hall_cg_shortcut_btn.custom_minimum_size = Vector2(104.0, 32.0)
+	hall_cg_shortcut_btn.add_theme_font_size_override("font_size", 12)
 	hall_cg_shortcut_btn.pressed.connect(func() -> void:
 		_open_chapter_cg_or_gallery(selected_chapter)
 	)
 	hdr.add_child(hall_cg_shortcut_btn)
 
 	hall_home_btn = Button.new()
-	hall_home_btn.custom_minimum_size = Vector2(74.0, 34.0)
+	hall_home_btn.custom_minimum_size = Vector2(68.0, 32.0)
+	hall_home_btn.add_theme_font_size_override("font_size", 12)
 	hall_home_btn.pressed.connect(func() -> void:
 		audio.play_named("block", 1.0)
 		close_all_modals(false)
@@ -2196,10 +2274,10 @@ func _build_hall_modal() -> void:
 	for s_idx in range(1, 4):
 		var sb: Button = Button.new()
 		sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		sb.custom_minimum_size = Vector2(0.0, 32.0)
-		sb.clip_text = true
-		sb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		sb.add_theme_font_size_override("font_size", 12)
+		sb.custom_minimum_size = Vector2(0.0, 30.0)
+		sb.clip_text = false
+		sb.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		sb.add_theme_font_size_override("font_size", 11)
 		var captured_s: int = s_idx
 		sb.pressed.connect(func() -> void: _on_select_sector(captured_s))
 		sec_row.add_child(sb)
@@ -2221,9 +2299,10 @@ func _build_hall_modal() -> void:
 	# 10-Stage Grid View
 	hall_grid = GridContainer.new()
 	hall_grid.columns = 5
+	hall_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hall_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	hall_grid.add_theme_constant_override("h_separation", 10)
-	hall_grid.add_theme_constant_override("v_separation", 10)
+	hall_grid.add_theme_constant_override("h_separation", 8)
+	hall_grid.add_theme_constant_override("v_separation", 8)
 	vb.add_child(hall_grid)
 
 	# 15-Chapter Theme Cards SmoothScrollBox View
@@ -2307,7 +2386,7 @@ func _refresh_hall_contents() -> void:
 	else:
 		hall_cg_shortcut_btn.text = _tr("▶ 本章CG", "▶ CH CG")
 		hall_cg_shortcut_btn.visible = (hall_view_mode == "stages") and (selected_chapter == 1 or save.is_stage_cleared(cur_cg_lv))
-	hall_mode_toggle_btn.visible = (hall_view_mode == "chapters")
+	hall_mode_toggle_btn.visible = true
 	hall_home_btn.text = _tr("主页", "HOME")
 	hall_home_btn.visible = in_game
 
@@ -2319,21 +2398,29 @@ func _refresh_hall_contents() -> void:
 	var sec_titles_en: Array[String] = [
 		"I. CLASSIC SUBVERSION (001–050)",
 		"II. ROOT SYSTEM (051–100)",
-		"III. SUNLIT ARCADIA (101–150)"
+		"III. ARCADIA (101–150)"
 	]
 	var sec_cols: Array[Color] = [Color("#00f5ff"), Color("#c084fc"), Color("#38bdf8")]
+	var hall_w_est: float = hall_panel.size.x if (hall_panel != null and hall_panel.size.x > 300.0) else 880.0
+	var sec_btn_avail_w: float = maxf(140.0, (hall_w_est - 84.0 - 16.0) / 3.0 - 28.0)
 
 	for i in range(3):
 		var s_num: int = i + 1
 		var btn: Button = hall_sector_btns[i]
 		var locked_sec: bool = (s_num == 2 and not save.is_stage_cleared(50) and not save.is_stage_unlocked(51)) or (s_num == 3 and not save.is_stage_cleared(100) and not save.is_stage_unlocked(101))
 		var prefix: String = (_tr("[锁] ", "[LOCK] ")) if locked_sec else ""
-		btn.text = prefix + (sec_titles_en[i] if save.lang == "en" else sec_titles_zh[i])
+		var sec_lbl_s: String = prefix + (sec_titles_en[i] if save.lang == "en" else sec_titles_zh[i])
+		btn.text = sec_lbl_s
+		var sec_fsz: int = 11 if save.lang == "en" else 12
+		if font_main != null:
+			while sec_fsz > 9 and font_main.get_string_size(sec_lbl_s, HORIZONTAL_ALIGNMENT_LEFT, -1, sec_fsz).x > sec_btn_avail_w:
+				sec_fsz -= 1
+		btn.add_theme_font_size_override("font_size", sec_fsz)
 		var active_s: bool = (selected_sector == s_num)
 		var col: Color = sec_cols[i]
 		btn.add_theme_stylebox_override(
 			"normal",
-			_make_flat_box(Color(col.r * 0.22, col.g * 0.22, col.b * 0.30, 0.95) if active_s else Color("#0a1334"), col if active_s else Color(0.25, 0.35, 0.55, 0.65), 2 if active_s else 1, 8, 8, 4)
+			_make_flat_box(Color(col.r * 0.22, col.g * 0.22, col.b * 0.30, 0.95) if active_s else Color("#0a1334"), col if active_s else Color(0.25, 0.35, 0.55, 0.65), 2 if active_s else 1, 8, 8, 3)
 		)
 
 	hall_chapter_box.visible = (hall_view_mode == "stages")
@@ -2341,7 +2428,6 @@ func _refresh_hall_contents() -> void:
 	hall_chapters_clip.visible = (hall_view_mode == "chapters")
 
 	if hall_view_mode == "chapters":
-		var ch_info_all: Dictionary = CHAPTER_META[clampi(selected_chapter - 1, 0, 14)]
 		hall_sub_lbl.text = _tr(
 			"上下顺滑滑动浏览全部 15 章主题卡片 · 点击任意章节进入 10 关选关或回看章节 CG",
 			"Swipe vertically to browse all 15 Chapter Theme Cards · Tap a chapter to enter stages or watch CG"
@@ -2362,20 +2448,24 @@ func _refresh_hall_contents() -> void:
 			var cm: Dictionary = cm_v
 			ch_grid.add_child(_build_chapter_theme_card(cm))
 
+		if hall_panel != null:
+			hall_panel.reset_size()
+		_relayout_responsive_modals(false)
 		call_deferred("_sync_hall_chapters_layout")
 		return
 
 	for ch_old in hall_chapter_box.get_children():
+		hall_chapter_box.remove_child(ch_old)
 		ch_old.queue_free()
 
 	var ch_start: int = (selected_sector - 1) * 5 + 1
 	for ch_i in range(ch_start, ch_start + 5):
 		var cb: Button = Button.new()
 		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cb.custom_minimum_size = Vector2(0.0, 28.0)
-		cb.clip_text = true
-		cb.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		cb.add_theme_font_size_override("font_size", 12)
+		cb.custom_minimum_size = Vector2(0.0, 26.0)
+		cb.clip_text = false
+		cb.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+		cb.add_theme_font_size_override("font_size", 11 if save.lang == "en" else 12)
 		var lv_a: int = (ch_i - 1) * 10 + 1
 		var lv_b: int = ch_i * 10
 		var ch_locked: bool = not save.is_stage_unlocked(lv_a)
@@ -2404,12 +2494,17 @@ func _refresh_hall_contents() -> void:
 	hall_sub_lbl.text = "%s  —  %s   ·  %s" % [ch_title_s, ch_theme_s, _tr("左右滑动翻章", "Swipe for chapters")]
 
 	for old_c in hall_grid.get_children():
+		hall_grid.remove_child(old_c)
 		old_c.queue_free()
 
 	var first_lv: int = (selected_chapter - 1) * 10 + 1
 	var frontier_lv: int = save.get_highest_frontier_level(0)
 	for lv_num in range(first_lv, first_lv + 10):
 		hall_grid.add_child(_build_cyber_stage_card(lv_num, lv_num == frontier_lv))
+
+	if hall_panel != null:
+		hall_panel.reset_size()
+	_relayout_responsive_modals(false)
 
 func _build_chapter_theme_card(cm: Dictionary) -> Control:
 	var ch_n: int = int(cm.get("ch", 1))
@@ -2522,6 +2617,24 @@ func _build_chapter_theme_card(cm: Dictionary) -> Control:
 	vb.add_child(bot_hb)
 	return card
 
+func _count_wrapped_lines(txt: String, fsz: int, max_w: float) -> int:
+	if font_main == null or txt == "":
+		return 1
+	var words: PackedStringArray = txt.split(" ", false)
+	if words.is_empty():
+		return 1
+	var lines_cnt: int = 1
+	var cur_line: String = ""
+	for w_s in words:
+		var cand: String = w_s if cur_line == "" else (cur_line + " " + w_s)
+		if font_main.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x <= max_w:
+			cur_line = cand
+		else:
+			if cur_line != "":
+				lines_cnt += 1
+			cur_line = w_s
+	return lines_cnt
+
 func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	var unlocked: bool = save.is_stage_unlocked(lv_num)
 	var cleared_lv: bool = save.is_stage_cleared(lv_num)
@@ -2541,9 +2654,9 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	btn.custom_minimum_size = Vector2(114.0, 112.0)
 	btn.mouse_filter = Control.MOUSE_FILTER_PASS
-	var border_c: Color = Color("#fde047") if is_frontier else (Color("#4ade80") if cleared_lv else (Color("#00f5ff") if unlocked else Color(0.25, 0.32, 0.46, 0.45)))
-	btn.add_theme_stylebox_override("normal", _make_flat_box(Color(0.03, 0.06, 0.18, 0.80), border_c, 2 if (is_frontier or cleared_lv) else 1, 8, 4, 4))
-	btn.add_theme_stylebox_override("hover", _make_flat_box(Color(0.08, 0.16, 0.38, 0.92), Color("#fde047"), 2, 8, 4, 4))
+	var card_mod: Color = Color(1.12, 1.04, 0.86, 0.98) if is_frontier else (Color(0.88, 1.12, 0.96, 0.98) if cleared_lv else (Color.WHITE if unlocked else Color(0.72, 0.76, 0.86, 0.88)))
+	btn.add_theme_stylebox_override("normal", _make_9slice_style("ui_card_plate", 24.0, 24.0, 24.0, 24.0, 6.0, 6.0, card_mod))
+	btn.add_theme_stylebox_override("hover", _make_9slice_style("ui_card_plate", 24.0, 24.0, 24.0, 24.0, 6.0, 6.0, Color(1.18, 1.14, 0.96, 1.0)))
 
 	# Prioritize redrawn `level_btn_1..30` frames (which already contain crisp baked numbers 1..30!)
 	var use_numbered_frame: bool = unlocked and lv_num >= 1 and lv_num <= 30 and textures.has("level_btn_%d" % lv_num)
@@ -2552,10 +2665,10 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	plate.anchor_right = 1.0
 	plate.anchor_top = 0.0
 	plate.anchor_bottom = 0.0
-	plate.offset_left = 5.0
+	plate.offset_left = 6.0
 	plate.offset_top = 5.0
-	plate.offset_right = -5.0
-	plate.offset_bottom = 72.0
+	plate.offset_right = -6.0
+	plate.offset_bottom = 55.0
 	plate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	plate.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if use_numbered_frame else TextureRect.STRETCH_SCALE
 	plate.texture = _tex(("level_btn_%d" % lv_num) if use_numbered_frame else "ui_level_plate")
@@ -2567,14 +2680,14 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 		var num_lbl: Label = Label.new()
 		num_lbl.anchor_left = 0.0
 		num_lbl.anchor_right = 1.0
-		num_lbl.offset_top = 18.0
-		num_lbl.offset_bottom = 58.0
+		num_lbl.offset_top = 11.0
+		num_lbl.offset_bottom = 49.0
 		num_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		num_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		num_lbl.clip_text = true
-		num_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		num_lbl.clip_text = false
+		num_lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		num_lbl.text = ("%03d" % lv_num) if unlocked else ("%s %03d" % [_tr("[锁]", "[LOCK]"), lv_num])
-		num_lbl.add_theme_font_size_override("font_size", 21 if unlocked else (14 if save.lang == "en" else 16))
+		num_lbl.add_theme_font_size_override("font_size", 19 if unlocked else (13 if save.lang == "en" else 15))
 		num_lbl.add_theme_color_override("font_color", Color("#fde047") if is_frontier else (Color("#ecfeff") if unlocked else Color("#64748b")))
 		num_lbl.add_theme_color_override("font_outline_color", Color("#020617"))
 		num_lbl.add_theme_constant_override("outline_size", 4)
@@ -2586,9 +2699,9 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 		chk.anchor_left = 1.0
 		chk.anchor_right = 1.0
 		chk.offset_left = -22.0
-		chk.offset_right = -6.0
+		chk.offset_right = -7.0
 		chk.offset_top = 6.0
-		chk.offset_bottom = 22.0
+		chk.offset_bottom = 21.0
 		chk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		chk.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		chk.texture = _tex("badge_clear" if textures.has("badge_clear") else "ui_btn_check")
@@ -2597,47 +2710,74 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 
 	if has_shard:
 		var sh_ic: TextureRect = TextureRect.new()
-		sh_ic.offset_left = 7.0
+		sh_ic.offset_left = 8.0
 		sh_ic.offset_top = 6.0
 		sh_ic.offset_right = 23.0
-		sh_ic.offset_bottom = 22.0
+		sh_ic.offset_bottom = 21.0
 		sh_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		sh_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		sh_ic.texture = _tex("s2_mem_shard")
 		sh_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		btn.add_child(sh_ic)
 
+	var disp_st_name: String = st_name if unlocked else _tr("未解锁", "LOCKED")
+	var card_fsz: int = 11
+	if unlocked and save.lang == "en" and font_main != null:
+		var hall_pw: float = hall_panel.size.x if (hall_panel != null and hall_panel.size.x > 300.0) else 880.0
+		var card_txt_w: float = maxf(118.0, (hall_pw - 84.0 - 32.0) / 5.0 - 12.0)
+		if _count_wrapped_lines(disp_st_name, card_fsz, card_txt_w) > 2:
+			card_fsz = 10
+		if _count_wrapped_lines(disp_st_name, card_fsz, card_txt_w) > 2:
+			card_fsz = 9
+		if _count_wrapped_lines(disp_st_name, card_fsz, card_txt_w) > 2 and ":" in disp_st_name:
+			var c_parts: PackedStringArray = disp_st_name.split(":", false, 1)
+			if c_parts.size() >= 2:
+				disp_st_name = c_parts[1].strip_edges() if c_parts[0].strip_edges().to_upper() == "BOSS" else c_parts[0].strip_edges()
+				card_fsz = 11
+				if _count_wrapped_lines(disp_st_name, card_fsz, card_txt_w) > 2:
+					card_fsz = 10
+				if _count_wrapped_lines(disp_st_name, card_fsz, card_txt_w) > 2:
+					card_fsz = 9
+
 	var name_lbl: Label = Label.new()
 	name_lbl.anchor_left = 0.0
 	name_lbl.anchor_right = 1.0
-	name_lbl.offset_left = 6.0
-	name_lbl.offset_right = -6.0
-	name_lbl.offset_top = 74.0
-	name_lbl.offset_bottom = 94.0
+	name_lbl.anchor_top = 0.0
+	name_lbl.anchor_bottom = 1.0
+	name_lbl.offset_left = 5.0
+	name_lbl.offset_right = -5.0
+	name_lbl.offset_top = 53.0
+	name_lbl.offset_bottom = -20.0
 	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_lbl.clip_text = true
-	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_lbl.text = st_name if unlocked else _tr("未解锁", "LOCKED")
-	name_lbl.add_theme_font_size_override("font_size", 11)
+	name_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name_lbl.max_lines_visible = 3
+	name_lbl.clip_text = false
+	name_lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	name_lbl.add_theme_constant_override("line_spacing", -1)
+	name_lbl.text = disp_st_name
+	name_lbl.add_theme_font_size_override("font_size", card_fsz)
 	name_lbl.add_theme_color_override("font_color", Color("#e2e8f0") if unlocked else Color("#475569"))
 	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn.add_child(name_lbl)
 
-	# Bottom Row: Prominent Classic 5-Star Rating (`star_gold` / `star_empty`)!
+	# Bottom Row: Compact Classic 5-Star Rating anchored cleanly above bottom frame!
 	var earned_stars: int = clampi(int(save.best_stars.get(str(lv_num), 1 if cleared_lv else 0)), 0, 5) if cleared_lv else 0
 	var stars_hb: HBoxContainer = HBoxContainer.new()
 	stars_hb.anchor_left = 0.0
 	stars_hb.anchor_right = 1.0
-	stars_hb.offset_left = 6.0
-	stars_hb.offset_right = -6.0
-	stars_hb.offset_top = 96.0
-	stars_hb.offset_bottom = 120.0
+	stars_hb.anchor_top = 1.0
+	stars_hb.anchor_bottom = 1.0
+	stars_hb.offset_left = 5.0
+	stars_hb.offset_right = -5.0
+	stars_hb.offset_top = -20.0
+	stars_hb.offset_bottom = -5.0
 	stars_hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	stars_hb.add_theme_constant_override("separation", 3)
+	stars_hb.add_theme_constant_override("separation", 2)
 	stars_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for si_c in range(5):
 		var st_ic: TextureRect = TextureRect.new()
-		st_ic.custom_minimum_size = Vector2(16.0, 16.0)
+		st_ic.custom_minimum_size = Vector2(14.0, 14.0)
 		st_ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		st_ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		st_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2791,8 +2931,8 @@ func _make_setting_row(icon_key: String, title_txt: String) -> HBoxContainer:
 	var pc: PanelContainer = PanelContainer.new()
 	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	pc.mouse_filter = Control.MOUSE_FILTER_PASS
-	var row_sb: StyleBox = _make_card_plate_style(12, 7, Color(0.82, 0.86, 0.94, 0.92))
-	row_sb.content_margin_right = 16.0
+	var row_sb: StyleBox = _make_card_plate_style(18, 14, Color(0.82, 0.86, 0.94, 0.92))
+	row_sb.content_margin_right = 20.0
 	pc.add_theme_stylebox_override("panel", row_sb)
 	var hb: HBoxContainer = HBoxContainer.new()
 	hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -2842,7 +2982,7 @@ func _populate_config_tab() -> void:
 		var cur_nm_opt: String = str(cur_lv_opt.get("nameEn" if save.lang == "en" else "name", ""))
 		var nav_row: HBoxContainer = _make_setting_row(
 			"ui_grid",
-			_tr("当前关卡：LV.%03d · %s   |   金币：%d G" % [cur_id_opt, cur_nm_opt, save.coins], "Current: LV.%03d · %s   |   Coins: %d G" % [cur_id_opt, cur_nm_opt, save.coins])
+			_tr("当前关卡：LV.%03d · %s  |  金币：%dG" % [cur_id_opt, cur_nm_opt, save.coins], "Current: LV.%03d · %s  |  Coins: %dG" % [cur_id_opt, cur_nm_opt, save.coins])
 		)
 		var b_sel_lv: Button = Button.new()
 		b_sel_lv.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -3096,7 +3236,7 @@ func _populate_accessibility_tab() -> void:
 	var r_cap: HBoxContainer = _make_setting_row("ui_audio", _tr("音频视觉声波字幕 (四态云/管道回声/三钟/日晷等图标替代)", "Audio-Visual Subtitles (Visual Icons for Puzzle Sounds)"))
 	var b_cap: Button = Button.new()
 	b_cap.mouse_filter = Control.MOUSE_FILTER_PASS
-	b_cap.text = _tr("开启 ✓" if save.visual_captions_on else "关闭", "ENABLED ✓" if save.visual_captions_on else "OFF")
+	b_cap.text = _tr("已开启 [OK]" if save.visual_captions_on else "关闭", "ON [OK]" if save.visual_captions_on else "OFF")
 	b_cap.pressed.connect(func() -> void:
 		save.visual_captions_on = not save.visual_captions_on
 		if audio != null:
@@ -3115,7 +3255,7 @@ func _populate_accessibility_tab() -> void:
 	var r_cb: HBoxContainer = _make_setting_row("gem_blue", _tr("色盲形状/纹理编码辅助 (危险▲ / 承重◆ / 诱饵✕ / 信号◎)", "Colorblind Shape & Pattern Coding (▲Hazard / ◆Solid / ✕Bait)"))
 	var b_cb: Button = Button.new()
 	b_cb.mouse_filter = Control.MOUSE_FILTER_PASS
-	b_cb.text = _tr("已开启 ✓" if save.colorblind_mode else "关闭", "ENABLED ✓" if save.colorblind_mode else "OFF")
+	b_cb.text = _tr("已开启 [OK]" if save.colorblind_mode else "关闭", "ON [OK]" if save.colorblind_mode else "OFF")
 	b_cb.pressed.connect(func() -> void:
 		save.colorblind_mode = not save.colorblind_mode
 		save.persist()
@@ -3171,7 +3311,7 @@ func _populate_accessibility_tab() -> void:
 	var r_ast: HBoxContainer = _make_setting_row("icon_wing", _tr("难度辅助模式 (放宽土狼时间/输入缓冲与Boss输出窗口，不改谜题)", "Difficulty Assist (Wider Coyote/Buffer & Boss Window, Keeps Puzzles)"))
 	var b_ast: Button = Button.new()
 	b_ast.mouse_filter = Control.MOUSE_FILTER_PASS
-	b_ast.text = _tr("已开启 ✓" if save.assist_mode else "关闭 (标准)", "ASSIST ON ✓" if save.assist_mode else "STANDARD")
+	b_ast.text = _tr("已开启 [OK]" if save.assist_mode else "关闭 (标准)", "ASSIST [OK]" if save.assist_mode else "STANDARD")
 	b_ast.pressed.connect(func() -> void:
 		save.assist_mode = not save.assist_mode
 		_eng_set_if_has("assist_mode", save.assist_mode)
@@ -3350,7 +3490,7 @@ func _populate_ach_tab() -> void:
 		total_bounty += ab_rc
 		if bool(save.achievements.get(ab_id, false)):
 			earned_bounty += ab_rc
-	sum_lb.text = _tr("已解锁：%d / %d  ·  成就赏金：%d / %d 金币" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty], "Unlocked: %d/%d · Bounty: %d/%d G" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty])
+	sum_lb.text = _tr("已解锁：%d / %d  ·  成就赏金：%d / %d 金币" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty], "Unlocked: %d/%d · Bounty: %d/%dG" % [unlocked_cnt, ach_list.size(), earned_bounty, total_bounty])
 	sum_lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sum_lb.custom_minimum_size = Vector2(120.0, 0.0)
 	sum_lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -3427,7 +3567,7 @@ func _populate_ach_tab() -> void:
 		title_hb.add_child(tl)
 		var rl: Label = Label.new()
 		rl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		rl.text = _tr("+%d金币✓" % rc_card if got else "赏金+%dG" % rc_card, "+%dG ✓" % rc_card if got else "+%dG" % rc_card)
+		rl.text = _tr("已领 +%dG" % rc_card if got else "赏金 +%dG" % rc_card, "+%dG [OK]" % rc_card if got else "+%dG" % rc_card)
 		rl.add_theme_font_size_override("font_size", 11)
 		rl.add_theme_color_override("font_color", Color("#4ade80") if got else Color("#fbbf24"))
 		title_hb.add_child(rl)
@@ -3657,7 +3797,7 @@ func _build_death_modal() -> void:
 func _build_hint_modal() -> void:
 	hint_panel = _center_card(842.0, 492.0, Color("#fde047"))
 	var vb: VBoxContainer = VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 5)
 	hint_panel.add_child(vb)
 
 	var hdr: HBoxContainer = HBoxContainer.new()
@@ -3665,7 +3805,7 @@ func _build_hint_modal() -> void:
 	vb.add_child(hdr)
 
 	var masc: TextureRect = TextureRect.new()
-	masc.custom_minimum_size = Vector2(32.0, 32.0)
+	masc.custom_minimum_size = Vector2(28.0, 28.0)
 	masc.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	masc.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	masc.texture = _tex("troll_mascot")
@@ -3673,14 +3813,18 @@ func _build_hint_modal() -> void:
 
 	hint_title_lbl = Label.new()
 	hint_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hint_title_lbl.clip_text = true
-	hint_title_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	hint_title_lbl.add_theme_font_size_override("font_size", 16)
+	hint_title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint_title_lbl.max_lines_visible = 2
+	hint_title_lbl.clip_text = false
+	hint_title_lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	hint_title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hint_title_lbl.add_theme_constant_override("line_spacing", -1)
+	hint_title_lbl.add_theme_font_size_override("font_size", 14)
 	hint_title_lbl.add_theme_color_override("font_color", Color("#fde047"))
 	hdr.add_child(hint_title_lbl)
 
 	btn_hint_xray = Button.new()
-	btn_hint_xray.custom_minimum_size = Vector2(142.0, 32.0)
+	btn_hint_xray.custom_minimum_size = Vector2(132.0, 30.0)
 	btn_hint_xray.add_theme_font_size_override("font_size", 12)
 	btn_hint_xray.pressed.connect(func() -> void:
 		var next_x: bool = not bool(_eng_get("xray_level", false))
@@ -3747,7 +3891,7 @@ func _build_hint_modal() -> void:
 	mid_hb.add_child(hint_blueprint)
 
 	hint_illust_rect = TextureRect.new()
-	hint_illust_rect.custom_minimum_size = Vector2(184.0, 138.0)
+	hint_illust_rect.custom_minimum_size = Vector2(176.0, 132.0)
 	hint_illust_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hint_illust_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	mid_hb.add_child(hint_illust_rect)
@@ -3810,10 +3954,21 @@ func _refresh_hint_contents() -> void:
 	var lv: Dictionary = _cur_lv_data()
 	var lv_id: int = _cur_lv_id()
 	var nm: String = str(lv.get("nameEn" if save.lang == "en" else "name", ""))
-	hint_title_lbl.text = "LV.%03d · %s — %s" % [lv_id, nm, _tr("三级渐进提示系统", "3-TIER PROGRESSIVE HINTS")]
+	var hint_suffix: String = _tr("三级渐进提示系统", "3-TIER HINTS" if nm.length() > 32 else "3-TIER PROGRESSIVE HINTS")
+	var full_htitle: String = "LV.%03d · %s — %s" % [lv_id, nm, hint_suffix]
+	hint_title_lbl.text = full_htitle
+	var h_fsz: int = 14 if save.lang == "en" else 15
+	if font_main != null:
+		var hp_w: float = hint_panel.size.x if (hint_panel != null and hint_panel.size.x > 300.0) else 880.0
+		var htitle_avail_w: float = maxf(260.0, hp_w - 84.0 - 220.0)
+		if font_main.get_string_size(full_htitle, HORIZONTAL_ALIGNMENT_LEFT, -1, h_fsz).x > htitle_avail_w:
+			h_fsz = 13
+		if _count_wrapped_lines(full_htitle, h_fsz, htitle_avail_w) > 2:
+			h_fsz = 12
+	hint_title_lbl.add_theme_font_size_override("font_size", h_fsz)
 
 	var xray_on: bool = bool(_eng_get("xray_level", false))
-	btn_hint_xray.text = _tr("X-Ray 透视：已开启 ✓" if xray_on else "开启 X-Ray 机关透视", "X-RAY: ON ✓" if xray_on else "ENABLE X-RAY")
+	btn_hint_xray.text = _tr("X-Ray 透视 [OK]" if xray_on else "开启 X-Ray 透视", "X-RAY: ON [OK]" if xray_on else "ENABLE X-RAY")
 
 	var cur_t: int = hint_blueprint.get_tier()
 	(hint_tier_btns[1] as Button).text = _tr("① 轻提示 · 观察线索 (不剧透)", "① LIGHT · Observe Clues")
@@ -3939,12 +4094,12 @@ func _build_clear_modal() -> void:
 	vb.anchor_right = 1.0
 	vb.anchor_top = 0.0
 	vb.anchor_bottom = 1.0
-	vb.offset_left = 58.0
-	vb.offset_right = -58.0
-	vb.offset_top = 106.0
-	vb.offset_bottom = -44.0
+	vb.offset_left = 56.0
+	vb.offset_right = -56.0
+	vb.offset_top = 98.0
+	vb.offset_bottom = -38.0
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", 6)
+	vb.add_theme_constant_override("separation", 5)
 	root_c.add_child(vb)
 
 	clear_title_lbl = Label.new()
@@ -3974,10 +4129,10 @@ func _build_clear_modal() -> void:
 	clear_stars_box.visible = false
 	vb.add_child(clear_stars_box)
 
-	# Animated 5-Star Pop-In, Halo & Sparkle Canvas (Replaces bloated 4-medal dots!)
+	# Animated 5-Star Pop-In + 4-Tier Stage Medal Showcase Canvas
 	clear_medals_canvas = Control.new()
 	clear_medals_canvas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	clear_medals_canvas.custom_minimum_size = Vector2(360.0, 88.0)
+	clear_medals_canvas.custom_minimum_size = Vector2(360.0, 96.0)
 	clear_medals_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clear_medals_canvas.draw.connect(_draw_clear_animated_stars)
 	vb.add_child(clear_medals_canvas)
@@ -4045,9 +4200,9 @@ func _build_clear_modal() -> void:
 
 func _draw_clear_animated_stars() -> void:
 	var w: float = maxf(360.0, clear_medals_canvas.size.x)
-	var h: float = maxf(84.0, clear_medals_canvas.size.y)
-	var cy: float = h * 0.50
-	var spacing: float = 78.0
+	var h: float = maxf(92.0, clear_medals_canvas.size.y)
+	var cy: float = 32.0
+	var spacing: float = 70.0
 	var start_x: float = w * 0.5 - spacing * 2.0
 	var tex_gold: Texture2D = _tex("star_gold")
 	var tex_empty: Texture2D = _tex("star_empty")
@@ -4055,7 +4210,7 @@ func _draw_clear_animated_stars() -> void:
 	for i in range(5):
 		var cx: float = start_x + float(i) * spacing
 		var center: Vector2 = Vector2(cx, cy)
-		var base_sz: float = 56.0
+		var base_sz: float = 48.0
 		# 1) Always draw recessed crystal socket underneath
 		if tex_empty != null:
 			clear_medals_canvas.draw_texture_rect(tex_empty, Rect2(cx - base_sz * 0.5, cy - base_sz * 0.5, base_sz, base_sz), false, Color(1.0, 1.0, 1.0, 0.88))
@@ -4108,6 +4263,33 @@ func _draw_clear_animated_stars() -> void:
 			clear_medals_canvas.draw_texture_rect(tex_gold, Rect2(-final_sz * 0.5, -final_sz * 0.5, final_sz, final_sz), false, Color(1.06, 1.04, 0.98, 1.0))
 			clear_medals_canvas.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
+	# 4-Tier Stage Medals Row (Copper / Silver / Gold / Anti-Troll) rendered crisply via _draw_medal_pip!
+	var medal_defs: Array = [
+		["copper", _tr("铜章", "COPPER"), Color("#fb923c")],
+		["silver", _tr("银章", "SILVER"), Color("#e2e8f0")],
+		["gold", _tr("金章", "GOLD"), Color("#fde047")],
+		["anti_troll", _tr("反套路", "ANTI-TROLL"), Color("#00f5ff")]
+	]
+	var medal_y: float = h - 15.0
+	var slot_w: float = minf(114.0, (w - 30.0) / 4.0)
+	var slot_gap: float = 8.0
+	var row_w: float = slot_w * 4.0 + slot_gap * 3.0
+	var mx0: float = (w - row_w) * 0.5
+	for mi in range(medal_defs.size()):
+		var mdef: Array = medal_defs[mi]
+		var mkey: String = str(mdef[0])
+		var mlbl: String = str(mdef[1])
+		var mcol: Color = mdef[2]
+		var got_m: bool = bool(clear_medals_data.get(mkey, mkey == "copper"))
+		var sx_m: float = mx0 + float(mi) * (slot_w + slot_gap)
+		var pill_r: Rect2 = Rect2(sx_m, medal_y - 11.0, slot_w, 22.0)
+		clear_medals_canvas.draw_rect(pill_r, Color(0.03, 0.07, 0.20, 0.86 if got_m else 0.52), true)
+		clear_medals_canvas.draw_rect(pill_r, Color(mcol.r, mcol.g, mcol.b, 0.85) if got_m else Color(0.28, 0.36, 0.48, 0.45), false, 1.2)
+		_draw_medal_pip(clear_medals_canvas, Vector2(sx_m + 13.0, medal_y), 7.0, mkey, got_m)
+		if font_main != null:
+			var tx_col: Color = mcol if got_m else Color(0.45, 0.52, 0.64, 0.72)
+			clear_medals_canvas.draw_string(font_main, Vector2(sx_m + 24.0, medal_y + 4.0), mlbl, HORIZONTAL_ALIGNMENT_CENTER, maxf(40.0, slot_w - 28.0), 10 if save.lang == "en" else 11, tx_col)
+
 func _on_clear_primary_action() -> void:
 	var cur_lv: int = _cur_lv_id()
 	var cgs_map: Dictionary = meta.get("milestoneCgs", {})
@@ -4132,28 +4314,35 @@ func _build_cg_modal() -> void:
 	cg_panel.add_child(vb)
 
 	var top_hb: HBoxContainer = HBoxContainer.new()
-	top_hb.add_theme_constant_override("separation", 10)
+	top_hb.add_theme_constant_override("separation", 8)
 	cg_badge_lbl = Label.new()
-	cg_badge_lbl.add_theme_font_size_override("font_size", 13)
+	cg_badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cg_badge_lbl.add_theme_font_size_override("font_size", 12)
 	cg_badge_lbl.add_theme_color_override("font_color", Color("#fde047"))
 	top_hb.add_child(cg_badge_lbl)
 
 	cg_ep_lbl = Label.new()
 	cg_ep_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cg_ep_lbl.custom_minimum_size = Vector2(200.0, 28.0)
 	cg_ep_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cg_ep_lbl.clip_text = true
-	cg_ep_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	cg_ep_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	cg_ep_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	cg_ep_lbl.max_lines_visible = 2
+	cg_ep_lbl.clip_text = false
+	cg_ep_lbl.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	cg_ep_lbl.add_theme_font_size_override("font_size", 14)
 	cg_ep_lbl.add_theme_color_override("font_color", Color("#ecfeff"))
 	top_hb.add_child(cg_ep_lbl)
 
 	cg_page_lbl = Label.new()
+	cg_page_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cg_page_lbl.add_theme_font_size_override("font_size", 13)
 	cg_page_lbl.add_theme_color_override("font_color", Color("#67e8f9"))
 	top_hb.add_child(cg_page_lbl)
 
 	btn_cg_skip = Button.new()
 	btn_cg_skip.custom_minimum_size = Vector2(132.0, 28.0)
+	btn_cg_skip.add_theme_font_size_override("font_size", 12)
 	btn_cg_skip.pressed.connect(_on_skip_cg_pressed)
 	top_hb.add_child(btn_cg_skip)
 	vb.add_child(top_hb)
@@ -4161,11 +4350,20 @@ func _build_cg_modal() -> void:
 	var art_frame: PanelContainer = PanelContainer.new()
 	art_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	art_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	art_frame.add_theme_stylebox_override("panel", _make_flat_box(Color("#020617"), Color("#38bdf8"), 2, 8, 4, 3))
+	var art_sb: StyleBoxFlat = StyleBoxFlat.new()
+	art_sb.bg_color = Color("#020617")
+	art_sb.border_color = Color("#38bdf8")
+	art_sb.set_border_width_all(2)
+	art_sb.set_corner_radius_all(6)
+	art_sb.content_margin_left = 4.0
+	art_sb.content_margin_right = 4.0
+	art_sb.content_margin_top = 4.0
+	art_sb.content_margin_bottom = 4.0
+	art_frame.add_theme_stylebox_override("panel", art_sb)
 	cg_art_rect = TextureRect.new()
 	cg_art_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cg_art_rect.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cg_art_rect.custom_minimum_size = Vector2(320.0, 180.0)
+	cg_art_rect.custom_minimum_size = Vector2(280.0, 158.0)
 	cg_art_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cg_art_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	cg_art_rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -4174,17 +4372,21 @@ func _build_cg_modal() -> void:
 
 	var bot_hb: HBoxContainer = HBoxContainer.new()
 	bot_hb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bot_hb.alignment = BoxContainer.ALIGNMENT_CENTER
 	bot_hb.add_theme_constant_override("separation", 10)
 	cg_cap_lbl = Label.new()
 	cg_cap_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cg_cap_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	cg_cap_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	cg_cap_lbl.custom_minimum_size = Vector2(200.0, 36.0)
-	cg_cap_lbl.add_theme_font_size_override("font_size", 12)
+	cg_cap_lbl.custom_minimum_size = Vector2(240.0, 84.0)
+	cg_cap_lbl.add_theme_constant_override("line_spacing", -1)
+	cg_cap_lbl.add_theme_font_size_override("font_size", 13)
 	cg_cap_lbl.add_theme_color_override("font_color", Color("#e2e8f0"))
 	bot_hb.add_child(cg_cap_lbl)
 
 	btn_cg_prev = Button.new()
-	btn_cg_prev.custom_minimum_size = Vector2(96.0, 34.0)
+	btn_cg_prev.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	btn_cg_prev.custom_minimum_size = Vector2(92.0, 34.0)
 	btn_cg_prev.pressed.connect(func() -> void:
 		if cg_index > 0:
 			cg_index -= 1
@@ -4194,7 +4396,8 @@ func _build_cg_modal() -> void:
 	bot_hb.add_child(btn_cg_prev)
 
 	btn_cg_next = Button.new()
-	btn_cg_next.custom_minimum_size = Vector2(164.0, 34.0)
+	btn_cg_next.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	btn_cg_next.custom_minimum_size = Vector2(154.0, 34.0)
 	btn_cg_next.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 2, 8, 12, 4))
 	btn_cg_next.pressed.connect(func() -> void:
 		if cg_index + 1 < cg_slides.size():
@@ -4250,12 +4453,26 @@ func _refresh_cg_slide() -> void:
 	if cid != "":
 		save.seen_cgs[cid] = true
 		save.persist()
+	if (cg_index >= 5 or cid == "story_p6") and save != null:
+		if save.unlock_ach("comic_reader"):
+			push_ach_toast("comic_reader")
 	cg_badge_lbl.text = str(sl.get("enBadge" if save.lang == "en" else "zhBadge", "STORY CG"))
 	cg_page_lbl.text = "%d / %d" % [cg_index + 1, cg_slides.size()]
 	btn_cg_skip.text = _tr("跳过 (仍入图鉴) »", "SKIP (Saves CG) »")
 	cg_art_rect.texture = _tex(str(sl.get("img", "")))
-	cg_ep_lbl.text = str(sl.get("enEp" if save.lang == "en" else "zhEp", ""))
-	cg_cap_lbl.text = str(sl.get("enCap" if save.lang == "en" else "zhCap", ""))
+	var ep_txt: String = str(sl.get("enEp" if save.lang == "en" else "zhEp", ""))
+	cg_ep_lbl.text = ep_txt
+	cg_ep_lbl.add_theme_font_size_override("font_size", 13 if ep_txt.length() > 36 else 14)
+	var cap_txt: String = str(sl.get("enCap" if save.lang == "en" else "zhCap", ""))
+	cg_cap_lbl.text = cap_txt
+	var cap_fsz: int = 14
+	if (save.lang == "en" and cap_txt.length() > 140) or (save.lang != "en" and cap_txt.length() > 56):
+		cap_fsz = 13
+	if save.lang == "en" and cap_txt.length() > 245:
+		var cg_pw: float = cg_panel.size.x if (cg_panel != null and cg_panel.size.x > 300.0) else 880.0
+		if cg_pw < 840.0:
+			cap_fsz = 12
+	cg_cap_lbl.add_theme_font_size_override("font_size", cap_fsz)
 	btn_cg_prev.visible = cg_slides.size() > 1
 	btn_cg_prev.disabled = (cg_index <= 0)
 	btn_cg_prev.text = _tr("◀ 上一幕", "◀ PREV")
@@ -4266,7 +4483,7 @@ func _refresh_cg_slide() -> void:
 	elif cg_after_stage_id > 0 and cg_after_stage_id < 150:
 		btn_cg_next.text = _tr("前往第 %03d 关 ▶" % (cg_after_stage_id + 1), "STAGE %03d ▶" % (cg_after_stage_id + 1))
 	else:
-		btn_cg_next.text = _tr("完成赏析 ✓", "FINISH ✓")
+		btn_cg_next.text = _tr("完成赏析 [OK]", "FINISH [OK]")
 
 # --- 4G. EXIT / STANDBY MODAL ---
 func _build_exit_modal() -> void:
@@ -4504,8 +4721,8 @@ func open_clear_modal(win_res: Dictionary) -> void:
 	clear_earned_stars = clampi(stars_n, 1, 5)
 	clear_star_chime_idx = 0
 	clear_stats_lbl.text = _tr(
-		"用时 %s   ·   失误 %d 次   ·   赏金 +%d G（累计 %d G）" % [_format_time_sec(clear_sec), att_d, reward_g, save.coins],
-		"Time %s   ·   Fails %d   ·   +%d G (Total %d G)" % [_format_time_sec(clear_sec), att_d, reward_g, save.coins]
+		"用时 %s   ·   失误 %d 次   ·   赏金 +%dG（累计 %dG）" % [_format_time_sec(clear_sec), att_d, reward_g, save.coins],
+		"Time %s   ·   Fails %d   ·   +%dG (Total %dG)" % [_format_time_sec(clear_sec), att_d, reward_g, save.coins]
 	)
 	btn_clear_replay.text = _tr("重玩本关", "REPLAY")
 	btn_clear_hall.text = _tr("选关大厅", "STAGES")
@@ -4540,9 +4757,16 @@ func open_exit_modal() -> void:
 func _set_btn_badge(b: Button, txt: String) -> void:
 	if b == null:
 		return
+	var has_b: bool = (txt != "")
 	var bl: Label = b.get_node_or_null("BadgeLbl") as Label
 	if bl != null:
 		bl.text = txt
+		bl.visible = has_b
+	var ir: TextureRect = b.get_node_or_null("IconRect") as TextureRect
+	if ir != null:
+		var compact_b: bool = b.custom_minimum_size.y <= 42.0
+		ir.offset_top = (4.0 if compact_b else 5.0) if has_b else (6.0 if compact_b else 7.0)
+		ir.offset_bottom = (-12.0 if compact_b else -14.0) if has_b else (-6.0 if compact_b else -7.0)
 
 func refresh_language_and_assets() -> void:
 	var is_en: bool = (save.lang == "en")

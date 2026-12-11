@@ -844,7 +844,7 @@
       {
         "uuid": "lv003_warmup_spikes",
         "t": "spikes",
-        "x": 3.2,
+        "x": 3.65,
         "y": 2.0,
         "w": 1.2,
         "ceil": false
@@ -852,7 +852,7 @@
       {
         "uuid": "lv003_warmup_vanish",
         "t": "vanish",
-        "x": 3.0,
+        "x": 3.35,
         "y": 3.2,
         "w": 1.8,
         "h": 0.6
@@ -940,7 +940,7 @@
       {
         "uuid": "lv003_cp_pole_01",
         "t": "checkpoint",
-        "x": 20.6,
+        "x": 20.1,
         "y": 2.0
       },
       {
@@ -1033,7 +1033,7 @@
       {
         "uuid": "lv003_rear_step_guard",
         "t": "spikes",
-        "x": 21.8,
+        "x": 22.3,
         "y": 2.0,
         "w": 0.9,
         "ceil": false
@@ -1187,7 +1187,8 @@
         "x": 2.8,
         "y": 2.0,
         "poisonDuration": 16.0,
-        "respawnOnReset": true
+        "respawnOnReset": true,
+        "poisonDur": 16.0
       },
       {
         "uuid": "lv004_bypass_base",
@@ -1316,7 +1317,8 @@
         "x": 25.2,
         "y": 2.0,
         "poisonDuration": 14.0,
-        "respawnOnReset": true
+        "respawnOnReset": true,
+        "poisonDur": 14.0
       },
       {
         "uuid": "lv004_white_flower_arch",
@@ -1574,13 +1576,13 @@
       {
         "uuid": "lv005_cp_pole_01",
         "t": "checkpoint",
-        "x": 23.6,
+        "x": 23.25,
         "y": 2.2
       },
       {
         "uuid": "lv005_relay_flower",
         "t": "flower",
-        "x": 25.4,
+        "x": 25.6,
         "y": 2.2,
         "subType": "skull"
       },
@@ -2426,7 +2428,7 @@
     "trollQuote": "你以为打停时钟就天下太平？青色小钟只冻升降台（还能反复开关），金色齿轮钟停了倒计时却停不住飞弹！破玻璃墙既能打红钟或打怪激怒引它猛撞，也能借左上斜镜一枪折射破窗！",
     "trollQuoteEn": "Think stopping a clock freezes everything? Each clock rules only its color-wired zone—let the big clock's sped-up monster smash the glass first!",
     "spawn": {
-      "x": 2.0,
+      "x": 1.5,
       "y": 2.0
     },
     "bounds": {
@@ -2552,7 +2554,7 @@
       {
         "uuid": "lv008_start_spikes",
         "t": "spikes",
-        "x": 3.8,
+        "x": 3.95,
         "y": 2.0,
         "w": 1.0,
         "ceil": false
@@ -2988,20 +2990,20 @@
       {
         "uuid": "lv009_checkpoint_bomb_refill",
         "t": "bomb_pickup",
-        "x": 14.0,
+        "x": 13.6,
         "y": 2.0,
         "respawnOnReset": true
       },
       {
         "uuid": "lv009_cp_pole_01",
         "t": "checkpoint",
-        "x": 15.2,
+        "x": 14.6,
         "y": 2.0
       },
       {
         "uuid": "lv009_fuse_node_1",
         "t": "chain_bomb",
-        "x": 16.8,
+        "x": 16.85,
         "y": 2.0,
         "fuseOrder": 1,
         "trapSelf": false,
@@ -3027,7 +3029,7 @@
       {
         "uuid": "lv009_fuse_node_3",
         "t": "chain_bomb",
-        "x": 23.4,
+        "x": 22.3,
         "y": 2.0,
         "fuseOrder": 3,
         "trapSelf": false,
@@ -3047,7 +3049,7 @@
       {
         "uuid": "lv009_bomb_eater_mimic",
         "t": "mimic_chest",
-        "x": 26.0,
+        "x": 26.4,
         "y": 2.0,
         "swallowsBomb": true,
         "respawnOnReset": true,
@@ -3759,14 +3761,14 @@
       {
         "uuid": "lv011_low_tunnel_edge_poop",
         "t": "poop",
-        "x": 20.4,
+        "x": 19.8,
         "y": 2.0,
         "subType": "lethal"
       },
       {
         "uuid": "lv011_cp_pole_01",
         "t": "checkpoint",
-        "x": 21.8,
+        "x": 22.15,
         "y": 2.0
       },
       {
@@ -4161,7 +4163,7 @@
         "x": 17.8,
         "y": 7.0,
         "destX": 3.2,
-        "destY": 2.0,
+        "destY": 2.65,
         "echoType": "single",
         "loopPipe": false
       },
@@ -4474,7 +4476,7 @@
         "uuid": "lv013_shard_obj_01",
         "t": "mem_shard",
         "x": 15.6,
-        "y": 8.0,
+        "y": 4.9,
         "optional": true
       },
       {
@@ -4845,13 +4847,13 @@
       {
         "uuid": "lv014_cp_pole_01",
         "t": "checkpoint",
-        "x": 20.6,
+        "x": 19.5,
         "y": 4.4
       },
       {
         "uuid": "lv014_mid_ledge_spikes",
         "t": "spikes",
-        "x": 21.8,
+        "x": 21.75,
         "y": 4.4,
         "w": 0.9,
         "ceil": false
@@ -4928,7 +4930,7 @@
       {
         "uuid": "lv014_mid_guard_flower",
         "t": "flower",
-        "x": 23.2,
+        "x": 23.6,
         "y": 4.4,
         "subType": "skull"
       },
@@ -5652,7 +5654,7 @@
       {
         "uuid": "lv016_bridge_spikes",
         "t": "spikes",
-        "x": 13.8,
+        "x": 14.8,
         "y": 2.0,
         "w": 0.9,
         "ceil": false
@@ -8208,7 +8210,7 @@
       {
         "uuid": "lv023_cp_pole_01",
         "t": "checkpoint",
-        "x": 17.4,
+        "x": 16.6,
         "y": 2.0
       },
       {
@@ -8684,7 +8686,7 @@
     "trollQuote": "以为飞上天花板就能一路溜达过关？天花板半路锁着激光闸，地面底下还藏着锯轮暗廊！先倒挂开枪破顶闸，翻回中继台再钻进地底关锯夺旗！",
     "trollQuoteEn": "Why did the same gravity pad send you sideways into spikes? Gravity pads read the LAST material your boots touched—Wood flips 180°, Metal rotates 90° into the wall!",
     "spawn": {
-      "x": 1.8,
+      "x": 1.4,
       "y": 2.0
     },
     "bounds": {
@@ -9067,33 +9069,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "hold_fire_lure_chaser_to_mirror",
-        "target": "lv026_ground_chaser",
-        "desc": "全程不开枪打怪，先将地面追兵引到中央镜面正下方"
+        "action": "shoot_central_mirror_deploy_canyon_bridge",
+        "target": "lv026_central_sonic_mirror",
+        "desc": "跃过矮槛与地面追兵，平射中央135°斜镜点亮上方节点架起峡谷桥并乘风上二层"
       },
       {
         "step": 2,
-        "action": "reflect_bat_sonic_hit_spore_beast",
-        "target": "lv026_central_sonic_mirror",
-        "desc": "利用镜面反射空中蝠的声波，诱使蝙蝠俯冲击中二层孢子怪"
+        "action": "pickup_toxin_touch_spore_flower_for_key",
+        "target": "lv026_mid_spore_beast",
+        "desc": "拾取二层毒药触碰孢子花炼出孢子钥匙"
       },
       {
         "step": 3,
-        "action": "spores_stun_chaser_climb_carapace",
-        "target": "lv026_stunned_chaser_carapace",
-        "desc": "孢子云覆盖追兵使其原地定身，踩追兵背甲跳上二层点亮检查点"
+        "action": "open_poison_fog_door_and_step_cure_pad",
+        "target": "lv026_fog_door",
+        "desc": "开启毒雾门并立即踏上门后解毒台净化毒素"
       },
       {
         "step": 4,
-        "action": "lure_bat_break_first_lock",
-        "target": "lv026_exit_lock_1",
-        "desc": "站在第一把门锁前侧跳闪避，引空中蝠俯冲撞开一号锁（检查点永久保存）"
+        "action": "bankshot_twin_mirrors_shatter_locks",
+        "target": "lv026_z3_mirror_low",
+        "desc": "平射双135°斜镜折弹轰碎一号紫锁，再开火击破二号铜锁"
       },
       {
         "step": 5,
-        "action": "lure_bat_break_second_lock_goal",
+        "action": "touch_real_exit_flag",
         "target": "lv026_real_flag",
-        "desc": "同样引空中蝠撞碎二号锁，穿过出口夺旗"
+        "desc": "穿过双锁通道触碰终点真旗"
       }
     ],
     "logic_graph": [
@@ -10800,33 +10802,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "first_hop_over_floor_spikes",
-        "target": "lv031_pit_pound_switch",
-        "desc": "第一跳用轻点短跳越过前段地面刺"
+        "action": "tap_hop_over_intro_spikes_to_cp",
+        "target": "lv031_cp_pole_01",
+        "desc": "短跳越过前段地刺并平穿低顶走廊，抵达深坑边缘激活检查点"
       },
       {
         "step": 2,
-        "action": "second_hop_under_low_ceiling",
-        "target": "lv031_pit_pound_switch",
-        "desc": "第二跳平越低顶走廊抵达深坑边缘并激活检查点"
+        "action": "ground_pound_break_shaft_crust",
+        "target": "lv031_shaft_crust",
+        "desc": "在深坑上方起跳按第三跳下砸击穿井口脆壳"
       },
       {
         "step": 3,
-        "action": "third_jump_ground_pound_pit_switch",
+        "action": "ground_pound_pit_pressure_switch",
         "target": "lv031_pit_pound_switch",
-        "desc": "跃入无顶深坑上空按第三跳下砸，重压坑底压力开关（普通落地不触发）"
+        "desc": "空中三段下砸重压坑底回声压力开关开启坑底出口门与全息桥"
       },
       {
         "step": 4,
-        "action": "spring_wall_extends_board",
-        "target": "lv031_ejected_spring_board",
-        "desc": "开关触发弹簧墙弹出一块可站立踏板并打开坑底大门"
+        "action": "bounce_up_via_pit_spring_to_bridge",
+        "target": "lv031_pit_spring_wall",
+        "desc": "借助坑底弹簧跃回地面层踏过全息桥"
       },
       {
         "step": 5,
-        "action": "single_normal_jump_to_exit",
+        "action": "clear_final_step_and_claim_flag",
         "target": "lv031_real_flag",
-        "desc": "站上弹出踏板，只用一次普通跳跃轻松跨入坑底终点夺旗"
+        "desc": "越过末段脆砖台阶稳步触碰真旗"
       }
     ],
     "logic_graph": [
@@ -11140,33 +11142,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "shoot_steel_shield_once",
-        "target": "lv032_front_steel_shield",
-        "desc": "朝正面钢盾开一枪，使子弹向上反弹至右上镜面"
+        "action": "shoot_z1_angled_mirrors_unlock_gate1",
+        "target": "lv032_z1_mirror_low",
+        "desc": "平射一区135°双斜镜折弹点亮上方节点开启一号门"
       },
       {
         "step": 2,
-        "action": "mirror_feeds_bullet_to_mimic",
+        "action": "feed_shots_to_mimic_from_dodge_step",
         "target": "lv032_bullet_relay_mimic",
-        "desc": "镜面将弹道导入地面宝箱怪口中（切勿正面直射宝箱怪）"
+        "desc": "在二区闪避踏板旁射击宝箱怪并起跳闪避其回吐反射弹"
       },
       {
         "step": 3,
-        "action": "position_behind_shield_spit_rear_switch",
+        "action": "reflected_shots_break_seal_and_hit_switch",
         "target": "lv032_rear_facing_switch",
-        "desc": "站到钢盾后安全位调整站位，使宝箱怪向背面吐出的子弹击中门后开关"
+        "desc": "借宝箱怪向左吐出的两发强化反射弹轰碎镜甲墙并点亮背面开关"
       },
       {
         "step": 4,
-        "action": "jump_over_returning_ricochet",
+        "action": "pass_opened_switch_wall_gate",
         "target": "lv032_switch_wall_gate",
-        "desc": "开关墙打开瞬间立即原地起跳，躲过穿门回弹的余威弹丸"
+        "desc": "越过宝箱怪穿过已开启的二区闸门"
       },
       {
         "step": 5,
-        "action": "enter_gate_shoot_mirror_close_loop",
+        "action": "vault_final_flower_and_saw_to_goal",
         "target": "lv032_real_flag",
-        "desc": "进门后回头射击右上镜面关闭反弹通道，安全触碰真旗"
+        "desc": "借高阶越过门后骷髅花与圆锯触碰真旗"
       }
     ],
     "logic_graph": [
@@ -11472,33 +11474,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "parry_missile_with_shield",
-        "target": "lv033_s1_missile_corridor",
-        "desc": "举初始护盾吸收首段飞弹（盾面出现飞弹残留缓存图标）"
+        "action": "block_missile_and_claim_fresh_shield",
+        "target": "lv033_s1_refresh_shield",
+        "desc": "挡下首段飞弹后顶开补给问号砖领取新护盾并点亮检查点"
       },
       {
         "step": 2,
-        "action": "purge_cache_at_calibrator",
-        "target": "lv033_shield_calibrator_pad",
-        "desc": "进入刀云前将护盾放入校准台清除飞弹缓存，防止过载炸盾"
+        "action": "shoot_brittle_cores_of_blade_clouds",
+        "target": "lv033_s2_brittle_blade_cloud",
+        "desc": "平射卸除两朵暗刃云底部脆核使其化作安全云桥"
       },
       {
         "step": 3,
-        "action": "shoot_blade_cloud_brittle_core",
-        "target": "lv033_s2_brittle_blade_cloud",
-        "desc": "用普通子弹击碎刀云下缘脆核安全通过二段"
+        "action": "place_shield_on_weight_scale",
+        "target": "lv033_shield_scale",
+        "desc": "站在配重秤上按交互键卸下护盾压开闸门"
       },
       {
         "step": 4,
-        "action": "hang_shield_let_flower_bite_rack",
-        "target": "lv033_s3_shield_biter_flower",
-        "desc": "在骷髅花区前将盾挂上盾牌架诱花咬住盾架，从上方踏板跳到花背后"
+        "action": "reclaim_clean_shield_and_shoot_guard_node",
+        "target": "lv033_z3_guard_node",
+        "desc": "跳过骷髅花顶出干净护盾趟过尖刺，跳射高处节点关闭电弧开终门"
       },
       {
         "step": 5,
-        "action": "reclaim_shield_cross_final_spikes",
+        "action": "touch_real_flag",
         "target": "lv033_real_flag",
-        "desc": "在花背后取回干净护盾抵挡终点两格尖刺，触碰真旗"
+        "desc": "穿过终门触碰终点真旗"
       }
     ],
     "logic_graph": [
@@ -11735,7 +11737,7 @@
     "trollQuote": "左路跳过去挺顺手？再来一次陷阱核心直接给你焊死！这台AI专门偷学你的顺手习惯——故意教它一套假动作，再蹲下看复制体自己拿头撞锁！",
     "trollQuoteEn": "That Adaptive Core records your favorite move and seals it! Feed it a fake jump habit on the left, walk flat down the middle to bait its seal, flank along the upper beam to cut its wire, then crouch so its clone rams the lock!",
     "spawn": {
-      "x": 1.6,
+      "x": 1.15,
       "y": 2.0
     },
     "bounds": {
@@ -13010,7 +13012,7 @@
       {
         "uuid": "lv037_return_slot_bonus",
         "t": "return_slot",
-        "x": 37.6,
+        "x": 32.8,
         "y": 2.0,
         "group": "lv037_exit"
       },
@@ -14354,33 +14356,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "stand_neutral_pillar_listen_bell",
-        "target": "lv041_neutral_pillar_1",
-        "desc": "第一轮先站上灰色中性石柱，默听场景5秒钟声切换周期"
+        "action": "observe_5s_rule_bell_and_cross_blue_clouds",
+        "target": "lv041_swap_blue_cloud_1",
+        "desc": "观察5秒规则钟周期，趁A相安全期连踏两朵蓝云"
       },
       {
         "step": 2,
-        "action": "dash_past_safe_swapped_flowers",
-        "target": "lv041_neutral_pillar_2",
-        "desc": "第二轮趁钟声让红花变为安全物的瞬间快速穿过，登上二号石柱存盘"
+        "action": "tag_mid_pillar_checkpoint",
+        "target": "lv041_cp_pole_01",
+        "desc": "跃上中段石柱点亮检查点等待B相切换"
       },
       {
         "step": 3,
-        "action": "dial_rule_sign_half_beat_early",
-        "target": "lv041_manual_rule_dial_sign",
-        "desc": "手动拨动中央规则牌，使第三轮切换提前半拍到来"
+        "action": "cross_phase_b_safe_flowers_and_load_scale",
+        "target": "lv041_coin_scale",
+        "desc": "趁B相红花化作无害虚影穿过花廊拾取配重币放上秤盘开门"
       },
       {
         "step": 4,
-        "action": "drop_coin_at_chime_form_plate",
-        "target": "lv041_transmuted_coin_plate",
-        "desc": "拾取金币放到标记地板上，借钟声切换瞬间将其转化为重型压板"
+        "action": "wait_next_phase_b_cross_final_blade_cloud",
+        "target": "lv041_final_blade_cloud",
+        "desc": "在门前等候下一轮B相窗口安全踏过末段暗刃云与双红花"
       },
       {
         "step": 5,
-        "action": "cross_locked_safe_corridor_goal",
+        "action": "claim_real_exit_flag",
         "target": "lv041_real_flag",
-        "desc": "压板永久锁死安全规则相位，从容穿过末段夺旗"
+        "desc": "稳步登上终点台触碰真旗"
       }
     ],
     "logic_graph": [
@@ -14686,33 +14688,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "loop1_place_coin_left_then_cycle",
-        "target": "lv042_loop1_left_switch",
-        "desc": "第一轮先不冲出口，将金币压在左侧机关上存下跨轮状态并进入下一轮"
+        "action": "shoot_cache_terminal_and_weight_coin_scale",
+        "target": "lv042_coin_scale",
+        "desc": "射击起点终端并将配重金币放上秤盘架起深坑全息桥开一门"
       },
       {
         "step": 2,
-        "action": "loop2_follow_coin_shadow_fake_wall",
+        "action": "pass_shadow_fake_wall_to_checkpoint",
         "target": "lv042_loop2_shadow_revealed_wall",
-        "desc": "第二轮镜像关：根据上一轮金币投出的黑影穿过隐藏假墙"
+        "desc": "穿过中段紫粒子假墙点亮检查点"
       },
       {
         "step": 3,
-        "action": "loop2_push_board_far_right",
-        "target": "lv042_cross_loop_movable_board",
-        "desc": "第二轮把地面移动板一路推到最右侧再过轮次门（若推错可用起点清存终端重来）"
+        "action": "jump_shoot_error_popup_top_close_bar",
+        "target": "lv042_error_popup",
+        "desc": "跳射报错弹窗顶部红栏关闭后方地面滑锯"
       },
       {
         "step": 4,
-        "action": "loop3_step_inverted_ceiling_board",
-        "target": "lv042_loop3_inverted_ceiling_board",
-        "desc": "第三轮倒置关：利用上轮推到右端的移动板倒悬在半空，踩其背面跳上高台"
+        "action": "bounce_spring_destroy_copier_and_hit_node",
+        "target": "lv042_stage_copier_machine",
+        "desc": "踩弹簧登顶开火轰碎关卡复制机并点亮节点开启终门"
       },
       {
         "step": 5,
-        "action": "destroy_copier_reveal_real_exit",
+        "action": "complete_loop_break_and_touch_real_flag",
         "target": "lv042_real_flag",
-        "desc": "开枪轰碎终点复制机，触碰显形的真正出口旗"
+        "desc": "破除复制循环穿过终门触碰高台真旗"
       }
     ],
     "logic_graph": [
@@ -16293,7 +16295,7 @@
       {
         "uuid": "lv046_cp_pole_02",
         "t": "checkpoint",
-        "x": 27.0,
+        "x": 27.6,
         "y": 2.0
       },
       {
@@ -16378,11 +16380,11 @@
       {
         "uuid": "lv046_palace_guard",
         "t": "s2_enemy",
-        "x": 25.4,
+        "x": 24.4,
         "y": 2.0,
         "kind": "shield_mech",
-        "minX": 24.4,
-        "maxX": 26.6
+        "minX": 24.3,
+        "maxX": 25.0
       },
       {
         "uuid": "lv046_vault_coin_1",

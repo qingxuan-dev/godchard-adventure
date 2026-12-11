@@ -20,7 +20,7 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		default_jumps = maxi(default_jumps, 3)
 	elif "double_jump" in abilities:
 		default_jumps = maxi(default_jumps, 2)
-	var cp_jumps: int = int(cp.get("max_jumps", 1)) if not cp.is_empty() else 1
+	var cp_jumps: int = int(cp.get("max_jumps", cp.get("start_jumps", default_jumps))) if not cp.is_empty() else default_jumps
 	var start_jumps: int = maxi(default_jumps, cp_jumps)
 	var start_flight: bool = (
 		bool(props.get("startFlight", false))
@@ -28,6 +28,12 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		or ("wings" in abilities)
 		or (bool(cp.get("has_flight", false)) if not cp.is_empty() else false)
 	)
+	var start_sword_up: bool = (
+		bool(props.get("swordUp", false))
+		or (bool(cp.get("sword_up", false)) if not cp.is_empty() else false)
+	)
+	var start_bombs: int = int(cp.get("bombs", int(props.get("startBombs", 0)))) if (not cp.is_empty() and cp.has("bombs")) else int(props.get("startBombs", 0))
+	var start_carried_coins: int = int(cp.get("carried_coins", 0)) if not cp.is_empty() else 0
 	var init_grav: float = float(props.get("gravity", 1.0))
 	if absf(init_grav) < 0.05:
 		init_grav = 1.0
@@ -46,6 +52,7 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"couching": false,
 		"crouching": false,
 		"coyote": 0.0,
+		"start_jumps": start_jumps,
 		"jumps_left": start_jumps,
 		"max_jumps": start_jumps,
 		"air_jumps_used": 0,
@@ -69,6 +76,7 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"shop_flight_timer": 0.0,
 		"has_wall_phase": false,
 		"phase_walk_timer": 0.0,
+		"last_phase_safe_pos": Vector2(spawn_px.x, spawn_px.y),
 		"shop_bullet_timer": 0.0,
 		"shop_sword_timer": 0.0,
 		"from_shop_sword": false,
@@ -78,16 +86,20 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"from_shop_shield": false,
 		"bullet_up": bool(props.get("bulletUp", false)) or ("bullet_up" in abilities) or (bool(cp.get("bullet_up", false)) if not cp.is_empty() else false),
 		"from_shop_bullet": false,
-		"sword_up": false,
+		"sword_up": start_sword_up,
 		"map_lens": false,
-		"bombs": int(props.get("startBombs", 0)),
-		"carried_coins": 0,
-		"coin_weight": 0,
-		"has_spore_key": false,
-		"has_fake_coin": false,
-		"has_receipt": false,
-		"has_debt_tag": false,
-		"revive_debt": false,
+		"bombs": start_bombs,
+		"shop_bomb_pending": false,
+		"shop_bonus_bombs": 0,
+		"battery_locks_bomb": bool(props.get("batteryLocksBomb", false)),
+		"carrying_signal_battery": false,
+		"carried_coins": start_carried_coins,
+		"coin_weight": start_carried_coins,
+		"has_spore_key": bool(cp.get("has_spore_key", false)) if not cp.is_empty() else false,
+		"has_fake_coin": bool(cp.get("has_fake_coin", false)) if not cp.is_empty() else false,
+		"has_receipt": bool(cp.get("has_receipt", false)) if not cp.is_empty() else false,
+		"has_debt_tag": bool(cp.get("has_debt_tag", false)) if not cp.is_empty() else false,
+		"revive_debt": bool(cp.get("revive_debt", false)) if not cp.is_empty() else false,
 		"immortal_charm": false,
 		"gold_charges": 0,
 		"golden_timer": 0.0,
@@ -97,7 +109,7 @@ static func create_player_dict(spawn_px: Vector2, props: Dictionary, cp: Diction
 		"antidote_max": 6.0,
 		"plant_cure_window": 0.0,
 		"antidote_short_window": 0.0,
-		"invuln_timer": 0.0,
+		"invuln_timer": 1.2 if not cp.is_empty() else 0.0,
 		"celebrate_freeze_timer": 0.0,
 		"attack_anim": 0.0,
 		"melee_cd": 0.0,
@@ -156,6 +168,8 @@ static func toggle_sheathe(eng: RefCounted, p: Dictionary) -> bool:
 
 static func trigger_ground_pound(eng: RefCounted, p: Dictionary) -> bool:
 	if p.is_empty() or bool(p.get("dead", false)) or bool(p.get("on_ground", false)):
+		return false
+	if bool(p.get("has_flight", false)) and float(p.get("wing_fuel", 0.0)) > 0.0:
 		return false
 	if bool(p.get("ground_pounding", false)):
 		return false
@@ -223,7 +237,7 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 			if GridMath.aabb_overlap(p_body, per):
 				return false
 
-	# 0B. Trigger overlapping interactive mechanisms (`layer_term`, `root_term`, `s3_sundial`, `s3_valve`, `sign`, `rotatable mirror`) via `↓`!
+	# 0B. Trigger overlapping interactive mechanisms (`layer_term`, `root_term`, `s3_sundial`, `s3_valve`, `crafting`, `sign`, `rotatable mirror`) via `↓` / `[F]`!
 	for ie_var in eng.entities:
 		var ie: Dictionary = ie_var
 		var iet: String = str(ie.get("t", ""))
@@ -263,6 +277,9 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 			return true
 		elif iet == "s3_valve" and not bool(ie.get("spun", false)):
 			Sector3Arcadia.activate_valve(eng, ie)
+			return true
+		elif iet == "crafting" and eng.has_method("interact_crafting_station"):
+			eng.interact_crafting_station(ie)
 			return true
 		elif iet == "sign" and eng.has_method("fire_logic_event"):
 			eng.fire_logic_event(str(ie.get("uuid", "")), "on_interact", {})
@@ -313,6 +330,7 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 		item["thrown_vx"] = (float(p["facing"]) * 285.0) if moving_horiz else 0.0
 		item["thrown_vy"] = (-195.0 * float(p["grav_dir"])) if moving_horiz else 0.0
 		eng.carrying_item = {}
+		p["carrying_signal_battery"] = false
 		eng.emit_sfx("block")
 		eng.hud_dirty = true
 		var iuid: String = str(item.get("uuid", item.get("key", "")))
@@ -330,6 +348,7 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 				if GridMath.aabb_overlap(reach_box, er):
 					e["carried"] = true
 					eng.carrying_item = e
+					p["carrying_signal_battery"] = (et == "signal_battery")
 					eng.emit_sfx("coin")
 					eng.hud_dirty = true
 					return true
@@ -352,6 +371,8 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 	if bool(p.get("shield", false)) and shield_puzzle_near:
 		p["shield"] = false
 		p["shield_cache"] = ""
+		var drop_x: float = snap_slot_pos.x if ((not moving_horiz) and snap_slot_pos.x > -9000.0) else px_front
+		var drop_y: float = snap_slot_pos.y if ((not moving_horiz) and snap_slot_pos.x > -9000.0) else py_foot
 		var dropped_shield: Dictionary = {
 			"uuid": "dropped_shield_" + str(Time.get_ticks_msec()),
 			"key": "dropped_shield_" + str(Time.get_ticks_msec()),
@@ -359,12 +380,12 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 			"kind": "shield_weight",
 			"weight": 2,
 			"magnetic": true,
-			"x": px_front,
-			"y": py_foot,
+			"x": drop_x,
+			"y": drop_y,
 			"w": 32.0,
 			"h": 32.0,
-			"vx": float(p["facing"]) * 190.0,
-			"vy": -120.0,
+			"vx": float(p["facing"]) * 190.0 if moving_horiz else 0.0,
+			"vy": -120.0 if moving_horiz else 0.0,
 			"layer": eng.active_layer
 		}
 		eng.entities.append(dropped_shield)
@@ -378,6 +399,8 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 	# 4. Place a carried stage coin onto weight scale / coin slot (Lv013, Lv020, Lv041, Lv138)
 	if int(p.get("carried_coins", 0)) > 0:
 		p["carried_coins"] = int(p["carried_coins"]) - 1
+		var coin_x: float = snap_slot_pos.x if ((not moving_horiz) and snap_slot_pos.x > -9000.0) else px_front
+		var coin_y: float = (snap_slot_pos.y + 4.0) if ((not moving_horiz) and snap_slot_pos.x > -9000.0) else (py_foot + 4.0)
 		eng.entities.append({
 			"uuid": "placed_coin_" + str(Time.get_ticks_msec()),
 			"key": "placed_coin_" + str(Time.get_ticks_msec()),
@@ -385,8 +408,8 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 			"placed_weight": true,
 			"weight": 1,
 			"pickup_cd": 0.65,
-			"x": px_front,
-			"y": py_foot + 4.0,
+			"x": coin_x,
+			"y": coin_y,
 			"w": 28.0,
 			"h": 28.0,
 			"layer": eng.active_layer
@@ -408,6 +431,9 @@ static func step_movement_and_actions(
 	if p.is_empty() or bool(p.get("dead", false)):
 		return
 
+	p["battery_locks_bomb"] = bool(props.get("batteryLocksBomb", false))
+	p["carrying_signal_battery"] = (not eng.carrying_item.is_empty() and str(eng.carrying_item.get("t", "")) == "signal_battery")
+
 	if float(p.get("sheathe_cd", 0.0)) > 0.0:
 		p["sheathe_cd"] = maxf(0.0, float(p["sheathe_cd"]) - dt)
 	if float(p.get("antidote_short_window", 0.0)) > 0.0:
@@ -425,7 +451,6 @@ static func step_movement_and_actions(
 
 	var assist_on: bool = eng.save != null and bool(eng.save.assist_mode)
 	var sens: float = clampf(eng.save.sensitivity if eng.save != null else 1.0, 0.5, 1.5)
-	var resp_mul: float = 0.68 + 0.56 * sens
 
 	if bool(inp.get("sheathe_pressed", false)):
 		toggle_sheathe(eng, p)
@@ -437,7 +462,8 @@ static func step_movement_and_actions(
 				toggle_sheathe(eng, p)
 
 	var down_held: bool = bool(inp.get("down", false))
-	p["crouching"] = down_held and bool(p["on_ground"])
+	var up_held: bool = bool(inp.get("up", false))
+	p["crouching"] = (up_held if float(p["grav_dir"]) < 0.0 else down_held) and bool(p["on_ground"])
 
 	# Cancel mid-slash into feint on sudden crouch (Lv130!)
 	if down_held and float(p.get("melee_anim", 0.0)) > 0.06:
@@ -445,9 +471,9 @@ static func step_movement_and_actions(
 		p["melee_anim"] = 0.0
 		p["last_action_tag"] = "feint_slash"
 
-	# Fold/unfold wings in mid-air via down key (Lv133, Lv137, Lv140)
+	# Fold/unfold wings in mid-air via down key (or up key when grav_dir < 0!)
 	if bool(p.get("has_flight", false)) and not bool(p["on_ground"]):
-		p["wings_folded"] = down_held
+		p["wings_folded"] = up_held if float(p["grav_dir"]) < 0.0 else down_held
 	else:
 		p["wings_folded"] = false
 
@@ -510,7 +536,7 @@ static func step_movement_and_actions(
 	else:
 		p["coyote"] = maxf(0.0, float(p["coyote"]) - dt)
 
-	# Mid-air manual ground pound (down_pressed while airborne in 3-jump or pound-enabled stages)
+	# Mid-air manual ground pound (disabled automatically inside trigger_ground_pound when flying!)
 	if not bool(p["on_ground"]) and bool(inp.get("ground_pound_pressed", false)):
 		trigger_ground_pound(eng, p)
 
@@ -549,11 +575,12 @@ static func step_movement_and_actions(
 				eng.unlock_ach("multi_jumper")
 
 				# Lv031: 3rd jump acts as downward ground pound when down is held or tripleJumpDown prop is active!
-				if (int(p["air_jumps_used"]) >= 2 and (down_held or bool(props.get("tripleJumpDown", false)))):
+				var pound_dir_held: bool = up_held if float(p["grav_dir"]) < 0.0 else down_held
+				if (int(p["air_jumps_used"]) >= 2 and (pound_dir_held or bool(props.get("tripleJumpDown", false)))):
 					p["coyote"] = 0.0
 					p["on_ground"] = false
-					trigger_ground_pound(eng, p)
-					return
+					if trigger_ground_pound(eng, p):
+						return
 
 				# Lv014: Double jump horizontal inertia reversal
 				if bool(props.get("doubleJumpInvertVx", false)):
@@ -594,10 +621,7 @@ static func step_movement_and_actions(
 			eng.emit_sfx("jump_air" if is_air else "jump")
 			eng.spawn_particles(float(p["x"]) + 14.0, foot_py, Color("#c084fc") if is_air else Color("#00f5ff"), 8, 0.9)
 
-	# Precision 3-Tier Variable Jump Height with 4-Frame Minimum Hop Floor:
-	# - Any quick tap (1..5 frames / <=85ms): guaranteed ~1.08-tile short hop (clears 1-tile floor spikes, ducks under 2.2-tile ceiling spikes!)
-	# - Medium press (8..13 frames): ~1.7..2.2-tile hop
-	# - Full hold (>=18 frames): ~2.76-tile full jump
+	# Precision 3-Tier Variable Jump Height with 4-Frame Minimum Hop Floor
 	if bool(p["on_ground"]):
 		p["jump_hold_t"] = 0.0
 		p["jump_air_t"] = 0.0
@@ -648,9 +672,11 @@ static func step_movement_and_actions(
 			eng.emit_toast("携带信号电池期间无法投弹！", "CANNOT USE BOMBS WHILE CARRYING BATTERY!", "s2_battery", "#fde047")
 		elif int(p["bombs"]) > 0:
 			p["bombs"] = int(p["bombs"]) - 1
-			if bool(p.get("shop_bomb_pending", false)) and eng.shop != null:
+			if int(p.get("shop_bonus_bombs", 0)) > 0:
+				p["shop_bonus_bombs"] = maxi(0, int(p["shop_bonus_bombs"]) - 1)
+			if (bool(p.get("shop_bomb_pending", false)) or (eng.shop != null and bool(eng.shop.pending_bomb_refund))) and eng.shop != null:
 				p["shop_bomb_pending"] = false
-				eng.shop.mark_used_in_stage("bomb_pack")
+				eng.shop.confirm_bomb_consumed()
 			p["last_action_tag"] = "throw_bomb"
 			eng.spring_impulse_scale(1.12, 0.92)
 			eng.emit_sfx("shoot")

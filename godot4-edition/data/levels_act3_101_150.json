@@ -89,33 +89,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "probe_right_and_respawn_cp1",
-        "target": "lv101_cp_obj_01",
-        "desc": "首次向右探路激活前置检查点并识破草丛记忆追击"
+        "action": "go_left_spin_windmill_red_valve",
+        "target": "lv101_windmill_valve",
+        "desc": "先折返出生点左侧登上x=3.6风车底座拧开红阀门降下右路中段绿管"
       },
       {
         "step": 2,
-        "action": "spin_windmill_valve_shift_shadow",
-        "target": "lv101_windmill_valve",
-        "desc": "折返左路拨动风车阀门改变风向与草丛影子"
+        "action": "hold_gaze_past_stalk_bush_and_lowered_pipe",
+        "target": "lv101_safe_gap_pipe",
+        "desc": "向右推进注视控住x=27.5盯人草（勿贪x=24伪装毒菇），越过已降压的x=34绿管"
       },
       {
         "step": 3,
-        "action": "push_left_crate_plug_bush",
-        "target": "lv101_left_push_crate",
-        "desc": "将左路木箱推入右路草丛槽位堵死追击草"
+        "action": "cross_solid_cloud_and_activate_cp2",
+        "target": "lv101_cp_obj_02",
+        "desc": "斩除伏击刀草顶出强化弹，踏x=45.8实心云过刺沟激活x=52存档桩"
       },
       {
         "step": 4,
-        "action": "pass_plugged_safe_gap",
-        "target": "lv101_safe_gap_pipe",
-        "desc": "穿过右路已降压的安全缝隙抵达风车东侧"
+        "action": "skip_decoy_catapults_ride_true_back_catapult",
+        "target": "lv101_catapult_back",
+        "desc": "绕开x=60.8诱饵反甩夹与假旗，踏上x=80.5真反向弹射木夹飞上浮草高台"
       },
       {
         "step": 5,
-        "action": "back_fling_climb_windmill_rear",
+        "action": "enter_real_flag_from_right_rear",
         "target": "lv101_real_flag",
-        "desc": "踩反向弹射木夹登上高台，从风车背面触碰真旗"
+        "desc": "沿上层浮草台向左绕至风车背面，从右侧背面触碰x=60高空真旗"
       }
     ],
     "logic_graph": [
@@ -510,7 +510,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1361,7 +1361,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1372,7 +1372,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1383,7 +1383,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1468,7 +1468,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1587,7 +1587,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1598,7 +1598,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1669,7 +1669,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1680,7 +1680,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -1691,7 +1691,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -2406,7 +2406,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -2417,7 +2417,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -2816,31 +2816,31 @@
         "step": 1,
         "action": "short_hop_feint_predictive_flower",
         "target": "lv104_flower_pred_1",
-        "desc": "在预判花前原地短促假跳落回原处，诱其咬空后越过"
+        "desc": "在预判花前原地轻点短跳（防撞头顶坏笑砖）诱其扑空后越过，或直接开火清除"
       },
       {
         "step": 2,
         "action": "backwalk_past_facing_flower",
         "target": "lv104_flower_facing_2",
-        "desc": "保持背对方向通过只攻击面朝方向的2号花"
+        "desc": "保持背对方向通过只攻击面朝方向的2号粉花并激活x=32.1存档桩"
       },
       {
         "step": 3,
-        "action": "slash_polite_flower_shadow",
+        "action": "spring_over_polite_flower_spin_valve",
         "target": "lv104_polite_shadow_node",
-        "desc": "借弹簧绕至礼貌花后方挥剑斩击其地面影子阀门降下绿管"
+        "desc": "踩x=36.8弹簧不伤礼貌花拿取x=43.5碎片，落地拧开x=46.8红阀降下绿管"
       },
       {
         "step": 4,
-        "action": "crouch_reverse_jump_through_roots",
-        "target": "lv104_root_ceiling",
-        "desc": "在终段蹲行穿过旗花低矮根拱，再反向起跳登上后侧木阶"
+        "action": "pass_under_root_arch_and_climb_rear_ledge",
+        "target": "lv104_flower_flag_biter",
+        "desc": "绕过x=70.5诱饵伪旗钻过花根石拱，从x=85.2右侧木台回跳绕至守旗花背面"
       },
       {
         "step": 5,
         "action": "claim_flag_behind_corolla",
         "target": "lv104_real_flag",
-        "desc": "从花冠背面平台安全摘取真终点旗"
+        "desc": "从花冠背面平台安全触碰x=79.8真终点旗"
       }
     ],
     "logic_graph": [
@@ -2946,7 +2946,7 @@
       {
         "uuid": "lv104_cp_obj_01",
         "t": "checkpoint",
-        "x": 33.2,
+        "x": 32.1,
         "y": 2.0,
         "s3Fake": false,
         "cpRef": "lv104_cp_01"
@@ -3469,9 +3469,9 @@
       {
         "uuid": "lv104_v54_40_z3_pre_step_stalk",
         "t": "s3_bush",
-        "x": 34.55,
+        "x": 34.4,
         "y": 2.0,
-        "w": 2.0,
+        "w": 1.8,
         "h": 1.35,
         "mode": "stalk_bush"
       },
@@ -4310,7 +4310,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -4365,7 +4365,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -5404,7 +5404,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -5712,33 +5712,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "let_ladybug1_wake_lift_flyboard",
-        "target": "lv107_ladybug_1",
-        "desc": "不攻击1号红瓢虫，引其氮气冲过1号飞板将板面抬起"
+        "action": "sheathe_sword_ride_slipstream_wind",
+        "target": "lv107_slipstream_wind_1",
+        "desc": "全程收刀禁砍瓢虫与反伤草，顺x=12氮气尾流加速助跑"
       },
       {
         "step": 2,
-        "action": "vault_off_flyboard1",
+        "action": "vault_off_flyboard1_to_checkpoint",
         "target": "lv107_flyboard_1",
-        "desc": "顺尾流跳上1号飞板横跃第一道峡谷"
+        "desc": "踏上x=20.5一号弹射飞板飞跃刺沟并激活x=35.2存档桩"
       },
       {
         "step": 3,
-        "action": "lure_ladybug2_rotate_flyboard2_up",
+        "action": "launch_flyboard2_onto_sky_bridge",
         "target": "lv107_flyboard_2_rot",
-        "desc": "引2号红瓢虫追击使尾流将2号飞板旋转朝上，弹上高层石桥"
+        "desc": "二区踩x=51.5二号飞板弹上高层天桥拾取x=57.5记忆碎片"
       },
       {
         "step": 4,
-        "action": "lure_ladybug3_plug_suction_pipe",
-        "target": "lv107_narrow_suction_pipe",
-        "desc": "将3号红瓢虫引向右侧吸管下方撞击阀门塞口，堵死吸力"
+        "action": "open_plug_valve_shut_suction_pipe",
+        "target": "lv107_pipe_plug_valve",
+        "desc": "三区拧开x=84.8塞口红阀关闭上方倒吸管（勿走底层假旗道）"
       },
       {
         "step": 5,
-        "action": "launch_up_to_goal_platform",
+        "action": "launch_final_flyboard_to_goal",
         "target": "lv107_real_flag",
-        "desc": "踩终段朝上飞板跃上高空浮草平台触碰真旗"
+        "desc": "踏上x=89.5终段飞板跃上高空浮草台触碰x=96.5真旗"
       }
     ],
     "logic_graph": [
@@ -7271,7 +7271,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -7282,7 +7282,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -7368,7 +7368,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -8090,7 +8090,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -8126,7 +8126,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -9474,11 +9474,11 @@
         "y": 2.0,
         "w": 1.45,
         "h": 2.2,
-        "pipeGroup": "p111_geyser_active",
+        "pipeGroup": "p111_drain",
         "mode": "rocket",
         "targetH": 1.2,
         "invertSundial": false,
-        "pipe_group": "p111_geyser_active"
+        "pipe_group": "p111_drain"
       },
       {
         "uuid": "lv111_upper_hatch_deck",
@@ -9820,7 +9820,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -9968,7 +9968,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -10022,7 +10022,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -10864,7 +10864,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -11053,7 +11053,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -11357,7 +11357,7 @@
       {
         "uuid": "lv113_cp_obj_01",
         "t": "checkpoint",
-        "x": 30.8,
+        "x": 29.8,
         "y": 2.0,
         "s3Fake": false,
         "cpRef": "lv113_cp_01"
@@ -11610,7 +11610,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -11691,13 +11691,13 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
         "uuid": "lv113_v54_16_bank2_manju",
         "t": "s3_manju",
-        "x": 35.0,
+        "x": 36.6,
         "y": 2.0,
         "mode": "spike_morph"
       },
@@ -11842,7 +11842,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -11934,7 +11934,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -11945,7 +11945,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -12693,7 +12693,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -12729,7 +12729,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -12773,7 +12773,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -12999,7 +12999,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -13677,7 +13677,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -13998,33 +13998,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "push_heavy_crate_anchor_horiz_turf",
-        "target": "lv116_heavy_crate_1",
-        "desc": "将岸边重木箱推上横滑草皮，压稳船身使其贴岸"
+        "action": "spin_side_valve_and_ride_horiz_turf",
+        "target": "lv116_valve_rev_flow",
+        "desc": "推开岸边木箱拧开x=10.2侧红阀降下水道绿管，乘横滑草皮渡河并避开坠砖"
       },
       {
         "step": 2,
-        "action": "spin_side_valve_reverse_current",
-        "target": "lv116_valve_rev_flow",
-        "desc": "登筏前拧动侧红阀反转水流，乘横滑草皮渡过一段水道"
+        "action": "load_coins_onto_weight_scale",
+        "target": "lv116_coin_scale",
+        "desc": "过x=41存档桩拾取配重金币放入x=42.6秤盘架起信号桥"
       },
       {
         "step": 3,
-        "action": "place_coins_on_lift_turf",
-        "target": "lv116_turf_lift_2",
-        "desc": "二段卸下重箱，将轻金币放到升降草皮上抬高平台并拧开高阀"
+        "action": "climb_lift_turf_spin_high_valve",
+        "target": "lv116_valve_s2_gate",
+        "desc": "乘x=46.3升降草皮拿取x=50.2高空碎片，拧开x=50.5高阀降下二区绿管"
       },
       {
         "step": 4,
-        "action": "toss_empty_crate_trigger_drain_turf",
-        "target": "lv116_empty_crate_3",
-        "desc": "三段先把空木箱推落抽底草皮提前触发抽水，再跳上草皮边缘"
+        "action": "vault_via_rim_catapult_over_canal",
+        "target": "lv116_rim_rebound_pad",
+        "desc": "三段越过抽底草皮，踏上x=84.2岸边弹射木夹飞越水渠"
       },
       {
         "step": 5,
-        "action": "rebound_off_turf_rim_to_goal",
+        "action": "clear_guard_plants_and_touch_flag",
         "target": "lv116_real_flag",
-        "desc": "借草皮边缘回弹飞跃最后水渠，清草触碰真终点旗"
+        "desc": "落地清除守旗恶花与草丛，稳步触碰x=103.2真终点旗"
       }
     ],
     "logic_graph": [
@@ -14471,7 +14471,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -14738,7 +14738,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -16295,7 +16295,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -16306,7 +16306,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -16420,7 +16420,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -16431,7 +16431,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -16442,7 +16442,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -16600,7 +16600,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -16827,33 +16827,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "halt_before_flag1_lure_left_flee",
-        "target": "lv119_fleeing_flag_1",
-        "desc": "靠近第一面逃跑旗时立刻停步，诱其向左逃窜撞开1号闸检修口"
+        "action": "halt_before_flee_flag_spin_pump_valve",
+        "target": "lv119_rev_pump_valve",
+        "desc": "诱空降白团落地清除，近1号逃跑旗停步让其左逃，折返拧开x=18.0红阀降管"
       },
       {
         "step": 2,
-        "action": "shut_reverse_pump_in_hatch",
-        "target": "lv119_rev_pump_valve",
-        "desc": "跳上检修口木阶关闭反向水泵，使水渠水流倒转并降下闸管"
+        "action": "dash_past_rising_bricks_to_cp",
+        "target": "lv119_cp_obj_01",
+        "desc": "快步越过两块逆袭升天砖与实心云，激活x=43.2存档桩"
       },
       {
         "step": 3,
-        "action": "slash_mimic_flag_cloth_upstream",
+        "action": "grab_shard_and_slash_mimic_flag",
         "target": "lv119_mimic_flag_2",
-        "desc": "二段面对逆流冲来的拟态旗，挥剑精准斩掉旗布解除威胁"
+        "desc": "二段顶逆风避开三块升天砖拿x=49.5碎片，挥剑斩除x=58.5拟态伪旗"
       },
       {
         "step": 4,
-        "action": "ride_backflow_raft_under_gate3",
+        "action": "ride_backflow_raft_under_stone_arch",
         "target": "lv119_backflow_raft",
-        "desc": "三段踏上倒流草皮筏，从3号闸门石拱下方低位穿过"
+        "desc": "三段踏上x=86.0草皮筏从3号石闸下方低位穿过"
       },
       {
         "step": 5,
         "action": "touch_hidden_real_flag",
         "target": "lv119_real_flag",
-        "desc": "无视最东端假门诱饵旗，触碰3号闸后暗龛内的真终点旗"
+        "desc": "切勿往东追进假门死胡同，直接触碰x=96.8真终点旗"
       }
     ],
     "logic_graph": [
@@ -18594,33 +18594,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "short_hop_spawn_low_log",
-        "target": "lv121_tanuki_master_1",
-        "desc": "不杀忍狸本体，先做短跳并敲击分身生成低木桩推至墙边"
+        "action": "use_tanuki_log_vault_first_wall",
+        "target": "lv121_z1_end_crate",
+        "desc": "全程不杀忍狸真身（忽略上层毒菇假捷径），借替身木桩翻越一区高墙"
       },
       {
         "step": 2,
-        "action": "crouch_spawn_horizontal_log_in_slot",
-        "target": "lv121_horiz_log_slot",
-        "desc": "做下蹲动作让第二个分身化作横木桩嵌入高槽"
+        "action": "cross_solid_cloud_and_tag_cp",
+        "target": "lv121_cp_obj_01",
+        "desc": "清草踏x=32.8实心云过刺沟，激活x=38.8存档桩"
       },
       {
         "step": 3,
-        "action": "climb_logs_onto_wall_top",
-        "target": "lv121_wall_top_2",
-        "desc": "踩低木桩与横槽跃上二区石墙顶部"
+        "action": "grab_shard_and_trigger_high_valve",
+        "target": "lv121_high_clone_switch",
+        "desc": "二区登墙顶拿x=52.0碎片，触发x=55.2高位红阀降下x=59.5封路绿管"
       },
       {
         "step": 4,
-        "action": "swing_sword_atop_wall_press_high_switch",
-        "target": "lv121_high_clone_switch",
-        "desc": "在墙顶挥剑一次，令替身触发高位红阀降下封路绿管"
+        "action": "pass_through_lower_stone_fake_wall",
+        "target": "lv121_sanctum_fake_wall",
+        "desc": "三区不爬毒屋顶假旗，直接穿入x=91.5底层石质假墙"
       },
       {
         "step": 5,
-        "action": "enter_lower_fake_wall_to_real_flag",
+        "action": "touch_sanctum_real_flag",
         "target": "lv121_real_flag",
-        "desc": "三段无视屋顶假旗，穿过底层石质假墙触碰真终点旗"
+        "desc": "在石壁暗室内稳步触碰x=100.5真终点旗"
       }
     ],
     "logic_graph": [
@@ -19323,7 +19323,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -19464,33 +19464,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "walk_through_windward_safe_bushes",
+        "action": "pass_safe_bushes_let_ladybug_mow_thorns",
         "target": "lv122_bush_safe_1",
-        "desc": "观察林间风向，直接穿过顺风摆动的安全草丛"
+        "desc": "穿过顺风安全草丛，站树枝等红瓢虫铲除逆风反伤草（切勿挥剑硬砍）"
       },
       {
         "step": 2,
-        "action": "lure_ladybug_to_mow_upwind_bushes",
-        "target": "lv122_ladybug_clear_1",
-        "desc": "跳上树枝引红瓢虫冲过逆风藏刀草将其自行清除，切勿挥剑硬砍"
+        "action": "skip_bait_pad_launch_true_catapult",
+        "target": "lv122_catapult_vine_1",
+        "desc": "过x=39.8存档桩跳过前置假飞板，踩x=51.2真飞板升空拿取x=53.5碎片"
       },
       {
         "step": 3,
-        "action": "trigger_catapult_sever_high_vine_lock",
+        "action": "open_high_vine_valve_lower_pipe",
         "target": "lv122_vine_lock_valve",
-        "desc": "在树干旁触发反向弹射夹，让弹片斩断高处藤锁落下藤桥"
+        "desc": "触开x=53.5高处红阀降下x=67.5绿管，在空中急刹避开藤桥尾二次飞板"
       },
       {
         "step": 4,
-        "action": "cross_vine_bridge_and_clear_end_trail",
-        "target": "lv122_vine_bridge_1",
-        "desc": "踏过落下的藤桥，在终段再借2号瓢虫扫清逆风草"
+        "action": "clear_poison_spring_and_crouch_slash_root",
+        "target": "lv122_final_root_bush",
+        "desc": "三区越过林间毒泉并借2号瓢虫清道，下蹲斩除x=101.5出口前末丛草"
       },
       {
         "step": 5,
-        "action": "crouch_slash_final_bush_root_for_flag",
+        "action": "claim_real_exit_flag",
         "target": "lv122_real_flag",
-        "desc": "下蹲只斩断出口前最后一丛草的根部，露出真终点旗"
+        "desc": "稳步上前触碰x=105.0真终点旗"
       }
     ],
     "logic_graph": [
@@ -20094,7 +20094,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -21075,7 +21075,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -21249,9 +21249,9 @@
       {
         "uuid": "lv123_v54_48_z3_under_ledge_spk",
         "t": "spikes",
-        "x": 109.55,
+        "x": 108.6,
         "y": 2.0,
-        "w": 1.4
+        "w": 1.2
       },
       {
         "uuid": "lv123_v54_49_z3_under_ledge_trophy",
@@ -23099,7 +23099,7 @@
         "w": 1.75,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -24670,7 +24670,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -24853,7 +24853,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -24978,7 +24978,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -24989,7 +24989,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -25000,7 +25000,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -26365,33 +26365,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "move_without_attack_trigger_valve1",
+        "action": "sheathe_sword_trigger_valve1",
         "target": "lv129_shadow_valve_1",
-        "desc": "第一段收剑纯走位跃过木台，触动1号红阀绳降下首根绿管"
+        "desc": "一段收剑低跳躲避刃云与地面圆锯，触动x=18.5的1号红阀降下首根绿管"
       },
       {
         "step": 2,
-        "action": "crouch_tunnel_open_upper_valve2",
-        "target": "lv129_shadow_valve_2",
-        "desc": "第二段钻过低矮石梁触发高位2号红阀，打开中段绿管"
+        "action": "tag_cp_and_collect_mid_shard",
+        "target": "lv129_shard_obj_01",
+        "desc": "激活x=39.8存档桩拿取x=44.8碎片（若贪上层金币染毒需5.5秒内踩解毒垫）"
       },
       {
         "step": 3,
-        "action": "short_hop_left_bait_shadow_into_baffle",
-        "target": "lv129_baffle_wall",
-        "desc": "第三段在石挡板前做一次向左短跳，诱使追击残影撞上挡板"
+        "action": "crouch_under_beam_open_valve2",
+        "target": "lv129_shadow_valve_2",
+        "desc": "第二段下蹲钻过低矮石梁触动x=52.0的2号红阀降下中段绿管"
       },
       {
         "step": 4,
-        "action": "sprint_right_trigger_valve3",
+        "action": "use_time_bubble_baffle_open_valve3",
         "target": "lv129_shadow_valve_3",
-        "desc": "趁影子撞板停顿迅速向右冲刺撞响3号红阀"
+        "desc": "第三段借石挡板与时间泡错位甩开追击残影，冲刺触动x=93.0的3号红阀"
       },
       {
         "step": 5,
-        "action": "sheathe_sword_glide_through_shadow_queue",
+        "action": "sheathe_sword_sprint_to_real_flag",
         "target": "lv129_real_flag",
-        "desc": "全程收剑不攻击穿过终段影子队列，直达真终点旗"
+        "desc": "越过x=106礼貌花全程收剑冲线，触碰x=109.5真终点旗"
       }
     ],
     "logic_graph": [
@@ -26740,7 +26740,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -26751,7 +26751,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -26762,7 +26762,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -26909,7 +26909,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -26920,7 +26920,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -26931,7 +26931,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -27015,7 +27015,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -27070,7 +27070,7 @@
         "uuid": "lv129_v54_c5_37",
         "t": "saw_track",
         "x": 101.8,
-        "y": 6.0,
+        "y": 7.15,
         "dx": 3.2,
         "dy": 0.0,
         "speed": 2.3
@@ -27079,22 +27079,22 @@
         "uuid": "lv129_v54_c5_38",
         "t": "cloud",
         "x": 100.4,
-        "y": 7.8,
+        "y": 8.95,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
         "uuid": "lv129_v54_c5_39",
         "t": "cloud",
         "x": 104.2,
-        "y": 7.8,
+        "y": 8.95,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -27552,7 +27552,7 @@
       {
         "uuid": "lv130_spring_l",
         "t": "spring",
-        "x": 53.0,
+        "x": 52.2,
         "y": 2.0
       },
       {
@@ -27610,7 +27610,7 @@
       {
         "uuid": "lv130_boss_kage_tanuki",
         "t": "s3_boss",
-        "x": 61.5,
+        "x": 58.8,
         "y": 6.0,
         "w": 2.4,
         "h": 2.6,
@@ -27775,7 +27775,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -27786,7 +27786,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -27883,7 +27883,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28018,7 +28018,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28029,7 +28029,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28040,7 +28040,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28051,7 +28051,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28148,7 +28148,7 @@
       {
         "uuid": "lv130_v54_c5_48",
         "t": "heat_vent",
-        "x": 56.2,
+        "x": 53.6,
         "y": 2.0,
         "w": 1.6
       },
@@ -28551,7 +28551,7 @@
       {
         "uuid": "lv131_cp_obj_02",
         "t": "checkpoint",
-        "x": 60.0,
+        "x": 58.6,
         "y": 4.0,
         "s3Fake": false,
         "cpRef": "lv131_cp_02"
@@ -28731,7 +28731,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28742,7 +28742,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28874,7 +28874,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -28965,7 +28965,7 @@
       {
         "uuid": "lv131_v54_c5_32",
         "t": "mimic_chest",
-        "x": 58.5,
+        "x": 61.6,
         "y": 4.0,
         "mode": "ambush"
       },
@@ -29018,7 +29018,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -29138,7 +29138,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -29169,7 +29169,7 @@
       {
         "uuid": "lv131_v54_c5_56",
         "t": "cool_pad",
-        "x": 61.5,
+        "x": 59.8,
         "y": 4.0,
         "w": 1.5
       },
@@ -29303,33 +29303,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "hide_under_cooling_stone_drop_heat",
-        "target": "lv132_cool_shade_roof_1",
-        "desc": "先躲进冷却石阴影降低热量，切勿连续开枪升温"
+        "action": "cool_down_on_shade_ice_pad",
+        "target": "lv132_cool_pad_1",
+        "desc": "一段跳过热喷口踏上x=9.8石棚冰垫降温，切勿连续开枪升温"
       },
       {
         "step": 2,
-        "action": "bait_sun1_dive_into_heat_vent",
+        "action": "ride_heat_vent_updraft_open_valve1",
         "target": "lv132_vent_valve_1",
-        "desc": "不攻击太阳，诱1号太阳俯冲掠过热风口并借气流触动红阀"
+        "desc": "乘x=18.5热风口上升气流触动x=19.5红阀降下1号绿管"
       },
       {
         "step": 3,
-        "action": "reflect_heat_glare_blind_sun2",
-        "target": "lv132_sun_blind_mirror",
-        "desc": "二段借热风口与斜镜将热浪反射至2号太阳使其短暂失明，开启闸阀"
+        "action": "dodge_sun_dive_open_blind_valve",
+        "target": "lv132_valve_blind_gate",
+        "desc": "二段在2号冰棚避暑拿x=46.5碎片，触发x=55.2红阀降下x=61.5绿管"
       },
       {
         "step": 4,
-        "action": "climb_cooling_stone_shatter_bolt",
+        "action": "shatter_sunglasses_bolt_claim_glide_wing",
         "target": "lv132_sunglasses_bolt",
-        "desc": "三段趁失明登上冷却石顶，一击打碎太阳墨镜的固定螺栓"
+        "desc": "三段登冷却石顶击碎x=89.5螺栓并顶开x=92.2飞翼箱"
       },
       {
         "step": 5,
-        "action": "glide_above_to_real_flag",
+        "action": "glide_across_sky_ice_deck_to_goal",
         "target": "lv132_real_flag",
-        "desc": "顶出飞翼从高空滑翔至右上方浮草台夺取真旗"
+        "desc": "经x=95.2空中冰台向右上滑翔登上浮草台触碰x=105.5真旗（勿坠底层假旗区）"
       }
     ],
     "logic_graph": [
@@ -30463,7 +30463,7 @@
       {
         "uuid": "lv133_cp_obj_01",
         "t": "checkpoint",
-        "x": 37.0,
+        "x": 36.0,
         "y": 3.6,
         "s3Fake": false,
         "cpRef": "lv133_cp_01"
@@ -30667,7 +30667,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30678,7 +30678,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30793,7 +30793,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30804,7 +30804,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30815,7 +30815,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30826,7 +30826,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30837,7 +30837,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30848,7 +30848,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30859,7 +30859,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30910,7 +30910,7 @@
       {
         "uuid": "lv133_v54_c3_26",
         "t": "s3_flower",
-        "x": 42.8,
+        "x": 43.4,
         "y": 3.6,
         "mode": "predictive"
       },
@@ -30956,7 +30956,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30967,7 +30967,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -30989,7 +30989,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -31000,7 +31000,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -31011,7 +31011,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -31042,7 +31042,7 @@
       {
         "uuid": "lv133_v54_c5_40",
         "t": "s3_mimic_flag",
-        "x": 35.55,
+        "x": 40.8,
         "y": 3.6,
         "mode": "decoy"
       },
@@ -31117,9 +31117,9 @@
       {
         "uuid": "lv133_v54_c5_49",
         "t": "s3_bush",
-        "x": 38.55,
+        "x": 38.4,
         "y": 3.6,
-        "w": 1.8,
+        "w": 1.6,
         "mode": "reflect_clip"
       },
       {
@@ -31737,7 +31737,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -31835,7 +31835,7 @@
         "uuid": "lv134_v54_c3_17",
         "t": "saw_track",
         "x": 48.8,
-        "y": 5.0,
+        "y": 6.15,
         "dx": 3.8,
         "dy": 0.0,
         "speed": 2.1
@@ -31848,7 +31848,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -31859,7 +31859,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -31941,7 +31941,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -32003,7 +32003,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -33776,7 +33776,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -33930,7 +33930,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -33984,7 +33984,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -34032,7 +34032,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -34357,33 +34357,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "insert_clapboard1_behind_fan",
-        "target": "lv137_clapboard_1",
-        "desc": "在顺风岛稳住步伐除草，将1号木夹板插至中央风扇背面分流风向"
+        "action": "brake_in_tailwind_clear_blade_bushes",
+        "target": "lv137_bush_tail_1",
+        "desc": "一岛顺风反拉刹步低跳清除两丛刀草（防撞头顶坏笑砖），激活x=35.2存档桩"
       },
       {
         "step": 2,
-        "action": "shoot_upwind_switch_rotate_fan",
+        "action": "shoot_upwind_valve_shut_suction_pipe",
         "target": "lv137_upwind_fan_switch",
-        "desc": "二段用强化弹顶风射响逆风侧红阀，令风扇旋转半圈并关吸管"
+        "desc": "二岛推箱挡逆风射响x=46.5红阀关闭x=58.5倒吸管并降下绿管"
       },
       {
         "step": 3,
-        "action": "fold_profile_vault_headwind_pit",
+        "action": "vault_catapult_grab_sky_shard",
         "target": "lv137_fold_vault_pad",
-        "desc": "借飞板与收翼低阻姿态跃过逆风断崖与矮管"
+        "desc": "踏上x=48.2弹射木夹拾取x=46.8高空碎片并飞跃逆风断崖"
       },
       {
         "step": 4,
-        "action": "place_clapboard2_under_cloud_wind_shadow",
-        "target": "lv137_clapboard_2",
-        "desc": "三段将2号木夹板垫于云层下方，挡住高空狂风形成无风风影区"
+        "action": "shoot_brake_node_cross_gale_conveyors",
+        "target": "lv137_brake_switch_node",
+        "desc": "中段射击x=76.2制动节点平稳通过三重狂风履带"
       },
       {
         "step": 5,
-        "action": "walk_wind_shadow_to_goal",
+        "action": "skip_back_catapult_touch_real_flag",
         "target": "lv137_real_flag",
-        "desc": "沿云下风影走廊平稳清草，触碰真终点旗"
+        "desc": "终段借木桥跳过反甩木夹清除守门刀草，触碰x=138.0真终点旗"
       }
     ],
     "logic_graph": [
@@ -34861,7 +34861,7 @@
         "uuid": "lv137_v54_c1_07",
         "t": "saw_track",
         "x": 19.2,
-        "y": 6.2,
+        "y": 7.2,
         "dx": 3.2,
         "dy": 0.0,
         "speed": 2.2
@@ -35411,33 +35411,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "skip_greed_bridge_knock_two_empty_crates",
-        "target": "lv138_empty_box_l1",
-        "desc": "不踩下层超载金币桥，踩弹簧走上层石道打落两只空木箱"
+        "action": "spring_to_upper_spans_bait_twin_drop_hammers",
+        "target": "lv138_spring_up_z1",
+        "desc": "踩x=7.2弹簧走上层石梁（勿踩下层金币桥），诱落双下坠重石锤后翻越"
       },
       {
         "step": 2,
-        "action": "push_empty_crates_onto_left_pan",
+        "action": "load_weight_2_onto_left_scale_pan",
         "target": "lv138_scale_pan_left",
-        "desc": "将两只空木箱推对称重门左侧秤盘"
+        "desc": "清掉前厅宝箱怪拿护盾与强化弹，在x=34.8左秤盘卸盾（或投2枚配重币）达2重开左门"
       },
       {
         "step": 3,
-        "action": "mirror_reflect_blast_upper_sky_vault",
+        "action": "bankshot_angled_mirror_blast_sky_vault",
         "target": "lv138_vault_mirror",
-        "desc": "站木台射击高空斜镜绕过金币挡墙，引爆奖杯炸开上层金库"
+        "desc": "站x=39.8高台斜射x=46.75高空镜引爆奖杯破开金库（保留右盘3枚配重币不动维持开右门）"
       },
       {
         "step": 4,
-        "action": "leave_three_coins_on_right_pan_open_gate",
-        "target": "lv138_scale_release_valve",
-        "desc": "保留右秤盘上的三枚配重金币不拾取，调出左右一格重量差开启称重闸"
+        "action": "spin_release_valve_and_shoot_z3_sundial",
+        "target": "lv138_sundial_z3",
+        "desc": "拧开x=57.5红阀降管并躲过管后双石锤，过存档桩后射击x=79.5日晷凝固阴阳云"
       },
       {
         "step": 5,
-        "action": "cross_empty_crate_bridge_to_goal",
+        "action": "cross_upper_spans_and_pistons_to_goal",
         "target": "lv138_real_flag",
-        "desc": "三段拨正日晷沿上层空箱桥跨越云渊，登岸触碰真终点旗"
+        "desc": "沿上层高桥穿飞锯（触毒可在白花或x=98.4解毒垫净化），卡双活塞节拍触碰x=107真旗"
       }
     ],
     "logic_graph": [
@@ -36084,7 +36084,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -36617,33 +36617,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "push_surface_stone_crate_to_overlap",
-        "target": "lv139_surface_stone_crate",
-        "desc": "表层遇石墙前先将石箱推至两层重叠坐标，压稳里层木桥机关"
+        "action": "ignore_lie_sign_shift_layers_past_saws",
+        "target": "lv139_sign_dual",
+        "desc": "一段无视欺诈路牌，交替切换表里双层躲开半空圆锯过桥"
       },
       {
         "step": 2,
-        "action": "shift_to_inner_cross_wood_bridge",
-        "target": "lv139_inner_wood_bridge_1",
-        "desc": "切换至里层踏稳木桥穿过表层石墙，在重叠落点切回表层"
+        "action": "toxin_sprint_shift_past_dove_cut_wire",
+        "target": "lv139_dove_wire_surface",
+        "desc": "二段表层吃毒穿毒雾门、切里层收剑避白鸽过墙，切回表层解毒并斩断x=44.5控制线"
       },
       {
         "step": 3,
-        "action": "cut_dove_wire_on_surface_layer",
-        "target": "lv139_dove_wire_surface",
-        "desc": "二区切里层越过石障但收剑避白鸽，切回表层挥剑斩断假鸽控制线并开红阀"
+        "action": "claim_shard_and_spin_dual_gate_valve",
+        "target": "lv139_valve_dual_gate",
+        "desc": "拿取x=44.5碎片并拧开x=50.5红阀降下x=55.5双界绿管"
       },
       {
         "step": 4,
-        "action": "alternate_layers_across_sky_bridges",
-        "target": "lv139_inner_wood_bridge_3",
-        "desc": "三区观察半透明落点影子，交替切换里木桥与表石岛跨越云渊"
+        "action": "cross_dual_belts_bounce_inner_rear_spring",
+        "target": "lv139_rear_spring_inner",
+        "desc": "过双层履带与三次切层云渊，在里层绕过伪旗踩x=139.5右侧弹簧升空"
       },
       {
         "step": 5,
-        "action": "approach_real_flag_from_surface_rear",
+        "action": "shift_to_surface_touch_real_flag_from_rear",
         "target": "lv139_real_flag",
-        "desc": "在里层绕过表层伪旗登上后侧木阶，切回表层从背面触碰真旗"
+        "desc": "在高空切回表层从右侧背面安全触碰x=132.7真终点旗"
       }
     ],
     "logic_graph": [
@@ -37080,7 +37080,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true,
         "layer": 1
       },
@@ -37197,7 +37197,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true,
         "layer": 0
       },
@@ -37227,7 +37227,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true,
         "layer": 1
       },
@@ -37235,7 +37235,7 @@
         "uuid": "lv139_v54_c3_20",
         "t": "saw_track",
         "x": 80.8,
-        "y": 5.7,
+        "y": 6.85,
         "dx": 3.6,
         "dy": 0.0,
         "speed": 2.1,
@@ -37249,7 +37249,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true,
         "layer": 0
       },
@@ -37336,7 +37336,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true,
         "layer": 1
       },
@@ -37348,7 +37348,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true,
         "layer": 0
       },
@@ -37360,7 +37360,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true,
         "layer": 1
       },
@@ -37387,7 +37387,7 @@
       {
         "uuid": "lv139_v54_c5_34",
         "t": "mimic_chest",
-        "x": 138.95,
+        "x": 136.5,
         "y": 2.0,
         "layer": 0,
         "mode": "ambush"
@@ -37899,8 +37899,8 @@
       {
         "uuid": "lv140_cracked_reflect_cloud",
         "t": "s3_cloud",
-        "x": 55.2,
-        "y": 5.4,
+        "x": 56.2,
+        "y": 6.0,
         "w": 2.4,
         "h": 1.15,
         "mode": "safe_plat",
@@ -38346,7 +38346,7 @@
         "uuid": "lv140_v54_c5_33",
         "t": "saw_track",
         "x": 54.8,
-        "y": 7.2,
+        "y": 8.6,
         "dx": 3.6,
         "dy": 0.0,
         "speed": 1.95
@@ -38362,7 +38362,7 @@
       {
         "uuid": "lv140_v54_c5_35",
         "t": "heat_vent",
-        "x": 60.6,
+        "x": 57.2,
         "y": 2.0,
         "w": 1.6
       },
@@ -38719,33 +38719,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "stand_behind_sundial_split_sun_locks",
-        "target": "lv141_sundial_shade_pillar",
-        "desc": "先贴近日晷石柱背光面，让追影太阳与锁体太阳分离目标"
+        "action": "cool_in_shade_shoot_sundial1_toxin_sprint",
+        "target": "lv141_sundial_1",
+        "desc": "一段在x=11.8冰垫降温后射x=15.0一号日晷，携毒菇冲破毒雾门入石檐解毒"
       },
       {
         "step": 2,
-        "action": "shoot_sundial_make_twin_suns_chase",
-        "target": "lv141_sundial_1",
-        "desc": "射击日晷球扭转影子方向，令两颗太阳互相追逐交错"
+        "action": "trigger_slow_clock_cross_narrow_bridge",
+        "target": "lv141_watch_window",
+        "desc": "过x=41.2存档桩触发x=45.5慢放钟穿过外廊窄桥与飞锯"
       },
       {
         "step": 3,
-        "action": "cross_first_beam_and_narrow_bridge",
-        "target": "lv141_narrow_bridge_1",
-        "desc": "趁双日交错窗口越过第一道光束闸与外廊窄桥"
+        "action": "shoot_sundial2_claim_shard_and_cure",
+        "target": "lv141_sundial_2",
+        "desc": "射击x=60.0二号日晷拿取x=60.2碎片，完成东岛第二段5.5秒入阴解毒"
       },
       {
         "step": 4,
-        "action": "angle_gallery_mirror_strike_pedestals",
+        "action": "bankshot_gallery_mirror_spin_pedestal_valve",
         "target": "lv141_gallery_mirror",
-        "desc": "在外廊登木台射击旋转镜面，将日光折向两座太阳底座"
+        "desc": "三段登木台斜射x=92.85外廊镜并开启x=92.3底座红阀降下光束闸管"
       },
       {
         "step": 5,
-        "action": "enter_sanctum_while_suns_extinguished",
+        "action": "pass_sanctum_eaves_touch_real_flag",
         "target": "lv141_real_flag",
-        "desc": "趁双日短暂熄灭越过光束交汇处，踏入曜金圣殿终点"
+        "desc": "经终审石檐冰垫避开双日俯冲，触碰x=110.5曜金圣殿真旗"
       }
     ],
     "logic_graph": [
@@ -39369,7 +39369,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -39717,33 +39717,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "probe_four_corners_light_border",
-        "target": "lv142_q1_tr_corner",
-        "desc": "先敲击首座九宫阵四角问号砖拿取护盾与强化弹，确认亮边规则"
+        "action": "claim_corner_gear_and_bump_bottom_right_qblock",
+        "target": "lv142_q1_br_unlock",
+        "desc": "首座九宫阵取左上盾与右上强化弹（勿顶正中陷阱砖），只顶右下角x=18.0解锁砖开1号门"
       },
       {
         "step": 2,
-        "action": "avoid_center_monster_copy_block",
-        "target": "lv142_q1_center_trap",
-        "desc": "切勿敲击九宫正中记忆砖，避免复制错误输入放出陷阱怪"
+        "action": "toxin_sprint_through_z2_poison_fog_door",
+        "target": "lv142_v54_c2_18",
+        "desc": "过x=41.2存档桩翻越下坠石，吃x=57.0毒菇冲开x=62.4毒雾门并在x=67.6解毒垫净化"
       },
       {
         "step": 3,
-        "action": "project_mirror_unlock_bottom_right",
-        "target": "lv142_q1_br_unlock",
-        "desc": "借左上镜面把灯光投向右下角，顶响右下解锁砖打开1号玄关门"
+        "action": "bump_atrium_upper_belt_qblock",
+        "target": "lv142_atrium_corner_q",
+        "desc": "中庭乘x=76.2弹簧登上高空履带，避开飞锯顶响x=84.0解锁砖开启中庭门"
       },
       {
         "step": 4,
-        "action": "bump_four_edges_in_reverse_order",
+        "action": "bump_final_matrix_top_edge_unlock_qblock",
         "target": "lv142_q_edge_top_unlock",
-        "desc": "终阵按门图反序依次顶响下、左、右、上四个边格问号砖"
+        "desc": "终阵借两侧弹簧升空（切勿触碰中心格），精准顶响顶边正中x=116.2,y=11.2解锁砖开门"
       },
       {
         "step": 5,
-        "action": "idle_under_center_open_nine_grid_gate",
+        "action": "time_final_pistons_to_real_flag",
         "target": "lv142_real_flag",
-        "desc": "不敲中心格（让中心复制空输入），穿过开启的九宫大门夺取真旗"
+        "desc": "穿过开启的九宫大门卡节拍越过终段活塞，在x=136.7触碰真旗"
       }
     ],
     "logic_graph": [
@@ -40373,7 +40373,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -40384,7 +40384,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -40581,7 +40581,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -40592,7 +40592,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -40603,7 +40603,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -40739,7 +40739,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -40750,7 +40750,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -41573,7 +41573,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -41584,7 +41584,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -41632,7 +41632,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -41643,7 +41643,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -41782,7 +41782,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -41793,7 +41793,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -42714,7 +42714,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -42861,7 +42861,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -42900,7 +42900,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -42911,7 +42911,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -43848,7 +43848,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -43859,7 +43859,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -44005,7 +44005,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -44081,7 +44081,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -44092,7 +44092,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -44483,33 +44483,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "bait_ladybug_ram_flower_split_manju",
-        "target": "lv146_eco_ladybug",
-        "desc": "不击杀任何萌物：跃上木台引红瓢虫冲向粉花，借花粉使白团子分离"
+        "action": "cross_high_wire_pacifist_pass_gate1",
+        "target": "lv146_pacifist_gate_1",
+        "desc": "一段走高空钢丝桥零击杀越过三萌物，穿过x=33.5和平门与树冠双履带"
       },
       {
         "step": 2,
-        "action": "let_mole_wrench_pop_tanuki_clone",
-        "target": "lv146_eco_mole",
-        "desc": "二区从木桥越过鼹鼠，让扳手惊出忍狸替身木桩"
+        "action": "grab_shard_and_shoot_dusk_sundial",
+        "target": "lv146_eco_sundial",
+        "desc": "二区过x=71.5存档桩拿x=86.8碎片，不惊动白鸽射击x=89.7日晷"
       },
       {
         "step": 3,
-        "action": "press_sundial_switch_enter_dusk",
+        "action": "spin_dusk_valve_and_toxin_sprint_fog_door",
         "target": "lv146_eco_sundial_valve",
-        "desc": "借木桩触发日晷与暮相红阀，降下中段绿管"
+        "desc": "拧开x=92.7暮相红阀降管，吃x=99.0毒菇穿毒雾门并在白花或x=111.4解毒垫净化"
       },
       {
         "step": 4,
-        "action": "bait_dusk_sun_strike_eco_machine",
-        "target": "lv146_eco_chain_core",
-        "desc": "三区躲进石棚诱使暮相烈日俯冲引燃生态连锁机核心破甲"
+        "action": "cool_in_bunker_break_armor_cut_main_cable",
+        "target": "lv146_eco_main_cable",
+        "desc": "三区在x=118.2石棚避暑诱爆生态核心破甲，斩断x=129.8主电缆并开x=132.9总阀"
       },
       {
         "step": 5,
-        "action": "pull_main_cable_claim_goal",
+        "action": "pass_final_pipe_claim_real_flag",
         "target": "lv146_real_flag",
-        "desc": "上前斩拔生态机主电缆并触发断电阀，越过终管夺取真旗"
+        "desc": "越过已降下的x=136.7终管，稳步触碰x=142.7真终点旗"
       }
     ],
     "logic_graph": [
@@ -45091,7 +45091,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45102,7 +45102,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45113,7 +45113,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45124,7 +45124,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45147,7 +45147,7 @@
         "uuid": "lv146_v54_c2_15",
         "t": "saw_track",
         "x": 39.2,
-        "y": 4.2,
+        "y": 5.35,
         "dx": 4.2,
         "dy": 0.0,
         "speed": 1.9
@@ -45169,7 +45169,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45180,7 +45180,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45219,7 +45219,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45300,7 +45300,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45311,7 +45311,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45417,7 +45417,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45428,7 +45428,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -45457,7 +45457,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -46102,7 +46102,7 @@
       {
         "uuid": "lv147_cp_obj_02",
         "t": "checkpoint",
-        "x": 65.8,
+        "x": 64.6,
         "y": 2.0,
         "s3Fake": false,
         "cpRef": "lv147_cp_02"
@@ -46461,7 +46461,7 @@
       {
         "uuid": "lv147_v54_c3_15",
         "t": "mimic_chest",
-        "x": 68.05,
+        "x": 67.2,
         "y": 2.0,
         "mode": "ambush"
       },
@@ -46477,7 +46477,7 @@
         "uuid": "lv147_v54_c3_17",
         "t": "saw_track",
         "x": 75.6,
-        "y": 5.4,
+        "y": 6.55,
         "dx": 3.8,
         "dy": 0.0,
         "speed": 2.15
@@ -46616,7 +46616,7 @@
       {
         "uuid": "lv147_v54_c5_33",
         "t": "s3_manju",
-        "x": 70.0,
+        "x": 79.4,
         "y": 2.0,
         "mode": "spike_morph"
       },
@@ -48810,7 +48810,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -48840,7 +48840,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -48869,7 +48869,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -48880,7 +48880,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -49101,7 +49101,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -49207,7 +49207,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -49251,7 +49251,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -49262,7 +49262,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50102,9 +50102,9 @@
       {
         "uuid": "lv150_throne_step_l",
         "t": "solid",
-        "x": 143.9,
+        "x": 142.5,
         "y": 2.0,
-        "w": 2.0,
+        "w": 1.9,
         "h": 1.0,
         "skin": "wood"
       },
@@ -50357,7 +50357,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50368,7 +50368,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50450,7 +50450,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50623,7 +50623,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50634,7 +50634,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50645,7 +50645,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50690,7 +50690,7 @@
       {
         "uuid": "lv150_v54_c5_44",
         "t": "heat_vent",
-        "x": 142.0,
+        "x": 137.3,
         "y": 2.0,
         "w": 1.5
       },
@@ -50704,7 +50704,7 @@
       {
         "uuid": "lv150_v54_c5_46",
         "t": "heat_vent",
-        "x": 152.8,
+        "x": 144.8,
         "y": 2.0,
         "w": 1.8
       },
@@ -50776,7 +50776,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50787,7 +50787,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50798,7 +50798,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {
@@ -50809,7 +50809,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "brittleCore": true
       },
       {

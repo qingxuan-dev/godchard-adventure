@@ -49,38 +49,38 @@
       "startJumps": 1
     },
     "hint_tiers": {
-      "light": "所有红蓝菜单按钮与高台SKIP/AUTO按钮都是诱饵（顶上还藏着防跳隐形砖）；多座长角假存档碑与连环压顶锤必须远距开火净化、抓间隙快穿。",
-      "medium": "无视全部诱饵按钮（勿盲跳顶金币防撞隐形砖），断CABLE-01拿强化；远距净化沿途假存档碑并躲开连环压顶锤，跳斩404标题栏、点亮SAFE-GND断电弧，后段识破真假玻璃桥与假旗前机械手，进后台点亮SYS-EXIT夺真旗。",
+      "light": "【反套路真解】开局完全松开双手静立 2.5 秒不按任何按键，即可直接完成 POST 开机自检解锁全关安全捷径！若走常规闯关，所有红蓝菜单按钮与高台 SKIP/AUTO 全是诱饵，长角假存档碑须远距开火净化。",
+      "medium": "双解路线：①【POST 静立捷径】进场完全不动等待 2.5 秒通过开机自检，全关信号闸门与 x=32 信号桥直接开启，仅需点亮 SAFE-GND 关电弧、走 x=86 左真玻璃桥并越过 x=97.5 逃跑砖与 x=107 假旗即达真旗；②【常规硬闯】无视全部诱饵钮，断 CABLE-01 拿强化弹、远距净化假存档碑点亮 BOOT-OK，跳击 404 弹窗 TITLE-BAR 与 SAFE-GND，后段进后台打 SYS-EXIT 夺真旗。",
       "full": [
-        "① 开局切勿踩地面或高台任何诱饵按钮，也别在假按钮正上方盲跳贪金币（防撞隐形砖落回假钮），越过x=16地刺走到报错窗前。",
-        "② 跳斩或射击切断CABLE-01开启护门，顶开基座拿强化火力，在安全距离开火净化x=27.5长角假存档碑并点亮BOOT-OK架桥过渊。",
-        "③ 中段穿过全息伪墙时避开新增假存档碑与连环压顶锤，借踏板跳击404弹窗顶部TITLE-BAR，随后点亮SAFE-GND关闭地面电弧。",
-        "④ 后段跨越x=86真假玻璃桥（左真右假）与x=97.5逃跑砖，弹反或跃过x=105.6巴掌机械手并挥剑破除x=107拟态假旗。",
-        "⑤ 穿过后台闸门击中SYS-EXIT（x=114.5）打开最后一道门，稳步触碰x=118.5真实出口旗。"
+        "① 【反套路真解·2.5秒静立捷径】开局完全松手不按任何方向、跳跃或攻击键静立 2.5 秒，触发「开机自检通过」一键开启全关信号闸门并架好 x=32 信号桥！（若已按键则走常规线：无视所有诱饵按钮，越过 x=16 地刺前往报错窗）。",
+        "② 【前段推进】走捷径可直接穿过已开护门；走常规线需跳斩或射击切断 CABLE-01 开门拿强化火力，在安全距离开火净化 x=27.5 长角假存档碑并点亮 BOOT-OK 架桥过渊。",
+        "③ 【中段404与电弧】穿过全息伪墙时避开假存档碑与连环压顶锤；常规线借踏板跳击 404 弹窗顶部 TITLE-BAR，随后无论哪条路线均点亮 SAFE-GND 关闭地面电弧。",
+        "④ 【后段玻璃桥与假旗】跨越 x=86 真假玻璃桥（左真右假）与 x=97.5 逃跑砖，弹反或跃过 x=105.6 巴掌机械手并挥剑破除 x=107 拟态假旗。",
+        "⑤ 【终点后台】穿过后台闸门（常规线需击中 x=114.5 的 SYS-EXIT 开终门，静立自检线终门已直接敞开），稳步触碰 x=118.5 真实出口旗。"
       ],
-      "light_en": "Every red/blue menu button and upper SKIP/AUTO button is a lethal decoy (with hidden blocks overhead); purify horned fake-save monuments from range and dash through the yo-yo crushers.",
-      "medium_en": "Ignore all decoy buttons (avoid blind jumps under bait coins), sever CABLE-01 for firepower, purify fake-save monuments from afar, hit the 404 TITLE-BAR and SAFE-GND to cut the floor arc, cross the real left glass panel, parry the hand before the mimic flag, and hit SYS-EXIT.",
+      "light_en": "[Anti-Troll True Solution] Release all controls and stand completely still for 2.5s at spawn to pass the POST self-test and unlock the shortcut gates! On the standard route, every red/blue menu and SKIP/AUTO button is a decoy and horned fake-save monuments must be purified from range.",
+      "medium_en": "Dual Routes: (A) [2.5s Hands-Off POST Shortcut] Touch zero buttons for 2.5s on entry to pass the boot self-test—all signal gates and the x=32 bridge unlock automatically; just hit SAFE-GND to cut the floor arc, cross the real left glass at x=86, and clear the x=97.5 fleeing brick and x=107 mimic flag! (B) [Standard Route] Ignore decoy buttons, sever CABLE-01 for firepower, purify fake saves, hit BOOT-OK, 404 TITLE-BAR, SAFE-GND, and SYS-EXIT to reach x=118.5.",
       "full_en": [
-        "1. Ignore every ground and upper decoy menu button at spawn (don't blind-jump for bait coins under hidden blocks), hop the x=16 spikes, and approach the error popup.",
-        "2. Jump-slash or shoot CABLE-01 to open the guard gate, hit the pedestal block for upgraded firepower, purify the x=27.5 horned fake-save monument from range, and light BOOT-OK to deploy the bridge.",
-        "3. Pass the holographic fake wall while dodging extra fake-save monuments and sequential crushers, use the step to hit TITLE-BAR atop the 404 popup, and activate SAFE-GND to shut off the floor electric arc.",
-        "4. Cross the x=86 glass bridge (left real, right fake) and x=97.5 fleeing brick, parry or vault the x=105.6 slap hand, and slash away the x=107 mimic flag.",
-        "5. Enter the backend gate, hit SYS-EXIT (x=114.5) to open the final door, and touch the real exit flag at x=118.5."
+        "1. [Anti-Troll True Solution: 2.5s Hands-Off POST] At spawn, release every button and stand completely still for 2.5s to pass the POST self-test, automatically opening all signal gates and deploying the x=32 bridge! (If you already moved, ignore all decoy buttons and hop the x=16 spikes).",
+        "2. [Zone 1] Shortcut players can walk straight through the open gates; on the standard route, slash/shoot CABLE-01 for upgraded firepower, purify the x=27.5 horned fake-save monument from range, and light BOOT-OK.",
+        "3. [Mid 404 & Floor Arc] Pass the holographic fake wall while dodging extra fake-save monuments and crushers; hit TITLE-BAR atop the 404 popup if needed, then activate SAFE-GND to shut off the floor electric arc.",
+        "4. [Glass Bridge & Mimic Flag] Cross the x=86 glass bridge (left real, right fake) and x=97.5 fleeing brick, parry or vault the x=105.6 slap hand, and slash away the x=107 mimic flag.",
+        "5. [Backend Exit] Pass the backend gate (hit SYS-EXIT at x=114.5 on the standard route; already open via POST self-test) and touch the real exit flag at x=118.5."
       ]
     },
     "hintSteps": [
-      "① 开局切勿踩地面或高台任何诱饵按钮，也别在假按钮正上方盲跳贪金币（防撞隐形砖落回假钮），越过x=16地刺走到报错窗前。",
-      "② 跳斩或射击切断CABLE-01开启护门，顶开基座拿强化火力，在安全距离开火净化x=27.5长角假存档碑并点亮BOOT-OK架桥过渊。",
-      "③ 中段穿过全息伪墙时避开新增假存档碑与连环压顶锤，借踏板跳击404弹窗顶部TITLE-BAR，随后点亮SAFE-GND关闭地面电弧。",
-      "④ 后段跨越x=86真假玻璃桥（左真右假）与x=97.5逃跑砖，弹反或跃过x=105.6巴掌机械手并挥剑破除x=107拟态假旗。",
-      "⑤ 穿过后台闸门击中SYS-EXIT（x=114.5）打开最后一道门，稳步触碰x=118.5真实出口旗。"
+      "① 【反套路真解·2.5秒静立捷径】开局完全松手不按任何方向、跳跃或攻击键静立 2.5 秒，触发「开机自检通过」一键开启全关信号闸门并架好 x=32 信号桥！（若已按键则走常规线：无视所有诱饵按钮，越过 x=16 地刺前往报错窗）。",
+      "② 【前段推进】走捷径可直接穿过已开护门；走常规线需跳斩或射击切断 CABLE-01 开门拿强化火力，在安全距离开火净化 x=27.5 长角假存档碑并点亮 BOOT-OK 架桥过渊。",
+      "③ 【中段404与电弧】穿过全息伪墙时避开假存档碑与连环压顶锤；常规线借踏板跳击 404 弹窗顶部 TITLE-BAR，随后无论哪条路线均点亮 SAFE-GND 关闭地面电弧。",
+      "④ 【后段玻璃桥与假旗】跨越 x=86 真假玻璃桥（左真右假）与 x=97.5 逃跑砖，弹反或跃过 x=105.6 巴掌机械手并挥剑破除 x=107 拟态假旗。",
+      "⑤ 【终点后台】穿过后台闸门（常规线需击中 x=114.5 的 SYS-EXIT 开终门，静立自检线终门已直接敞开），稳步触碰 x=118.5 真实出口旗。"
     ],
     "hintStepsEn": [
-      "1. Ignore every ground and upper decoy menu button at spawn (don't blind-jump for bait coins under hidden blocks), hop the x=16 spikes, and approach the error popup.",
-      "2. Jump-slash or shoot CABLE-01 to open the guard gate, hit the pedestal block for upgraded firepower, purify the x=27.5 horned fake-save monument from range, and light BOOT-OK to deploy the bridge.",
-      "3. Pass the holographic fake wall while dodging extra fake-save monuments and sequential crushers, use the step to hit TITLE-BAR atop the 404 popup, and activate SAFE-GND to shut off the floor electric arc.",
-      "4. Cross the x=86 glass bridge (left real, right fake) and x=97.5 fleeing brick, parry or vault the x=105.6 slap hand, and slash away the x=107 mimic flag.",
-      "5. Enter the backend gate, hit SYS-EXIT (x=114.5) to open the final door, and touch the real exit flag at x=118.5."
+      "1. [Anti-Troll True Solution: 2.5s Hands-Off POST] At spawn, release every button and stand completely still for 2.5s to pass the POST self-test, automatically opening all signal gates and deploying the x=32 bridge! (If you already moved, ignore all decoy buttons and hop the x=16 spikes).",
+      "2. [Zone 1] Shortcut players can walk straight through the open gates; on the standard route, slash/shoot CABLE-01 for upgraded firepower, purify the x=27.5 horned fake-save monument from range, and light BOOT-OK.",
+      "3. [Mid 404 & Floor Arc] Pass the holographic fake wall while dodging extra fake-save monuments and crushers; hit TITLE-BAR atop the 404 popup if needed, then activate SAFE-GND to shut off the floor electric arc.",
+      "4. [Glass Bridge & Mimic Flag] Cross the x=86 glass bridge (left real, right fake) and x=97.5 fleeing brick, parry or vault the x=105.6 slap hand, and slash away the x=107 mimic flag.",
+      "5. [Backend Exit] Pass the backend gate (hit SYS-EXIT at x=114.5 on the standard route; already open via POST self-test) and touch the real exit flag at x=118.5."
     ],
     "hintIllust": "hint_ill_signal",
     "checkpoints": [],
@@ -93,33 +93,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "wait_post_failure_without_pressing_buttons",
+        "action": "hands_off_2p5s_post_self_test_or_skip_decoys",
         "target": "lv051_post_fail_popup",
-        "note": "进入后不按任何按钮等待自动检测失败弹窗"
+        "note": "开局完全松手静立2.5秒直接完成POST开机自检解锁全闸门捷径（或无视诱饵钮走常规线）"
       },
       {
         "step": 2,
-        "action": "cut_occluding_cable_and_claim_sword",
+        "action": "cut_occluding_cable_and_claim_firepower",
         "target": "lv051_post_cable",
-        "note": "切断遮挡电缆并领取墙内破魔剑"
+        "note": "常规线切断CABLE-01领取强化弹（静立自检线护门已直接开启）"
       },
       {
         "step": 3,
         "action": "purify_fake_save_from_safe_distance",
         "target": "lv051_pushable_fake_save",
-        "note": "远距离射击或挥剑净化长角假存档碑以解锁闸门与信号桥"
+        "note": "远距开火净化长角假存档碑并穿过x=32信号桥"
       },
       {
         "step": 4,
-        "action": "jump_and_slash_404_title_bar_from_top",
+        "action": "hit_404_title_bar_and_safe_gnd",
         "target": "lv051_popup_404_title_bar",
-        "note": "跳起从窗口顶部斩断404弹窗标题栏"
+        "note": "越过404弹窗（常规线击中顶部TITLE-BAR）并点亮SAFE-GND关闭地面电弧"
       },
       {
         "step": 5,
-        "action": "enter_backend_channel_and_activate_exit",
+        "action": "cross_left_glass_and_touch_real_exit",
         "target": "lv051_real_flag",
-        "note": "进入后台通道启动真实出口旗"
+        "note": "踏x=86左真玻璃与x=97.5逃跑砖，斩除假旗后进后台触碰x=118.5真旗"
       }
     ],
     "logic_graph": [
@@ -646,11 +646,11 @@
       {
         "uuid": "lv051_v54_m1_11",
         "t": "s2_enemy",
-        "x": 25.4,
+        "x": 24.5,
         "y": 2.0,
         "kind": "drone",
         "minX": 23.6,
-        "maxX": 26.8
+        "maxX": 25.6
       },
       {
         "uuid": "lv051_v54_m1_12",
@@ -706,7 +706,7 @@
       {
         "uuid": "lv051_v54_m2_18",
         "t": "fake_save",
-        "x": 52.0,
+        "x": 50.2,
         "y": 2.0
       },
       {
@@ -882,8 +882,8 @@
       {
         "uuid": "lv051_v54_m3_38",
         "t": "fake_save",
-        "x": 96.2,
-        "y": 4.8
+        "x": 95.4,
+        "y": 3.8
       },
       {
         "uuid": "lv051_v54_m3_39",
@@ -1689,7 +1689,7 @@
         "uuid": "lv052_v54_m1_10",
         "t": "shy_brick",
         "x": 44.0,
-        "y": 6.85,
+        "y": 4.65,
         "w": 2.6,
         "h": 0.8,
         "mode": "shy"
@@ -1698,7 +1698,7 @@
         "uuid": "lv052_v54_m1_11",
         "t": "shy_brick",
         "x": 48.2,
-        "y": 6.85,
+        "y": 4.65,
         "w": 2.6,
         "h": 0.8,
         "mode": "stare"
@@ -1707,7 +1707,7 @@
         "uuid": "lv052_v54_m1_12",
         "t": "coin",
         "x": 49.0,
-        "y": 7.95,
+        "y": 5.65,
         "placeable": true
       },
       {
@@ -1993,7 +1993,7 @@
         "uuid": "lv052_v54_m3_44",
         "t": "fake_plat",
         "x": 141.0,
-        "y": 2.0,
+        "y": 1.2,
         "w": 2.4,
         "h": 0.6
       },
@@ -2009,14 +2009,14 @@
         "uuid": "lv052_v54_m3_46",
         "t": "coin",
         "x": 141.8,
-        "y": 3.0,
+        "y": 2.0,
         "placeable": true
       },
       {
         "uuid": "lv052_v54_m3_47",
         "t": "shy_brick",
         "x": 137.8,
-        "y": 1.8,
+        "y": 0.8,
         "w": 2.4,
         "h": 0.8,
         "mode": "shy"
@@ -2491,7 +2491,7 @@
       {
         "uuid": "lv053_ground_bait_flag",
         "t": "mimic_flag",
-        "x": 112.0,
+        "x": 114.0,
         "y": 2.0,
         "mode": "flee_off",
         "fake": true
@@ -2852,7 +2852,7 @@
         "uuid": "lv053_v54_m3_37",
         "t": "coin",
         "x": 114.2,
-        "y": 2.6,
+        "y": 3.6,
         "placeable": true
       },
       {
@@ -2960,6 +2960,18 @@
         "t": "flower",
         "x": 25.0,
         "y": -3.0
+      },
+      {
+        "uuid": "lv053_v56_antidote_ground_end",
+        "t": "antidote_pad",
+        "x": 112.8,
+        "y": 2.0
+      },
+      {
+        "uuid": "lv053_v56_antidote_stair_mid",
+        "t": "antidote_pad",
+        "x": 103.5,
+        "y": 7.4
       }
     ],
     "pitfall_signature": "reverse_magnet_chain_bomb_rain_betray_spring_toxin_bait",
@@ -3421,17 +3433,17 @@
       {
         "uuid": "lv054_v54_m1_10",
         "t": "solid",
-        "x": 16.0,
-        "y": 8.4,
-        "w": 4.0,
+        "x": 4.8,
+        "y": 4.8,
+        "w": 3.0,
         "h": 0.6,
         "skin": "cyber"
       },
       {
         "uuid": "lv054_v54_m1_11",
         "t": "coin",
-        "x": 17.5,
-        "y": 9.2,
+        "x": 5.9,
+        "y": 5.6,
         "placeable": true
       },
       {
@@ -4314,7 +4326,7 @@
         "y": 3.8,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "w": 1.8
       },
       {
@@ -4448,7 +4460,7 @@
         "y": 6.4,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "w": 1.8
       },
       {
@@ -5769,7 +5781,7 @@
       {
         "uuid": "lv057_solid_18",
         "t": "solid",
-        "x": 57.0,
+        "x": 57.4,
         "y": 2.4,
         "w": 2.0,
         "h": 0.6,
@@ -6226,7 +6238,7 @@
         "uuid": "lv057_v54_m3_31",
         "t": "solid",
         "x": 91.2,
-        "y": 5.0,
+        "y": 3.85,
         "w": 3.0,
         "h": 0.6,
         "skin": "steel"
@@ -6235,7 +6247,7 @@
         "uuid": "lv057_v54_m3_32",
         "t": "fake_plat",
         "x": 94.8,
-        "y": 5.0,
+        "y": 3.85,
         "w": 2.0,
         "h": 0.6
       },
@@ -6243,7 +6255,7 @@
         "uuid": "lv057_v54_m3_33",
         "t": "coin",
         "x": 95.3,
-        "y": 5.8,
+        "y": 4.65,
         "placeable": true
       },
       {
@@ -6404,6 +6416,12 @@
         "y": 5.2,
         "w": 1.8,
         "h": 0.6
+      },
+      {
+        "uuid": "lv057_v56_antidote_mid_relay",
+        "t": "antidote_pad",
+        "x": 56.5,
+        "y": 2.0
       }
     ],
     "pitfall_signature": "echo_shatter_dual_sync_gates_fake_coin_toxin_bait",
@@ -6457,18 +6475,18 @@
     },
     "hint_tiers": {
       "light": "抱起电池就会锁死投弹键（误抱按↓放下）！先登左侧x=11.4阶梯拿炸弹喂饱x=21.2贪嘴宝箱怪炸断首道电网，再返回抱起电池推进。",
-      "medium": "① 先别抱x=7.8电池（误抱按↓放下），登x=11.4→14.2高台拿x=15.4炸弹投喂x=21.2宝箱怪直接炸断x=50首道电网（或走x=34绝缘管点亮SPIT-TRIG返程）；② 回头抱起x=7.8电池过x=50，经x=75.8踏板上y=5.8分拣上层点亮x=78.4的SORT-OFF关二道电弧；③ 越过禁弹走廊逃跑砖与滑锯，将电池插入x=134.9终端槽开门夺旗。",
+      "medium": "① 先别抱x=7.8电池（误抱按↓放下），登x=11.4→14.2高台拿x=15.4炸弹投喂x=21.2宝箱怪直接炸断x=50首道电网（或踏入x=34绝缘传送门点亮SPIT-TRIG返程）；② 回头抱起x=7.8电池过x=50，经x=75.8踏板上y=5.8分拣上层点亮x=78.4的SORT-OFF关二道电弧；③ 越过禁弹走廊逃跑砖与滑锯，将电池插入x=134.9终端槽开门夺旗。",
       "full": [
-        "① 开局先别抱x=7.8信号电池（误抱按【↓】放下，带电禁止投弹），先登x=11.4→14.2阶梯拾取x=15.4炸弹，投喂x=21.2贪嘴宝箱怪直接炸断x=50首道高压电网（或空手钻x=34绝缘管点亮x=66.5的SPIT-TRIG后经x=62.8返程门回起点）。",
+        "① 开局先别抱x=7.8信号电池（误抱按【↓】放下，带电禁止投弹），先登x=11.4→14.2阶梯拾取x=15.4炸弹，投喂x=21.2贪嘴宝箱怪直接炸断x=50首道高压电网（或空手踏入x=34绝缘传送门点亮x=66.5的SPIT-TRIG后经x=62.8返程门回起点）。",
         "② 返回抱起x=7.8信号电池（此时投弹键锁定），向右越过无害开盖宝箱、x=24.4地刺与x=26.8逃跑砖（切勿贪吃x=29.3高台毒饵，误吃踩x=37.6解毒台），激活x=42存档点并穿过x=50已断电区。",
         "③ 携带电池登上x=70→72.5高台顺路拾取x=74记忆碎片，在分拣区经x=75.8踏板跃上y=5.8上层传送带点亮x=78.4的SORT-OFF，关闭x=102.5第二道分拣电弧。",
         "④ 穿越x=109..133禁弹走廊时提防x=110.2与x=122.8两处移动逃跑砖、x=113地刺与x=115.8地面滑锯（借助x=120.4相位踏板跨越，勿贪x=116.6高台毒饵，误吃踩x=127.6解毒台），跳过x=130.5机械跳虫。",
         "⑤ 将信号电池插入x=134.9终端电池槽（熄灭x=139.9终末电网并开启x=144.9大门），跳过门后x=146地刺触碰x=150.4真旗过关。"
       ],
       "light_en": "Carrying the battery locks bomb throwing (press Down to drop it)! Climb the x=11.4 steps first to grab a bomb and feed the x=21.2 greedy Mimic Chest to blow the first grid, then return for the battery.",
-      "medium_en": "1) Leave the x=7.8 battery first (press Down if grabbed), climb x=11.4->14.2 for the x=15.4 bomb, and feed the x=21.2 Mimic Chest to blow the x=50 grid (or take the x=34 pipe to hit SPIT-TRIG and warp back); 2) Return for the x=7.8 battery, cross x=50, and climb via x=75.8 to the y=5.8 belt to hit SORT-OFF at x=78.4; 3) Clear the fleeing bricks and floor saw to slot the battery at x=134.9.",
+      "medium_en": "1) Leave the x=7.8 battery first (press Down if grabbed), climb x=11.4->14.2 for the x=15.4 bomb, and feed the x=21.2 Mimic Chest to blow the x=50 grid (or step into the x=34 insulated portal to hit SPIT-TRIG and warp back); 2) Return for the x=7.8 battery, cross x=50, and climb via x=75.8 to the y=5.8 belt to hit SORT-OFF at x=78.4; 3) Clear the fleeing bricks and floor saw to slot the battery at x=134.9.",
       "full_en": [
-        "1. Do NOT grab the x=7.8 signal battery at spawn (press Down to drop it if grabbed—carrying it locks bomb throwing); climb the x=11.4->14.2 steps to grab the x=15.4 bomb and feed the x=21.2 greedy Mimic Chest to blow out the x=50 high-voltage grid (or take the x=34 insulated pipe to hit SPIT-TRIG at x=66.5 and warp back via x=62.8).",
+        "1. Do NOT grab the x=7.8 signal battery at spawn (press Down to drop it if grabbed—carrying it locks bomb throwing); climb the x=11.4->14.2 steps to grab the x=15.4 bomb and feed the x=21.2 greedy Mimic Chest to blow out the x=50 high-voltage grid (or step into the x=34 insulated portal to hit SPIT-TRIG at x=66.5 and warp back via x=62.8).",
         "2. Return and pick up the x=7.8 signal battery (bomb throwing is now locked), jump past the harmless opened chest, x=24.4 spikes, and x=26.8 fleeing pit brick (skip the x=29.3 poison bait or cure at x=37.6), hit the x=42 checkpoint, and cross the disabled x=50 grid.",
         "3. Carry the battery up the x=70->72.5 steps to collect the x=74 memory shard, then use the x=75.8 step in the sorting zone to reach the y=5.8 upper belt and trigger SORT-OFF at x=78.4, disabling the x=102.5 sorting arc.",
         "4. Navigate the x=109..133 no-bomb corridor past the x=110.2 and x=122.8 fleeing pit bricks, x=113 spikes, and x=115.8 floor saw (use the x=120.4 phase perch and ignore the x=116.6 high poison bait, or cure at x=127.6), then hop over the x=130.5 mech hopper.",
@@ -6476,14 +6494,14 @@
       ]
     },
     "hintSteps": [
-      "① 开局先别抱x=7.8信号电池（误抱按【↓】放下，带电禁止投弹），先登x=11.4→14.2阶梯拾取x=15.4炸弹，投喂x=21.2贪嘴宝箱怪直接炸断x=50首道高压电网（或空手钻x=34绝缘管点亮x=66.5的SPIT-TRIG后经x=62.8返程门回起点）。",
+      "① 开局先别抱x=7.8信号电池（误抱按【↓】放下，带电禁止投弹），先登x=11.4→14.2阶梯拾取x=15.4炸弹，投喂x=21.2贪嘴宝箱怪直接炸断x=50首道高压电网（或空手踏入x=34绝缘传送门点亮x=66.5的SPIT-TRIG后经x=62.8返程门回起点）。",
       "② 返回抱起x=7.8信号电池（此时投弹键锁定），向右越过无害开盖宝箱、x=24.4地刺与x=26.8逃跑砖（切勿贪吃x=29.3高台毒饵，误吃踩x=37.6解毒台），激活x=42存档点并穿过x=50已断电区。",
       "③ 携带电池登上x=70→72.5高台顺路拾取x=74记忆碎片，在分拣区经x=75.8踏板跃上y=5.8上层传送带点亮x=78.4的SORT-OFF，关闭x=102.5第二道分拣电弧。",
       "④ 穿越x=109..133禁弹走廊时提防x=110.2与x=122.8两处移动逃跑砖、x=113地刺与x=115.8地面滑锯（借助x=120.4相位踏板跨越，勿贪x=116.6高台毒饵，误吃踩x=127.6解毒台），跳过x=130.5机械跳虫。",
       "⑤ 将信号电池插入x=134.9终端电池槽（熄灭x=139.9终末电网并开启x=144.9大门），跳过门后x=146地刺触碰x=150.4真旗过关。"
     ],
     "hintStepsEn": [
-      "1. Do NOT grab the x=7.8 signal battery at spawn (press Down to drop it if grabbed—carrying it locks bomb throwing); climb the x=11.4->14.2 steps to grab the x=15.4 bomb and feed the x=21.2 greedy Mimic Chest to blow out the x=50 high-voltage grid (or take the x=34 insulated pipe to hit SPIT-TRIG at x=66.5 and warp back via x=62.8).",
+      "1. Do NOT grab the x=7.8 signal battery at spawn (press Down to drop it if grabbed—carrying it locks bomb throwing); climb the x=11.4->14.2 steps to grab the x=15.4 bomb and feed the x=21.2 greedy Mimic Chest to blow out the x=50 high-voltage grid (or step into the x=34 insulated portal to hit SPIT-TRIG at x=66.5 and warp back via x=62.8).",
       "2. Return and pick up the x=7.8 signal battery (bomb throwing is now locked), jump past the harmless opened chest, x=24.4 spikes, and x=26.8 fleeing pit brick (skip the x=29.3 poison bait or cure at x=37.6), hit the x=42 checkpoint, and cross the disabled x=50 grid.",
       "3. Carry the battery up the x=70->72.5 steps to collect the x=74 memory shard, then use the x=75.8 step in the sorting zone to reach the y=5.8 upper belt and trigger SORT-OFF at x=78.4, disabling the x=102.5 sorting arc.",
       "4. Navigate the x=109..133 no-bomb corridor past the x=110.2 and x=122.8 fleeing pit bricks, x=113 spikes, and x=115.8 floor saw (use the x=120.4 phase perch and ignore the x=116.6 high poison bait, or cure at x=127.6), then hop over the x=130.5 mech hopper.",
@@ -6508,7 +6526,7 @@
         "step": 2,
         "action": "return_and_pick_up_signal_battery",
         "target": "lv058_main_battery",
-        "note": "返回抱起x=7.8信号电池（此时投弹键锁定），越过前段机关穿过x=50已断电区（亦保留钻x=34绝缘管点亮x=66.5 SPIT-TRIG双解备份）"
+        "note": "返回抱起x=7.8信号电池（此时投弹键锁定），越过前段机关穿过x=50已断电区（亦保留踏入x=34绝缘传送门点亮x=66.5 SPIT-TRIG双解备份）"
       },
       {
         "step": 3,
@@ -6915,7 +6933,7 @@
         "uuid": "lv058_v54_m1_11",
         "t": "solid",
         "x": 44.6,
-        "y": 5.4,
+        "y": 3.85,
         "w": 2.4,
         "h": 0.6,
         "skin": "steel"
@@ -7148,7 +7166,7 @@
         "uuid": "lv058_v54_m3_38",
         "t": "fake_plat",
         "x": 47.6,
-        "y": 5.8,
+        "y": 4.1,
         "w": 2.0,
         "h": 0.6
       },
@@ -7156,7 +7174,7 @@
         "uuid": "lv058_v54_m3_39",
         "t": "coin",
         "x": 48.2,
-        "y": 6.6,
+        "y": 4.9,
         "placeable": true
       },
       {
@@ -7956,7 +7974,7 @@
         "uuid": "lv059_v54_m3_34",
         "t": "fake_plat",
         "x": 39.2,
-        "y": 5.4,
+        "y": 4.2,
         "w": 2.0,
         "h": 0.6
       },
@@ -7964,7 +7982,7 @@
         "uuid": "lv059_v54_m3_35",
         "t": "coin",
         "x": 39.8,
-        "y": 6.2,
+        "y": 4.9,
         "placeable": true
       },
       {
@@ -7979,17 +7997,17 @@
       {
         "uuid": "lv059_v54_m3_37",
         "t": "solid",
-        "x": 78.2,
-        "y": 6.4,
-        "w": 2.6,
+        "x": 80.8,
+        "y": 3.9,
+        "w": 2.4,
         "h": 0.6,
         "skin": "cyber"
       },
       {
         "uuid": "lv059_v54_m3_38",
         "t": "coin",
-        "x": 79.0,
-        "y": 7.2,
+        "x": 81.6,
+        "y": 4.7,
         "placeable": true
       },
       {
@@ -8020,16 +8038,16 @@
       {
         "uuid": "lv059_v54_m3_42",
         "t": "cloud",
-        "x": 89.2,
-        "y": 6.4,
+        "x": 90.2,
+        "y": 3.9,
         "w": 1.8,
         "subType": "solid"
       },
       {
         "uuid": "lv059_v54_m3_43",
         "t": "coin",
-        "x": 89.8,
-        "y": 7.4,
+        "x": 90.7,
+        "y": 4.9,
         "placeable": true
       },
       {
@@ -8633,7 +8651,7 @@
         "y": 4.8,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "w": 1.8
       },
       {
@@ -9409,7 +9427,7 @@
         "uuid": "lv061_coin_2",
         "t": "coin",
         "x": 92.0,
-        "y": 3.2,
+        "y": 2.8,
         "placeable": true
       },
       {
@@ -9632,7 +9650,7 @@
         "uuid": "lv061_v54_m3_21",
         "t": "invis",
         "x": 86.8,
-        "y": 4.4,
+        "y": 6.4,
         "w": 1.4,
         "stepReveal": false
       },
@@ -9650,7 +9668,7 @@
         "uuid": "lv061_v54_m3_23",
         "t": "invis",
         "x": 93.2,
-        "y": 4.4,
+        "y": 6.4,
         "w": 1.4,
         "stepReveal": false
       },
@@ -9668,7 +9686,7 @@
         "uuid": "lv061_v54_m3_25",
         "t": "solid",
         "x": 98.2,
-        "y": 5.35,
+        "y": 3.9,
         "w": 2.8,
         "h": 0.6,
         "skin": "steel"
@@ -9778,25 +9796,25 @@
       {
         "uuid": "lv061_v54_m3_38",
         "t": "solid",
-        "x": 88.5,
-        "y": 7.6,
-        "w": 3.2,
+        "x": 86.4,
+        "y": 3.9,
+        "w": 2.6,
         "h": 0.6,
         "skin": "cyber"
       },
       {
         "uuid": "lv061_v54_m3_39",
         "t": "coin",
-        "x": 89.8,
-        "y": 8.4,
+        "x": 87.3,
+        "y": 4.7,
         "placeable": true
       },
       {
         "uuid": "lv061_v54_m3_40",
         "t": "solid",
-        "x": 94.5,
-        "y": 7.6,
-        "w": 3.2,
+        "x": 92.2,
+        "y": 3.9,
+        "w": 3.0,
         "h": 0.6,
         "skin": "cyber"
       },
@@ -9811,7 +9829,7 @@
         "uuid": "lv061_v54_m3_42",
         "t": "cloud",
         "x": 78.5,
-        "y": 4.8,
+        "y": 3.8,
         "w": 1.8,
         "subType": "solid"
       },
@@ -9819,21 +9837,21 @@
         "uuid": "lv061_v54_m3_43",
         "t": "coin",
         "x": 79.0,
-        "y": 5.8,
+        "y": 4.8,
         "placeable": true
       },
       {
         "uuid": "lv061_v54_m3_44",
         "t": "poison_item",
         "x": 99.6,
-        "y": 5.95,
+        "y": 4.5,
         "respawnOnReset": true
       },
       {
         "uuid": "lv061_v54_m3_45",
         "t": "coin",
         "x": 100.4,
-        "y": 6.15,
+        "y": 4.7,
         "placeable": true
       },
       {
@@ -12891,7 +12909,7 @@
         "uuid": "lv065_v54_m2_14",
         "t": "solid",
         "x": 66.2,
-        "y": 5.9,
+        "y": 3.9,
         "w": 3.0,
         "h": 0.6,
         "skin": "cyber"
@@ -12900,7 +12918,7 @@
         "uuid": "lv065_v54_m2_15",
         "t": "coin",
         "x": 67.4,
-        "y": 6.7,
+        "y": 4.7,
         "placeable": true
       },
       {
@@ -13123,7 +13141,7 @@
         "uuid": "lv065_v54_m3_42",
         "t": "s2_enemy",
         "x": 67.5,
-        "y": 7.9,
+        "y": 5.9,
         "kind": "drone",
         "minX": 64.5,
         "maxX": 71.0
@@ -13132,7 +13150,7 @@
         "uuid": "lv065_v54_m3_43",
         "t": "fake_plat",
         "x": 98.5,
-        "y": 5.4,
+        "y": 4.2,
         "w": 2.0,
         "h": 0.6
       },
@@ -13140,7 +13158,7 @@
         "uuid": "lv065_v54_m3_44",
         "t": "coin",
         "x": 99.0,
-        "y": 6.2,
+        "y": 4.9,
         "placeable": true
       },
       {
@@ -13706,7 +13724,7 @@
         "uuid": "lv066_v54_m2_14",
         "t": "solid",
         "x": 62.0,
-        "y": 6.4,
+        "y": 4.9,
         "w": 3.4,
         "h": 0.6,
         "skin": "cyber"
@@ -13715,7 +13733,7 @@
         "uuid": "lv066_v54_m2_15",
         "t": "s2_enemy",
         "x": 63.4,
-        "y": 7.0,
+        "y": 5.5,
         "kind": "turret",
         "dir": -1,
         "period": 2.8,
@@ -13735,7 +13753,7 @@
         "uuid": "lv066_v54_m2_17",
         "t": "solid",
         "x": 71.8,
-        "y": 6.4,
+        "y": 4.9,
         "w": 3.4,
         "h": 0.6,
         "skin": "cyber"
@@ -13744,7 +13762,7 @@
         "uuid": "lv066_v54_m2_18",
         "t": "coin",
         "x": 73.0,
-        "y": 7.2,
+        "y": 5.6,
         "placeable": true
       },
       {
@@ -13919,7 +13937,7 @@
         "uuid": "lv066_v54_m3_38",
         "t": "fake_plat",
         "x": 66.5,
-        "y": 6.4,
+        "y": 4.9,
         "w": 2.0,
         "h": 0.6
       },
@@ -13927,14 +13945,14 @@
         "uuid": "lv066_v54_m3_39",
         "t": "coin",
         "x": 67.0,
-        "y": 7.2,
+        "y": 5.6,
         "placeable": true
       },
       {
         "uuid": "lv066_v54_m3_40",
         "t": "s2_enemy",
         "x": 75.5,
-        "y": 7.4,
+        "y": 6.0,
         "kind": "drone",
         "minX": 72.0,
         "maxX": 79.0
@@ -14162,7 +14180,7 @@
       {
         "id": "lg_067_chest_bomb_crack_v52",
         "trigger_uuid": "lv067_blind_box_crate",
-        "event": "on_kill",
+        "event": "on_swallow_bomb_detonate",
         "target_uuid": "boss",
         "action": "bomb_cracked_armor",
         "bossEvent": "bomb_cracked_armor",
@@ -16334,7 +16352,7 @@
         "y": 13.2,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "w": 1.8
       },
       {
@@ -16358,7 +16376,7 @@
         "y": 13.2,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "w": 1.8
       },
       {
@@ -16692,6 +16710,12 @@
         "x": 129.6,
         "y": 5.2,
         "placeable": true
+      },
+      {
+        "uuid": "lv069_v56_antidote_top_relay",
+        "t": "antidote_pad",
+        "x": 54.0,
+        "y": 11.4
       }
     ],
     "pitfall_signature": "three_lane_siege_sky_poison_blade_cloud_mimic_ambush",
@@ -17391,7 +17415,7 @@
       {
         "uuid": "lv070_v54_m3_23",
         "t": "spikes",
-        "x": 72.2,
+        "x": 75.2,
         "y": 2.0,
         "w": 1.1,
         "ceil": false
@@ -18055,7 +18079,7 @@
       {
         "uuid": "lv071_v54_m1_08",
         "t": "electric_arc",
-        "x": 23.2,
+        "x": 24.2,
         "y": 2.0,
         "w": 1.8,
         "h": 0.8,
@@ -18064,7 +18088,7 @@
       {
         "uuid": "lv071_v54_m1_09",
         "t": "solid",
-        "x": 22.8,
+        "x": 23.8,
         "y": 4.2,
         "w": 2.6,
         "h": 0.6,
@@ -19971,7 +19995,7 @@
         "y": 4.4,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "w": 1.8,
         "layer": 1
       },
@@ -20985,7 +21009,7 @@
         "uuid": "lv074_v54_m2_16",
         "t": "solid",
         "x": 74.0,
-        "y": 5.9,
+        "y": 3.95,
         "w": 2.8,
         "h": 0.6,
         "skin": "steel",
@@ -21270,7 +21294,7 @@
         "uuid": "lv074_v54_m3_46",
         "t": "cloud",
         "x": 69.0,
-        "y": 5.4,
+        "y": 3.8,
         "w": 1.8,
         "subType": "solid",
         "layer": 0
@@ -21279,7 +21303,7 @@
         "uuid": "lv074_v54_m3_47",
         "t": "coin",
         "x": 69.6,
-        "y": 6.4,
+        "y": 4.8,
         "placeable": true,
         "layer": 0
       },
@@ -21356,7 +21380,7 @@
         "uuid": "lv074_v54_m3_55",
         "t": "glass_panel",
         "x": 65.8,
-        "y": 4.6,
+        "y": 4.0,
         "w": 2.2,
         "h": 0.6,
         "real": true,
@@ -21366,7 +21390,7 @@
         "uuid": "lv074_v54_m3_56",
         "t": "coin",
         "x": 66.5,
-        "y": 5.4,
+        "y": 4.8,
         "placeable": true,
         "layer": 1
       },
@@ -21981,7 +22005,7 @@
         "y": 3.8,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "w": 1.8,
         "layer": 1
       },
@@ -22990,7 +23014,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -23016,7 +23040,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -23162,7 +23186,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -23181,7 +23205,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -23224,7 +23248,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -23243,7 +23267,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -23319,7 +23343,7 @@
         "w": 1.5,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -24211,19 +24235,19 @@
     },
     "hint_tiers": {
       "light": "地面金色伪装弹簧会把人直接顶进头顶剧毒暗刃云！左右两堵鬼打墙本身就是红蓝错误码钥匙。",
-      "medium": "切勿踩伪装背叛弹簧！先撞x=8左假墙拿RED码、再穿中段假墙迷廊撞x=76右假墙拿BLUE码；回x=46乘巴掌手上屋顶输码切背景层进传送门，门后跳过x=126.5背叛弹簧夺旗。",
+      "medium": "切勿踩伪装背叛弹簧！先撞x=8左假墙拿RED码，再穿中段x=54/61.5假墙迷廊（或切入layer=1背景底层x=52.5至x=62.8支线：吃x=52.5毒源冲开x=54.8毒雾门并在x=62.8解毒台净化）撞x=76右假墙拿BLUE码；回x=45.1乘巴掌手上屋顶输码切背景层进传送门，门后跳过x=126.5背叛弹簧夺旗。",
       "full": [
         "① 先向左撞击x=8鬼打墙假墙获取第一段错误码（RED）并被回环送至x=26；落地切勿误踩两侧伪装背叛弹簧（会弹入y=5.1剧毒暗刃云）。",
-        "② 向右穿过x=54与x=61.5双假墙隔断（跳过墙后地刺与毒菇，切勿走进x=80右侧死胡同），撞击x=76右端鬼打墙获取第二段错误码（BLUE）。",
+        "② 向右穿过x=54与x=61.5前景双假墙隔断（若切入layer=1背景底层x=52.5至x=62.8支线，可拾取x=52.5毒源开启x=54.8毒雾门，跳过x=57.4地刺并在5.5秒内踩x=62.8解毒台净化），切勿走进x=80右侧死胡同，撞击x=76右端鬼打墙获取第二段错误码（BLUE）。",
         "③ 返回x=46踏上托举巴掌手升至y=7.6屋顶，跳过屋顶地刺与x=61.8背叛弹簧，顺路拾取x=58记忆碎片并击亮x=66控制台（INPUT:RED->BLUE）。",
         "④ 在x=74切层终端切入背景层，穿过开启的屋顶闸门进入x=80传送门跃迁至终点广场。",
         "⑤ 从x=122出传送门后切勿盲冲，跳越x=126.5背叛弹簧与x=128.1地刺（避开头顶毒刃云），稳步触碰x=132背景层真旗。"
       ],
       "light_en": "Disguised golden springs launch you straight into overhead toxic blade clouds! The left and right loop walls themselves grant the RED and BLUE error codes.",
-      "medium_en": "Never step on disguised betray springs! Walk into the x=8 left loop wall for RED, pass the mid decoy walls to hit the x=76 right loop wall for BLUE, ride the x=46 boost palm to the y=7.6 rooftop for the x=58 shard and INPUT:RED->BLUE (x=66), shift to Layer 1 at x=74 into the x=80 portal, and hop the x=126.5 betray spring.",
+      "medium_en": "Never step on disguised betray springs! Walk into the x=8 left loop wall for RED, pass the x=54/61.5 mid decoy walls (or take the Layer 1 lower x=52.5 to x=62.8 branch: grab the x=52.5 toxin to unlock the x=54.8 poison fog door and cure on the x=62.8 antidote pad) to hit the x=76 right loop wall for BLUE, ride the x=45.1 boost palm to the y=7.6 rooftop for the x=58 shard and INPUT:RED->BLUE (x=66), shift to Layer 1 at x=74 into the x=80 portal, and hop the x=126.5 betray spring.",
       "full_en": [
         "1. Walk into the left loop wall at x=8 for the RED code; avoid the disguised betray springs at x=20.2/29.8 under toxic blade clouds.",
-        "2. Pass through the decoy fake walls at x=54/61.5 and hit the right loop wall at x=76 for the BLUE code.",
+        "2. Pass through the Layer 0 decoy fake walls at x=54/61.5 (or detour via the Layer 1 lower branch from x=52.5 to x=62.8: pick up the x=52.5 toxin to open the x=54.8 poison fog door, hop the x=57.4 spikes, and cure at the x=62.8 antidote pad within 5.5s), then hit the right loop wall at x=76 for the BLUE code.",
         "3. Ride the x=46 boost palm to the y=7.6 rooftop, grab the x=58 shard, and hit INPUT:RED->BLUE at x=66.",
         "4. Shift to Layer 1 at x=74 and enter the x=80 portal to warp to x=122.",
         "5. Hop over the final betray spring (x=126.5) and spikes (x=128.1) beneath the toxic blade cloud to touch the Layer 1 real flag."
@@ -24231,14 +24255,14 @@
     },
     "hintSteps": [
       "① 先向左撞击x=8鬼打墙假墙获取第一段错误码（RED）并被回环送至x=26；落地切勿误踩两侧伪装背叛弹簧（会弹入y=5.1剧毒暗刃云）。",
-      "② 向右穿过x=54与x=61.5双假墙隔断（跳过墙后地刺与毒菇，切勿走进x=80右侧死胡同），撞击x=76右端鬼打墙获取第二段错误码（BLUE）。",
+      "② 向右穿过x=54与x=61.5前景双假墙隔断（若切入layer=1背景底层x=52.5至x=62.8支线，可拾取x=52.5毒源开启x=54.8毒雾门，跳过x=57.4地刺并在5.5秒内踩x=62.8解毒台净化），切勿走进x=80右侧死胡同，撞击x=76右端鬼打墙获取第二段错误码（BLUE）。",
       "③ 返回x=46踏上托举巴掌手升至y=7.6屋顶，跳过屋顶地刺与x=61.8背叛弹簧，顺路拾取x=58记忆碎片并击亮x=66控制台（INPUT:RED->BLUE）。",
       "④ 在x=74切层终端切入背景层，穿过开启的屋顶闸门进入x=80传送门跃迁至终点广场。",
       "⑤ 从x=122出传送门后切勿盲冲，跳越x=126.5背叛弹簧与x=128.1地刺（避开头顶毒刃云），稳步触碰x=132背景层真旗。"
     ],
     "hintStepsEn": [
       "1. Walk into the left loop wall at x=8 for the RED code; avoid the disguised betray springs at x=20.2/29.8 under toxic blade clouds.",
-      "2. Pass through the decoy fake walls at x=54/61.5 and hit the right loop wall at x=76 for the BLUE code.",
+      "2. Pass through the Layer 0 decoy fake walls at x=54/61.5 (or detour via the Layer 1 lower branch from x=52.5 to x=62.8: pick up the x=52.5 toxin to open the x=54.8 poison fog door, hop the x=57.4 spikes, and cure at the x=62.8 antidote pad within 5.5s), then hit the right loop wall at x=76 for the BLUE code.",
       "3. Ride the x=46 boost palm to the y=7.6 rooftop, grab the x=58 shard, and hit INPUT:RED->BLUE at x=66.",
       "4. Shift to Layer 1 at x=74 and enter the x=80 portal to warp to x=122.",
       "5. Hop over the final betray spring (x=126.5) and spikes (x=128.1) beneath the toxic blade cloud to touch the Layer 1 real flag."
@@ -24314,7 +24338,7 @@
         "t": "solid",
         "x": 0.0,
         "y": -2.0,
-        "w": 46.0,
+        "w": 45.0,
         "h": 4.0,
         "skin": "cyber",
         "layer": 0
@@ -24378,7 +24402,7 @@
       {
         "uuid": "lv078_center_rooftop_palm",
         "t": "troll_hand",
-        "x": 46.0,
+        "x": 45.1,
         "y": 1.25,
         "mode": "boost_up",
         "period": 1.9,
@@ -24388,16 +24412,16 @@
       {
         "uuid": "lv078_solid_10",
         "t": "solid",
-        "x": 48.0,
+        "x": 46.9,
         "y": 6.6,
-        "w": 40.0,
+        "w": 41.1,
         "h": 1.0,
         "skin": "rooftop_deck"
       },
       {
         "uuid": "lv078_obj_cp_02",
         "t": "checkpoint",
-        "x": 50.0,
+        "x": 47.2,
         "y": 7.6,
         "cpRef": "lv078_cp_01"
       },
@@ -24480,9 +24504,9 @@
       {
         "uuid": "lv078_palm_recess",
         "t": "solid",
-        "x": 46.0,
+        "x": 45.0,
         "y": -2.0,
-        "w": 2.0,
+        "w": 1.9,
         "h": 3.0,
         "skin": "cyber",
         "layer": 0
@@ -24490,9 +24514,9 @@
       {
         "uuid": "lv078_solid_01_right",
         "t": "solid",
-        "x": 48.0,
+        "x": 46.9,
         "y": -2.0,
-        "w": 64.0,
+        "w": 65.1,
         "h": 4.0,
         "skin": "cyber",
         "layer": 0
@@ -24588,7 +24612,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -24667,7 +24691,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -24785,7 +24809,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -24971,7 +24995,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -24998,7 +25022,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -25118,33 +25142,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "place_high_ledge_shard_into_slot_1",
+        "action": "skip_4th_symmetry_baits_and_grab_high_shard",
         "target": "lv079_high_ledge_shard_1",
-        "note": "先登上高台取得第一枚记忆碎片放入收藏柜一号槽"
+        "note": "无视x=14.2第四枚诱饵红钮与第三个诱怪问号砖，借台阶拾取x=18高台记忆碎片"
       },
       {
         "step": 2,
-        "action": "graze_underground_shard_project_shadow_slot_2",
-        "target": "lv079_underground_shadow_shard_2",
-        "note": "切入地底对第二枚碎片擦身触碰不拾取，令其影子投进二号槽"
+        "action": "shift_to_layer1_cross_underground_piston_pit",
+        "target": "lv079_underground_shift_term",
+        "note": "在x=26切入背景地底层躲过双活塞与刺沟，经x=48终端切回前景激活x=50存档点"
       },
       {
         "step": 3,
-        "action": "bait_hunter_chase_third_shard_ram_cabinet",
-        "target": "lv079_ocd_hunter_exec",
-        "note": "引诱强迫症猎人追向第三枚碎片并失控撞坏收藏柜"
+        "action": "carry_forgery_chip_into_4th_receptacle",
+        "target": "lv079_v49_slot4_receptacle",
+        "note": "抱起x=58伪造芯片COIN_FORGERY_79穿过活塞嵌入x=73.2四号插槽"
       },
       {
         "step": 4,
-        "action": "take_third_shard_and_forge_slot_4_with_coin",
-        "target": "lv079_slot4_forgery_coin",
-        "note": "趁猎人埋头修柜取走第三枚碎片入三号槽，并塞一枚普通金币进四号槽伪装满载"
+        "action": "activate_cabinet_node_and_evade_ocd_mech",
+        "target": "lv079_four_slot_cabinet",
+        "note": "击亮x=70四槽展柜节点开启双门，借高空相位台绕开强迫症处决机甲"
       },
       {
         "step": 5,
-        "action": "pass_closed_chase_gate_to_rear_exit",
+        "action": "leap_over_4th_fake_plank_to_real_flag",
         "target": "lv079_real_flag",
-        "note": "猎人误以为收藏圆满关闭追击警报，从柜后安全出口离开"
+        "note": "连踏三座钢墩后直接跳越x=119.4第四块伪装踏板，触碰x=124真旗"
       }
     ],
     "logic_graph": [
@@ -25466,7 +25490,7 @@
       {
         "uuid": "lv079_v54_pre_q_1",
         "t": "qblock",
-        "x": 20.2,
+        "x": 21.3,
         "y": 5.2,
         "loot": "coins",
         "layer": 0
@@ -25474,7 +25498,7 @@
       {
         "uuid": "lv079_v54_pre_q_2",
         "t": "qblock",
-        "x": 21.4,
+        "x": 22.5,
         "y": 5.2,
         "loot": "empty",
         "layer": 0
@@ -25482,7 +25506,7 @@
       {
         "uuid": "lv079_v54_pre_q_4th_trap",
         "t": "qblock",
-        "x": 22.6,
+        "x": 23.7,
         "y": 5.2,
         "loot": "mech_ambush",
         "layer": 0
@@ -26501,7 +26525,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -26533,7 +26557,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -26565,7 +26589,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -26593,7 +26617,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -26619,7 +26643,7 @@
       {
         "uuid": "lv080_v54_bg_s1_piston_1",
         "t": "piston",
-        "x": 17.8,
+        "x": 20.4,
         "y": 4.8,
         "w": 1.4,
         "dropH": 2.2,
@@ -26654,7 +26678,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -26735,9 +26759,9 @@
       {
         "uuid": "lv080_v54_s2_fg_saw_2",
         "t": "saw_track",
-        "x": 72.5,
+        "x": 74.9,
         "y": 2.0,
-        "dx": 2.2,
+        "dx": 0.8,
         "dy": 0.0,
         "speed": 2.0,
         "layer": 0
@@ -26781,7 +26805,7 @@
       {
         "uuid": "lv080_v54_s2_bg_fake_save",
         "t": "fake_save",
-        "x": 75.5,
+        "x": 73.4,
         "y": 2.0,
         "layer": 1
       },
@@ -26807,8 +26831,8 @@
       {
         "uuid": "lv080_v54_arena_bg_saw_l",
         "t": "saw_track",
-        "x": 96.8,
-        "y": 4.8,
+        "x": 103.0,
+        "y": 2.0,
         "dx": 2.0,
         "dy": 0.0,
         "speed": 1.8,
@@ -26817,9 +26841,9 @@
       {
         "uuid": "lv080_v54_arena_bg_saw_r",
         "t": "saw_track",
-        "x": 115.2,
-        "y": 4.8,
-        "dx": 2.2,
+        "x": 108.5,
+        "y": 2.0,
+        "dx": 0.5,
         "dy": 0.0,
         "speed": 1.8,
         "offset": 0.5,
@@ -26836,14 +26860,14 @@
       {
         "uuid": "lv080_v54_post_flag_fake_save",
         "t": "fake_save",
-        "x": 134.2,
+        "x": 133.6,
         "y": 2.0,
         "layer": 0
       },
       {
         "uuid": "lv080_v54_post_flag_spikes",
         "t": "spikes",
-        "x": 135.8,
+        "x": 136.0,
         "y": 2.0,
         "w": 1.2,
         "layer": 0
@@ -26856,7 +26880,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -28634,16 +28658,16 @@
       "medium": "借x=14.5高台越过x=16首雷（保反套路章）-> 喂x=44宝箱怪炸弹 -> 打亮x=65.8尾阀回x=22升梯上y=8长廊 -> 吃x=32.5毒冲过毒雾门踩x=44.2解毒台 -> 打x=94点火爆破夺旗。",
       "full": [
         "① 底层拆迁区：踏x=11.5与x=14.5高台越过x=16首颗多米诺诡雷（切勿引爆首雷）；跳过x=28.5地刺，若误食x=32毒菇立即踩x=35解毒台，拾取x=38炸弹喂给x=44宝箱怪。",
-        "② 激活x=52存档点后跳过x=56.2圆锯（勿踩上方假踏板），越过x=59.5石墩射击x=65.8排气阀（EXHAUST-VALVE）启动x=22升降梯，原路返回乘梯登上y=8.0高空长廊。",
+        "② 激活x=52存档点后跳过x=56.2圆锯（勿踩上方假踏板），越过x=59.5石墩射击x=65.8排气阀（EXHAUST-SWITCH）启动x=22升降梯，原路返回乘梯登上y=8.0高空长廊。",
         "③ 高空5.5秒剧毒冲刺段：拾取x=32.5必经毒源解锁x=34.8毒雾门，连跳越过两处地刺与x=39.2活塞，在5.5秒内踏上x=44.2解毒台净化并获无敌护体！",
         "④ 中东段高空廊：借无敌时间与相位台越过x=55圆锯、机械猎犬及x=84高台记忆碎片，击亮x=94引爆节点（DETONATE-BELLY）。",
         "⑤ 躲开x=98.4圆锯、高空毒刃云与x=104活塞，击碎x=108装甲墙穿过x=112闸门，借x=117.2相位台跃过末段圆锯触碰x=124真旗。"
       ],
-      "light_en": "The first domino mine at x=16 is a self-destruct trap! Feed the x=44 Mimic Chest, shoot the x=65.8 exhaust valve to ride the x=22 lift, then toxin-sprint 11.7 tiles through the upper fog door!",
-      "medium_en": "Vault the x=16 first mine via x=14.5 (preserving the medal) -> feed the x=38 bomb to the x=44 mimic -> shoot EXHAUST-VALVE (x=65.8) and ride the x=22 lift to y=8.0 -> drink x=32.5 toxin through x=34.8 fog door to x=44.2 antidote -> grab the x=84 shard and hit DETONATE-BELLY (x=94) to breach the exit.",
+      "light_en": "The first domino mine at x=16 is a self-destruct trap! Feed the x=44 Mimic Chest, hit the x=65.8 EXHAUST-SWITCH (shoot to activate) to ride the x=22 lift, then toxin-sprint 11.7 tiles through the upper fog door!",
+      "medium_en": "Vault the x=16 first mine via x=14.5 (preserving the medal) -> feed the x=38 bomb to the x=44 mimic -> hit EXHAUST-SWITCH (shoot to activate) at x=65.8 and ride the x=22 lift to y=8.0 -> drink x=32.5 toxin through x=34.8 fog door to x=44.2 antidote -> grab the x=84 shard and hit DETONATE-BELLY (x=94) to breach the exit.",
       "full_en": [
         "1. Vault over the first domino mine at x=16 via the x=14.5 ledge, then feed the x=38 bomb to the x=44 mimic chest.",
-        "2. Past the x=52 checkpoint, hop the x=56.2 saw, shoot EXHAUST-VALVE at x=65.8, and ride the x=22 lift up to y=8.0.",
+        "2. Past the x=52 checkpoint, hop the x=56.2 saw, hit EXHAUST-SWITCH (shoot to activate) at x=65.8, and ride the x=22 lift up to y=8.0.",
         "3. Pick up the x=32.5 toxin to unlock the x=34.8 poison fog door and sprint-hop 11.7 tiles to the x=44.2 antidote pad within 5.5s!",
         "4. Cross the upper deck saws and mech hound, collect the x=84 shard, and hit DETONATE-BELLY at x=94.",
         "5. Break/pass the x=108 armor wall and x=112 gate, then hop the final x=117.8 saw via the phase perch to touch the x=124 real flag."
@@ -28651,14 +28675,14 @@
     },
     "hintSteps": [
       "① 底层拆迁区：踏x=11.5与x=14.5高台越过x=16首颗多米诺诡雷（切勿引爆首雷）；跳过x=28.5地刺，若误食x=32毒菇立即踩x=35解毒台，拾取x=38炸弹喂给x=44宝箱怪。",
-      "② 激活x=52存档点后跳过x=56.2圆锯（勿踩上方假踏板），越过x=59.5石墩射击x=65.8排气阀（EXHAUST-VALVE）启动x=22升降梯，原路返回乘梯登上y=8.0高空长廊。",
+      "② 激活x=52存档点后跳过x=56.2圆锯（勿踩上方假踏板），越过x=59.5石墩射击x=65.8排气阀（EXHAUST-SWITCH）启动x=22升降梯，原路返回乘梯登上y=8.0高空长廊。",
       "③ 高空5.5秒剧毒冲刺段：拾取x=32.5必经毒源解锁x=34.8毒雾门，连跳越过两处地刺与x=39.2活塞，在5.5秒内踏上x=44.2解毒台净化并获无敌护体！",
       "④ 中东段高空廊：借无敌时间与相位台越过x=55圆锯、机械猎犬及x=84高台记忆碎片，击亮x=94引爆节点（DETONATE-BELLY）。",
       "⑤ 躲开x=98.4圆锯、高空毒刃云与x=104活塞，击碎x=108装甲墙穿过x=112闸门，借x=117.2相位台跃过末段圆锯触碰x=124真旗。"
     ],
     "hintStepsEn": [
       "1. Vault over the first domino mine at x=16 via the x=14.5 ledge, then feed the x=38 bomb to the x=44 mimic chest.",
-      "2. Past the x=52 checkpoint, hop the x=56.2 saw, shoot EXHAUST-VALVE at x=65.8, and ride the x=22 lift up to y=8.0.",
+      "2. Past the x=52 checkpoint, hop the x=56.2 saw, hit EXHAUST-SWITCH (shoot to activate) at x=65.8, and ride the x=22 lift up to y=8.0.",
       "3. Pick up the x=32.5 toxin to unlock the x=34.8 poison fog door and sprint-hop 11.7 tiles to the x=44.2 antidote pad within 5.5s!",
       "4. Cross the upper deck saws and mech hound, collect the x=84 shard, and hit DETONATE-BELLY at x=94.",
       "5. Break/pass the x=108 armor wall and x=112 gate, then hop the final x=117.8 saw via the phase perch to touch the x=124 real flag."
@@ -28674,33 +28698,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "hop_over_first_mine_feed_shroom_to_mimic",
-        "target": "lv083_mimic_appetizer_shroom",
-        "note": "借踏板越过第一排诡雷不触碰，先将毒菇喂给宝箱怪令其张嘴"
+        "action": "vault_first_mine_and_feed_bomb_to_mimic",
+        "target": "lv083_chain_breaker_mimic",
+        "note": "借x=14.5高台越过x=16首颗自爆诡雷，拾取x=38炸弹投喂x=44贪嘴宝箱怪"
       },
       {
         "step": 2,
-        "action": "push_second_row_bomb_into_mimic_mouth",
-        "target": "lv083_row2_push_bomb",
-        "note": "把第二排炸弹推入宝箱怪口中吞下以截断正向连锁"
+        "action": "shoot_exhaust_switch_and_ride_lift",
+        "target": "lv083_v43_lift_trigger_node_83",
+        "note": "越过x=56.2圆锯射击x=65.8的EXHAUST-SWITCH启动x=22升降梯登上y=8高空长廊"
       },
       {
         "step": 3,
-        "action": "detonate_third_row_from_tail_via_exhaust",
-        "target": "lv083_row3_tail_detonator",
-        "note": "到链尾安全台引爆第三排诡雷，让爆压经排气管反向引爆第一排"
+        "action": "toxin_sprint_through_upper_fog_door",
+        "target": "lv083_v54_sky_fog_door",
+        "note": "拾取x=32.5毒源冲开x=34.8毒雾门，5.5秒内踏上x=44.2解毒台获无敌金身"
       },
       {
         "step": 4,
-        "action": "ride_lifted_platform_up_to_skyway",
-        "target": "lv083_exhaust_lift_platform",
-        "note": "第一排反向爆压将升降台顶起，乘升降台升上高空走廊"
+        "action": "trigger_detonate_belly_node_on_skyway",
+        "target": "lv083_top_belly_igniter",
+        "note": "沿高空廊越过圆锯与机械猎犬拿x=84碎片，击亮x=94引爆节点DETONATE-BELLY"
       },
       {
         "step": 5,
-        "action": "trigger_swallowed_bomb_from_above_breach_wall",
+        "action": "breach_final_armor_wall_and_touch_flag",
         "target": "lv083_real_flag",
-        "note": "在高空触发器引燃宝箱怪体内炸弹轰开终点重墙通关"
+        "note": "击穿x=108装甲墙穿过x=112闸门，借相位台越过末段圆锯触碰x=124真旗"
       }
     ],
     "logic_graph": [
@@ -28868,7 +28892,7 @@
         "y": 3.8,
         "group": "g83_lift_up",
         "mode": "on",
-        "label": "EXHAUST-VALVE"
+        "label": "EXHAUST-SWITCH"
       },
       {
         "uuid": "lv083_v44_antidote_pad",
@@ -28911,7 +28935,7 @@
         "dir": "right",
         "mode": "truth",
         "text": "勿点首雷·尾阀升梯",
-        "textEn": "SKIP MINE #1 · HIT TAIL VALVE"
+        "textEn": "SKIP MINE #1 · EXHAUST-SWITCH (shoot to activate)"
       },
       {
         "uuid": "lv083_v49_sky_piston",
@@ -29045,7 +29069,7 @@
         "dir": "left",
         "mode": "truth",
         "text": "尾阀已开·快回x=22升梯!",
-        "textEn": "VALVE OPEN! TAKE X=22 LIFT!"
+        "textEn": "EXHAUST-SWITCH ON! TAKE X=22 LIFT!"
       },
       {
         "uuid": "lv083_v54_low_east_mine_1",
@@ -29203,7 +29227,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv083_v54_sky_mid_saw_1",
@@ -29457,33 +29481,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "pick_up_decoy_key_record_carry",
-        "target": "lv084_decoy_key_pickup",
-        "note": "先拾取假钥匙，让1.8秒残影复制持匙状态"
+        "action": "carry_decoy_key_duck_beam_and_slot_left",
+        "target": "lv084_v44_left_key_root_slot",
+        "note": "抱起x=12假钥躲过双压顶锤，在x=28低梁急蹲穿过并插入x=38左槽（击亮x=40）开上层门"
       },
       {
         "step": 2,
-        "action": "duck_at_first_fork_bonk_echo_on_low_beam",
-        "target": "lv084_solid_04",
-        "note": "在第一处分岔低梁前突然下蹲滑过，令直立跟进的残影撞梁掉出假钥匙"
+        "action": "sprint_upper_reverse_conveyors_to_spring",
+        "target": "lv084_upper_reverse_spring",
+        "note": "冲过y=6.2上层三段逆向履带与往复压顶锤，踏上x=88背叛弹簧落回底层"
       },
       {
         "step": 3,
-        "action": "insert_decoy_key_into_left_keyhole",
-        "target": "lv084_left_keyhole_slot",
-        "note": "拾起掉落的假钥匙插入左钥匙孔，解锁上层高速走廊"
+        "action": "hit_catch_node_and_claim_true_key",
+        "target": "lv084_v49_true_key_item",
+        "note": "在底层躲开圆锯点亮x=82的CATCH-TRUE-KEY开启小门，拾取x=92.2真钥匙TRUE_KEY_84"
       },
       {
         "step": 4,
-        "action": "lead_echo_along_upper_lane_into_reverse_spring",
-        "target": "lv084_upper_reverse_spring",
-        "note": "引残影沿上层冲上反向弹簧，借反弹震落其携带的真钥匙"
+        "action": "shoot_belt_lock_and_slot_true_key_right",
+        "target": "lv084_v49_right_key_slot",
+        "note": "射击x=99.2的BELT-LOCK刹停逆带，携真钥过加速带拿碎片并插入x=139.2右槽"
       },
       {
         "step": 5,
-        "action": "catch_true_key_below_unlock_right_keyhole",
+        "action": "pass_dual_key_gate_to_real_flag",
         "target": "lv084_real_flag",
-        "note": "快速落回下层接住真钥匙插入右孔，穿过终点门夺旗"
+        "note": "点亮x=141.9开门，躲过x=151.5门后压顶锤与地刺触碰x=157.9真旗"
       }
     ],
     "logic_graph": [
@@ -30043,7 +30067,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv084_v54_belt_sky_cloud_2",
@@ -30053,7 +30077,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv084_v54_belt_sky_cloud_3",
@@ -30063,7 +30087,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv084_v54_belt_sky_coin_1",
@@ -30112,7 +30136,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv084_v54_tail_betray_sp",
@@ -30131,7 +30155,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv084_v54_tail_crusher",
@@ -30681,7 +30705,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv085_v54_pit_tox_cloud_2",
@@ -30691,7 +30715,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv085_v54_pit_tox_cloud_3",
@@ -30701,7 +30725,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv085_v54_pit_bot_spikes_1",
@@ -30821,7 +30845,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv085_v54_east_piston_1",
@@ -31080,33 +31104,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "slash_bottom_footnote_wire_of_popup",
+        "action": "slash_footnote_wire_unmute_stage",
         "target": "lv086_popup_bottom_footnote_wire",
-        "note": "不点假弹窗X按钮，挥剑斩断其底部脚注线解除声音屏蔽"
+        "note": "越过前庭巴掌手挥剑斩断x=19.65弹窗底注线FOOTNOTE-WIRE开启隔音门"
       },
       {
         "step": 2,
-        "action": "hop_from_popup_border_to_first_echo_plat",
-        "target": "lv086_echo_plat_1",
-        "note": "踩上弹窗上边框跃向半空第一块回声平台"
+        "action": "hit_low_and_high_tone_bells_wake_lift",
+        "target": "lv086_bell_high_tone",
+        "note": "依次激活x=47.5低音钟与x=62.2高音钟唤醒x=65幽灵电梯"
       },
       {
         "step": 3,
-        "action": "strike_bell_low_twice_high_once",
-        "target": "lv086_bell_high_tone",
-        "note": "按『低音面两次、高音面一次』顺序敲钟唤醒上升幽灵电梯"
+        "action": "ride_elevator_dodge_shaft_crusher_to_top",
+        "target": "lv086_phantom_elevator_cyan",
+        "note": "乘幽灵电梯避开井道压顶锤与两侧暗刃云登上y=11顶层"
       },
       {
         "step": 4,
-        "action": "ride_lift_bail_at_midpoint_dodge_crusher",
-        "target": "lv086_solid_14",
-        "note": "乘幽灵电梯上行至中点果断侧跳下梯，避开井道隐藏压顶锤"
+        "action": "toxin_sprint_through_penthouse_fog_door",
+        "target": "lv086_v54_pent_fog_door",
+        "note": "拾取x=86.2毒源冲开x=88.4毒雾门并在5.5秒内踩上x=94.8解毒台"
       },
       {
         "step": 5,
-        "action": "climb_rear_service_ladder_to_penthouse_exit",
+        "action": "activate_penthouse_switch_and_claim_flag",
         "target": "lv086_real_flag",
-        "note": "沿电梯背面的检修阶梯登顶触碰真出口"
+        "note": "顺路拿取x=98记忆碎片，点亮x=108.5顶层开关过门触碰x=124真旗"
       }
     ],
     "logic_graph": [
@@ -31442,7 +31466,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_pre_hand_1",
@@ -31468,7 +31492,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_pre_hand_2",
@@ -31487,7 +31511,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_shaft_pit_spikes_1",
@@ -31520,7 +31544,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_shaft_mid_coin",
@@ -31536,7 +31560,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_lift_flank_cloud_r",
@@ -31546,7 +31570,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_service_boost_hand",
@@ -31612,7 +31636,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_base_popup_1",
@@ -31670,7 +31694,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_base_amanita_2",
@@ -31751,7 +31775,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_pent_spikes_2",
@@ -31775,7 +31799,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv086_v54_pent_end_hand",
@@ -33117,7 +33141,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv088_v54_s2_low_saw_1",
@@ -33188,7 +33212,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv088_v54_s2_coin_bridge_1",
@@ -33260,7 +33284,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv088_v54_s3_catwalk_cloud_2",
@@ -33270,7 +33294,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv088_v54_s3_under_saw_3",
@@ -33330,20 +33354,21 @@
         "uuid": "lv088_v54_s4_sky_saw",
         "t": "saw_track",
         "x": 119.5,
-        "y": 4.9,
+        "y": 5.55,
         "dx": 2.2,
         "dy": 0.0,
-        "speed": 2.0
+        "speed": 2.0,
+        "offset": 0.5
       },
       {
         "uuid": "lv088_v54_s4_sky_cloud",
         "t": "cloud",
         "x": 121.6,
-        "y": 6.2,
+        "y": 7.3,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv088_v54_overshoot_spikes_1",
@@ -33369,7 +33394,7 @@
         "w": 1.5,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv088_v54_sky_arch_1",
@@ -33934,7 +33959,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv089_v54_t1_rail_cloud_2",
@@ -33944,7 +33969,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv089_v54_t1_pit_spikes_1",
@@ -34095,7 +34120,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv089_v54_t3_pit_spikes",
@@ -35062,7 +35087,7 @@
       {
         "uuid": "lv090_v54_fut_bg_saw_1",
         "t": "saw_track",
-        "x": 101.8,
+        "x": 104.2,
         "y": 2.0,
         "dx": 1.6,
         "dy": 0.0,
@@ -35102,7 +35127,7 @@
       {
         "uuid": "lv090_v54_fut_bg_spikes",
         "t": "spikes",
-        "x": 124.5,
+        "x": 125.8,
         "y": 2.0,
         "w": 1.0,
         "layer": 1
@@ -35627,7 +35652,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv091_v54_r1_pit_spikes",
@@ -35644,7 +35669,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv091_v54_r1_bridge_coin",
@@ -35718,7 +35743,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv091_v54_r2_spikes_turret",
@@ -35803,7 +35828,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv091_v54_r3_spikes_pre_mimic",
@@ -35853,7 +35878,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv091_v54_end_fall_sign",
@@ -36080,33 +36105,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "use_read_permission_load_map_no_write",
+        "action": "slot_read_badge_and_toxin_sprint_fog_door",
         "target": "lv092_read_map_terminal",
-        "note": "先拾取READ权限读取机房地图快照，切勿提前覆盖写入"
+        "note": "将READ权限卡插入x=18终端，吃x=22.4毒源穿x=24毒雾门背走害羞砖并在x=31解毒"
       },
       {
         "step": 2,
-        "action": "toss_map_onto_shy_bridge_expose_lower_backups",
-        "target": "lv092_shy_db_bridge",
-        "note": "将读取的地图投在害羞桥上，令桥因被持续『观察』而消失露出地底备份库"
+        "action": "slot_write_badge_behind_partition_fake_wall",
+        "target": "lv092_behind_wall_write_slot",
+        "note": "过存档点抱起x=66的WRITE卡，穿过x=76假墙插入x=80容灾槽并拿x=88.5碎片"
       },
       {
         "step": 3,
-        "action": "switch_to_write_copy_backup_behind_fake_wall",
-        "target": "lv092_behind_wall_write_slot",
-        "note": "带备份上岸切换WRITE权限，穿过假墙将一份备份复制到墙后容灾槽"
+        "action": "shoot_rack_terminal_stop_reverse_belt",
+        "target": "lv092_rack_perm_term",
+        "note": "在机房履带区射击x=101.2权限终端刹停逆向传送带"
       },
       {
         "step": 4,
-        "action": "switch_to_admin_counter_slap_author_hand",
-        "target": "lv092_admin_author_hand",
-        "note": "切换ADMIN权限迎击管理员巨掌将其扇回，震落主库权限恢复卡"
+        "action": "slot_admin_parry_hand_and_insert_restore_card",
+        "target": "lv092_prod_db_restore_slot",
+        "note": "插入ADMIN卡后正面挥剑弹反x=140.6巨掌，拾取x=145.6恢复卡插入x=152.6主库槽"
       },
       {
         "step": 5,
-        "action": "insert_restore_card_into_db_recover_exit",
+        "action": "cross_restored_null_bridge_to_real_flag",
         "target": "lv092_real_flag",
-        "note": "将恢复卡插入生产数据库终端，固化虚空桥并恢复被删出口"
+        "note": "踏过已固化的x=159.9虚无桥穿过x=167.6终门触碰x=173.6真旗"
       }
     ],
     "logic_graph": [
@@ -36594,7 +36619,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_s1_poison_sprint",
@@ -36669,7 +36694,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_db_null_hi_1",
@@ -36696,7 +36721,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_db_shy_hi_2",
@@ -36749,7 +36774,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_s2_null_step",
@@ -36777,7 +36802,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_rack_coin_1",
@@ -36793,7 +36818,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_rack_wisp_1",
@@ -36812,7 +36837,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_rack_null_island",
@@ -36854,7 +36879,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_s3_null_1",
@@ -36882,7 +36907,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_s3_spikes_mid",
@@ -36906,7 +36931,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_void_bridge_cloud_2",
@@ -36916,7 +36941,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv092_v54_void_pit_spikes",
@@ -37162,33 +37187,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "push_trojan_heart_onto_gold_brick_do_not_stand",
-        "target": "lv093_gold_death_immunity_brick",
-        "note": "不要自己站上第一块金边免死砖，先把上方毒奶心推落到免死砖上"
+        "action": "use_heavy_heart_against_updraft_and_hop_gold_null",
+        "target": "lv093_v54_s1_gold_null_1",
+        "note": "借x=9.2千斤坠压住上升风免撞顶云，踏x=15.5金边虚无砖越过刺坑"
       },
       {
         "step": 2,
-        "action": "let_purple_noise_delete_floor_warp_heart",
+        "action": "shoot_explosive_heart_or_layer1_detour_to_safe_drop",
         "target": "lv093_safe_layer_heart_arrival",
-        "note": "切层避险等待紫噪地面删除周期，令免死砖触发保护把毒奶心传送到安全层"
+        "note": "射击x=31爆炸黑心稳固金砖（或切Layer 1绕行）并击亮x=60的SAFE-DROP开启主电网"
       },
       {
         "step": 3,
-        "action": "throw_warped_heart_into_power_grid_explode",
-        "target": "lv093_high_voltage_main_grid",
-        "note": "在安全层拾取传来的毒奶心投向高压主电网，引爆短路破门"
+        "action": "toxin_sprint_through_mid_fog_door_to_antidote",
+        "target": "lv093_v54_mid_fog_door",
+        "note": "过存档点拾取x=68.2毒源冲开x=70.2毒雾门，踏金砖在x=78.4解毒台净化"
       },
       {
         "step": 4,
-        "action": "touch_low_damage_arc_consume_death_immunity",
+        "action": "grab_shard_and_activate_low_arc_discharge",
         "target": "lv093_low_damage_discharge_arc",
-        "note": "踏过第二块金砖后主动轻触低伤害保护电弧，安全卸除身上的反噬免死态"
+        "note": "拿取x=90高台碎片，踏过金砖击亮x=104的LOW-ARC节点开启x=114终门"
       },
       {
         "step": 5,
-        "action": "cross_remaining_grid_to_exit",
+        "action": "cross_final_gold_null_to_real_flag",
         "target": "lv093_real_flag",
-        "note": "穿过解除联锁的剩余电网直抵终点真旗"
+        "note": "踏x=117.2金边虚无砖跳过地刺（避开高处反转黑心）触碰x=126真旗"
       }
     ],
     "logic_graph": [
@@ -37520,7 +37545,7 @@
         "w": 1.8,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -37607,7 +37632,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -37625,9 +37650,9 @@
       {
         "uuid": "lv093_v54_fg_pit_spikes_1",
         "t": "spikes",
-        "x": 38.0,
+        "x": 39.6,
         "y": -3.0,
-        "w": 5.0,
+        "w": 3.2,
         "layer": 0
       },
       {
@@ -37646,7 +37671,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -37747,7 +37772,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -37777,7 +37802,7 @@
       {
         "uuid": "lv093_v54_bg_east_saw_2",
         "t": "saw_track",
-        "x": 108.6,
+        "x": 105.5,
         "y": 2.0,
         "dx": 3.2,
         "dy": 0.0,
@@ -37829,7 +37854,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -38001,19 +38026,19 @@
     },
     "hint_tiers": {
       "light": "只关顶上三扇报错窗，千万别关x=35.5底层承重核心窗！沿途贴着“安全模式”的存档桩全是致命假桩。",
-      "medium": "躲四台往复压顶锤关前三扇高窗、踩x=35.5承重底窗越三门；勿碰x=57.2高台假桩，过深渊打断x=81.5右掌腕线关电弧；点亮x=91.5控制台登y=8上层（勿碰x=106.2假桩），躲双压顶锤夺旗。",
+      "medium": "躲四台往复压顶锤关前三扇高窗、踩x=35.5承重底窗越三门；勿碰x=57.9高台假桩，过深渊打断x=81.5右掌腕线关电弧；点亮x=91.5控制台登y=8上层（勿碰x=106.2假桩），躲双压顶锤夺旗。",
       "full": [
         "① 报错栈前庭：看准四台往复压顶锤抬升间隙与地面小刺，依次跳击关闭ERR_STACK_01/02/03三扇高处报错窗，保留x=35.5底层承重窗（KERNEL_CORE_KEEP!）不破，踏其顶部穿过三道门激活x=47存档点。",
-        "② 巴掌手深渊：弹反或跃过x=53左巴掌手（切勿跳上x=55.2伪装安全高台触碰x=57.2假存档桩！），经x=62.5相位台与x=67.5踏台（躲开上方压顶锤）渡过深渊。",
+        "② 巴掌手深渊：弹反或跃过x=53左巴掌手（切勿跳上x=55.2伪装安全高台触碰x=57.9假存档桩！），经x=62.5相位台与x=67.5踏台（躲开上方压顶锤）渡过深渊。",
         "③ 断腕关电弧：踏x=74.5石阶跃过右守卫巨掌，击亮x=81.5腕部电线节点（WRIST-WIRE）切断x=84.5地面高压电弧（切勿误信电弧上方两块伪装坍塌板）。",
         "④ 击亮x=91.5安全控制台（SAFE-CONSOLE）架起x=101.8高空网桥，拾阶登上y=8.0顶层安全网格。",
         "⑤ 顶层冲线：无视入口x=106.2腐蚀假存档桩，拾取x=110记忆碎片，躲开x=113.5与x=121.4两台压顶锤穿过x=118闸门触碰x=128真旗。"
       ],
       "light_en": "Close ONLY the top 3 error popups—never close the x=35.5 load-bearing kernel popup! Every monument labeled 'Safe Mode Backup' is a lethal fake save.",
-      "medium_en": "Time the 4 yo-yo crushers to close Popups 1-3 while stepping across KERNEL_CORE_KEEP! (x=35.5) to x=47; skip the x=57.2 high fake-save ledge, cross the pit, climb x=74.5 to cut WRIST-WIRE (x=81.5) and kill the x=84.5 arc; hit SAFE-CONSOLE (x=91.5) to climb to y=8.0, skip the x=106.2 fake save, grab the x=110 shard, and dodge twin crushers to x=128.",
+      "medium_en": "Time the 4 yo-yo crushers to close Popups 1-3 while stepping across KERNEL_CORE_KEEP! (x=35.5) to x=47; skip the x=57.9 high fake-save ledge, cross the pit, climb x=74.5 to cut WRIST-WIRE (x=81.5) and kill the x=84.5 arc; hit SAFE-CONSOLE (x=91.5) to climb to y=8.0, skip the x=106.2 fake save, grab the x=110 shard, and dodge twin crushers to x=128.",
       "full_en": [
         "1. Time the 4 yo-yo crushers to close ONLY the top 3 panic popups while keeping KERNEL_CORE_KEEP! at x=35.5 intact to reach the x=47 checkpoint.",
-        "2. Bypass the x=53 slap hand (ignore the x=57.2 fake save ledge!) and cross the pit beneath the x=67.8 crusher.",
+        "2. Bypass the x=53 slap hand (ignore the x=57.9 fake save ledge!) and cross the pit beneath the x=67.8 crusher.",
         "3. Climb x=74.5 and hit WRIST-WIRE at x=81.5 to shut off the x=84.5 electric arc (skip the twin fake planks above it).",
         "4. Hit SAFE-CONSOLE at x=91.5 and climb across the x=101.8 bridge onto the y=8.0 upper deck.",
         "5. Skip the x=106.2 fake save, grab the x=110 shard, and dodge the x=113.5/121.4 crushers to reach the real flag at x=128."
@@ -38021,14 +38046,14 @@
     },
     "hintSteps": [
       "① 报错栈前庭：看准四台往复压顶锤抬升间隙与地面小刺，依次跳击关闭ERR_STACK_01/02/03三扇高处报错窗，保留x=35.5底层承重窗（KERNEL_CORE_KEEP!）不破，踏其顶部穿过三道门激活x=47存档点。",
-      "② 巴掌手深渊：弹反或跃过x=53左巴掌手（切勿跳上x=55.2伪装安全高台触碰x=57.2假存档桩！），经x=62.5相位台与x=67.5踏台（躲开上方压顶锤）渡过深渊。",
+      "② 巴掌手深渊：弹反或跃过x=53左巴掌手（切勿跳上x=55.2伪装安全高台触碰x=57.9假存档桩！），经x=62.5相位台与x=67.5踏台（躲开上方压顶锤）渡过深渊。",
       "③ 断腕关电弧：踏x=74.5石阶跃过右守卫巨掌，击亮x=81.5腕部电线节点（WRIST-WIRE）切断x=84.5地面高压电弧（切勿误信电弧上方两块伪装坍塌板）。",
       "④ 击亮x=91.5安全控制台（SAFE-CONSOLE）架起x=101.8高空网桥，拾阶登上y=8.0顶层安全网格。",
       "⑤ 顶层冲线：无视入口x=106.2腐蚀假存档桩，拾取x=110记忆碎片，躲开x=113.5与x=121.4两台压顶锤穿过x=118闸门触碰x=128真旗。"
     ],
     "hintStepsEn": [
       "1. Time the 4 yo-yo crushers to close ONLY the top 3 panic popups while keeping KERNEL_CORE_KEEP! at x=35.5 intact to reach the x=47 checkpoint.",
-      "2. Bypass the x=53 slap hand (ignore the x=57.2 fake save ledge!) and cross the pit beneath the x=67.8 crusher.",
+      "2. Bypass the x=53 slap hand (ignore the x=57.9 fake save ledge!) and cross the pit beneath the x=67.8 crusher.",
       "3. Climb x=74.5 and hit WRIST-WIRE at x=81.5 to shut off the x=84.5 electric arc (skip the twin fake planks above it).",
       "4. Hit SAFE-CONSOLE at x=91.5 and climb across the x=101.8 bridge onto the y=8.0 upper deck.",
       "5. Skip the x=106.2 fake save, grab the x=110 shard, and dodge the x=113.5/121.4 crushers to reach the real flag at x=128."
@@ -38221,7 +38246,7 @@
         "y": 2.1,
         "mode": "parry_duel",
         "period": 2.5,
-        "reachTiles": 2.8,
+        "reachTiles": 2.3,
         "offGroup": "g94_right_hand_cut"
       },
       {
@@ -38490,7 +38515,7 @@
         "t": "solid",
         "x": 55.2,
         "y": 5.35,
-        "w": 3.4,
+        "w": 3.8,
         "h": 0.6,
         "skin": "steel"
       },
@@ -38507,7 +38532,7 @@
       {
         "uuid": "lv094_v54_mid_fake_save_1",
         "t": "fake_save",
-        "x": 57.2,
+        "x": 57.9,
         "y": 5.95
       },
       {
@@ -38853,32 +38878,32 @@
         "① 一区流水线：踏x=8.4高阶越过x=9周五发版红钮（全程勿碰任何红钮！），躲开x=12.2与x=19.2警报圆锯，将x=16补丁A插入x=24插槽关闭x=30电网，无视x=35.6红钮激活x=40存档点。",
         "② 二区锁砖段：抱起x=46补丁B跳过x=49.5圆锯插入x=54二号槽，提前冻住x=62逃跑抽板；继续避开x=58.4圆锯拾取x=72残次补丁C（PATCH_C_BUGGY）插入x=77.5短路槽，一键瘫痪x=82骑士机甲与后方沟底高压电弧。",
         "③ 灰度深沟（x=89~119）：跃上x=89.8可推404箱进入灰度履带区，避开x=96/107.2空中圆锯、两朵剧毒暗刃云与x=102红钮，借x=116.5弹簧跃出深沟。",
-        "④ A/B热切换：跳过x=120.6圆锯拿取x=129.2记忆碎片，抱起x=133.2交换包（SWAP_A_B）插入x=139.2机架提前开启x=149.2预发安全闸门。",
-        "⑤ 5.5秒回滚毒冲刺：拾取x=142.4毒源解锁x=144.4毒雾门，冲过已开启的x=149.2闸门并跳越x=152.5地刺，在x=154.6解毒台净化后稳步触碰x=161.2真旗。"
+        "④ A/B热切换：跳过x=120.6圆锯拿取x=129.2记忆碎片，抱起x=133.2交换包（SWAP_A_B）插入x=139.2机架开启x=141.0预发安全闸门。",
+        "⑤ 5.5秒回滚毒冲刺：穿过已开启的x=141.0闸门后拾取x=142.4毒源解锁x=144.4毒雾门，跳越x=152.5地刺并在x=154.6解毒台净化后稳步触碰x=161.2真旗。"
       ],
       "light_en": "Every red button (DEPLOY / SKIP_CI / FORCE_MERGE) is a trap that forfeits the anti-troll medal! Slot Patches A, B, C, and SWAP_A_B before a 5.5s rollback toxin sprint.",
-      "medium_en": "Never touch any red button! 1) Slot Patch A (x=16->24) to cut the x=30 grid; 2) Slot Patch B (x=46->54) to freeze the x=62 fleeing brick, and slot buggy Patch C (x=72->77.5) to short out the mech knight and trench arc; 3) Cross the canary trench for the x=129.2 shard and slot SWAP_A_B (x=133.2->139.2) to open x=149.2; 4) Drink x=142.4 toxin through x=144.4 fog door and cure at x=154.6.",
+      "medium_en": "Never touch any red button! 1) Slot Patch A (x=16->24) to cut the x=30 grid; 2) Slot Patch B (x=46->54) to freeze the x=62 fleeing brick, and slot buggy Patch C (x=72->77.5) to short out the mech knight and trench arc; 3) Cross the canary trench for the x=129.2 shard and slot SWAP_A_B (x=133.2->139.2) to open x=141.0; 4) Drink x=142.4 toxin through x=144.4 fog door and cure at x=154.6.",
       "full_en": [
         "1. Never press ANY red deploy button! Vault x=9, dodge the alarm saws, slot PATCH_A at x=24, and reach the x=40 checkpoint.",
         "2. Slot PATCH_B (x=46) into x=54 to lock the fleeing brick, then slot PATCH_C_BUGGY (x=72) into x=77.5 to short out the mech knight and trench arc.",
         "3. Cross the canary conveyor trench while avoiding the x=102 decoy button, aerial saws, and toxic blade clouds.",
-        "4. Grab the x=129.2 shard and slot SWAP_A_B (x=133.2) into x=139.2 to open the x=149.2 gate.",
-        "5. Take the x=142.4 toxin through the x=144.4 fog door, dash through x=149.2, and cure at x=154.6 (12.2 tiles) before touching the real flag."
+        "4. Grab the x=129.2 shard and slot SWAP_A_B (x=133.2) into x=139.2 to open the x=141.0 gate.",
+        "5. Pass through x=141.0, take the x=142.4 toxin through the x=144.4 fog door, hop the x=152.5 spikes, and cure at x=154.6 (12.2 tiles) before touching the real flag."
       ]
     },
     "hintSteps": [
       "① 一区流水线：踏x=8.4高阶越过x=9周五发版红钮（全程勿碰任何红钮！），躲开x=12.2与x=19.2警报圆锯，将x=16补丁A插入x=24插槽关闭x=30电网，无视x=35.6红钮激活x=40存档点。",
       "② 二区锁砖段：抱起x=46补丁B跳过x=49.5圆锯插入x=54二号槽，提前冻住x=62逃跑抽板；继续避开x=58.4圆锯拾取x=72残次补丁C（PATCH_C_BUGGY）插入x=77.5短路槽，一键瘫痪x=82骑士机甲与后方沟底高压电弧。",
       "③ 灰度深沟（x=89~119）：跃上x=89.8可推404箱进入灰度履带区，避开x=96/107.2空中圆锯、两朵剧毒暗刃云与x=102红钮，借x=116.5弹簧跃出深沟。",
-      "④ A/B热切换：跳过x=120.6圆锯拿取x=129.2记忆碎片，抱起x=133.2交换包（SWAP_A_B）插入x=139.2机架提前开启x=149.2预发安全闸门。",
-      "⑤ 5.5秒回滚毒冲刺：拾取x=142.4毒源解锁x=144.4毒雾门，冲过已开启的x=149.2闸门并跳越x=152.5地刺，在x=154.6解毒台净化后稳步触碰x=161.2真旗。"
+      "④ A/B热切换：跳过x=120.6圆锯拿取x=129.2记忆碎片，抱起x=133.2交换包（SWAP_A_B）插入x=139.2机架开启x=141.0预发安全闸门。",
+      "⑤ 5.5秒回滚毒冲刺：穿过已开启的x=141.0闸门后拾取x=142.4毒源解锁x=144.4毒雾门，跳越x=152.5地刺并在x=154.6解毒台净化后稳步触碰x=161.2真旗。"
     ],
     "hintStepsEn": [
       "1. Never press ANY red deploy button! Vault x=9, dodge the alarm saws, slot PATCH_A at x=24, and reach the x=40 checkpoint.",
       "2. Slot PATCH_B (x=46) into x=54 to lock the fleeing brick, then slot PATCH_C_BUGGY (x=72) into x=77.5 to short out the mech knight and trench arc.",
       "3. Cross the canary conveyor trench while avoiding the x=102 decoy button, aerial saws, and toxic blade clouds.",
-      "4. Grab the x=129.2 shard and slot SWAP_A_B (x=133.2) into x=139.2 to open the x=149.2 gate.",
-      "5. Take the x=142.4 toxin through the x=144.4 fog door, dash through x=149.2, and cure at x=154.6 (12.2 tiles) before touching the real flag."
+      "4. Grab the x=129.2 shard and slot SWAP_A_B (x=133.2) into x=139.2 to open the x=141.0 gate.",
+      "5. Pass through x=141.0, take the x=142.4 toxin through the x=144.4 fog door, hop the x=152.5 spikes, and cure at x=154.6 (12.2 tiles) before touching the real flag."
     ],
     "hintIllust": "hint_ill_alchemy",
     "checkpoints": [],
@@ -38891,33 +38916,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "ignore_red_deploy_install_patch_a_on_belt",
+        "action": "ignore_red_deploy_install_patch_a",
         "target": "lv095_conveyor_slot_1",
-        "note": "严禁触碰周五红色发版钮，先把补丁A装到输送槽让电网断开一半"
+        "note": "全程勿碰周五红色发版钮，将x=16补丁A插入x=24插槽关闭x=30电网"
       },
       {
         "step": 2,
-        "action": "install_patch_b_in_wrong_slot_stop_fleeing_bricks",
+        "action": "slot_patch_b_and_buggy_patch_c",
         "target": "lv095_intentionally_wrong_slot_2",
-        "note": "将补丁B故意插进二号错误插槽，令前方逃跑砖停止乱动"
+        "note": "将补丁B插入x=54锁住逃跑砖，再将残次补丁C插入x=77.5短路槽瘫痪机甲与沟底电弧"
       },
       {
         "step": 3,
-        "action": "throw_patch_c_into_author_arm_short_circuit",
-        "target": "lv095_hotfix_patch_c_uninstalled",
-        "note": "补丁C切勿装槽，直接扔向拦路机械巨臂使其吃Bug短路"
+        "action": "cross_canary_trench_and_slot_swap_ab",
+        "target": "lv095_backend_ab_swap_rack",
+        "note": "越过灰度履带深沟拿取x=129.2碎片，将SWAP_A_B插入x=139.2机架开启x=141.0预发闸门"
       },
       {
         "step": 4,
-        "action": "enter_backend_swap_patch_a_and_b_slots",
-        "target": "lv095_backend_ab_swap_rack",
-        "note": "趁短路潜入后台机架，将A/B两枚补丁交叉对调插槽"
+        "action": "pass_safe_gate_and_toxin_sprint_fog_door",
+        "target": "lv095_v54_stg_fog_door",
+        "note": "穿过已开启的x=141.0闸门后拾取x=142.4毒源冲开x=144.4毒雾门"
       },
       {
         "step": 5,
-        "action": "activate_safe_exit_in_unreleased_state",
+        "action": "cure_at_antidote_and_touch_real_flag",
         "target": "lv095_real_flag",
-        "note": "保持『未发布Staging』状态穿过安全出口准点下班"
+        "note": "5.5秒内跳过x=152.5地刺踩x=154.6解毒台净化，稳步触碰x=161.2真旗"
       }
     ],
     "logic_graph": [
@@ -39080,7 +39105,7 @@
       {
         "uuid": "lv095_unreleased_safe_exit_gate",
         "t": "signal_gate",
-        "x": 149.2,
+        "x": 141.0,
         "y": 2.0,
         "w": 0.96,
         "h": 4.0,
@@ -39228,7 +39253,7 @@
       {
         "uuid": "lv095_v50_exit_gate_cap",
         "t": "solid",
-        "x": 148.95,
+        "x": 140.75,
         "y": 6.0,
         "w": 1.46,
         "h": 5.8,
@@ -39410,7 +39435,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv095_v54_can_decoy_btn_4",
@@ -39442,7 +39467,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv095_v54_stg_saw_pre",
@@ -40072,7 +40097,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv096_v54_s1_knife_sign_2",
@@ -40207,7 +40232,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv096_v54_s2_pol_clamp_3",
@@ -40230,7 +40255,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv096_v54_s2_amanita_bait",
@@ -40293,7 +40318,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv096_v54_end_knife_sign_5",
@@ -40313,7 +40338,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv096_v54_end_fall_slope",
@@ -41138,7 +41163,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv097_v54_r1_pit_spikes_l",
@@ -41203,7 +41228,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv097_v54_r3_heat_1",
@@ -41395,7 +41420,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv097_v54_r55_sprint_poison",
@@ -41478,7 +41503,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv097_v54_r6_fake_save_ledge",
@@ -41503,7 +41528,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv097_v54_grad_post_spikes",
@@ -42313,7 +42338,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv098_v54_exec_piston_3",
@@ -42400,7 +42425,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv098_v54_arena_sky_cloud_r",
@@ -42410,7 +42435,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv098_v54_arena_fake_save_bait",
@@ -42442,7 +42467,7 @@
         "w": 1.5,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv098_v54_tail_decoy_btn",
@@ -43036,7 +43061,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv099_v54_s1_saw_3",
@@ -43088,7 +43113,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv099_v54_s1_spikes_2",
@@ -43130,7 +43155,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv099_v54_s2_pre_spikes",
@@ -43264,7 +43289,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv099_v54_s3_spikes_1",
@@ -43288,7 +43313,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv099_v54_s3_saw_2",
@@ -43332,7 +43357,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv099_v54_end_cloud_hi",
@@ -43342,7 +43367,7 @@
         "w": 1.5,
         "subType": "blade",
         "knife": true,
-        "poison": true
+        "poison": false
       },
       {
         "uuid": "lv099_v54_tail_dove_4",
@@ -44236,7 +44261,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -44275,7 +44300,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -44344,7 +44369,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -44394,7 +44419,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -44508,7 +44533,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -44552,7 +44577,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -44591,7 +44616,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 0
       },
       {
@@ -44666,7 +44691,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -44736,7 +44761,7 @@
       {
         "uuid": "lv100_v54_bg_e1_piston_1",
         "t": "piston",
-        "x": 108.0,
+        "x": 111.2,
         "y": 4.6,
         "w": 1.4,
         "dropH": 2.2,
@@ -44751,7 +44776,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
@@ -44825,7 +44850,7 @@
         "w": 1.65,
         "subType": "blade",
         "knife": true,
-        "poison": true,
+        "poison": false,
         "layer": 1
       },
       {
