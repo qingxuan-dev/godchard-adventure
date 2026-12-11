@@ -1,4 +1,4 @@
-name: Build and Release Godchard v5.5.0
+name: Build and Release Godchard v5.6.0
 
 on:
   workflow_dispatch:
@@ -26,17 +26,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Overlay verified v5.5.0 Stage 58, 150-stage zero-softlock & adaptive bilingual UI delta
+      - name: Overlay verified v5.6.0 Stage 58, 150-stage zero-softlock & adaptive bilingual UI delta
         run: |
           python3 -m pip install --upgrade --quiet gdown
           python3 - << 'PY'
           import os, json, hashlib, zipfile, gdown
 
           os.makedirs("godot4-edition", exist_ok=True)
-          delta_path = "/tmp/godchard_v550_delta.zip"
-          gdown.download(id="1bxSgHUqmTmRAilPyLJrAgc1KkjMXZXBj", output=delta_path, quiet=False)
+          delta_path = "/tmp/godchard_v560_delta.zip"
+          gdown.download(id="1laNmTF3LdXW5qYpx-GPX-A6_cdmPmCRo", output=delta_path, quiet=False)
           h_delta = hashlib.sha256(open(delta_path, "rb").read()).hexdigest()
-          assert h_delta == "d35eb4c1dbc3632b6ecb4fb43d1a0b53437f6422b886853e182cbdddf972673b", f"Delta SHA mismatch: {h_delta}"
+          assert h_delta == "108ccedb32e4ec5f55a17db5a95cae7f4d36eb9668a4912b8cfd72b703cfb5de", f"Delta SHA mismatch: {h_delta}"
           with zipfile.ZipFile(delta_path, "r") as zf:
               zf.extractall("godot4-edition")
 
@@ -47,7 +47,7 @@ jobs:
                   bn = os.path.basename(rel)
                   imp_txt = (
                       '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n'
-                      f'path="res://.godot/imported/{bn}-v550_{k}.ctex"\n'
+                      f'path="res://.godot/imported/{bn}-v560_{k}.ctex"\n'
                       'metadata={\n"vram_texture": false\n}\n\n[deps]\n\n'
                       f'source_file="res://{rel}"\n\n[params]\n\n'
                       'compress/mode=0\ncompress/high_quality=false\ncompress/lossy_quality=0.7\n'
@@ -59,28 +59,28 @@ jobs:
                   )
                   open(imp_p, "w", encoding="utf-8").write(imp_txt)
 
-          print("Successfully overlaid v5.5.0 delta & verified all .import files!")
+          print("Successfully overlaid v5.6.0 delta & verified all .import files!")
           PY
 
-      - name: Run Godot 4.2.2 Xvfb OpenGL 150-stage v5.5.0 smoke test, compile & publish v5.5.0
+      - name: Run Godot 4.2.2 Xvfb OpenGL 150-stage v5.6.0 smoke test, compile & publish v5.6.0
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO_ROOT: ${{ github.workspace }}
         run: |
-          rm -rf /tmp/godchard_v550_src
-          cp -r godot4-edition /tmp/godchard_v550_src
-          chmod +x /tmp/godchard_v550_src/ci_compile_godot4_v4.sh
-          bash /tmp/godchard_v550_src/ci_compile_godot4_v4.sh
+          rm -rf /tmp/godchard_v560_src
+          cp -r godot4-edition /tmp/godchard_v560_src
+          chmod +x /tmp/godchard_v560_src/ci_compile_godot4_v4.sh
+          bash /tmp/godchard_v560_src/ci_compile_godot4_v4.sh
           cd "${GITHUB_WORKSPACE}"
           git fetch --tags origin || true
-          for T in $(git tag -l | grep -v '^v5\.5\.0$' || true); do
+          for T in $(git tag -l | grep -v '^v5\.6\.0$' || true); do
             git push origin ":refs/tags/${T}" 2>/dev/null || true
             git tag -d "${T}" 2>/dev/null || true
           done
 
-      - name: Upload v5.5.0 release artifacts
+      - name: Upload v5.6.0 release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: GodchardAdventure-v5.5.0-Bundles
+          name: GodchardAdventure-v5.6.0-Bundles
           path: /tmp/godchard_v52_build/dist/*
