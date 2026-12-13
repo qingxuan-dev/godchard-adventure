@@ -998,6 +998,8 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			var cbox: Rect2 = Rect2(float(e["x"]) - 4.0, float(e["y"]) - 16.0, float(e["w"]) + 8.0, float(e["h"]) + 20.0)
 			if GridMath.aabb_overlap(p_rect, cbox):
 				in_cool_or_shade = true
+				if eng.world_state.sun_heat > 0.0:
+					eng.world_state.sun_heat = 0.0
 				if float(p.get("heat_meter", 0.0)) > 0.0:
 					p["heat_meter"] = 0.0
 					eng.emit_sfx("coin")
@@ -1015,9 +1017,10 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 		p["x"] = float(p["x"]) + wind_vel.x * dt
 		p_rect.position.x = float(p["x"])
 	if absf(wind_vel.y) > 0.5:
-		p["vy"] = float(p["vy"]) + wind_vel.y * dt
-		if wind_vel.y < 0.0 and float(p["vy"]) < -430.0:
-			p["vy"] = -430.0
+		var wy_mul: float = 3.6 if wind_vel.y < 0.0 else 1.0
+		p["vy"] = float(p["vy"]) + wind_vel.y * wy_mul * dt
+		if wind_vel.y < 0.0 and float(p["vy"]) < -740.0:
+			p["vy"] = -740.0
 
 	eng.world_state.compute_shadow_metrics(p_rect, spotlights)
 	eng.world_state.step_sun_heat(dt, in_cool_or_shade, false)
@@ -1050,6 +1053,9 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				var we: Dictionary = we_var
 				if bool(we.get("carried", false)):
 					continue
+				var wet_ws: String = str(we.get("t", ""))
+				if not (wet_ws in ["coin", "gem", "powerup", "poop", "root_item", "signal_battery", "spore_key", "patch_chip"] or we.has("weight")):
+					continue
 				var wer: Rect2 = Rect2(float(we.get("x", 0.0)), float(we.get("y", 0.0)), float(we.get("w", 24.0)), float(we.get("h", 24.0)))
 				if GridMath.aabb_overlap(scale_probe, wer):
 					w_total += maxi(1, int(we.get("weight", 1)))
@@ -1068,14 +1074,21 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			var prev_wsy: float = float(s["y"])
 			var target_wsy: float = float(s["base_y"]) + float(w_total - int(s["target_weight"])) * 16.0
 			s["y"] = move_toward(prev_wsy, target_wsy, 165.0 * dt)
-			if bool(p["on_ground"]) and GridMath.aabb_overlap(p_rect, scale_probe):
+			var on_top_of_scale: bool = bool(p["on_ground"]) and (float(p["x"]) + float(p["w"]) > float(s["x"]) + 2.0) and (float(p["x"]) < float(s["x"]) + float(s["w"]) - 2.0) and absf((float(p["y"]) + float(p["h"])) - prev_wsy) <= 10.0
+			if on_top_of_scale:
 				p["y"] = float(p["y"]) + (float(s["y"]) - prev_wsy)
 			if w_total == int(s["target_weight"]):
 				s["ever_balanced"] = true
 			var balanced: bool = (w_total == int(s["target_weight"])) or (bool(s.get("cp_latched", false)) and w_total == 0)
 			var ug_ws: String = str(s.get("unlock_group", ""))
 			if ug_ws != "":
-				eng.signal_groups[ug_ws] = balanced
+				var aux_on_ws: bool = false
+				for sn_ws_v in eng.entities:
+					var sn_ws: Dictionary = sn_ws_v
+					if str(sn_ws.get("t", "")) == "signal_node" and str(sn_ws.get("group", "")) == ug_ws and str(sn_ws.get("mode", "on")) == "on" and bool(sn_ws.get("active", false)):
+						aux_on_ws = true
+						break
+				eng.signal_groups[ug_ws] = balanced or aux_on_ws
 			var lgu: String = str(s.get("linked_gate_uuid", ""))
 			if lgu != "" and balanced and eng.has_method("fire_logic_event"):
 				eng.fire_logic_event(str(s["uuid"]), "on_activate", { "weight": w_total })
@@ -1089,7 +1102,23 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			if bool(s.get("pushable", true)) and is_in_active_layer(s, eng.active_layer):
 				var push_box: Rect2 = Rect2(float(s["x"]) - 4.0, float(s["y"]) + 4.0, float(s["w"]) + 8.0, float(s["h"]) - 8.0)
 				if GridMath.aabb_overlap(p_rect, push_box) and absf(float(p["vx"])) > 20.0:
-					s["x"] = float(s["x"]) + signf(float(p["vx"])) * 115.0 * dt
+					var wc_dir: float = signf(float(p["vx"]))
+					var next_wcx: float = float(s["x"]) + wc_dir * 115.0 * dt
+					var wc_probe: Rect2 = Rect2(next_wcx, float(s["y"]) + 3.0, float(s["w"]), maxf(6.0, float(s["h"]) - 6.0))
+					for w_chk_v in eng.solids:
+						var w_chk: Dictionary = w_chk_v
+						if is_same(w_chk, s) or bool(w_chk.get("broken", false)):
+							continue
+						if not is_solid_collidable(w_chk, eng.active_layer, eng.signal_groups) or not Sector3Arcadia.is_solid_collidable(w_chk, eng.s3_sundial_phase):
+							continue
+						var wt_wc: String = str(w_chk.get("t", ""))
+						if wt_wc in ["fake_wall", "fake_plat"] or ((wt_wc == "invis" or wt_wc == "qblock") and not bool(w_chk.get("revealed", false))):
+							continue
+						var wr_wc: Rect2 = Rect2(float(w_chk["x"]), float(w_chk["y"]), float(w_chk["w"]), float(w_chk["h"]))
+						if GridMath.aabb_overlap(wc_probe, wr_wc):
+							next_wcx = (wr_wc.position.x - float(s["w"])) if wc_dir > 0.0 else (wr_wc.position.x + wr_wc.size.x)
+							wc_probe.position.x = next_wcx
+					s["x"] = next_wcx
 
 		elif st == "glass_panel":
 			if bool(s.get("gaze_vanish", false)):
@@ -1182,7 +1211,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			var ph_ts: float = 0.5 - 0.5 * cos((float(s["local_clock"]) + float(s["offset"])) * float(s["speed"]))
 			s["x"] = float(s["base_x"]) + float(s["dx_px"]) * ph_ts
 			s["y"] = float(s["base_y"]) - float(s["dy_px"]) * ph_ts
-			if float(s.get("solid_timer", 0.0)) > 0.0 and is_in_active_layer(s, eng.active_layer) and bool(p["on_ground"]) and float(p["x"]) + float(p["w"]) > tspx + 2.0 and float(p["x"]) < tspx + float(s["w"]) - 2.0 and absf(float(p["y"]) + float(p["h"]) - tspy) <= 10.0:
+			if is_solid_collidable(s, eng.active_layer, eng.signal_groups) and bool(p["on_ground"]) and float(p["x"]) + float(p["w"]) > tspx + 2.0 and float(p["x"]) < tspx + float(s["w"]) - 2.0 and absf(float(p["y"]) + float(p["h"]) - tspy) <= 10.0:
 				p["x"] = float(p["x"]) + (float(s["x"]) - tspx)
 				p["y"] = float(p["y"]) + (float(s["y"]) - tspy)
 
@@ -1203,6 +1232,8 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			var sb_r: Rect2 = Rect2(float(s["x"]), float(s["y"]), float(s["w"]), float(s["h"]))
 			var looking: bool = GridMath.is_player_looking_at(p_rect.get_center(), int(p["facing"]), sb_r, 480.0)
 			var want_s: bool = looking if str(s.get("mode", "shy")) == "stare" else (not looking)
+			if want_s and not bool(s.get("shy_solid", true)) and bool(p.get("on_ground", false)) and p_rect.grow(-1.0).intersects(sb_r):
+				want_s = false
 			if want_s:
 				s["shy_solid"] = true
 				s["grace_timer"] = 0.13
@@ -1247,7 +1278,9 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			if not is_in_active_layer(s, eng.active_layer):
 				continue
 			var cst: String = str(s.get("state", "idle"))
-			if cst == "idle":
+			if float(s.get("cooldown", 0.0)) > 0.0:
+				s["cooldown"] = maxf(0.0, float(s["cooldown"]) - s_dt)
+			if cst == "idle" and float(s.get("cooldown", 0.0)) <= 0.0:
 				var in_x: bool = (float(p["x"]) + float(p["w"]) > float(s["x"]) - float(s["trigger_pad_px"])) and (float(p["x"]) < float(s["x"]) + float(s["w"]) + float(s["trigger_pad_px"]))
 				var below: bool = (float(p["y"]) >= float(s["y"]) + float(s["h"]) - 10.0) and (float(p["y"]) <= float(s["y"]) + float(s["h"]) + float(s["max_drop_px"]) + 1.8 * GridMath.TILE)
 				if in_x and below:
@@ -1287,6 +1320,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 				if float(s["y"]) <= float(s["base_y"]) + 0.5:
 					s["y"] = float(s["base_y"])
 					s["state"] = "idle"
+					s["cooldown"] = 0.45
 
 		elif st == "fake_error":
 			if float(s.get("hit_flash", 0.0)) > 0.0:
@@ -1294,7 +1328,21 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			if bool(s.get("pushable_block", false)) and is_in_active_layer(s, eng.active_layer):
 				var fe_push: Rect2 = Rect2(float(s["x"]) - 4.0, float(s["y"]) + 4.0, float(s["w"]) + 8.0, float(s["h"]) - 8.0)
 				if GridMath.aabb_overlap(p_rect, fe_push) and absf(float(p["vx"])) > 20.0:
-					s["x"] = float(s["x"]) + signf(float(p["vx"])) * 125.0 * dt
+					var fe_dir: float = signf(float(p["vx"]))
+					var next_fex: float = float(s["x"]) + fe_dir * 125.0 * dt
+					var fe_probe: Rect2 = Rect2(next_fex, float(s["y"]) + 3.0, float(s["w"]), maxf(6.0, float(s["h"]) - 6.0))
+					for w_fe_v in eng.solids:
+						var w_fe: Dictionary = w_fe_v
+						if is_same(w_fe, s) or bool(w_fe.get("broken", false)) or not is_solid_collidable(w_fe, eng.active_layer, eng.signal_groups):
+							continue
+						var wt_fe: String = str(w_fe.get("t", ""))
+						if wt_fe in ["fake_wall", "fake_plat"] or ((wt_fe == "invis" or wt_fe == "qblock") and not bool(w_fe.get("revealed", false))):
+							continue
+						var wr_fe: Rect2 = Rect2(float(w_fe["x"]), float(w_fe["y"]), float(w_fe["w"]), float(w_fe["h"]))
+						if GridMath.aabb_overlap(fe_probe, wr_fe):
+							next_fex = (wr_fe.position.x - float(s["w"])) if fe_dir > 0.0 else (wr_fe.position.x + wr_fe.size.x)
+							fe_probe.position.x = next_fex
+					s["x"] = next_fex
 					if str(s.get("mode", "")) == "load_bearing":
 						eng.world_state.safe_mode_active = true
 						if str(s.get("unlock_group", "")) != "":
@@ -1498,7 +1546,7 @@ static func handle_bullet_hit(eng: RefCounted, b: Dictionary) -> bool:
 				return true
 			e["hit_cd"] = 0.25
 			if eng.boss_sm != null:
-				eng.boss_sm.on_puzzle_event(eng, "time_node_locked", {})
+				eng.boss_sm.on_puzzle_event(eng, "time_node_locked", { "source_uuid": str(e.get("uuid", "")) })
 			var sl_g: String = str(e.get("sliceGroup", ""))
 			if sl_g != "":
 				for s_ts_var in eng.solids:
@@ -2397,6 +2445,8 @@ static func step_post_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 		elif et == "portal" and eng.portal_cooldown <= 0.0 and str(e.get("role", "")) != "out":
 			eng.portal_cooldown = 0.58
 			eng.emit_sfx("portal_warp")
+			if eng.has_method("fire_logic_event"):
+				eng.fire_logic_event(str(e.get("uuid", "")), "on_enter", {})
 			if e.has("destLayer") and e["destLayer"] != null:
 				eng.active_layer = int(e["destLayer"])
 				eng.world_state.active_layer = eng.active_layer
@@ -2538,7 +2588,7 @@ static func _step_s2_enemy(eng: RefCounted, e: Dictionary, p: Dictionary, p_rect
 				})
 				eng.emit_sfx("phase_shift")
 	elif kind == "drone" or kind == "mech_wasp":
-		var near_p: bool = is_in_active_layer(e, eng.active_layer) and absf(float(e["x"]) - float(p["x"])) < 460.0
+		var near_p: bool = is_in_active_layer(e, eng.active_layer) and absf(float(e["x"]) - float(p["x"])) < 460.0 and absf(float(p["y"]) - float(e["y"])) < 210.0
 		e["x"] = float(e["x"]) + float(e["vx"]) * e_dt
 		if float(e["x"]) <= float(e["min_px"]):
 			e["x"] = float(e["min_px"])
@@ -2617,7 +2667,7 @@ static func _step_s2_enemy(eng: RefCounted, e: Dictionary, p: Dictionary, p_rect
 			elif ds == "dash":
 				e["dash_timer"] = float(e["dash_timer"]) - e_dt
 				var bspd: float = 335.0 if kind == "mech_hound" else (295.0 if kind == "mech_knight" else 265.0)
-				e["x"] = clampf(float(e["x"]) + float(e["dash_dir"]) * bspd * e_dt, float(e["min_px"]), float(e["max_px"]) - float(e["w"]))
+				e["x"] = clampf(float(e["x"]) + float(e["dash_dir"]) * bspd * e_dt, float(e["min_px"]), maxf(float(e["min_px"]), float(e["max_px"]) - float(e["w"])))
 				if float(e["dash_timer"]) <= 0.0 or float(e["x"]) <= float(e["min_px"]) or float(e["x"]) + float(e["w"]) >= float(e["max_px"]):
 					e["dash_state"] = "cool"
 					e["dash_timer"] = 0.65
@@ -2632,8 +2682,8 @@ static func _step_s2_enemy(eng: RefCounted, e: Dictionary, p: Dictionary, p_rect
 				if float(e["x"]) <= float(e["min_px"]):
 					e["x"] = float(e["min_px"])
 					e["vx"] = absf(float(e["vx"]))
-				elif float(e["x"]) + float(e["w"]) >= float(e["max_px"]):
-					e["x"] = float(e["max_px"]) - float(e["w"])
+				elif float(e["x"]) + float(e["w"]) >= maxf(float(e["min_px"]) + float(e["w"]), float(e["max_px"])):
+					e["x"] = maxf(float(e["min_px"]), float(e["max_px"]) - float(e["w"]))
 					e["vx"] = -absf(float(e["vx"]))
 				if kind != "shield_mech" and kind != "mech_knight":
 					e["facing"] = 1 if float(e["vx"]) >= 0.0 else -1
@@ -2710,7 +2760,8 @@ static func _update_s2_boss_ai(eng: RefCounted, boss: Dictionary, p: Dictionary,
 	if bk == "fracture_core" or bk == "lv080_fracture":
 		boss["active_core_layer"] = int(floor(eng.time_elapsed / 3.4)) % 2
 	if (bk == "mecha_sovereign" or bk == "lv070_mecha") and int(boss.get("phase", 1)) == 2:
-		boss["x"] = float(boss["base_x"]) + sin(eng.time_elapsed * 1.35) * (3.2 * GridMath.TILE)
+		boss["p2_clock"] = float(boss.get("p2_clock", 0.0)) + e_dt
+		boss["x"] = float(boss["base_x"]) + sin(float(boss["p2_clock"]) * 1.35) * (3.2 * GridMath.TILE)
 	else:
 		boss["y"] = float(boss["base_y"]) + sin(eng.time_elapsed * 2.6) * 8.0
 

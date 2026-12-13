@@ -52,7 +52,7 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		var csx: float = GridMath.gx_to_px(ox)
 		var csy: float = GridMath.gy_to_py(oy, float(o.get("h", 1.15)))
 		var cmode: String = str(o.get("subType", o.get("mode", "hidden_knife")))
-		if cmode == "solid":
+		if cmode in ["solid", "cracked_reflector", "core_plug_shard"]:
 			cmode = "safe_plat"
 		elif cmode == "blade":
 			cmode = "hidden_knife"
@@ -222,6 +222,9 @@ static func spawn_obj(eng: RefCounted, o: Dictionary, idx: int, lv: Dictionary) 
 		ent["dir"] = -1.0
 		ent["sprinting"] = false
 		ent["hp"] = 2
+		ent["plugs_pipe"] = bool(o.get("plugsPipe", o.get("plugs_pipe", false)))
+		ent["clears_blade_bush"] = bool(o.get("clearsBladeBush", o.get("clears_blade_bush", false)))
+		ent["slipstream_flee"] = bool(o.get("slipstreamLift", false)) or bool(o.get("slipstreamRotate", false)) or bool(o.get("plugsPipe", false))
 	elif t == "s3_mole":
 		ent["x"] = GridMath.gx_to_px(ox)
 		ent["base_y"] = GridMath.gy_to_py(oy, 1.0)
@@ -430,7 +433,23 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 		if st == "tanuki_log" and bool(s.get("pushable", true)):
 			var tl_push: Rect2 = Rect2(float(s["x"]) - 4.0, float(s["y"]) + 4.0, float(s["w"]) + 8.0, float(s["h"]) - 8.0)
 			if GridMath.aabb_overlap(p_rect, tl_push) and absf(float(p["vx"])) > 20.0:
-				s["x"] = float(s["x"]) + signf(float(p["vx"])) * 130.0 * dt
+				var tl_dir: float = signf(float(p["vx"]))
+				var next_tlx: float = float(s["x"]) + tl_dir * 130.0 * dt
+				var tl_probe: Rect2 = Rect2(next_tlx, float(s["y"]) + 3.0, float(s["w"]), maxf(6.0, float(s["h"]) - 6.0))
+				for w_chk_v in eng.solids:
+					var w_chk: Dictionary = w_chk_v
+					if is_same(w_chk, s) or bool(w_chk.get("broken", false)):
+						continue
+					if not is_solid_collidable(w_chk, eng.s3_sundial_phase) or not Sector1And2Mechanics.is_solid_collidable(w_chk, eng.active_layer, eng.signal_groups):
+						continue
+					var wt_tl: String = str(w_chk.get("t", ""))
+					if wt_tl in ["fake_wall", "fake_plat"] or ((wt_tl == "invis" or wt_tl == "qblock") and not bool(w_chk.get("revealed", false))):
+						continue
+					var wr_tl: Rect2 = Rect2(float(w_chk["x"]), float(w_chk["y"]), float(w_chk["w"]), float(w_chk["h"]))
+					if GridMath.aabb_overlap(tl_probe, wr_tl):
+						next_tlx = (wr_tl.position.x - float(s["w"])) if tl_dir > 0.0 else (wr_tl.position.x + wr_tl.size.x)
+						tl_probe.position.x = next_tlx
+				s["x"] = next_tlx
 
 		elif st == "s3_tall_pipe":
 			var pgrp: String = str(s.get("pipe_group", ""))
@@ -481,9 +500,11 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 			var safe_now: bool = is_cloud_safe(s, eng.s3_sundial_phase)
 			var prev_cy: float = float(s["y"])
 			var cmode: String = str(s.get("mode", ""))
+			if float(s.get("swoop_cd", 0.0)) > 0.0:
+				s["swoop_cd"] = maxf(0.0, float(s["swoop_cd"]) - world_dt)
 			if cmode == "swoop_cloud" and not safe_now:
 				var dx_c: float = absf(p_rect.get_center().x - (float(s["x"]) + float(s["w"]) * 0.5))
-				if not bool(s.get("swooping", false)) and dx_c < 2.0 * GridMath.TILE and float(p["y"]) > float(s["y"]):
+				if not bool(s.get("swooping", false)) and float(s.get("swoop_cd", 0.0)) <= 0.0 and dx_c < 2.0 * GridMath.TILE and float(p["y"]) > float(s["y"]):
 					s["swooping"] = true
 					eng.emit_sfx("cloud_blade")
 				if bool(s.get("swooping", false)):
@@ -499,6 +520,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					if float(s["y"]) > GridMath.WORLD_ORIGIN_Y + 80.0:
 						s["y"] = float(s["base_y"])
 						s["swooping"] = false
+						s["swoop_cd"] = 2.8
 			else:
 				s["y"] = float(s["base_y"]) + sin(eng.time_elapsed * 2.6 + float(s["x"]) * 0.03) * 3.5
 				if safe_now and float(p["grav_dir"]) > 0.0 and bool(p["on_ground"]) and float(p["x"]) + float(p["w"]) > float(s["x"]) + 2.0 and float(p["x"]) < float(s["x"]) + float(s["w"]) - 2.0 and absf((float(p["y"]) + float(p["h"])) - prev_cy) <= 10.0:
@@ -551,7 +573,7 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					var trig: bool = (near_x and float(p["y"]) <= float(s["y"])) if bool(s.get("rise_trap", false)) else (near_x and float(p["y"]) > float(s["y"]))
 					if trig:
 						s["drop_state"] = "shake"
-						s["timer"] = 0.18
+						s["timer"] = 0.45
 						eng.emit_sfx("block")
 				else:
 					var stood: bool = bool(p["on_ground"]) and (float(p["x"]) + float(p["w"]) > float(s["x"]) + 2.0) and (float(p["x"]) < float(s["x"]) + float(s["w"]) - 2.0) and absf((float(p["y"]) + float(p["h"])) - float(s["y"])) <= 9.0
@@ -576,7 +598,23 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 					s["vy"] = minf(720.0, float(s["vy"]) + 1500.0 * world_dt)
 					s["y"] = prev_dy + float(s["vy"]) * world_dt
 					if bool(s.get("stay_solid", true)):
-						var floor_y: float = GridMath.gy_to_py(2.0, 0.0) - float(s["h"])
+						var best_surf_y: float = 999999.0
+						var min_below_y: float = float(s.get("base_y", prev_dy)) + float(s["h"]) - 4.0
+						for fl_v in eng.solids:
+							var fl_d: Dictionary = fl_v
+							if is_same(fl_d, s) or bool(fl_d.get("broken", false)):
+								continue
+							var fl_t: String = str(fl_d.get("t", ""))
+							if not (fl_t in ["solid", "conveyor", "weight_scale", "s3_slide_turf"]):
+								continue
+							if not Sector1And2Mechanics.is_in_active_layer(fl_d, eng.active_layer):
+								continue
+							var ov_x: float = minf(float(s["x"]) + float(s["w"]) - 4.0, float(fl_d["x"]) + float(fl_d["w"])) - maxf(float(s["x"]) + 4.0, float(fl_d["x"]))
+							if ov_x >= 8.0 and float(fl_d["y"]) >= min_below_y and float(fl_d["y"]) < best_surf_y:
+								best_surf_y = float(fl_d["y"])
+						if best_surf_y > 900000.0:
+							best_surf_y = GridMath.gy_to_py(2.0, 0.0)
+						var floor_y: float = best_surf_y - float(s["h"])
 						if GridMath.aabb_overlap(p_rect, Rect2(float(s["x"]) + 6.0, float(s["y"]) + float(s["h"]) - 14.0, float(s["w"]) - 12.0, 16.0)) and float(p["y"]) > prev_dy:
 							eng.kill_player(false, "crush")
 							return
@@ -585,6 +623,8 @@ static func step_pre_move(eng: RefCounted, dt: float, world_dt: float) -> void:
 							s["drop_state"] = "landed"
 							eng.emit_sfx("boom")
 							eng.trigger_shake(4.5, 0.14)
+							if eng.has_method("fire_logic_event"):
+								eng.fire_logic_event(str(s.get("uuid", "")), "on_fall_impact", {})
 					elif float(s["y"]) > GridMath.WORLD_ORIGIN_Y + 110.0:
 						s["broken"] = true
 						s["respawn_timer"] = 2.6
@@ -626,6 +666,11 @@ static func detonate_trophy_bomb(eng: RefCounted, e: Dictionary) -> void:
 				s["broken"] = true
 				eng.broken_solid_keys[str(s["key"])] = true
 				eng.spawn_particles(sc.x, sc.y, Color("#fb923c"), 18)
+				if eng.has_method("fire_logic_event"):
+					eng.fire_logic_event(str(s.get("uuid", "")), "on_break", {})
+	var tr_uid: String = str(e.get("uuid", ""))
+	if tr_uid != "" and eng.has_method("fire_logic_event"):
+		eng.fire_logic_event(tr_uid, "on_detonate", {})
 	disarm_or_damage_targets(eng, Rect2(cx - r, cy - r, r * 2.0, r * 2.0), 6, true, true)
 	if not eng.player.is_empty() and not bool(eng.player.get("dead", false)):
 		var pc: Vector2 = Vector2(float(eng.player["x"]) + 14.0, float(eng.player["y"]) + 20.0)
@@ -734,8 +779,11 @@ static func disarm_or_damage_targets(eng: RefCounted, hit_box: Rect2, dmg: int, 
 					eng.emit_sfx("enemy_kill")
 					if eng.save != null:
 						eng.save.add_coins(2)
+					var b_uid_k: String = str(e.get("uuid", ""))
 					eng.add_float_text(float(e["x"]) + 16.0, float(e["y"]) - 8.0, "除草 +2G", "#fde047")
 					eng.entities.remove_at(i)
+					if b_uid_k != "" and eng.has_method("fire_logic_event"):
+						eng.fire_logic_event(b_uid_k, "on_sword_slash", {})
 					eng.hud_dirty = true
 				hit_any = true
 		elif et == "s3_flower":
@@ -832,6 +880,7 @@ static func disarm_or_damage_targets(eng: RefCounted, hit_box: Rect2, dmg: int, 
 			eng.add_float_text(float(e["x"]) + float(e["w"]) * 0.4, float(e["y"]) - 10.0, "-%d" % eff_dmg, "#fde047")
 			if int(e["hp"]) <= 0:
 				eng.s3_boss_defeated = true
+				eng.enemy_shots.clear()
 				if eng.boss_sm != null and bool(eng.boss_sm.state.get("active", false)):
 					eng.boss_sm.state["defeated"] = true
 				eng.emit_sfx("real_win")
@@ -917,6 +966,8 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 				p["on_ground"] = false
 				p["coyote"] = 0.0
 				p["spring_trail_timer"] = 0.48
+				if eng.has_method("fire_logic_event"):
+					eng.fire_logic_event(str(e.get("uuid", "")), "on_step", {})
 				var cm: String = str(e.get("mode", "forward_vault"))
 				if cm == "back_fling":
 					p["vy"] = -835.0
@@ -951,18 +1002,32 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 						return
 		elif et == "s3_suction_pipe":
 			var pgrp_s: String = str(e.get("pipe_group", ""))
-			var shut_off: bool = (pgrp_s != "" and bool(eng.s3_valves.get(pgrp_s, false))) or bool(e.get("stone_plugged", false))
+			var shut_off: bool = (pgrp_s != "" and bool(eng.s3_valves.get(pgrp_s, false))) or bool(e.get("stone_plugged", false)) or bool(e.get("shut", false)) or bool(e.get("disabled", false)) or bool(e.get("suction_off", false))
 			if not shut_off:
-				# Lv111: Check if a wood_crate / drop_block plugs the suction mouth!
-				var mouth_r: Rect2 = Rect2(float(e["x"]) + 4.0, float(e["y"]) + float(e["h"]) - 28.0, float(e["w"]) - 8.0, 34.0)
+				# Lv111: Pull nearby pushable stone/crate upward in suction beam into mouth to plug it!
+				var mouth_r: Rect2 = Rect2(float(e["x"]) + 4.0, float(e["y"]) + float(e["h"]) - 28.0, float(e["w"]) - 8.0, 38.0)
+				var crate_beam_r: Rect2 = Rect2(float(e["x"]) - 4.0, float(e["y"]), float(e["w"]) + 8.0, float(e["h"]) + 3.6 * GridMath.TILE)
 				for sc_var in eng.solids:
 					var sc_d: Dictionary = sc_var
-					if str(sc_d.get("t", "")) in ["wood_crate", "s3_drop_block", "tanuki_log"] and GridMath.aabb_overlap(mouth_r, Rect2(float(sc_d["x"]), float(sc_d["y"]), float(sc_d["w"]), float(sc_d["h"]))):
-						e["stone_plugged"] = true
-						eng.emit_sfx("valve_turn")
-						if eng.has_method("fire_logic_event"):
-							eng.fire_logic_event(str(e.get("uuid", "")), "on_activate", { "pipe_group": pgrp_s })
-						break
+					if bool(sc_d.get("broken", false)):
+						continue
+					if str(sc_d.get("t", "")) in ["wood_crate", "s3_drop_block", "tanuki_log"]:
+						var scr: Rect2 = Rect2(float(sc_d["x"]), float(sc_d["y"]), float(sc_d["w"]), float(sc_d["h"]))
+						if GridMath.aabb_overlap(crate_beam_r, scr) and not GridMath.aabb_overlap(mouth_r, scr):
+							var plug_ty: float = float(e["y"]) + float(e["h"]) - float(sc_d["h"]) + 6.0
+							var plug_tx: float = float(e["x"]) + (float(e["w"]) - float(sc_d["w"])) * 0.5
+							sc_d["y"] = move_toward(float(sc_d["y"]), plug_ty, 680.0 * world_dt)
+							sc_d["x"] = move_toward(float(sc_d["x"]), plug_tx, 260.0 * world_dt)
+							scr.position = Vector2(float(sc_d["x"]), float(sc_d["y"]))
+						if GridMath.aabb_overlap(mouth_r, scr):
+							e["stone_plugged"] = true
+							sc_d["pushable"] = false
+							if pgrp_s != "":
+								eng.s3_valves[pgrp_s] = true
+							eng.emit_sfx("valve_turn")
+							if eng.has_method("fire_logic_event"):
+								eng.fire_logic_event(str(e.get("uuid", "")), "on_activate", { "pipe_group": pgrp_s })
+							break
 				if not bool(e["stone_plugged"]):
 					var in_beam: bool = (float(p["x"]) + float(p["w"]) > float(e["x"]) - 10.0) and (float(p["x"]) < float(e["x"]) + float(e["w"]) + 10.0) and (float(p["y"]) > float(e["y"])) and (float(p["y"]) < float(e["y"]) + float(e["h"]) + 4.2 * GridMath.TILE)
 					if in_beam:
@@ -1002,7 +1067,20 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 			elif bmode == "stalk_bush":
 				var looking_at: bool = GridMath.is_player_looking_at(p_rect.get_center(), int(p["facing"]), er, 340.0)
 				if not looking_at and absf(dx_b) < 6.8 * GridMath.TILE:
-					e["x"] = float(e["x"]) + signf(dx_b) * 140.0 * world_dt
+					var cand_bx: float = float(e["x"]) + signf(dx_b) * 140.0 * world_dt
+					var cand_br: Rect2 = Rect2(cand_bx + 6.0, float(e["y"]) + 4.0, float(e["w"]) - 12.0, float(e["h"]) - 8.0)
+					var blk_b: bool = false
+					for sw_v in eng.solids:
+						var sw_d: Dictionary = sw_v
+						if bool(sw_d.get("broken", false)) or not is_solid_collidable(sw_d, eng.s3_sundial_phase):
+							continue
+						if not Sector1And2Mechanics.is_solid_collidable(sw_d, eng.active_layer, eng.signal_groups):
+							continue
+						if GridMath.aabb_overlap(cand_br, Rect2(float(sw_d["x"]), float(sw_d["y"]), float(sw_d["w"]), float(sw_d["h"]))):
+							blk_b = true
+							break
+					if not blk_b:
+						e["x"] = cand_bx
 					e["revealed"] = true
 				else:
 					e["revealed"] = false
@@ -1095,11 +1173,13 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 				eng.kill_player(false, "manju")
 				return
 		elif et == "s3_ladybug":
+			if bool(e.get("plugged_in_pipe", false)):
+				continue
 			var dx_lb: float = p_rect.get_center().x - er.get_center().x
 			var spr: bool = absf(dx_lb) < 4.2 * GridMath.TILE and absf(float(p["y"]) - float(e["y"])) < 72.0
 			e["sprinting"] = spr
 			if spr and absf(dx_lb) > 1.0:
-				e["dir"] = signf(dx_lb)
+				e["dir"] = -signf(dx_lb) if bool(e.get("slipstream_flee", false)) else signf(dx_lb)
 			var spd_lb: float = 298.0 if spr else 78.0
 			e["x"] = float(e["x"]) + float(e["dir"]) * spd_lb * world_dt
 			if float(e["x"]) < float(e["min_px"]):
@@ -1108,6 +1188,43 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 			elif float(e["x"]) > float(e["max_px"]):
 				e["x"] = float(e["max_px"])
 				e["dir"] = -1.0
+			if bool(e.get("clears_blade_bush", false)):
+				var lb_mow_r: Rect2 = Rect2(float(e["x"]) - 4.0, float(e["y"]) - 6.0, float(e["w"]) + 8.0, float(e["h"]) + 10.0)
+				for bi_m in range(eng.entities.size() - 1, -1, -1):
+					if bi_m >= eng.entities.size() or bi_m == i:
+						continue
+					var be_m: Dictionary = eng.entities[bi_m]
+					if str(be_m.get("t", "")) == "s3_bush" and str(be_m.get("mode", "")) == "ambush_blade":
+						if GridMath.aabb_overlap(lb_mow_r, Rect2(float(be_m["x"]), float(be_m["y"]), float(be_m["w"]), float(be_m["h"]))):
+							eng.emit_sfx("enemy_kill")
+							eng.add_float_text(float(be_m["x"]) + 12.0, float(be_m["y"]) - 8.0, "瓢虫铲草!", "#4ade80")
+							eng.entities.remove_at(bi_m)
+							if bi_m < i:
+								i -= 1
+							if eng.has_method("fire_logic_event"):
+								eng.fire_logic_event(str(e.get("uuid", "")), "on_step", {})
+			if bool(e.get("plugs_pipe", false)):
+				var lb_cx: float = float(e["x"]) + float(e["w"]) * 0.5
+				for sp_var in eng.entities:
+					var sp_d: Dictionary = sp_var
+					if str(sp_d.get("t", "")) == "s3_suction_pipe" and not bool(sp_d.get("stone_plugged", false)):
+						var sp_grp: String = str(sp_d.get("pipe_group", ""))
+						if sp_grp != "" and bool(eng.s3_valves.get(sp_grp, false)):
+							continue
+						var sp_cx: float = float(sp_d["x"]) + float(sp_d["w"]) * 0.5
+						if absf(lb_cx - sp_cx) <= 26.0 and float(e["y"]) > float(sp_d["y"]):
+							e["x"] = float(sp_d["x"]) + (float(sp_d["w"]) - float(e["w"])) * 0.5
+							e["y"] = float(sp_d["y"]) + float(sp_d["h"]) - float(e["h"]) + 6.0
+							e["plugged_in_pipe"] = true
+							sp_d["stone_plugged"] = true
+							if sp_grp != "":
+								eng.s3_valves[sp_grp] = true
+							eng.emit_sfx("valve_turn")
+							if eng.has_method("fire_logic_event"):
+								eng.fire_logic_event(str(e.get("uuid", "")), "on_reach_pipe_mouth", { "pipe_group": sp_grp })
+							break
+				if bool(e.get("plugged_in_pipe", false)):
+					continue
 			if GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 7.0, float(e["y"]) + 7.0, float(e["w"]) - 14.0, float(e["h"]) - 9.0)):
 				eng.kill_player(false, "ladybug")
 				return
@@ -1142,7 +1259,11 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 			else:
 				# Lv132: If sun tracks heat and sun_heat is cooled down near 0, pause swoop countdown!
 				var heat_calm: bool = bool(e.get("tracks_heat", false)) and eng.world_state.sun_heat < 8.0
-				if not heat_calm:
+				if heat_calm:
+					e["swoop_clock"] = maxf(float(e.get("swoop_clock", 1.2)), 2.2)
+					if eng.world_state.sun_heat <= 0.5 and bool(e.get("swooping", false)):
+						e["swooping"] = false
+				else:
 					e["swoop_clock"] = float(e.get("swoop_clock", 1.2)) - world_dt
 				if not bool(e.get("swooping", false)):
 					var target_sun_x: float = eng.world_state.shadow_rect.position.x if bool(e.get("tracks_shadow", false)) else (eng.cam_x + 795.0)
@@ -1157,10 +1278,11 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 					e["swoop_prog"] = float(e["swoop_prog"]) + world_dt * 0.68
 					e["x"] = float(e["start_x"]) - float(e["swoop_prog"]) * 920.0
 					e["y"] = 52.0 + sin(float(e["swoop_prog"]) * PI) * 340.0
+					var sun_now_r: Rect2 = Rect2(float(e["x"]), float(e["y"]), float(e["w"]), float(e["h"]))
 					# Blind sun if it swoops into a mirror!
 					for sm_var in eng.solids:
 						var sm_d: Dictionary = sm_var
-						if str(sm_d.get("t", "")) == "mirror" and GridMath.aabb_overlap(er, Rect2(float(sm_d["x"]), float(sm_d["y"]), float(sm_d["w"]), float(sm_d["h"]))):
+						if str(sm_d.get("t", "")) == "mirror" and GridMath.aabb_overlap(sun_now_r, Rect2(float(sm_d["x"]), float(sm_d["y"]), float(sm_d["w"]), float(sm_d["h"]))):
 							e["swooping"] = false
 							e["blind_timer"] = 4.5
 							eng.emit_sfx("mirror_ping")
@@ -1169,8 +1291,21 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 						e["swooping"] = false
 						e["swoop_clock"] = 2.9
 					if bool(e["swooping"]) and GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 14.0, float(e["y"]) + 14.0, float(e["w"]) - 28.0, float(e["h"]) - 28.0)):
-						eng.kill_player(false, "troll_sun")
-						return
+						var roof_probe: Rect2 = Rect2(p_rect.position.x + 4.0, p_rect.position.y - 264.0, maxf(8.0, p_rect.size.x - 8.0), 262.0)
+						var sheltered: bool = false
+						for rf_v in eng.solids:
+							var rf_d: Dictionary = rf_v
+							if str(rf_d.get("t", "")) == "solid" and not bool(rf_d.get("broken", false)) and Sector1And2Mechanics.is_in_active_layer(rf_d, eng.active_layer):
+								if GridMath.aabb_overlap(roof_probe, Rect2(float(rf_d["x"]), float(rf_d["y"]), float(rf_d["w"]), float(rf_d["h"]))):
+									sheltered = true
+									break
+						if sheltered:
+							e["swooping"] = false
+							e["swoop_clock"] = 2.9
+							eng.emit_sfx("block")
+						else:
+							eng.kill_player(false, "troll_sun")
+							return
 		elif et == "s3_boss":
 			if float(e.get("hit_flash", 0.0)) > 0.0:
 				e["hit_flash"] = maxf(0.0, float(e["hit_flash"]) - world_dt)
@@ -1192,8 +1327,8 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 				e["x"] = float(e["base_x"]) + sin(pc_b * 1.1) * 110.0
 			elif "tanuki" in bkind or "130" in bkind:
 				var max_x_130: float = GridMath.gx_to_px(63.0) - float(e["w"])
-				var min_x_130: float = GridMath.gx_to_px(55.4)
-				var center_130: float = minf(float(e["base_x"]) - 96.0, (min_x_130 + max_x_130) * 0.5)
+				var min_x_130: float = GridMath.gx_to_px(56.6)
+				var center_130: float = (min_x_130 + max_x_130) * 0.5
 				var span_130: float = maxf(36.0, minf(115.0, max_x_130 - center_130))
 				e["x"] = clampf(center_130 + cos(pc_b * 1.7) * span_130, min_x_130, max_x_130)
 				e["y"] = maxf(28.0, float(e["base_y"]) - absf(sin(pc_b * 3.1)) * 55.0)
@@ -1203,10 +1338,13 @@ static func step_post_move(eng: RefCounted, _dt: float, world_dt: float) -> void
 				and str(eng.boss_sm.state.get("boss_key", "")) == "lv150_solaris"
 				and bool(eng.boss_sm.state["puzzle_flags"].get("throne_core_open", false))
 			)
-			if float(e["atk_timer"]) <= 0.0 and not solaris_pacified:
+			if float(e["atk_timer"]) <= 0.0 and not solaris_pacified and absf(p_rect.get_center().x - (float(e["x"]) + float(e["w"]) * 0.5)) < 15.5 * GridMath.TILE:
 				e["atk_timer"] = 1.50 if ("solaris" in bkind or "150" in bkind) else 2.00
 				var bc: Vector2 = Vector2(float(e["x"]) + float(e["w"]) * 0.5, float(e["y"]) + float(e["h"]) * 0.5)
 				var dvb: Vector2 = (p_rect.get_center() - bc).normalized()
+				if "tanuki" in bkind or "130" in bkind:
+					var dir_130: float = -1.0 if p_rect.get_center().x < bc.x else 1.0
+					dvb = Vector2(dir_130, clampf(dvb.y, -0.34, 0.34)).normalized()
 				eng.enemy_shots.append({
 					"x": bc.x, "y": bc.y, "w": 15.0, "h": 15.0,
 					"vx": dvb.x * 260.0, "vy": dvb.y * 260.0,

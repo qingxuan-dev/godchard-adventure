@@ -547,6 +547,13 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 				state["core_exposed"] = true
 				eng.signal_groups["b90_final_sw"] = true
 		elif event_tag in ["time_node_locked", "lock_rewind_expose_core_anchor"]:
+			var tn_uid: String = str(payload.get("source_uuid", payload.get("uuid", "")))
+			var locked_map: Dictionary = flags.get("rewind_node_uuids", {}) if typeof(flags.get("rewind_node_uuids", null)) == TYPE_DICTIONARY else {}
+			if tn_uid != "" and bool(locked_map.get(tn_uid, false)) and event_tag == "time_node_locked":
+				return
+			if tn_uid != "":
+				locked_map[tn_uid] = true
+				flags["rewind_node_uuids"] = locked_map
 			if event_tag == "lock_rewind_expose_core_anchor":
 				state["age_state"] = "aged"
 				flags["rewind_nodes_locked"] = 2
@@ -637,6 +644,11 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 			state["boss_armor"] = 4
 			state["phase"] = 2
 			state["phase_timer"] = 0.0
+			for si_150 in range(eng.entities.size() - 1, -1, -1):
+				var se_150: Dictionary = eng.entities[si_150]
+				if str(se_150.get("uuid", "")) == "lv150_solaris_avatar_1":
+					eng.spawn_particles(float(se_150.get("x", 0.0)) + 36.0, float(se_150.get("y", 0.0)) + 36.0, Color("#fde047"), 24)
+					eng.entities.remove_at(si_150)
 		elif event_tag == "solaris_self_break_2" and not bool(flags.get("water_refract_broken", false)):
 			flags["water_refract_broken"] = true
 			state["boss_armor"] = 3
@@ -653,12 +665,33 @@ func on_puzzle_event(eng: RefCounted, event_tag: String, payload: Dictionary = {
 			state["phase"] = 5
 			state["phase_timer"] = 0.0
 			flags["final_flare_active"] = true
-		elif event_tag == "throne_core_struck" and bool(flags.get("throne_core_open", false)):
+		elif event_tag == "throne_core_struck" and bool(flags.get("throne_core_open", false)) and not bool(state.get("defeated", false)):
 			state["boss_armor"] = 0
 			state["boss_hp"] = 0
 			state["defeated"] = true
 			eng.s3_boss_defeated = true
-			eng.trigger_level_win()
+			var core_sol: Dictionary = eng.find_obj_by_uuid("lv150_throne_core_lock")
+			if not core_sol.is_empty() and not bool(core_sol.get("broken", false)):
+				core_sol["broken"] = true
+				eng.broken_solid_keys[str(core_sol.get("key", "lv150_throne_core_lock"))] = true
+			eng.enemy_shots.clear()
+			for bi_150 in range(eng.entities.size() - 1, -1, -1):
+				var be_150: Dictionary = eng.entities[bi_150]
+				if str(be_150.get("t", "")) == "s3_boss":
+					var bcx_150: float = float(be_150.get("x", 0.0)) + float(be_150.get("w", 96.0)) * 0.5
+					var bcy_150: float = float(be_150.get("y", 0.0)) + float(be_150.get("h", 96.0)) * 0.5
+					var buid_150: String = str(be_150.get("uuid", "lv150_boss_solaris"))
+					eng.add_shock_ring(bcx_150, bcy_150, Color("#fde047"), 120.0, 0.55)
+					eng.spawn_particles(bcx_150, bcy_150, Color("#fde047"), 48)
+					eng.add_float_text(bcx_150 - 24.0, bcy_150 - 28.0, "SOLARIS CLEAR +50G!", "#fde047")
+					eng.entities.remove_at(bi_150)
+					if buid_150 != "" and eng.has_method("fire_logic_event"):
+						eng.fire_logic_event(buid_150, "on_defeat", {})
+			if eng.save != null:
+				eng.save.add_coins(50)
+			eng.emit_sfx("real_win")
+			eng.trigger_shake(10.0, 0.36)
+			eng.emit_toast("☀ 太阳神 SOLARIS 核心崩解 · 迈过王座摘取终章凯旋真旗！", "SOLARIS DEFEATED · CLAIM THE FINALE VICTORY FLAG!", "s3_flag_win", "#4ade80")
 
 	if int(state.get("phase", 1)) != prev_phase:
 		state["phase_timer"] = 0.0
@@ -825,6 +858,7 @@ func on_boss_hit(eng: RefCounted, boss_ent: Dictionary, dmg: int, hit_meta: Dict
 		boss_ent["hit_flash"] = 0.20
 	if int(state["boss_hp"]) <= 0:
 		state["defeated"] = true
+		eng.enemy_shots.clear()
 		if not boss_ent.is_empty():
 			boss_ent["defeated"] = true
 		eng.s3_boss_defeated = true

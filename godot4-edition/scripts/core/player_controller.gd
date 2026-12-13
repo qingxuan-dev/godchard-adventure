@@ -245,9 +245,20 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 		if not GridMath.aabb_overlap(reach_box, ier):
 			continue
 		if iet == "layer_term" and float(ie.get("hit_cd", 0.0)) <= 0.0:
-			ie["hit_cd"] = 0.28
-			Sector1And2Mechanics.try_shift_dual_layer(eng, true)
-			return true
+			var p_c_lt: Vector2 = p_body.get_center()
+			var lt_dist: float = p_c_lt.distance_to(ier.get_center())
+			var closer_mirror: bool = false
+			for ms_c_v in eng.solids:
+				var ms_c: Dictionary = ms_c_v
+				if str(ms_c.get("t", "")) == "mirror" and bool(ms_c.get("rotatable", false)):
+					var mrc: Rect2 = Rect2(float(ms_c["x"]), float(ms_c["y"]), float(ms_c["w"]), float(ms_c["h"]))
+					if GridMath.aabb_overlap(reach_box, mrc) and p_c_lt.distance_to(mrc.get_center()) < lt_dist:
+						closer_mirror = true
+						break
+			if not closer_mirror:
+				ie["hit_cd"] = 0.28
+				Sector1And2Mechanics.try_shift_dual_layer(eng, true)
+				return true
 		elif iet == "root_term":
 			var pmodes_i: Array = ie.get("permModes", []) if typeof(ie.get("permModes", null)) == TYPE_ARRAY else []
 			if not pmodes_i.is_empty():
@@ -291,6 +302,8 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 			if GridMath.aabb_overlap(reach_box, mr):
 				ms["angle"] = fposmod(float(ms.get("angle", 45.0)) + 45.0, 180.0)
 				eng.emit_sfx("mirror_ping")
+				if eng.boss_sm != null and str(eng.boss_sm.state.get("boss_key", "")) == "lv080_fracture":
+					eng.boss_sm.on_puzzle_event(eng, "mirror_inward", {})
 				if eng.has_method("fire_logic_event"):
 					eng.fire_logic_event(str(ms.get("uuid", "")), "on_interact", {})
 				return true
@@ -353,6 +366,14 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 					eng.hud_dirty = true
 					return true
 
+	var p_rect_ia: Rect2 = Rect2(float(p["x"]), float(p["y"]), float(p["w"]), float(p["h"]))
+	for st_ia_v in eng.entities:
+		var st_ia: Dictionary = st_ia_v
+		if str(st_ia.get("t", "")) in ["shop", "return_slot", "crafting"]:
+			var sr_ia: Rect2 = Rect2(float(st_ia.get("x", 0.0)), float(st_ia.get("y", 0.0)), float(st_ia.get("w", 36.0)), float(st_ia.get("h", 48.0)))
+			if GridMath.aabb_overlap(p_rect_ia, sr_ia):
+				return false
+
 	# 3. Unequip / drop active shield ONLY in stages/zones with weight_scale, magnetic flower, or shield-tool puzzles!
 	var shield_puzzle_near: bool = eng.has_shield_tool_puzzle() if eng.has_method("has_shield_tool_puzzle") else false
 	if not shield_puzzle_near and bool(p.get("shield", false)):
@@ -368,7 +389,15 @@ static func interact_place_throw(eng: RefCounted, p: Dictionary, inp: Dictionary
 				if str(mfd.get("sub_type", mfd.get("subType", ""))) == "magnetic" and absf(float(mfd.get("x", 0.0)) - float(p["x"])) < 360.0:
 					shield_puzzle_near = true
 					break
-	if bool(p.get("shield", false)) and shield_puzzle_near:
+	var prefer_coin_on_light_scale: bool = false
+	if int(p.get("carried_coins", 0)) > 0:
+		for ws_l_v in eng.solids:
+			var ws_l: Dictionary = ws_l_v
+			if str(ws_l.get("t", "")) == "weight_scale" and int(ws_l.get("target_weight", ws_l.get("targetWeight", 2))) == 1:
+				if absf((float(ws_l["x"]) + float(ws_l["w"]) * 0.5) - p_mid.x) < 72.0:
+					prefer_coin_on_light_scale = true
+					break
+	if bool(p.get("shield", false)) and shield_puzzle_near and not prefer_coin_on_light_scale:
 		p["shield"] = false
 		p["shield_cache"] = ""
 		var drop_x: float = snap_slot_pos.x if ((not moving_horiz) and snap_slot_pos.x > -9000.0) else px_front

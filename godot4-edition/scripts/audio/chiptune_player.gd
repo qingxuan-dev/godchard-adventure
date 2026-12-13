@@ -4,6 +4,7 @@ extends RefCounted
 signal visual_audio_cue(cue: Dictionary)
 
 const SFX_POOL_SIZE: int = 12
+const UI_SFX_POOL_SIZE: int = 2
 const S1_CLIMAX_BOSS_IDS: Array[int] = [38, 48, 50]
 const S2_BOSS_IDS: Array[int] = [60, 67, 70, 80, 88, 90, 98, 100]
 const S3_BOSS_IDS: Array[int] = [110, 120, 130, 140, 150]
@@ -225,6 +226,12 @@ var bgm_player: AudioStreamPlayer
 var bgm_crossfade_player: AudioStreamPlayer
 var sfx_pool: Array[AudioStreamPlayer] = []
 var sfx_cursor: int = 0
+var ui_sfx_pool: Array[AudioStreamPlayer] = []
+var ui_sfx_cursor: int = 0
+
+var hard_paused: bool = false
+var silence_ui_while_paused: bool = false
+var paused_sfx_players: Array[AudioStreamPlayer] = []
 
 var bgm_streams: Dictionary = {}
 var sfx_streams: Dictionary = {}
@@ -300,6 +307,12 @@ func _setup_crossfade_and_sfx_pool() -> void:
 		sp.bus = "SFX"
 		host_node.add_child(sp)
 		sfx_pool.append(sp)
+
+	for _ui_i in range(UI_SFX_POOL_SIZE):
+		var usp: AudioStreamPlayer = AudioStreamPlayer.new()
+		usp.bus = "SFX"
+		host_node.add_child(usp)
+		ui_sfx_pool.append(usp)
 
 func load_all_audio(meta: Dictionary) -> void:
 	var bgm_map: Dictionary = meta.get("bgmFiles", {})
@@ -388,10 +401,11 @@ func select_track(is_title: bool, stage_id: int) -> void:
 func play_bgm_key(key: String) -> void:
 	if not bgm_streams.has(key) or bgm_player == null:
 		return
-	if key == cur_track_key and bgm_player.playing:
+	if key == cur_track_key and (bgm_player.playing or bgm_player.stream_paused):
 		return
 	# Smooth equal-power crossfade from previous BGM into new chapter/Boss BGM without abrupt cut!
-	if bgm_player.playing and bgm_crossfade_player != null and cur_track_key != "":
+	if (not hard_paused) and bgm_player.playing and bgm_crossfade_player != null and cur_track_key != "":
+		bgm_crossfade_player.stream_paused = false
 		bgm_crossfade_player.stream = bgm_player.stream
 		bgm_crossfade_player.pitch_scale = bgm_player.pitch_scale
 		bgm_crossfade_player.volume_db = 0.0
@@ -401,31 +415,84 @@ func play_bgm_key(key: String) -> void:
 	else:
 		crossfade_timer = 0.0
 		bgm_player.volume_db = 0.0
+		if bgm_crossfade_player != null:
+			bgm_crossfade_player.stream_paused = false
+			bgm_crossfade_player.stop()
 
 	cur_track_key = key
+	bgm_player.stream_paused = false
 	bgm_player.stream = bgm_streams[key]
 	bgm_player.play()
-
-func sync_state(delta: float, save: SaveManager, is_paused_or_modal: bool, world_frozen: bool, world_slow: bool, standby_on: bool) -> void:
-	elapsed_clock += delta
-	if duck_timer > 0.0:
-		duck_timer = maxf(0.0, duck_timer - delta)
-
-	if crossfade_timer > 0.0:
-		crossfade_timer = maxf(0.0, crossfade_timer - delta)
-		var t_in: float = 1.0 - (crossfade_timer / maxf(0.05, crossfade_dur))
-		if bgm_player != null:
-			bgm_player.volume_db = linear_to_db(maxf(0.001, sin(t_in * PI * 0.5)))
+	if hard_paused:
+		bgm_player.stream_paused = true
 		if bgm_crossfade_player != null:
-			if crossfade_timer <= 0.001:
-				bgm_crossfade_player.stop()
-			else:
-				bgm_crossfade_player.volume_db = linear_to_db(maxf(0.001, cos(t_in * PI * 0.5)))
-	elif bgm_player != null:
-		bgm_player.volume_db = 0.0
+			bgm_crossfade_player.stream_paused = true
 
+func set_hard_pause_mode(p_hard_pause: bool, p_silence_ui: bool = false) -> void:
+	hard_paused = p_hard_pause
+	silence_ui_while_paused = p_hard_pause and p_silence_ui
+	if p_hard_pause:
+		if bgm_player != null:
+			bgm_player.stream_paused = true
+		if bgm_crossfade_player != null:
+			bgm_crossfade_player.stream_paused = true
+		for sp_v in sfx_pool:
+			var sp: AudioStreamPlayer = sp_v
+			if sp != null and (sp.playing or sp.stream_paused):
+				sp.stream_paused = true
+				if not (sp in paused_sfx_players):
+					paused_sfx_players.append(sp)
+		if silence_ui_while_paused:
+			for usp_v in ui_sfx_pool:
+				var usp: AudioStreamPlayer = usp_v
+				if usp != null and usp.playing:
+					usp.stop()
+	else:
+		if bgm_player != null:
+			bgm_player.stream_paused = false
+		if bgm_crossfade_player != null:
+			bgm_crossfade_player.stream_paused = false
+		for sp_v in sfx_pool:
+			var sp: AudioStreamPlayer = sp_v
+			if sp != null and sp.stream_paused:
+				sp.stream_paused = false
+		paused_sfx_players.clear()
+
+func sync_state(
+	delta: float,
+	save: SaveManager,
+	is_paused_or_modal: bool,
+	world_frozen: bool,
+	world_slow: bool,
+	standby_on: bool,
+	hard_pause_on: bool = false,
+	silence_ui_on: bool = false
+) -> void:
+	var eff_hard_pause: bool = hard_pause_on or standby_on
+	var eff_silence_ui: bool = silence_ui_on or standby_on
+	set_hard_pause_mode(eff_hard_pause, eff_silence_ui)
+
+	if not eff_hard_pause:
+		elapsed_clock += delta
+		if duck_timer > 0.0:
+			duck_timer = maxf(0.0, duck_timer - delta)
+
+		if crossfade_timer > 0.0:
+			crossfade_timer = maxf(0.0, crossfade_timer - delta)
+			var t_in: float = 1.0 - (crossfade_timer / maxf(0.05, crossfade_dur))
+			if bgm_player != null:
+				bgm_player.volume_db = linear_to_db(maxf(0.001, sin(t_in * PI * 0.5)))
+			if bgm_crossfade_player != null:
+				if crossfade_timer <= 0.001:
+					bgm_crossfade_player.stop()
+				else:
+					bgm_crossfade_player.volume_db = linear_to_db(maxf(0.001, cos(t_in * PI * 0.5)))
+		elif bgm_player != null:
+			bgm_player.volume_db = 0.0
+
+	var soft_duck_modal: bool = is_paused_or_modal and (not eff_hard_pause)
 	var duck_mul: float = lerpf(1.0, duck_min_gain, clampf(duck_timer / 0.16, 0.0, 1.0)) if duck_timer > 0.0 else 1.0
-	var pause_mul: float = 0.56 if is_paused_or_modal else 1.0
+	var pause_mul: float = 0.56 if soft_duck_modal else 1.0
 
 	if bgm_bus_idx >= 0:
 		var bgm_muted: bool = (not save.bgm_on) or (save.bgm_vol <= 0.005) or standby_on
@@ -442,14 +509,17 @@ func sync_state(delta: float, save: SaveManager, is_paused_or_modal: bool, world
 			AudioServer.set_bus_volume_db(sfx_bus_idx, linear_to_db(maxf(0.0005, lin_s)))
 
 	if lowpass_fx != null:
-		var target_cut: float = 1280.0 if is_paused_or_modal else (920.0 if world_frozen else 16500.0)
-		cur_cutoff = lerpf(cur_cutoff, target_cut, minf(1.0, delta * 12.0))
+		var target_cut: float = 1280.0 if soft_duck_modal else (920.0 if world_frozen else 16500.0)
+		if eff_hard_pause:
+			cur_cutoff = target_cut
+		else:
+			cur_cutoff = lerpf(cur_cutoff, target_cut, minf(1.0, delta * 12.0))
 		lowpass_fx.cutoff_hz = cur_cutoff
 
-	if bgm_player != null:
+	if bgm_player != null and (not eff_hard_pause):
 		var target_pitch: float = 0.55 if world_frozen else (0.82 if world_slow else 1.0)
 		bgm_player.pitch_scale = lerpf(bgm_player.pitch_scale, target_pitch, minf(1.0, delta * 10.0))
-		if not bgm_player.playing and cur_track_key != "" and bgm_streams.has(cur_track_key) and not standby_on:
+		if (not bgm_player.playing) and (not bgm_player.stream_paused) and cur_track_key != "" and bgm_streams.has(cur_track_key) and (not standby_on):
 			bgm_player.stream = bgm_streams[cur_track_key]
 			bgm_player.play()
 
@@ -491,13 +561,40 @@ func pop_visual_cues() -> Array:
 	pending_visual_cues.clear()
 	return out
 
-func play_named(sfx_name: String, pitch: float = 1.0) -> void:
+func _resolve_sfx_pair(sfx_name: String, pitch: float) -> Array:
 	var resolved_name: String = sfx_name
 	var resolved_pitch: float = pitch
 	if not sfx_streams.has(resolved_name) and SFX_ALIASES.has(resolved_name):
 		var pair: Array = SFX_ALIASES[resolved_name]
 		resolved_name = str(pair[0])
 		resolved_pitch = pitch * float(pair[1])
+	return [resolved_name, resolved_pitch]
+
+func play_ui_sfx(sfx_name: String, pitch: float = 1.0) -> void:
+	if hard_paused and silence_ui_while_paused:
+		return
+	var pair: Array = _resolve_sfx_pair(sfx_name, pitch)
+	var resolved_name: String = str(pair[0])
+	var resolved_pitch: float = float(pair[1])
+	if not sfx_streams.has(resolved_name) or ui_sfx_pool.is_empty():
+		return
+	var usp: AudioStreamPlayer = ui_sfx_pool[ui_sfx_cursor % ui_sfx_pool.size()]
+	ui_sfx_cursor = (ui_sfx_cursor + 1) % ui_sfx_pool.size()
+	usp.stream_paused = false
+	usp.stream = sfx_streams[resolved_name]
+	usp.pitch_scale = resolved_pitch
+	usp.play()
+
+func play_named(sfx_name: String, pitch: float = 1.0) -> void:
+	if hard_paused:
+		if silence_ui_while_paused:
+			return
+		play_ui_sfx(sfx_name, pitch)
+		return
+
+	var pair: Array = _resolve_sfx_pair(sfx_name, pitch)
+	var resolved_name: String = str(pair[0])
+	var resolved_pitch: float = float(pair[1])
 
 	# Emit visual audio subtitle even if speakers are muted or headless (Master GDD 10 & 11.3)!
 	_emit_visual_subtitle_if_needed(resolved_name, resolved_pitch)
@@ -512,6 +609,7 @@ func play_named(sfx_name: String, pitch: float = 1.0) -> void:
 		duck_bgm(0.42, 0.24)
 	var sp: AudioStreamPlayer = sfx_pool[sfx_cursor % sfx_pool.size()]
 	sfx_cursor = (sfx_cursor + 1) % sfx_pool.size()
+	sp.stream_paused = false
 	sp.stream = sfx_streams[resolved_name]
 	sp.pitch_scale = resolved_pitch
 	sp.play()
@@ -529,9 +627,22 @@ func play_sfx(freq: float, _dur: float = 0.10) -> void:
 		play_named("die")
 
 func stop_all() -> void:
+	hard_paused = false
+	silence_ui_while_paused = false
+	paused_sfx_players.clear()
 	if bgm_player != null:
+		bgm_player.stream_paused = false
 		bgm_player.stop()
+	if bgm_crossfade_player != null:
+		bgm_crossfade_player.stream_paused = false
+		bgm_crossfade_player.stop()
 	for sp_v in sfx_pool:
 		var sp: AudioStreamPlayer = sp_v
 		if sp != null:
+			sp.stream_paused = false
 			sp.stop()
+	for usp_v in ui_sfx_pool:
+		var usp: AudioStreamPlayer = usp_v
+		if usp != null:
+			usp.stream_paused = false
+			usp.stop()

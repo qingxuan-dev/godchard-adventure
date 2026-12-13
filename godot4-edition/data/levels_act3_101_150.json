@@ -596,7 +596,7 @@
       {
         "uuid": "lv101_v54_21_pre_bridge_bush",
         "t": "s3_bush",
-        "x": 35.8,
+        "x": 41.8,
         "y": 2.0,
         "w": 2.0,
         "h": 1.35,
@@ -688,8 +688,8 @@
       {
         "uuid": "lv101_v54_32_cat_guard_shelf",
         "t": "solid",
-        "x": 78.0,
-        "y": 4.4,
+        "x": 85.8,
+        "y": 5.2,
         "w": 2.0,
         "h": 0.7,
         "skin": "wood"
@@ -697,8 +697,8 @@
       {
         "uuid": "lv101_v54_33_cat_shelf_flower",
         "t": "s3_flower",
-        "x": 78.5,
-        "y": 5.1,
+        "x": 86.2,
+        "y": 5.9,
         "w": 1.05,
         "h": 1.15,
         "mode": "jump_block",
@@ -776,7 +776,7 @@
         "uuid": "lv101_v54_43_upper_blade_c2",
         "t": "s3_cloud",
         "x": 70.0,
-        "y": 8.8,
+        "y": 10.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "blade",
@@ -788,7 +788,7 @@
         "uuid": "lv101_v54_44_upper_tox_c3",
         "t": "cloud",
         "x": 65.8,
-        "y": 9.4,
+        "y": 10.6,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -1357,7 +1357,7 @@
         "uuid": "lv102_v54_04_sea1_tox_ceil1",
         "t": "cloud",
         "x": 14.6,
-        "y": 7.4,
+        "y": 9.0,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -1368,7 +1368,7 @@
         "uuid": "lv102_v54_05_sea1_tox_ceil2",
         "t": "cloud",
         "x": 18.3,
-        "y": 7.8,
+        "y": 9.4,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -1379,7 +1379,7 @@
         "uuid": "lv102_v54_06_sea1_tox_ceil3",
         "t": "cloud",
         "x": 23.4,
-        "y": 7.4,
+        "y": 9.0,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -1652,16 +1652,6 @@
         "subType": "lunge"
       },
       {
-        "uuid": "lv102_v54_36_fake_flag_kaizo",
-        "t": "invis",
-        "x": 95.0,
-        "y": 4.4,
-        "w": 1.8,
-        "h": 0.85,
-        "stepReveal": false,
-        "s3Kaizo": true
-      },
-      {
         "uuid": "lv102_v54_37_end_high_tox1",
         "t": "cloud",
         "x": 83.5,
@@ -1697,7 +1687,7 @@
       {
         "uuid": "lv102_v54_40_end_rear_cloud_step",
         "t": "s3_cloud",
-        "x": 95.0,
+        "x": 96.6,
         "y": 5.6,
         "w": 2.6,
         "h": 1.15,
@@ -2060,7 +2050,7 @@
         "y": 4.2,
         "w": 1.0,
         "h": 2.4,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0
       },
       {
@@ -2373,7 +2363,7 @@
         "uuid": "lv103_v54_17_z2_fake_valve_kaizo",
         "t": "invis",
         "x": 38.4,
-        "y": 4.8,
+        "y": 5.6,
         "w": 1.4,
         "h": 0.85,
         "stepReveal": false,
@@ -2426,16 +2416,6 @@
         "x": 58.8,
         "y": 2.0,
         "w": 0.9
-      },
-      {
-        "uuid": "lv103_v54_23_z2_post_pipe2_flower",
-        "t": "s3_flower",
-        "x": 59.9,
-        "y": 2.0,
-        "w": 1.05,
-        "h": 1.15,
-        "mode": "jump_block",
-        "subType": "predictive"
       },
       {
         "uuid": "lv103_v54_24_z2_gap_trench_bed",
@@ -2568,8 +2548,8 @@
       {
         "uuid": "lv103_v54_39_z3_geyser_ceil_tox",
         "t": "cloud",
-        "x": 71.5,
-        "y": 9.2,
+        "x": 69.0,
+        "y": 10.2,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -3144,7 +3124,7 @@
       {
         "uuid": "lv104_v54_04_z1_under_perch_bush",
         "t": "s3_bush",
-        "x": 16.0,
+        "x": 17.2,
         "y": 2.0,
         "w": 1.8,
         "h": 1.35,
@@ -3261,13 +3241,13 @@
         "x": 35.0,
         "y": 7.3,
         "minGx": 34.0,
-        "maxGx": 36.2
+        "maxGx": 35.3
       },
       {
         "uuid": "lv104_v54_18_z2_spring_overjump_kaizo",
         "t": "invis",
         "x": 36.4,
-        "y": 7.6,
+        "y": 9.8,
         "w": 2.0,
         "h": 0.85,
         "stepReveal": false,
@@ -3469,7 +3449,7 @@
       {
         "uuid": "lv104_v54_40_z3_pre_step_stalk",
         "t": "s3_bush",
-        "x": 34.4,
+        "x": 35.2,
         "y": 2.0,
         "w": 1.8,
         "h": 1.35,
@@ -4035,15 +4015,6 @@
         "w": 2.0
       },
       {
-        "uuid": "lv105_v54_03_c1_under_ledge_bush",
-        "t": "s3_bush",
-        "x": 13.3,
-        "y": 2.0,
-        "w": 2.0,
-        "h": 1.35,
-        "mode": "ambush_blade"
-      },
-      {
         "uuid": "lv105_v54_04_c1_shy_ext",
         "t": "shy_brick",
         "x": 24.4,
@@ -4095,7 +4066,7 @@
         "uuid": "lv105_v54_10_c1_rise_ceil_spk2",
         "t": "spikes",
         "x": 22.2,
-        "y": 6.4,
+        "y": 8.6,
         "w": 1.8
       },
       {
@@ -4395,8 +4366,8 @@
       {
         "uuid": "lv105_v54_45_c3_pre_terrace_kaizo",
         "t": "invis",
-        "x": 89.6,
-        "y": 5.0,
+        "x": 93.8,
+        "y": 4.2,
         "w": 1.4,
         "h": 0.85,
         "stepReveal": false,
@@ -4506,7 +4477,7 @@
       {
         "uuid": "lv105_v54_57_c2_polite_intro",
         "t": "s3_flower",
-        "x": 38.3,
+        "x": 36.2,
         "y": 2.0,
         "w": 1.05,
         "h": 1.15,
@@ -5331,7 +5302,7 @@
         "uuid": "lv106_v54_31_canyon_fall_brick1",
         "t": "s3_drop_block",
         "x": 72.8,
-        "y": 6.2,
+        "y": 8.2,
         "w": 2.0,
         "h": 1.1,
         "skin": "stone",
@@ -5343,7 +5314,7 @@
         "uuid": "lv106_v54_32_canyon_high_blade1",
         "t": "s3_cloud",
         "x": 78.4,
-        "y": 7.8,
+        "y": 10.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "blade",
@@ -5372,8 +5343,8 @@
       {
         "uuid": "lv106_v54_35_canyon_pier_reflect",
         "t": "s3_bush",
-        "x": 86.9,
-        "y": 5.0,
+        "x": 115.4,
+        "y": 2.0,
         "w": 1.8,
         "h": 1.35,
         "mode": "reflect_clip"
@@ -5388,7 +5359,7 @@
         "uuid": "lv106_v54_37_canyon_high_blade2",
         "t": "s3_cloud",
         "x": 88.2,
-        "y": 9.1,
+        "y": 12.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "blade",
@@ -5400,7 +5371,7 @@
         "uuid": "lv106_v54_38_canyon_exit_tox_cloud",
         "t": "cloud",
         "x": 93.8,
-        "y": 6.8,
+        "y": 9.2,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -6125,7 +6096,7 @@
         "uuid": "lv107_v54_15_z1_gap_high_blade",
         "t": "s3_cloud",
         "x": 28.5,
-        "y": 7.2,
+        "y": 9.4,
         "w": 2.4,
         "h": 1.15,
         "mode": "blade",
@@ -6227,13 +6198,6 @@
         "mode": "reflect_clip"
       },
       {
-        "uuid": "lv107_v54_26_z2_low_mimic_flag",
-        "t": "s3_mimic_flag",
-        "x": 72.8,
-        "y": 2.0,
-        "mode": "decoy"
-      },
-      {
         "uuid": "lv107_v54_27_z2_upper_tailwind",
         "t": "wind_zone",
         "x": 54.0,
@@ -6294,7 +6258,7 @@
       {
         "uuid": "lv107_v54_33_z3_in_reflect",
         "t": "s3_bush",
-        "x": 70.5,
+        "x": 72.2,
         "y": 2.0,
         "w": 2.0,
         "h": 1.35,
@@ -6359,7 +6323,7 @@
         "t": "solid",
         "x": 87.4,
         "y": 6.1,
-        "w": 2.8,
+        "w": 1.8,
         "h": 0.7,
         "skin": "float_grass"
       },
@@ -7731,7 +7695,7 @@
         "y": 4.3,
         "w": 0.8,
         "h": 2.4,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0
       },
       {
@@ -7864,7 +7828,7 @@
         "y": 4.5,
         "w": 0.55,
         "h": 1.8,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 135.0,
         "role": "rear_fuse_mirror"
       },
@@ -8285,7 +8249,7 @@
       {
         "uuid": "lv109_v54_40_z3_overlook_reflect",
         "t": "s3_bush",
-        "x": 80.2,
+        "x": 82.4,
         "y": 7.3,
         "w": 1.8,
         "h": 1.35,
@@ -8295,7 +8259,7 @@
         "uuid": "lv109_v54_41_z3_high_tox1",
         "t": "cloud",
         "x": 82.5,
-        "y": 9.8,
+        "y": 11.0,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -8808,9 +8772,9 @@
       {
         "uuid": "lv110_lock_backstop_l",
         "t": "solid",
-        "x": 49.55,
+        "x": 49.45,
         "y": 2.0,
-        "w": 0.5,
+        "w": 0.6,
         "h": 1.15,
         "skin": "stone",
         "role": "pierce_bullet_backstop"
@@ -9200,7 +9164,7 @@
         "uuid": "lv110_v54_42_arena_east_watch_shelf",
         "t": "solid",
         "x": 72.0,
-        "y": 5.95,
+        "y": 7.35,
         "w": 2.8,
         "h": 0.7,
         "skin": "float_grass"
@@ -9209,14 +9173,14 @@
         "uuid": "lv110_v54_43_arena_east_shelf_manju",
         "t": "s3_manju",
         "x": 72.6,
-        "y": 6.65,
+        "y": 8.05,
         "mode": "spike_morph"
       },
       {
         "uuid": "lv110_v54_44_arena_east_backup_shield",
         "t": "qblock",
         "x": 72.8,
-        "y": 8.2,
+        "y": 9.6,
         "w": 1.0,
         "h": 1.0,
         "loot": "shield"
@@ -9474,11 +9438,11 @@
         "y": 2.0,
         "w": 1.45,
         "h": 2.2,
-        "pipeGroup": "p111_drain",
+        "pipeGroup": "",
         "mode": "rocket",
         "targetH": 1.2,
         "invertSundial": false,
-        "pipe_group": "p111_drain"
+        "pipe_group": ""
       },
       {
         "uuid": "lv111_upper_hatch_deck",
@@ -9583,7 +9547,7 @@
         "y": 0.0,
         "w": 4.6,
         "h": 2.0,
-        "slideDx": 4.2,
+        "slideDx": 2.4,
         "slideDy": 0.0,
         "triggerDx": -1.0,
         "role": "wooden_raft"
@@ -10400,7 +10364,7 @@
         "y": 4.2,
         "w": 0.8,
         "h": 2.4,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0
       },
       {
@@ -10436,7 +10400,7 @@
       {
         "uuid": "lv112_exposed_trap_valve",
         "t": "s3_valve",
-        "x": 21.0,
+        "x": 20.5,
         "y": 2.0,
         "w": 1.0,
         "h": 1.0,
@@ -10501,7 +10465,7 @@
         "y": 4.2,
         "w": 0.8,
         "h": 2.4,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0,
         "exposedOnWaterDrop": true
       },
@@ -10723,8 +10687,8 @@
       {
         "uuid": "lv112_v54_05_a1_fake_valve_kaizo",
         "t": "invis",
-        "x": 21.0,
-        "y": 5.95,
+        "x": 20.5,
+        "y": 7.2,
         "w": 1.4,
         "h": 0.85,
         "stepReveal": false,
@@ -10744,9 +10708,9 @@
       {
         "uuid": "lv112_v54_07_a1_pre_pipe_reflect",
         "t": "s3_bush",
-        "x": 22.4,
+        "x": 22.8,
         "y": 2.0,
-        "w": 1.8,
+        "w": 1.4,
         "h": 1.35,
         "mode": "reflect_clip"
       },
@@ -10784,14 +10748,14 @@
         "y": 7.95,
         "w": 0.8,
         "h": 1.8,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 135.0
       },
       {
         "uuid": "lv112_v54_12_a2_west_cure_shelf",
         "t": "solid",
         "x": 33.8,
-        "y": 6.0,
+        "y": 6.8,
         "w": 2.0,
         "h": 0.7,
         "skin": "float_grass"
@@ -11032,7 +10996,7 @@
         "y": 7.0,
         "w": 0.8,
         "h": 1.8,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0
       },
       {
@@ -11524,7 +11488,7 @@
       {
         "uuid": "lv113_decoy_end_flag",
         "t": "s3_mimic_flag",
-        "x": 95.0,
+        "x": 97.2,
         "y": 2.0,
         "mode": "decoy"
       },
@@ -11755,7 +11719,7 @@
       {
         "uuid": "lv113_v54_23_r3_east_fall_sign",
         "t": "sign",
-        "x": 48.2,
+        "x": 49.6,
         "y": 6.2,
         "mode": "fall",
         "text": "刚上岸也有背刺牌！",
@@ -11838,7 +11802,7 @@
         "uuid": "lv113_v54_33_r4_high_tox",
         "t": "cloud",
         "x": 63.8,
-        "y": 7.4,
+        "y": 9.45,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -11859,7 +11823,7 @@
       {
         "uuid": "lv113_v54_35_bank4_wire_sign",
         "t": "sign",
-        "x": 71.8,
+        "x": 70.6,
         "y": 2.0,
         "mode": "wire_shock",
         "text": "漏电路牌切勿久站",
@@ -11951,7 +11915,7 @@
       {
         "uuid": "lv113_v54_46_bank5_in_reflect",
         "t": "s3_bush",
-        "x": 92.4,
+        "x": 93.3,
         "y": 2.0,
         "w": 1.6,
         "h": 1.35,
@@ -11960,7 +11924,7 @@
       {
         "uuid": "lv113_v54_47_r5_east_fall_sign",
         "t": "sign",
-        "x": 91.6,
+        "x": 99.0,
         "y": 6.95,
         "mode": "fall",
         "text": "终岸迎客坠牌！",
@@ -11993,7 +11957,7 @@
       {
         "uuid": "lv113_v54_51_bank5_mimic_kaizo",
         "t": "invis",
-        "x": 96.8,
+        "x": 97.6,
         "y": 4.6,
         "w": 1.6,
         "h": 0.85,
@@ -12612,15 +12576,6 @@
         "brittleCore": true
       },
       {
-        "uuid": "lv114_v54_05_d1_pre_dam_bush",
-        "t": "s3_bush",
-        "x": 16.4,
-        "y": 2.0,
-        "w": 1.8,
-        "h": 1.35,
-        "mode": "ambush_blade"
-      },
-      {
         "uuid": "lv114_v54_06_d1_post_dam_saw",
         "t": "saw_track",
         "x": 21.6,
@@ -12633,7 +12588,7 @@
         "uuid": "lv114_v54_07_d1_sluice_loft",
         "t": "solid",
         "x": 26.4,
-        "y": 5.8,
+        "y": 6.45,
         "w": 4.4,
         "h": 0.7,
         "skin": "float_grass"
@@ -12670,7 +12625,7 @@
         "uuid": "lv114_v54_12_d1_polite_perch",
         "t": "solid",
         "x": 30.8,
-        "y": 6.7,
+        "y": 8.05,
         "w": 2.0,
         "h": 0.7,
         "skin": "float_grass"
@@ -13556,7 +13511,7 @@
         "uuid": "lv115_v54_08_z1_east_cure_perch",
         "t": "solid",
         "x": 32.0,
-        "y": 6.0,
+        "y": 6.8,
         "w": 2.2,
         "h": 0.7,
         "skin": "float_grass"
@@ -13656,9 +13611,9 @@
       {
         "uuid": "lv115_v54_20_z2_under_deck_saw1",
         "t": "saw_track",
-        "x": 35.8,
-        "y": 3.8,
-        "dx": 4.0,
+        "x": 59.8,
+        "y": 2.0,
+        "dx": 0.8,
         "dy": 0.0,
         "speed": 2.2
       },
@@ -13683,9 +13638,9 @@
       {
         "uuid": "lv115_v54_23_z2_under_deck_saw2",
         "t": "saw_track",
-        "x": 69.0,
-        "y": 5.0,
-        "dx": 2.8,
+        "x": 62.8,
+        "y": 2.0,
+        "dx": 0.8,
         "dy": 0.0,
         "speed": 2.3
       },
@@ -13749,8 +13704,8 @@
         "y": 5.5,
         "w": 1.05,
         "h": 1.15,
-        "mode": "jump_block",
-        "subType": "predictive"
+        "mode": "polite",
+        "subType": "polite"
       },
       {
         "uuid": "lv115_v54_31_z2_saw_pit_bed",
@@ -13891,7 +13846,7 @@
       {
         "uuid": "lv115_v54_47_z3_post_flag_saw",
         "t": "saw_track",
-        "x": 18.05,
+        "x": 103.5,
         "y": 2.0,
         "dx": 1.4,
         "dy": 0.0,
@@ -14285,7 +14240,7 @@
       {
         "uuid": "lv116_bush_end",
         "t": "s3_bush",
-        "x": 98.2,
+        "x": 99.4,
         "y": 2.0,
         "w": 2.4,
         "h": 1.35,
@@ -14368,12 +14323,12 @@
       {
         "uuid": "lv116_ladybug_goal_bank",
         "t": "s3_ladybug",
-        "x": 93.8,
+        "x": 96.2,
         "y": 2.0,
         "w": 1.05,
         "h": 0.88,
-        "minGx": 91.2,
-        "maxGx": 96.5
+        "minGx": 95.4,
+        "maxGx": 98.0
       },
       {
         "uuid": "lv116_s3_return_step",
@@ -14792,7 +14747,7 @@
       {
         "uuid": "lv116_v54_45_goal_shore_biter3",
         "t": "s3_flower",
-        "x": 95.8,
+        "x": 97.8,
         "y": 2.0,
         "w": 1.05,
         "h": 1.15,
@@ -15091,7 +15046,7 @@
         "y": 2.0,
         "w": 0.8,
         "h": 2.2,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0
       },
       {
@@ -15184,7 +15139,7 @@
         "x": 83.3,
         "y": 2.0,
         "w": 2.0,
-        "h": 2.0,
+        "h": 1.45,
         "skin": "wood",
         "role": "wrench_bait_placement"
       },
@@ -15463,7 +15418,7 @@
         "uuid": "lv117_v54_21_in2_mid_bleacher",
         "t": "solid",
         "x": 49.2,
-        "y": 5.95,
+        "y": 7.4,
         "w": 3.0,
         "h": 0.7,
         "skin": "float_grass"
@@ -15472,7 +15427,7 @@
         "uuid": "lv117_v54_22_in2_mid_wire_sign",
         "t": "sign",
         "x": 50.0,
-        "y": 6.65,
+        "y": 8.1,
         "mode": "wire_shock",
         "text": "高压灯牌勿踩",
         "textEn": "HIGH VOLTAGE SIGN!"
@@ -15632,29 +15587,11 @@
         "uuid": "lv117_v54_40_in3_fake_valve_kaizo",
         "t": "invis",
         "x": 78.8,
-        "y": 4.8,
+        "y": 5.5,
         "w": 1.4,
         "h": 0.85,
         "stepReveal": false,
         "s3Kaizo": true
-      },
-      {
-        "uuid": "lv117_v54_41_in3_pre_stand_reflect",
-        "t": "s3_bush",
-        "x": 80.6,
-        "y": 2.0,
-        "w": 2.0,
-        "h": 1.35,
-        "mode": "reflect_clip"
-      },
-      {
-        "uuid": "lv117_v54_42_in3_stand_high_fall",
-        "t": "sign",
-        "x": 83.5,
-        "y": 7.2,
-        "mode": "fall",
-        "text": "击球台高牌！",
-        "textEn": "BATTER BOX SIGN!"
       },
       {
         "uuid": "lv117_v54_43_in3_over_mole_hollow",
@@ -15694,7 +15631,7 @@
       {
         "uuid": "lv117_v54_47_in3_final_fall_sign",
         "t": "sign",
-        "x": 98.8,
+        "x": 100.6,
         "y": 6.4,
         "mode": "fall",
         "text": "终场记分牌！",
@@ -16340,7 +16277,7 @@
         "uuid": "lv118_v54_12_c1_over_roof_deck",
         "t": "solid",
         "x": 12.0,
-        "y": 11.2,
+        "y": 12.65,
         "w": 5.0,
         "h": 0.7,
         "skin": "float_grass"
@@ -16355,7 +16292,7 @@
         "uuid": "lv118_v54_14_c1_high_sky_cloud",
         "t": "s3_cloud",
         "x": 20.0,
-        "y": 11.4,
+        "y": 12.65,
         "w": 2.4,
         "h": 1.15,
         "mode": "solid",
@@ -16366,7 +16303,7 @@
         "uuid": "lv118_v54_15_c1_over_roof_east",
         "t": "solid",
         "x": 24.0,
-        "y": 11.2,
+        "y": 12.65,
         "w": 4.0,
         "h": 0.7,
         "skin": "float_grass"
@@ -16465,7 +16402,7 @@
         "uuid": "lv118_v54_26_c2_over_roof_deck",
         "t": "solid",
         "x": 46.0,
-        "y": 11.0,
+        "y": 12.45,
         "w": 6.0,
         "h": 0.7,
         "skin": "float_grass"
@@ -16486,7 +16423,7 @@
         "uuid": "lv118_v54_29_c2_high_sky_cloud",
         "t": "s3_cloud",
         "x": 55.0,
-        "y": 11.2,
+        "y": 12.45,
         "w": 2.4,
         "h": 1.15,
         "mode": "solid",
@@ -16607,7 +16544,7 @@
         "uuid": "lv118_v54_41_fake_flag_kaizo",
         "t": "invis",
         "x": 91.8,
-        "y": 7.6,
+        "y": 8.25,
         "w": 1.8,
         "h": 0.85,
         "stepReveal": false,
@@ -16617,7 +16554,7 @@
         "uuid": "lv118_v54_42_false_sky_east_ext",
         "t": "solid",
         "x": 93.6,
-        "y": 5.4,
+        "y": 8.25,
         "w": 4.2,
         "h": 0.7,
         "skin": "float_grass"
@@ -16626,7 +16563,7 @@
         "uuid": "lv118_v54_43_false_sky_east_spk",
         "t": "spikes",
         "x": 94.2,
-        "y": 6.1,
+        "y": 8.25,
         "w": 2.0
       },
       {
@@ -17189,14 +17126,14 @@
       {
         "uuid": "lv119_v54_03_z1_skydrop1",
         "t": "s3_manju",
-        "x": 5.55,
+        "x": 8.5,
         "y": 2.0,
         "mode": "sky_drop"
       },
       {
         "uuid": "lv119_v54_04_z1_under_gate1_bush",
         "t": "s3_bush",
-        "x": 19.8,
+        "x": 14.0,
         "y": 2.0,
         "w": 2.0,
         "h": 1.35,
@@ -17206,7 +17143,7 @@
         "uuid": "lv119_v54_05_z1_gate1_top_cloud",
         "t": "s3_cloud",
         "x": 14.0,
-        "y": 8.4,
+        "y": 10.25,
         "w": 2.4,
         "h": 1.15,
         "mode": "solid",
@@ -17381,7 +17318,7 @@
         "uuid": "lv119_v54_25_z2_high_overlook",
         "t": "solid",
         "x": 55.2,
-        "y": 9.65,
+        "y": 10.25,
         "w": 5.2,
         "h": 0.7,
         "skin": "float_grass"
@@ -17494,18 +17431,6 @@
         "mode": "spike_morph"
       },
       {
-        "uuid": "lv119_v54_39_z3_pre_raft_rise",
-        "t": "s3_drop_block",
-        "x": 83.2,
-        "y": 0.8,
-        "w": 1.8,
-        "h": 1.2,
-        "skin": "stone",
-        "staySolid": true,
-        "riseTrap": true,
-        "antiNewton": false
-      },
-      {
         "uuid": "lv119_v54_40_z3_raft_canal_bed",
         "t": "solid",
         "x": 86.0,
@@ -17532,7 +17457,7 @@
         "uuid": "lv119_v54_43_z3_gate3_top_cloud",
         "t": "s3_cloud",
         "x": 90.2,
-        "y": 8.2,
+        "y": 10.15,
         "w": 2.4,
         "h": 1.15,
         "mode": "solid",
@@ -17564,7 +17489,7 @@
         "uuid": "lv119_v54_46_z3_east_chase_spk1",
         "t": "spikes",
         "x": 101.2,
-        "y": 6.4,
+        "y": 8.65,
         "w": 1.8
       },
       {
@@ -17965,7 +17890,7 @@
         "y": 6.0,
         "w": 0.8,
         "h": 2.0,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0,
         "role": "cross_jet_reflector"
       },
@@ -18189,16 +18114,6 @@
         "invertSundial": false
       },
       {
-        "uuid": "lv120_v54_12_outpost_under_suc_polite",
-        "t": "s3_flower",
-        "x": 15.8,
-        "y": 2.0,
-        "w": 1.05,
-        "h": 1.15,
-        "mode": "polite",
-        "subType": "polite"
-      },
-      {
         "uuid": "lv120_v54_13_outpost_mid_bush",
         "t": "s3_bush",
         "x": 17.6,
@@ -18261,7 +18176,7 @@
         "t": "s3_bush",
         "x": 28.4,
         "y": 2.0,
-        "w": 1.8,
+        "w": 1.2,
         "h": 1.35,
         "mode": "reflect_clip"
       },
@@ -18269,7 +18184,7 @@
         "uuid": "lv120_v54_21_outpost_blade_cloud1",
         "t": "s3_cloud",
         "x": 29.4,
-        "y": 5.8,
+        "y": 7.6,
         "w": 2.4,
         "h": 1.15,
         "mode": "blade",
@@ -18280,7 +18195,7 @@
       {
         "uuid": "lv120_v54_22_outpost_mid_manju",
         "t": "s3_manju",
-        "x": 30.8,
+        "x": 32.6,
         "y": 2.0,
         "mode": "spike_morph"
       },
@@ -18790,8 +18705,8 @@
       {
         "uuid": "lv121_high_clone_switch",
         "t": "s3_valve",
-        "x": 55.2,
-        "y": 5.8,
+        "x": 54.5,
+        "y": 5.5,
         "w": 1.0,
         "h": 1.0,
         "pipeGroup": "p121_high",
@@ -18994,7 +18909,7 @@
         "uuid": "lv121_v54_05_z1_false_shortcut_deck",
         "t": "solid",
         "x": 12.6,
-        "y": 5.8,
+        "y": 6.85,
         "w": 5.6,
         "h": 0.7,
         "skin": "float_grass"
@@ -19041,7 +18956,7 @@
         "uuid": "lv121_v54_11_z1_east_loft",
         "t": "solid",
         "x": 23.2,
-        "y": 5.95,
+        "y": 8.85,
         "w": 3.8,
         "h": 0.7,
         "skin": "float_grass"
@@ -19174,7 +19089,7 @@
         "uuid": "lv121_v54_26_z2_east_poison_shelf",
         "t": "solid",
         "x": 61.4,
-        "y": 5.95,
+        "y": 7.4,
         "w": 4.8,
         "h": 0.7,
         "skin": "float_grass"
@@ -19183,7 +19098,7 @@
         "uuid": "lv121_v54_27_z2_shelf_tox_poison",
         "t": "poison_item",
         "x": 62.6,
-        "y": 6.65
+        "y": 8.1
       },
       {
         "uuid": "lv121_v54_28_z2_shelf_tox_antidote",
@@ -19195,7 +19110,7 @@
         "uuid": "lv121_v54_29_z2_shelf_wire_sign",
         "t": "sign",
         "x": 64.2,
-        "y": 6.65,
+        "y": 8.1,
         "mode": "wire_shock",
         "text": "带电假路牌",
         "textEn": "SHOCK SIGN!"
@@ -19578,7 +19493,7 @@
         "t": "solid",
         "x": 15.1,
         "y": 4.6,
-        "w": 2.0,
+        "w": 2.8,
         "h": 0.7,
         "skin": "float_grass"
       },
@@ -19707,7 +19622,7 @@
         "t": "solid",
         "x": 57.25,
         "y": 2.4,
-        "w": 6.0,
+        "w": 6.9,
         "h": 0.7,
         "skin": "float_grass",
         "role": "dropped_vine_bridge"
@@ -19767,7 +19682,7 @@
         "t": "solid",
         "x": 86.6,
         "y": 4.6,
-        "w": 3.0,
+        "w": 3.2,
         "h": 0.7,
         "skin": "float_grass"
       },
@@ -19835,18 +19750,18 @@
       {
         "uuid": "lv122_branch1_step",
         "t": "solid",
-        "x": 13.85,
+        "x": 13.45,
         "y": 2.0,
-        "w": 1.0,
+        "w": 1.5,
         "h": 1.2,
         "skin": "wood"
       },
       {
         "uuid": "lv122_branch2_step",
         "t": "solid",
-        "x": 85.25,
+        "x": 84.85,
         "y": 2.0,
-        "w": 1.0,
+        "w": 1.5,
         "h": 1.2,
         "skin": "wood"
       },
@@ -20026,7 +19941,7 @@
         "uuid": "lv122_v54_19_z2_decoy_cat_kaizo",
         "t": "invis",
         "x": 48.0,
-        "y": 5.4,
+        "y": 6.85,
         "w": 2.0,
         "h": 0.85,
         "stepReveal": false,
@@ -20082,7 +19997,7 @@
       {
         "uuid": "lv122_v54_25_z2_overshoot_catapult2",
         "t": "s3_catapult",
-        "x": 61.6,
+        "x": 63.1,
         "y": 3.1,
         "mode": "forward_vault"
       },
@@ -20120,7 +20035,7 @@
         "uuid": "lv122_v54_29_z3_west_canopy",
         "t": "solid",
         "x": 69.8,
-        "y": 5.95,
+        "y": 6.8,
         "w": 4.0,
         "h": 0.7,
         "skin": "float_grass"
@@ -20129,7 +20044,7 @@
         "uuid": "lv122_v54_30_z3_west_canopy_mole",
         "t": "s3_mole",
         "x": 71.2,
-        "y": 6.65
+        "y": 7.5
       },
       {
         "uuid": "lv122_v54_31_z3_bamboo_breeze",
@@ -20232,7 +20147,7 @@
         "uuid": "lv122_v54_42_z3_upwind3_kaizo",
         "t": "invis",
         "x": 90.0,
-        "y": 5.95,
+        "y": 8.15,
         "w": 2.0,
         "h": 0.85,
         "stepReveal": false,
@@ -20569,10 +20484,10 @@
         "uuid": "lv123_stake_mirror",
         "t": "mirror",
         "x": 46.85,
-        "y": 3.8,
+        "y": 5.9,
         "w": 0.8,
         "h": 2.0,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0,
         "role": "shadow_horn_inspector"
       },
@@ -20901,7 +20816,7 @@
         "uuid": "lv123_v54_06_z1_stake1_jump_kaizo",
         "t": "invis",
         "x": 11.4,
-        "y": 4.8,
+        "y": 6.8,
         "w": 1.6,
         "h": 0.85,
         "stepReveal": false,
@@ -21005,7 +20920,7 @@
         "uuid": "lv123_v54_19_z2_stake2_high_kaizo",
         "t": "invis",
         "x": 46.8,
-        "y": 6.6,
+        "y": 8.4,
         "w": 1.6,
         "h": 0.85,
         "stepReveal": false,
@@ -21071,7 +20986,7 @@
         "uuid": "lv123_v54_27_canyon_catapult_high_tox",
         "t": "cloud",
         "x": 73.5,
-        "y": 6.8,
+        "y": 9.8,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -21207,7 +21122,7 @@
         "uuid": "lv123_v54_43_z3_stake3a_kaizo",
         "t": "invis",
         "x": 111.4,
-        "y": 4.8,
+        "y": 6.8,
         "w": 1.6,
         "h": 0.85,
         "stepReveal": false,
@@ -21223,7 +21138,7 @@
         "uuid": "lv123_v54_45_z3_stake3b_kaizo",
         "t": "invis",
         "x": 114.6,
-        "y": 4.8,
+        "y": 6.8,
         "w": 1.6,
         "h": 0.85,
         "stepReveal": false,
@@ -21249,7 +21164,7 @@
       {
         "uuid": "lv123_v54_48_z3_under_ledge_spk",
         "t": "spikes",
-        "x": 108.6,
+        "x": 128.6,
         "y": 2.0,
         "w": 1.2
       },
@@ -21531,7 +21446,7 @@
         "y": 4.2,
         "w": 0.8,
         "h": 2.2,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 45.0
       },
       {
@@ -21930,7 +21845,7 @@
         "uuid": "lv124_v54_15_z1_yy_cloud_b",
         "t": "s3_cloud",
         "x": 31.8,
-        "y": 6.2,
+        "y": 6.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -22013,7 +21928,7 @@
         "uuid": "lv124_v54_24_z2_shade_roof2",
         "t": "solid",
         "x": 51.2,
-        "y": 6.2,
+        "y": 7.25,
         "w": 3.2,
         "h": 0.7,
         "skin": "stone"
@@ -22052,7 +21967,7 @@
         "uuid": "lv124_v54_29_z2_yy_high1",
         "t": "s3_cloud",
         "x": 60.5,
-        "y": 6.6,
+        "y": 7.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -22063,7 +21978,7 @@
         "uuid": "lv124_v54_30_z2_yy_high2",
         "t": "s3_cloud",
         "x": 64.2,
-        "y": 5.4,
+        "y": 8.3,
         "w": 2.2,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -22080,7 +21995,7 @@
         "uuid": "lv124_v54_32_z2_yy_high3",
         "t": "s3_cloud",
         "x": 67.8,
-        "y": 4.4,
+        "y": 8.3,
         "w": 2.2,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -22090,18 +22005,18 @@
       {
         "uuid": "lv124_v54_33_z3_in_stalk",
         "t": "s3_bush",
-        "x": 70.2,
+        "x": 71.3,
         "y": 2.0,
-        "w": 1.6,
+        "w": 1.4,
         "h": 1.35,
         "mode": "stalk_bush"
       },
       {
         "uuid": "lv124_v54_34_z3_in_bush",
         "t": "s3_bush",
-        "x": 72.2,
+        "x": 72.9,
         "y": 2.0,
-        "w": 1.6,
+        "w": 1.2,
         "h": 1.35,
         "mode": "ambush_blade"
       },
@@ -22839,7 +22754,7 @@
         "uuid": "lv125_v54_14_z1_canopy_tox1",
         "t": "cloud",
         "x": 15.2,
-        "y": 8.2,
+        "y": 10.2,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -22850,7 +22765,7 @@
         "uuid": "lv125_v54_15_z1_canopy_tox2",
         "t": "cloud",
         "x": 21.5,
-        "y": 8.4,
+        "y": 10.0,
         "w": 1.75,
         "subType": "blade",
         "knife": true,
@@ -22965,7 +22880,7 @@
         "uuid": "lv125_v54_29_z2_east_sky_cloud",
         "t": "s3_cloud",
         "x": 53.2,
-        "y": 5.8,
+        "y": 8.4,
         "w": 2.2,
         "h": 1.15,
         "mode": "solid",
@@ -23010,7 +22925,7 @@
         "uuid": "lv125_v54_34_z3_tree_top_loft",
         "t": "solid",
         "x": 71.5,
-        "y": 6.6,
+        "y": 8.25,
         "w": 3.6,
         "h": 0.7,
         "skin": "float_grass"
@@ -23057,7 +22972,7 @@
         "uuid": "lv125_v54_40_z3_no_jump_ceil_west",
         "t": "invis",
         "x": 78.6,
-        "y": 4.4,
+        "y": 5.65,
         "w": 5.6,
         "h": 0.85,
         "stepReveal": false,
@@ -23106,7 +23021,7 @@
         "uuid": "lv125_v54_45_z3_no_jump_ceil_east",
         "t": "invis",
         "x": 95.4,
-        "y": 4.4,
+        "y": 5.65,
         "w": 4.6,
         "h": 0.85,
         "stepReveal": false,
@@ -23693,7 +23608,7 @@
         "uuid": "lv126_v54_c2_07",
         "t": "solid",
         "x": 23.0,
-        "y": 6.0,
+        "y": 6.65,
         "w": 2.2,
         "h": 0.7,
         "skin": "float_grass"
@@ -23708,7 +23623,7 @@
         "uuid": "lv126_v54_c2_09",
         "t": "solid",
         "x": 28.0,
-        "y": 6.4,
+        "y": 7.25,
         "w": 2.2,
         "h": 0.7,
         "skin": "float_grass"
@@ -23809,7 +23724,7 @@
         "uuid": "lv126_v54_c3_20",
         "t": "saw_track",
         "x": 42.1,
-        "y": 6.4,
+        "y": 8.2,
         "dx": 3.2,
         "dy": 0.0,
         "speed": 2.1
@@ -23826,7 +23741,7 @@
         "uuid": "lv126_v54_c3_22",
         "t": "solid",
         "x": 39.6,
-        "y": 5.5,
+        "y": 6.85,
         "w": 2.4,
         "h": 0.7,
         "skin": "float_grass"
@@ -23930,7 +23845,7 @@
         "uuid": "lv126_v54_c4_34",
         "t": "s3_cloud",
         "x": 71.0,
-        "y": 6.4,
+        "y": 7.3,
         "w": 2.2,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -24007,7 +23922,7 @@
         "uuid": "lv126_v54_c5_42",
         "t": "invis",
         "x": 88.8,
-        "y": 5.2,
+        "y": 5.85,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -24016,7 +23931,7 @@
         "uuid": "lv126_v54_c5_43",
         "t": "invis",
         "x": 94.8,
-        "y": 4.2,
+        "y": 6.05,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -24431,12 +24346,12 @@
       {
         "uuid": "lv127_mirror_mid_fort",
         "t": "mirror",
-        "x": 53.75,
+        "x": 53.45,
         "y": 4.15,
         "w": 0.85,
         "h": 2.6,
-        "rotatable": true,
-        "angle": 45.5
+        "rotatable": false,
+        "angle": 45.0
       },
       {
         "uuid": "lv127_mid_box_l",
@@ -24450,7 +24365,7 @@
       {
         "uuid": "lv127_mid_box_r",
         "t": "solid",
-        "x": 55.55,
+        "x": 55.85,
         "y": 2.0,
         "w": 1.0,
         "h": 2.0,
@@ -24742,7 +24657,7 @@
         "uuid": "lv127_v54_c2_11",
         "t": "cloud",
         "x": 22.0,
-        "y": 7.6,
+        "y": 8.55,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -24766,8 +24681,8 @@
       {
         "uuid": "lv127_v54_c2_14",
         "t": "s3_bush",
-        "x": 18.0,
-        "y": 4.0,
+        "x": 19.6,
+        "y": 2.0,
         "w": 1.6,
         "mode": "ambush_blade"
       },
@@ -24783,8 +24698,8 @@
       {
         "uuid": "lv127_v54_c2_16",
         "t": "s3_cloud",
-        "x": 34.4,
-        "y": 6.4,
+        "x": 31.0,
+        "y": 9.5,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -24821,9 +24736,9 @@
         "uuid": "lv127_v54_c3_20",
         "t": "piston",
         "x": 57.8,
-        "y": 4.6,
+        "y": 5.4,
         "w": 1.4,
-        "dropH": 2.2,
+        "dropH": 3.0,
         "period": 3.1,
         "offset": 0.5
       },
@@ -24838,7 +24753,7 @@
         "uuid": "lv127_v54_c3_22",
         "t": "s3_drop_block",
         "x": 61.2,
-        "y": 6.2,
+        "y": 7.6,
         "w": 1.8,
         "h": 1.1,
         "skin": "stone",
@@ -24912,7 +24827,7 @@
         "uuid": "lv127_v54_c4_30",
         "t": "cloud",
         "x": 71.2,
-        "y": 6.0,
+        "y": 6.8,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -24923,7 +24838,7 @@
         "uuid": "lv127_v54_c4_31",
         "t": "saw_track",
         "x": 68.8,
-        "y": 4.2,
+        "y": 5.6,
         "dx": 2.8,
         "dy": 0.0,
         "speed": 2.3
@@ -25050,7 +24965,7 @@
         "uuid": "lv127_v54_c5_46",
         "t": "invis",
         "x": 96.4,
-        "y": 5.4,
+        "y": 6.85,
         "w": 1.1,
         "s3Kaizo": true,
         "loot": "empty"
@@ -25136,14 +25051,6 @@
         "y": 2.5,
         "w": 1.2,
         "h": 0.7
-      },
-      {
-        "uuid": "lv127_v54_c5_57",
-        "t": "s3_ladybug",
-        "x": 41.2,
-        "y": 2.0,
-        "minGx": 42.8,
-        "maxGx": 45.2
       },
       {
         "uuid": "lv127_v54_c5_58",
@@ -25763,7 +25670,7 @@
         "uuid": "lv128_v54_c1_03",
         "t": "s3_cloud",
         "x": 21.8,
-        "y": 5.6,
+        "y": 6.8,
         "w": 2.4,
         "h": 1.15,
         "mode": "fake_cloud",
@@ -25773,7 +25680,7 @@
         "uuid": "lv128_v54_c1_04",
         "t": "s3_cloud",
         "x": 24.4,
-        "y": 4.8,
+        "y": 8.4,
         "w": 2.0,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -26176,9 +26083,9 @@
       {
         "uuid": "lv128_v54_c5_51",
         "t": "electric_arc",
-        "x": 48.2,
+        "x": 50.4,
         "y": 3.4,
-        "w": 1.2,
+        "w": 1.0,
         "h": 0.65
       },
       {
@@ -26715,9 +26622,9 @@
       {
         "uuid": "lv129_ladybug_perch",
         "t": "solid",
-        "x": 65.8,
+        "x": 65.1,
         "y": 2.0,
-        "w": 2.2,
+        "w": 2.9,
         "h": 2.0,
         "skin": "wood",
         "role": "zero_attack_aggro_break_perch"
@@ -26736,7 +26643,7 @@
         "uuid": "lv129_v54_c1_01",
         "t": "cloud",
         "x": 9.2,
-        "y": 6.8,
+        "y": 8.15,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -26747,7 +26654,7 @@
         "uuid": "lv129_v54_c1_02",
         "t": "cloud",
         "x": 13.9,
-        "y": 6.0,
+        "y": 8.15,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -26758,7 +26665,7 @@
         "uuid": "lv129_v54_c1_03",
         "t": "cloud",
         "x": 26.2,
-        "y": 5.8,
+        "y": 7.8,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -26802,7 +26709,7 @@
         "uuid": "lv129_v54_c1_08",
         "t": "saw_track",
         "x": 28.2,
-        "y": 3.6,
+        "y": 6.2,
         "dx": 3.6,
         "dy": 0.0,
         "speed": 2.1
@@ -26850,7 +26757,7 @@
         "uuid": "lv129_v54_c2_14",
         "t": "cloud",
         "x": 48.2,
-        "y": 7.6,
+        "y": 8.25,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -26916,7 +26823,7 @@
         "uuid": "lv129_v54_c3_21",
         "t": "cloud",
         "x": 66.2,
-        "y": 6.4,
+        "y": 8.0,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -26967,7 +26874,7 @@
         "uuid": "lv129_v54_c3_26",
         "t": "sign",
         "x": 63.6,
-        "y": 6.2,
+        "y": 7.6,
         "mode": "fall",
         "text": "莫停步超1.8秒！",
         "textEn": "KEEP MOVING!"
@@ -26976,7 +26883,7 @@
         "uuid": "lv129_v54_c3_27",
         "t": "s3_cloud",
         "x": 74.8,
-        "y": 6.2,
+        "y": 6.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -27011,7 +26918,7 @@
         "uuid": "lv129_v54_c4_31",
         "t": "cloud",
         "x": 88.0,
-        "y": 7.6,
+        "y": 9.25,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -27042,7 +26949,7 @@
         "uuid": "lv129_v54_c4_34",
         "t": "invis",
         "x": 83.4,
-        "y": 5.0,
+        "y": 5.65,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -27185,7 +27092,7 @@
       {
         "uuid": "lv129_v54_c5_50",
         "t": "time_bubble",
-        "x": 63.8,
+        "x": 67.2,
         "y": 3.6,
         "r": 2.0,
         "slowFactor": 0.42
@@ -27201,7 +27108,7 @@
       {
         "uuid": "lv129_v54_c5_52",
         "t": "white_flower",
-        "x": 48.0,
+        "x": 55.6,
         "y": 2.0
       },
       {
@@ -27253,7 +27160,7 @@
         "uuid": "lv129_v54_c5_58",
         "t": "invis",
         "x": 67.4,
-        "y": 5.2,
+        "y": 6.85,
         "w": 1.1,
         "s3Kaizo": true,
         "loot": "coin"
@@ -27314,38 +27221,38 @@
       "sheatheStage": true
     },
     "hint_tiers": {
-      "light": "擂台四周新增边缘荆棘、地面巡逻圆锯与高空昼夜阴阳暗刃云：先进场射响上方日晷，既能消去六影又能把高空刃云化作安全踏台！",
-      "medium": "神社回廊避开追踪刀草与贪财毒菇，拨日晷过管；幻阵内避开左右边缘地刺与反伤草，先射上方日晷消影化云，虚晃收剑破右侧九尾锁与出口红阀，借双弹簧绕背斩尾根破关！",
+      "light": "擂台高悬昼夜日晷与五朵阴阳暗刃云：先在左石阶虚晃【收剑】破幻甲，再踩左弹簧升空水平平射敲响高处日晷消影化云！",
+      "medium": "神社回廊跳起平射日晷降管入阵；擂台左石阶做半途【收剑】假动作破甲，踩 x=52.2 左弹簧升空向右水平平射 x=55.6 日晷与宗师真身，击败后登右台打碎锁桩与出口红阀，翻管停步 x=80.5 真旗！",
       "full": [
-        "① 古树神社顶出护盾与强化弹，跃过巡逻瓢虫与追踪草，射击回廊日晷降管（若贪上台金币触毒菇须5.5秒内踩 x=36.8 解毒垫）。",
-        "② 踏入九尾擂台存档桩，切勿退入 x=48.6 与 x=73.6 边缘荆棘死角，同时跳跃避开地面巡逻圆锯与反伤草。",
-        "③ 先朝 x=55.6 上方日晷开火切换相位：一键剥离宗师六道幻身，并将头顶五朵阴阳暗刃云全部转化为安全云阶！",
-        "④ 站中央石台做半途收剑假动作诱真身露背，击碎右侧 x=65.2 九尾锁链桩并触发 x=66.6 出口红阀。",
-        "⑤ 借左右弹簧与时间泡跃上高空阴阳云绕至宗师背后连斩尾根，击败后停步于 x=80.5 真旗（勿冲过头碰 x=85.8 伪旗）！"
+        "① 古树神社顶出护盾与强化弹，跃过巡逻瓢虫与追踪草，起跳水平平射回廊日晷降管，跨实心云桥进入 x=44.8 九尾擂台存档桩（若贪上台金币触毒菇须5.5秒内踩 x=36.8 解毒垫）。",
+        "② 避开 x=45.8 压顶石，顶出 x=47.5 护盾砖并诱落 x=48.6 路牌，登上 x=50.5 左侧石阶做半途【收剑】假动作先破一层幻甲。",
+        "③ 趁宗师向右摆动时踩 x=52.2 左弹簧垂直升空，在高点向右水平平射敲响 x=55.6 高空日晷（消去六影、打开 x=63.8 信号门并将高空阴阳刃云化为踏台），落上中央石台【下蹲】从宗师身下钻过跃上右侧 x=64.0 宽台！",
+        "④ 在右侧宽台水平平射打碎 x=65.2 九尾锁链桩并触发 x=66.6 出口红阀降下 x=75.5 高管，向左做一次半途【收剑】假动作后原地起跳向左水平平射，稳稳击败九尾宗师真身（余弹自动清空）！",
+        "⑤ 从右台左缘 x=63.4 落下向右出廊，登上 x=71.8 右石阶诱使 x=73.6 落石盖住地刺，踏落石翻越已降下的 x=75.5 高管停步摘取 x=80.5 真旗（勿冲过头碰 x=82.2 反伤草与 x=85.2 伪旗）！"
       ],
-      "light_en": "Corner thorns, a floor saw, and five overhead Yin-Yang blade clouds now fortify the Nine-Tail Arena: shoot the `x=55.6` high sundial first to simultaneously banish six phantoms AND convert the sky blade clouds into safe platforms!",
-      "medium_en": "Shrine corridor: dodge the stalk bush and upper poison bait, then shoot the sundial to lower the pipe; Arena: avoid the left/right thorn corners and reflect-bush, shoot the `x=55.6` upper sundial to clear phantoms and disarm sky clouds, feint on the center pedestal to break the `x=65.2` chain seal and `x=66.6` valve, and spring behind the Grandmaster to slash his tail root.",
+      "light_en": "A high sundial and five Yin-Yang blade clouds guard the arena: perform a mid-swing [Sheathe] feint on the left step to strip the armor, then bounce the left spring to fire horizontally at the x=55.6 sundial!",
+      "medium_en": "Jump-shoot the corridor sundial to enter the arena; feint-sheathe on the x=50.5 left step to break armor, bounce the x=52.2 spring to fire horizontally right at the x=55.6 sundial and the Grandmaster, then clear the x=65.2 chain lock and x=66.6 red valve on the right deck to claim the x=80.5 real flag!",
       "full_en": [
-        "① At the ancient tree shrine, bump out the shield and upgraded bullets, hop past the patrol ladybug and stalk bush, and shoot the corridor sundial to lower the pipe (if poisoned grabbing the upper coin, hit the `x=36.8` antidote pad within 5.5s).",
-        "② Enter the Nine-Tail Arena checkpoint while staying clear of the `x=48.6` and `x=73.6` corner spike traps and hopping over the floor saw and reflect-bush.",
-        "③ Fire upward at the `x=55.6` arena sundial first to toggle phases: this strips away six phantom illusions at once AND transforms all five overhead Yin-Yang blade clouds into safe stepping clouds!",
-        "④ Stand on the central stone pedestal and perform a mid-swing sheathe feint so the true Grandmaster turns his back, then shatter the `x=65.2` nine-tail chain post and trigger the `x=66.6` exit red valve.",
-        "⑤ Ride the side springs and time bubble up the disarmed Yin-Yang clouds behind the Grandmaster to slash his exposed tail root, halting at the `x=80.5` real flag after victory (don't overshoot into `x=85.8`!)."
+        "1. At the ancient tree shrine, bump the shield and upgraded bullets, hop past the ladybug and stalk bush, jump-shoot horizontally at the corridor sundial to lower the pipe, and cross the solid cloud bridge to the x=44.8 arena checkpoint (cure at x=36.8 within 5.5s if poisoned on the upper coin deck).",
+        "2. Time the x=45.8 ceiling crusher, bump the x=47.5 shield block, lure the x=48.6 falling sign, and climb the x=50.5 left stone step to perform a mid-swing [Sheathe] feint.",
+        "3. When the Grandmaster swings east, bounce vertically on the x=52.2 left spring and fire horizontally right near apex to ring the x=55.6 high sundial (banishing six clones, opening the x=63.8 gate, and disarming sky blade clouds), then land on the center pedestal, crouch-walk under the Boss, and jump onto the wide x=64.0 right deck!",
+        "4. Shoot horizontally right on the deck to shatter the x=65.2 nine-tail chain lock and spin the x=66.6 red exit valve, perform a leftward mid-swing [Sheathe] feint, and jump-shoot horizontally left to defeat the exposed Grandmaster!",
+        "5. Drop off the x=63.4 left edge of the deck and walk east to the x=71.8 right step, bait the x=73.6 drop block onto the floor spikes, hop over the lowered x=75.5 pipe, and stop on the x=80.5 real flag (avoid the x=82.2 reflect-bush and x=85.2 decoy flag)!"
       ]
     },
     "hintSteps": [
-      "① 古树神社顶出护盾与强化弹，跃过巡逻瓢虫与追踪草，射击回廊日晷降管（若贪上台金币触毒菇须5.5秒内踩 x=36.8 解毒垫）。",
-      "② 踏入九尾擂台存档桩，切勿退入 x=48.6 与 x=73.6 边缘荆棘死角，同时跳跃避开地面巡逻圆锯与反伤草。",
-      "③ 先朝 x=55.6 上方日晷开火切换相位：一键剥离宗师六道幻身，并将头顶五朵阴阳暗刃云全部转化为安全云阶！",
-      "④ 站中央石台做半途收剑假动作诱真身露背，击碎右侧 x=65.2 九尾锁链桩并触发 x=66.6 出口红阀。",
-      "⑤ 借左右弹簧与时间泡跃上高空阴阳云绕至宗师背后连斩尾根，击败后停步于 x=80.5 真旗（勿冲过头碰 x=85.8 伪旗）！"
+      "① 古树神社顶出护盾与强化弹，跃过巡逻瓢虫与追踪草，起跳水平平射回廊日晷降管，跨实心云桥进入 x=44.8 九尾擂台存档桩（若贪上台金币触毒菇须5.5秒内踩 x=36.8 解毒垫）。",
+      "② 避开 x=45.8 压顶石，顶出 x=47.5 护盾砖并诱落 x=48.6 路牌，登上 x=50.5 左侧石阶做半途【收剑】假动作先破一层幻甲。",
+      "③ 趁宗师向右摆动时踩 x=52.2 左弹簧垂直升空，在高点向右水平平射敲响 x=55.6 高空日晷（消去六影、打开 x=63.8 信号门并将高空阴阳刃云化为踏台），落上中央石台【下蹲】从宗师身下钻过跃上右侧 x=64.0 宽台！",
+      "④ 在右侧宽台水平平射打碎 x=65.2 九尾锁链桩并触发 x=66.6 出口红阀降下 x=75.5 高管，向左做一次半途【收剑】假动作后原地起跳向左水平平射，稳稳击败九尾宗师真身（余弹自动清空）！",
+      "⑤ 从右台左缘 x=63.4 落下向右出廊，登上 x=71.8 右石阶诱使 x=73.6 落石盖住地刺，踏落石翻越已降下的 x=75.5 高管停步摘取 x=80.5 真旗（勿冲过头碰 x=82.2 反伤草与 x=85.2 伪旗）！"
     ],
     "hintStepsEn": [
-      "1. Bump the shield and upgraded bullets at the ancient shrine, hop past the ladybug and stalk bush, and shoot the corridor sundial to lower the pipe (cure at x=36.8 within 5.5s if poisoned on the upper coin deck).",
-      "2. Tag the Nine-Tail Arena checkpoint while staying out of the x=48.6 and x=73.6 thorn corners and hopping the floor saw and reflect-bush.",
-      "3. Shoot the high sundial above x=55.6 first to shift phases—instantly stripping six phantom clones AND turning all five overhead Yin-Yang blade clouds into safe cloud steps!",
-      "4. Perform a sheathe-feint on the central stone pedestal to bait the Grandmaster into turning his back, then shatter the x=65.2 nine-tail chain stake and spin the x=66.6 exit red valve.",
-      "5. Use the side springs and time bubble to climb the safe Yin-Yang clouds behind the Grandmaster and combo his tail root, stopping on the x=80.5 real flag (do not overshoot into the x=85.8 mimic flag)!"
+      "1. At the ancient tree shrine, bump the shield and upgraded bullets, hop past the ladybug and stalk bush, jump-shoot horizontally at the corridor sundial to lower the pipe, and cross the solid cloud bridge to the x=44.8 arena checkpoint (cure at x=36.8 within 5.5s if poisoned on the upper coin deck).",
+      "2. Time the x=45.8 ceiling crusher, bump the x=47.5 shield block, lure the x=48.6 falling sign, and climb the x=50.5 left stone step to perform a mid-swing [Sheathe] feint.",
+      "3. When the Grandmaster swings east, bounce vertically on the x=52.2 left spring and fire horizontally right near apex to ring the x=55.6 high sundial (banishing six clones, opening the x=63.8 gate, and disarming sky blade clouds), then land on the center pedestal, crouch-walk under the Boss, and jump onto the wide x=64.0 right deck!",
+      "4. Shoot horizontally right on the deck to shatter the x=65.2 nine-tail chain lock and spin the x=66.6 red exit valve, perform a leftward mid-swing [Sheathe] feint, and jump-shoot horizontally left to defeat the exposed Grandmaster!",
+      "5. Drop off the x=63.4 left edge of the deck and walk east to the x=71.8 right step, bait the x=73.6 drop block onto the floor spikes, hop over the lowered x=75.5 pipe, and stop on the x=80.5 real flag (avoid the x=82.2 reflect-bush and x=85.2 decoy flag)!"
     ],
     "hintIllust": "hint_ill_boss",
     "checkpoints": [],
@@ -27359,33 +27266,33 @@
     "solution_steps": [
       {
         "step": 1,
-        "action": "jump_bait_phantoms_in_shrine",
+        "action": "jump_shoot_shrine_sundial_enter_arena",
         "target": "lv130_phantom_pair_1",
-        "desc": "第一阶段在古树神社只用跳跃诱导幻身互撞，不正面击杀"
+        "desc": "在古树神社顶出强化弹并跳起水平平射回廊日晷降管，跨云桥抵达九尾擂台存档桩"
       },
       {
         "step": 2,
-        "action": "toggle_sundials_strip_six_phantoms",
-        "target": "lv130_arena_sundial",
-        "desc": "第二阶段敲响回廊与幻阵日晷切换昼夜，抹去六个幻身的影子"
+        "action": "feint_sheathe_strip_nine_tail_armor",
+        "target": "lv130_feint_pedestal",
+        "desc": "登上左石阶做半途收剑假动作，破除九尾宗师护体幻甲"
       },
       {
         "step": 3,
-        "action": "half_swing_sheathe_expose_true_back",
-        "target": "lv130_feint_pedestal",
-        "desc": "第三阶段在石台做半途收剑假动作，诱使真本体复制并露出背门"
+        "action": "spring_horizontal_shot_sundial_and_boss",
+        "target": "lv130_arena_sundial",
+        "desc": "踩左侧弹簧垂直升空向右水平平射 x=55.6 日晷消去六影并化刃云为踏台，连射击败九尾宗师真身"
       },
       {
         "step": 4,
-        "action": "redirect_master_snap_nine_tail_chains",
+        "action": "break_chain_lock_and_spin_exit_valve",
         "target": "lv130_tail_chain_lock",
-        "desc": "诱使真本体扫断九尾锁链锚点解除护体幻阵"
+        "desc": "跃上右侧高台水平平射打碎 x=65.2 锁链桩并触发 x=66.6 出口红阀降下高管"
       },
       {
         "step": 5,
-        "action": "slash_master_tail_root_thrice",
+        "action": "claim_real_flag_avoid_decoy",
         "target": "lv130_boss_kage_tanuki",
-        "desc": "趁真身露背连续重斩尾根三次击败九尾宗师，解锁右侧真旗"
+        "desc": "翻越已降下的右侧高管停步摘取 x=80.5 真旗，避开后方伪旗"
       }
     ],
     "logic_graph": [
@@ -27510,7 +27417,7 @@
         "y": 2.1,
         "w": 2.4,
         "h": 1.15,
-        "mode": "safe_plat",
+        "mode": "solid",
         "subType": "solid",
         "invertSundial": false
       },
@@ -27560,7 +27467,7 @@
         "t": "solid",
         "x": 55.8,
         "y": 4.4,
-        "w": 4.8,
+        "w": 5.5,
         "h": 1.0,
         "skin": "stone",
         "role": "half_swing_feint_stage"
@@ -27667,7 +27574,7 @@
         "x": 63.8,
         "y": 5.3,
         "w": 1.0,
-        "h": 3.2,
+        "h": 4.1,
         "group": "g130_shadows_stripped"
       },
       {
@@ -27704,10 +27611,10 @@
       {
         "uuid": "lv130_sundial_gate_cap",
         "t": "solid",
-        "x": 63.4,
-        "y": 8.5,
+        "x": 63.8,
+        "y": 9.4,
         "w": 4.6,
-        "h": 7.5,
+        "h": 6.6,
         "skin": "stone"
       },
       {
@@ -27792,8 +27699,8 @@
       {
         "uuid": "lv130_v54_c1_09",
         "t": "sign",
-        "x": 19.0,
-        "y": 7.3,
+        "x": 17.0,
+        "y": 5.8,
         "mode": "fall",
         "text": "幻影畏日晷！",
         "textEn": "SUNDIAL BANISHES!"
@@ -27802,7 +27709,7 @@
         "uuid": "lv130_v54_c2_10",
         "t": "solid",
         "x": 31.4,
-        "y": 5.4,
+        "y": 5.35,
         "w": 2.4,
         "h": 0.7,
         "skin": "wood"
@@ -27811,7 +27718,7 @@
         "uuid": "lv130_v54_c2_11",
         "t": "poison_item",
         "x": 31.2,
-        "y": 6.1,
+        "y": 6.05,
         "poisonTimer": 5.5,
         "role": "endgame_55s_venom_sprint"
       },
@@ -27826,13 +27733,13 @@
         "uuid": "lv130_v54_c2_13",
         "t": "coin",
         "x": 32.4,
-        "y": 6.2
+        "y": 6.15
       },
       {
         "uuid": "lv130_v54_c2_14",
         "t": "s3_cloud",
         "x": 31.3,
-        "y": 3.6,
+        "y": 3.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -27879,7 +27786,7 @@
         "uuid": "lv130_v54_c2_19",
         "t": "cloud",
         "x": 39.4,
-        "y": 5.8,
+        "y": 8.2,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -27890,7 +27797,7 @@
         "uuid": "lv130_v54_c3_20",
         "t": "spikes",
         "x": 49.2,
-        "y": 3.0,
+        "y": 5.85,
         "w": 0.9
       },
       {
@@ -27911,16 +27818,16 @@
       {
         "uuid": "lv130_v54_c3_23",
         "t": "s3_bush",
-        "x": 71.2,
-        "y": 3.0,
+        "x": 82.2,
+        "y": 2.0,
         "w": 1.8,
         "mode": "reflect_clip"
       },
       {
         "uuid": "lv130_v54_c3_24",
         "t": "ceiling_crusher",
-        "x": 49.6,
-        "y": 6.4,
+        "x": 45.8,
+        "y": 6.8,
         "w": 1.5,
         "h": 1.3,
         "dropTiles": 2.2,
@@ -27940,8 +27847,8 @@
       {
         "uuid": "lv130_v54_c3_26",
         "t": "betray_spring",
-        "x": 51.1,
-        "y": 5.6,
+        "x": 83.6,
+        "y": 2.0,
         "mode": "calibrate",
         "launchVx": 420.0,
         "launchVy": -460.0
@@ -28066,7 +27973,7 @@
       {
         "uuid": "lv130_v54_c4_38",
         "t": "time_bubble",
-        "x": 52.8,
+        "x": 48.0,
         "y": 6.2,
         "r": 1.8,
         "slowFactor": 0.45
@@ -28096,8 +28003,8 @@
       {
         "uuid": "lv130_v54_c5_42",
         "t": "shy_brick",
-        "x": 51.4,
-        "y": 4.0,
+        "x": 57.2,
+        "y": 10.2,
         "w": 2.0,
         "mode": "shy"
       },
@@ -28105,7 +28012,7 @@
         "uuid": "lv130_v54_c5_43",
         "t": "shy_brick",
         "x": 68.8,
-        "y": 4.8,
+        "y": 7.2,
         "w": 2.0,
         "mode": "shy"
       },
@@ -28213,8 +28120,8 @@
       {
         "uuid": "lv130_v54_c5_56",
         "t": "s3_cloud",
-        "x": 19.2,
-        "y": 9.6,
+        "x": 26.2,
+        "y": 7.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -28680,7 +28587,7 @@
         "uuid": "lv131_v54_c1_01",
         "t": "invis",
         "x": 11.8,
-        "y": 5.6,
+        "y": 6.5,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -28707,7 +28614,7 @@
         "uuid": "lv131_v54_c1_04",
         "t": "s3_cloud",
         "x": 18.8,
-        "y": 9.6,
+        "y": 11.45,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -28716,8 +28623,8 @@
       {
         "uuid": "lv131_v54_c1_05",
         "t": "s3_cloud",
-        "x": 24.2,
-        "y": 8.4,
+        "x": 29.8,
+        "y": 8.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -28738,7 +28645,7 @@
         "uuid": "lv131_v54_c1_07",
         "t": "cloud",
         "x": 26.8,
-        "y": 7.6,
+        "y": 8.5,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -28830,7 +28737,7 @@
         "uuid": "lv131_v54_c3_17",
         "t": "s3_cloud",
         "x": 51.2,
-        "y": 8.2,
+        "y": 9.1,
         "w": 2.2,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -28841,7 +28748,7 @@
         "uuid": "lv131_v54_c3_18",
         "t": "saw_track",
         "x": 44.3,
-        "y": 5.8,
+        "y": 7.8,
         "dx": 3.6,
         "dy": 0.0,
         "speed": 2.0
@@ -28849,7 +28756,7 @@
       {
         "uuid": "lv131_v54_c3_19",
         "t": "s3_cloud",
-        "x": 55.2,
+        "x": 59.2,
         "y": 8.8,
         "w": 2.2,
         "h": 1.15,
@@ -28870,7 +28777,7 @@
         "uuid": "lv131_v54_c3_21",
         "t": "cloud",
         "x": 54.4,
-        "y": 7.5,
+        "y": 9.1,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -28916,7 +28823,7 @@
         "uuid": "lv131_v54_c4_26",
         "t": "s3_cloud",
         "x": 82.8,
-        "y": 5.2,
+        "y": 9.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -28996,8 +28903,8 @@
       {
         "uuid": "lv131_v54_c5_36",
         "t": "s3_cloud",
-        "x": 92.0,
-        "y": 11.4,
+        "x": 98.2,
+        "y": 10.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -29720,7 +29627,7 @@
         "uuid": "lv132_v54_c1_03",
         "t": "solid",
         "x": 13.4,
-        "y": 5.4,
+        "y": 8.25,
         "w": 2.6,
         "h": 0.8,
         "skin": "stone"
@@ -29761,7 +29668,7 @@
         "uuid": "lv132_v54_c1_08",
         "t": "s3_cloud",
         "x": 26.3,
-        "y": 6.8,
+        "y": 7.6,
         "w": 2.2,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -29836,7 +29743,7 @@
         "y": 4.2,
         "w": 0.9,
         "h": 2.4,
-        "rotatable": true,
+        "rotatable": false,
         "angle": 135.0
       },
       {
@@ -29871,7 +29778,7 @@
       {
         "uuid": "lv132_v54_c3_21",
         "t": "s3_bush",
-        "x": 67.8,
+        "x": 65.6,
         "y": 2.0,
         "w": 1.8,
         "mode": "reflect_clip"
@@ -29888,8 +29795,8 @@
       {
         "uuid": "lv132_v54_c3_23",
         "t": "s3_cloud",
-        "x": 70.8,
-        "y": 5.6,
+        "x": 77.0,
+        "y": 8.4,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -30685,7 +30592,7 @@
         "uuid": "lv133_v54_c1_03",
         "t": "cloud",
         "x": 17.6,
-        "y": 5.4,
+        "y": 6.8,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -30696,7 +30603,7 @@
         "uuid": "lv133_v54_c1_04",
         "t": "cloud",
         "x": 17.8,
-        "y": 8.6,
+        "y": 10.8,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -30706,7 +30613,7 @@
       {
         "uuid": "lv133_v54_c1_05",
         "t": "s3_cloud",
-        "x": 11.4,
+        "x": 23.0,
         "y": 8.8,
         "w": 2.2,
         "h": 1.15,
@@ -30822,7 +30729,7 @@
         "uuid": "lv133_v54_c3_17",
         "t": "cloud",
         "x": 56.8,
-        "y": 6.4,
+        "y": 8.0,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -30833,7 +30740,7 @@
         "uuid": "lv133_v54_c3_18",
         "t": "cloud",
         "x": 62.6,
-        "y": 5.8,
+        "y": 7.4,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -30855,7 +30762,7 @@
         "uuid": "lv133_v54_c3_20",
         "t": "cloud",
         "x": 71.2,
-        "y": 7.2,
+        "y": 8.8,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -30891,8 +30798,8 @@
       {
         "uuid": "lv133_v54_c3_24",
         "t": "s3_cloud",
-        "x": 59.5,
-        "y": 8.8,
+        "x": 80.6,
+        "y": 10.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -31035,7 +30942,7 @@
       {
         "uuid": "lv133_v54_c5_39",
         "t": "mimic_chest",
-        "x": 76.55,
+        "x": 79.4,
         "y": 4.0,
         "mode": "ambush"
       },
@@ -31113,14 +31020,6 @@
         "x": 41.9,
         "y": 7.4,
         "loot": "shield"
-      },
-      {
-        "uuid": "lv133_v54_c5_49",
-        "t": "s3_bush",
-        "x": 38.4,
-        "y": 3.6,
-        "w": 1.6,
-        "mode": "reflect_clip"
       },
       {
         "uuid": "lv133_v54_c5_50",
@@ -31704,8 +31603,8 @@
       {
         "uuid": "lv134_v54_c1_02",
         "t": "s3_cloud",
-        "x": 20.6,
-        "y": 5.4,
+        "x": 38.2,
+        "y": 8.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -31855,7 +31754,7 @@
         "uuid": "lv134_v54_c3_19",
         "t": "cloud",
         "x": 69.0,
-        "y": 7.4,
+        "y": 8.3,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -31893,14 +31792,14 @@
       {
         "uuid": "lv134_v54_c3_23",
         "t": "mimic_chest",
-        "x": 81.6,
-        "y": 2.0,
+        "x": 108.6,
+        "y": 3.8,
         "mode": "ambush"
       },
       {
         "uuid": "lv134_v54_c3_24",
         "t": "s3_tanuki",
-        "x": 84.6,
+        "x": 85.4,
         "y": 2.0,
         "clones": 1
       },
@@ -31916,7 +31815,7 @@
       {
         "uuid": "lv134_v54_c3_26",
         "t": "piston",
-        "x": 83.2,
+        "x": 84.2,
         "y": 4.8,
         "w": 1.3,
         "dropH": 2.2,
@@ -31988,8 +31887,8 @@
       {
         "uuid": "lv134_v54_c5_34",
         "t": "s3_cloud",
-        "x": 123.6,
-        "y": 6.4,
+        "x": 116.5,
+        "y": 8.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -32025,9 +31924,9 @@
       {
         "uuid": "lv134_v54_c5_38",
         "t": "saw_track",
-        "x": 130.7,
-        "y": 4.2,
-        "dx": 3.0,
+        "x": 136.8,
+        "y": 3.6,
+        "dx": 2.4,
         "dy": 0.0,
         "speed": 2.0
       },
@@ -32076,7 +31975,7 @@
       {
         "uuid": "lv134_v54_c5_44",
         "t": "s3_manju",
-        "x": 80.2,
+        "x": 85.9,
         "y": 2.0,
         "mode": "sky_drop"
       },
@@ -32878,8 +32777,8 @@
       {
         "uuid": "lv135_v54_c3_16",
         "t": "sign",
-        "x": 56.2,
-        "y": 5.8,
+        "x": 56.5,
+        "y": 7.6,
         "mode": "fall",
         "text": "礼貌通行奖五金",
         "textEn": "WALK CALMLY!"
@@ -32983,9 +32882,9 @@
       {
         "uuid": "lv135_v54_c4_28",
         "t": "saw_track",
-        "x": 70.8,
-        "y": 2.0,
-        "dx": 2.2,
+        "x": 74.8,
+        "y": 5.4,
+        "dx": 2.0,
         "dy": 0.0,
         "speed": 1.85
       },
@@ -33012,7 +32911,7 @@
         "uuid": "lv135_v54_c4_31",
         "t": "s3_flower",
         "x": 71.8,
-        "y": 3.6,
+        "y": 2.0,
         "mode": "polite"
       },
       {
@@ -33067,9 +32966,9 @@
       {
         "uuid": "lv135_v54_c5_38",
         "t": "saw_track",
-        "x": 95.0,
+        "x": 98.9,
         "y": 5.6,
-        "dx": 1.8,
+        "dx": 1.6,
         "dy": 0.0,
         "speed": 1.75
       },
@@ -33113,7 +33012,7 @@
         "uuid": "lv135_v54_c5_43",
         "t": "invis",
         "x": 37.2,
-        "y": 5.6,
+        "y": 9.0,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "coin"
@@ -33588,18 +33487,18 @@
       {
         "uuid": "lv136_mirror_4",
         "t": "mirror",
-        "x": 57.3,
+        "x": 58.6,
         "y": 6.4,
         "w": 1.0,
         "h": 2.2,
-        "rotatable": true,
-        "angle": 45.5
+        "rotatable": false,
+        "angle": 45.0
       },
       {
         "uuid": "lv136_valve_4",
         "t": "s3_valve",
-        "x": 56.75,
-        "y": 3.4,
+        "x": 58.6,
+        "y": 2.6,
         "w": 1.0,
         "h": 1.0,
         "pipeGroup": "p136_4",
@@ -33782,7 +33681,7 @@
       {
         "uuid": "lv136_v54_c1_03",
         "t": "sign",
-        "x": 14.8,
+        "x": 16.2,
         "y": 5.9,
         "mode": "fall",
         "text": "射低阀，莫射高伪阀！",
@@ -33820,8 +33719,8 @@
       {
         "uuid": "lv136_v54_c1_07",
         "t": "s3_cloud",
-        "x": 28.6,
-        "y": 6.4,
+        "x": 35.5,
+        "y": 8.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -34011,7 +33910,7 @@
       {
         "uuid": "lv136_v54_c4_28",
         "t": "s3_bush",
-        "x": 80.0,
+        "x": 82.2,
         "y": 4.0,
         "w": 1.6,
         "mode": "reflect_clip"
@@ -34028,7 +33927,7 @@
         "uuid": "lv136_v54_c5_30",
         "t": "cloud",
         "x": 91.2,
-        "y": 7.2,
+        "y": 7.8,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -34038,8 +33937,8 @@
       {
         "uuid": "lv136_v54_c5_31",
         "t": "s3_cloud",
-        "x": 94.0,
-        "y": 7.6,
+        "x": 98.5,
+        "y": 8.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -34887,8 +34786,8 @@
       {
         "uuid": "lv137_v54_c2_10",
         "t": "s3_cloud",
-        "x": 51.0,
-        "y": 5.8,
+        "x": 108.4,
+        "y": 8.4,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -34907,7 +34806,7 @@
       {
         "uuid": "lv137_v54_c2_12",
         "t": "s3_mole",
-        "x": 56.2,
+        "x": 57.35,
         "y": 2.0
       },
       {
@@ -34922,9 +34821,9 @@
       {
         "uuid": "lv137_v54_c2_14",
         "t": "s3_bush",
-        "x": 65.4,
+        "x": 64.5,
         "y": 2.0,
-        "w": 2.0,
+        "w": 1.6,
         "mode": "reflect_clip"
       },
       {
@@ -34969,8 +34868,8 @@
       {
         "uuid": "lv137_v54_c3_19",
         "t": "s3_cloud",
-        "x": 89.8,
-        "y": 6.8,
+        "x": 112.2,
+        "y": 8.4,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -34979,7 +34878,7 @@
       {
         "uuid": "lv137_v54_c3_20",
         "t": "mimic_chest",
-        "x": 96.2,
+        "x": 96.8,
         "y": 2.0,
         "mode": "ambush"
       },
@@ -35031,7 +34930,7 @@
         "uuid": "lv137_v54_c4_26",
         "t": "s3_cloud",
         "x": 120.4,
-        "y": 5.6,
+        "y": 8.4,
         "w": 2.2,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -35671,12 +35570,12 @@
       {
         "uuid": "lv138_vault_mirror",
         "t": "mirror",
-        "x": 46.75,
+        "x": 46.25,
         "y": 5.85,
         "w": 1.0,
         "h": 2.4,
-        "rotatable": true,
-        "angle": 45.5,
+        "rotatable": false,
+        "angle": 45.0,
         "reflectsBomb": true
       },
       {
@@ -35981,7 +35880,7 @@
         "uuid": "lv138_v54_c1_05",
         "t": "cloud",
         "x": 17.0,
-        "y": 8.4,
+        "y": 9.6,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -36003,7 +35902,7 @@
         "uuid": "lv138_v54_c1_07",
         "t": "s3_cloud",
         "x": 19.6,
-        "y": 8.4,
+        "y": 10.2,
         "w": 1.8,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -36014,7 +35913,7 @@
         "uuid": "lv138_v54_c1_08",
         "t": "invis",
         "x": 14.8,
-        "y": 8.2,
+        "y": 9.25,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -36129,8 +36028,8 @@
       {
         "uuid": "lv138_v54_c3_21",
         "t": "s3_cloud",
-        "x": 69.2,
-        "y": 5.6,
+        "x": 74.4,
+        "y": 8.4,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -36172,7 +36071,7 @@
         "uuid": "lv138_v54_c4_26",
         "t": "cloud",
         "x": 92.0,
-        "y": 6.8,
+        "y": 7.8,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -36275,7 +36174,7 @@
         "uuid": "lv138_v54_c5_37",
         "t": "solid",
         "x": 97.0,
-        "y": 5.5,
+        "y": 6.95,
         "w": 2.2,
         "h": 0.7,
         "skin": "wood"
@@ -36404,7 +36303,7 @@
         "uuid": "lv138_v54_c5_53",
         "t": "invis",
         "x": 84.0,
-        "y": 6.2,
+        "y": 6.95,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -37223,7 +37122,7 @@
         "uuid": "lv139_v54_c3_19",
         "t": "cloud",
         "x": 74.5,
-        "y": 6.8,
+        "y": 7.6,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -37356,7 +37255,7 @@
         "uuid": "lv139_v54_c4_31",
         "t": "cloud",
         "x": 122.8,
-        "y": 6.8,
+        "y": 7.65,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -37669,21 +37568,21 @@
       "limitedWingFuel": true
     },
     "hint_tiers": {
-      "light": "万刃雷云魔神上空筑起了万刃雷云冠与两翼切变风带，竞技场地面也新增了圆锯、热喷口与电弧——切勿蹲地死扛，更别误削 x=55.2 左裂纹承重云！",
+      "light": "万刃雷云魔神上空筑起了万刃雷云冠与两翼切变风带，竞技场地面也新增了圆锯、热喷口与电弧——切勿蹲地死扛，更别误削 x=56.2 左裂纹承重云！",
       "medium": "前哨顶逆风只削主路两朵外层刀云，在中继雷暴岛躲电弧踩飞板进场；竞技场内借双弹簧、暖流风带与翼环立体游走，保留左裂纹云反雷，射击右侧 x=71.8 风口红阀破除护甲并连击雷核，最后收翼过绿管夺真旗。",
       "full": [
         "① 顶出护盾与强化弹，在逆风带中精准削平主航线 x=17.5 与 x=22.5 两朵刀云（避开高空干扰刃云与下层空心云）。",
         "② 中继岛跳过预判花与静电电弧（勿踩岛尾假弹簧），踏 x=33.5 飞板跃入主竞技场存档桩并拿护盾与飞翼补给。",
-        "③ 竞技场地面有巡逻圆锯与反伤草、天顶 y>10 有万刃雷云冠：利用中层高度与左暖流游走，绝对保留 x=55.2 裂纹云不砍！",
+        "③ 竞技场地面有巡逻圆锯与反伤草、天顶 y>10 有万刃雷云冠：利用中层高度与左暖流游走，绝对保留 x=56.2 裂纹云不砍！",
         "④ 避开地面电弧射击或触碰 x=71.8 风口红阀，降下封路高管并彻底击碎魔神护甲暴露雷核。",
         "⑤ 借双弹簧与中台飞升全力输出击败雷云魔神（9HP），收翼越过矮管在 x=80.5 真旗停步（勿冲向旗后伪旗）。"
       ],
-      "light_en": "A crown of ten thousand blades (`y>10`) and shear winds cap the Thunder Demon's sky arena while a saw, heat vents, and electric arcs prowl the floor—never camp on the ground, and NEVER slash the `x=55.2` left cracked load-bearing cloud!",
-      "medium_en": "Outpost: disarm the two main-lane blade clouds (`x=17.5`, `22.5`) into the headwind, dodge the relay electric arc, and catapult from `x=33.5` into the arena; Arena: stay mobile at mid-height via springs, left thermal, and wing rings while keeping the `x=55.2` cracked cloud intact, trigger the `x=71.8` right wind-vent valve to break the Archon's armor, defeat its 9-HP core, and stop at `x=80.5`.",
+      "light_en": "A crown of ten thousand blades (`y>10`) and shear winds cap the Thunder Demon's sky arena while a saw, heat vents, and electric arcs prowl the floor-never camp on the ground, and NEVER slash the `x=56.2` left cracked load-bearing cloud!",
+      "medium_en": "Outpost: disarm the two main-lane blade clouds (`x=17.5`, `22.5`) into the headwind, dodge the relay electric arc, and catapult from `x=33.5` into the arena; Arena: stay mobile at mid-height via springs, left thermal, and wing rings while keeping the `x=56.2` cracked cloud intact, trigger the `x=71.8` right wind-vent valve to break the Archon's armor, defeat its 9-HP core, and stop at `x=80.5`.",
       "full_en": [
         "① Bump out the shield and upgraded bullets, then disarm the two main-route blade clouds at `x=17.5` and `x=22.5` against the headwind (staying clear of high interference blade clouds and lower hollow clouds).",
         "② Hop the predictive flower and static arc on the relay island (skip the island-tail betray-spring) and launch off the `x=33.5` catapult to the main arena checkpoint for shield and wing refills.",
-        "③ With a patrolling saw and reflect-bush on the arena floor and a `y>10` blade-cloud crown overhead, maneuver through the mid-air corridor and left thermal updraft—strictly keeping the `x=55.2` cracked cloud intact!",
+        "③ With a patrolling saw and reflect-bush on the arena floor and a `y>10` blade-cloud crown overhead, maneuver through the mid-air corridor and left thermal updraft-strictly keeping the `x=56.2` cracked cloud intact!",
         "④ Evade the floor arc to shoot or touch the `x=71.8` wind-vent red valve on the right, dropping the tall seal pipe and shattering the Archon's armor to expose its thunder core.",
         "⑤ Ride the twin springs and center deck skyward to unleash full damage on the Thunder-Cloud Demon (9 HP), then fold wings over the lowered pipe and halt on the `x=80.5` real flag (do not overshoot into the decoy flag)."
       ]
@@ -37691,14 +37590,14 @@
     "hintSteps": [
       "① 顶出护盾与强化弹，在逆风带中精准削平主航线 x=17.5 与 x=22.5 两朵刀云（避开高空干扰刃云与下层空心云）。",
       "② 中继岛跳过预判花与静电电弧（勿踩岛尾假弹簧），踏 x=33.5 飞板跃入主竞技场存档桩并拿护盾与飞翼补给。",
-      "③ 竞技场地面有巡逻圆锯与反伤草、天顶 y>10 有万刃雷云冠：利用中层高度与左暖流游走，绝对保留 x=55.2 裂纹云不砍！",
+      "③ 竞技场地面有巡逻圆锯与反伤草、天顶 y>10 有万刃雷云冠：利用中层高度与左暖流游走，绝对保留 x=56.2 裂纹云不砍！",
       "④ 避开地面电弧射击或触碰 x=71.8 风口红阀，降下封路高管并彻底击碎魔神护甲暴露雷核。",
       "⑤ 借双弹簧与中台飞升全力输出击败雷云魔神（9HP），收翼越过矮管在 x=80.5 真旗停步（勿冲向旗后伪旗）。"
     ],
     "hintStepsEn": [
       "1. Bump the shield and upgraded bullets, then disarm ONLY the two main-lane outer blade clouds at x=17.5 and x=22.5 against the headwind (avoiding high blade clouds and lower hollow clouds).",
       "2. On the relay island, hop the predictive flower and electric arc (skipping the island-end betray-spring), then launch off the x=33.5 catapult to the arena checkpoint for fresh shield and wing supplies.",
-      "3. Inside the arena—with a patrolling saw and reflect-bush below and a y>10 blade-cloud crown above—weave at mid-altitude using the left thermal updraft, and NEVER slash the x=55.2 cracked cloud!",
+      "3. Inside the arena-with a patrolling saw and reflect-bush below and a y>10 blade-cloud crown above-weave at mid-altitude using the left thermal updraft, and NEVER slash the x=56.2 cracked cloud!",
       "4. Dodge the floor electric arc to shoot or touch the x=71.8 eastern wind-vent red valve, lowering the lock pipe and shattering the Archon's armor to expose its thunder core.",
       "5. Use the twin springs and center altar to soar up and burst down the Thunder Demon (9 HP), then fold wings over the lowered pipe and stop on the x=80.5 real flag (avoiding the mimic flag behind it)."
     ],
@@ -38047,8 +37946,8 @@
       {
         "uuid": "lv140_v54_c1_02",
         "t": "s3_cloud",
-        "x": 17.6,
-        "y": 6.6,
+        "x": 20.1,
+        "y": 8.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -38068,7 +37967,7 @@
         "uuid": "lv140_v54_c1_04",
         "t": "s3_cloud",
         "x": 22.6,
-        "y": 7.2,
+        "y": 8.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -38236,7 +38135,7 @@
       {
         "uuid": "lv140_v54_c4_22",
         "t": "s3_cloud",
-        "x": 52.5,
+        "x": 43.8,
         "y": 10.4,
         "w": 2.2,
         "h": 1.15,
@@ -38275,16 +38174,6 @@
         "mode": "hidden_knife",
         "subType": "blade",
         "brittleCore": true
-      },
-      {
-        "uuid": "lv140_v54_c4_26",
-        "t": "s3_cloud",
-        "x": 70.2,
-        "y": 10.6,
-        "w": 2.2,
-        "h": 1.15,
-        "mode": "swoop_cloud",
-        "subType": "thunder"
       },
       {
         "uuid": "lv140_v54_c4_27",
@@ -38429,13 +38318,6 @@
         "skin": "stone",
         "staySolid": true,
         "riseTrap": false
-      },
-      {
-        "uuid": "lv140_v54_c5_44",
-        "t": "s3_manju",
-        "x": 41.8,
-        "y": 2.0,
-        "mode": "sky_drop"
       },
       {
         "uuid": "lv140_v54_c5_45",
@@ -38676,20 +38558,20 @@
     },
     "hint_tiers": {
       "light": "追影日与追身日交错封锁，且一区与二区东岛各设有一段『5.5秒剧毒冲刺入石檐阴影解毒』试炼——唯有冲进背光阴影冰垫下才能同时解毒并摆脱双日热追踪！",
-      "medium": "一段贴石柱射1号日晷，携 x=18.6 毒菇5.5秒冲破毒雾门钻入 x=23.2 石檐阴影冰垫解毒；二段开慢放钟穿窄桥飞锯，在东岛完成第二段5.5秒入阴解毒；三段登木台斜射外廊镜熄灭光束闸，经终审石檐夺旗。",
+      "medium": "一段贴石柱射1号日晷，携 x=18.6 毒菇5.5秒冲破毒雾门钻入 x=23.4 石檐阴影冰垫解毒；二段开慢放钟穿窄桥飞锯，在东岛完成第二段5.5秒入阴解毒；三段登木台水平平射外廊斜镜向下折射熄灭光束闸，经终审石檐夺旗。",
       "full": [
         "① 顶出护盾与强化弹，贴 x=14.3 石柱背光侧射响1号日晷；随后吃下 x=18.6 毒菇在5.5秒内冲破毒雾门，钻进 x=22.4 遮阳石檐踩冰垫与解毒垫同步清毒降温！",
         "② 跃过预判花与地面圆锯踏云抵中段存档桩，打响慢放怀表（勿踩桥头假弹簧）躲过桥顶飞锯与毒刃云跨过双窄桥。",
-        "③ 落上二区东岛立即吃 x=65.0 毒菇，跃过热喷口冲开第2道毒雾门，在5.5秒内触圣白花或钻入 x=70.8 石棚解毒垫净化。",
+        "③ 落上二区东岛立即吃 x=65.0 毒菇，跃过热喷口冲开第2道毒雾门，在5.5秒内携毒经过圣白花（中毒态不攻击）并钻入 x=70.8 石棚解毒垫净化。",
         "④ 踏云入三区躲开压顶石与鼹鼠，站 x=85.0 木台平射外廊斜镜激活双底座红阀降下交汇光束闸。",
         "⑤ 跳过闸前活塞与热喷口，借 x=102.8 最后一处阴影冰垫稳步走过礼貌粉花，触碰 x=110.5 真旗。"
       ],
-      "light_en": "A shadow-chasing Sun and a body-chasing Sun interlock overhead, while Zone 1 and Zone 2 East each enforce a 5.5-second poison sprint into a backlit stone shade shelter—only shaded cooling pads cure poison AND break twin-sun tracking at once!",
-      "medium_en": "Zone 1: shoot Sundial 1 from the `x=14.3` pillar's shade, then carry `x=18.6` poison through the fog door into the `x=22.4` shaded ice/antidote shelter within 5.5s; Zone 2: trigger the slow-mo clock across the saw-guarded narrow bridges and complete the second 5.5s `x=65.0 -> 70.8` shade-cure sprint; Zone 3: bank a shot off the gallery mirror from `x=85.0` to drop the beam gate and chill at `x=102.8` to `x=110.5`.",
+      "light_en": "A shadow-chasing Sun and a body-chasing Sun interlock overhead, while Zone 1 and Zone 2 East each enforce a 5.5-second poison sprint into a backlit stone shade shelter-only shaded cooling pads cure poison AND break twin-sun tracking at once!",
+      "medium_en": "Zone 1: shoot Sundial 1 from the `x=14.3` pillar's shade, then carry `x=18.6` poison through the fog door into the `x=22.4` shaded shelter (`x=23.4` antidote pad) within 5.5s; Zone 2: trigger the slow-mo clock across the saw-guarded narrow bridges and complete the second 5.5s `x=65.0 -> 70.8` shade-cure sprint; Zone 3: fire horizontally from the `x=85.0` stand into the gallery mirror to drop the beam gate and chill at `x=102.8` to `x=110.5`.",
       "full_en": [
         "① Bump the shield and upgraded bullets, tuck into the backlit side of the `x=14.3` stone pillar to shoot Sundial #1, then eat the `x=18.6` poison mushroom and sprint through the fog door within 5.5s into the `x=22.4` stone shade roof to step on the cooling and antidote pads together!",
         "② Leap over the predictive flower and floor saw across the cloud to the mid checkpoint, then shoot the slow-mo pocket watch (avoiding the bridgehead fake spring) to hop across both narrow bridges under flying saws and poison clouds.",
-        "③ Land on Zone 2's east island and immediately eat the `x=65.0` poison mushroom, hopping the heat vent through Fog Door #2 to purify within 5.5s on the sacred white flower or `x=70.8` shaded antidote pad.",
+        "③ Land on Zone 2's east island and immediately eat the `x=65.0` poison mushroom, hopping the heat vent through Fog Door #2 to pass the docile white flower while poisoned and purify within 5.5s on the `x=70.8` shaded antidote pad.",
         "④ Cross the cloud into Zone 3 past the ceiling crusher and mole, climb the `x=85.0` wooden stand, and fire horizontally into the gallery angled mirror to spin the dual-pedestal red valve and drop the convergence beam gate.",
         "⑤ Hop the pre-gate piston and heat vent, cool off under the final `x=102.8` shade ice pad, walk calmly past the polite flower, and touch the `x=110.5` real flag."
       ]
@@ -38697,14 +38579,14 @@
     "hintSteps": [
       "① 顶出护盾与强化弹，贴 x=14.3 石柱背光侧射响1号日晷；随后吃下 x=18.6 毒菇在5.5秒内冲破毒雾门，钻进 x=22.4 遮阳石檐踩冰垫与解毒垫同步清毒降温！",
       "② 跃过预判花与地面圆锯踏云抵中段存档桩，打响慢放怀表（勿踩桥头假弹簧）躲过桥顶飞锯与毒刃云跨过双窄桥。",
-      "③ 落上二区东岛立即吃 x=65.0 毒菇，跃过热喷口冲开第2道毒雾门，在5.5秒内触圣白花或钻入 x=70.8 石棚解毒垫净化。",
+      "③ 落上二区东岛立即吃 x=65.0 毒菇，跃过热喷口冲开第2道毒雾门，在5.5秒内携毒经过圣白花（中毒态不攻击）并钻入 x=70.8 石棚解毒垫净化。",
       "④ 踏云入三区躲开压顶石与鼹鼠，站 x=85.0 木台平射外廊斜镜激活双底座红阀降下交汇光束闸。",
       "⑤ 跳过闸前活塞与热喷口，借 x=102.8 最后一处阴影冰垫稳步走过礼貌粉花，触碰 x=110.5 真旗。"
     ],
     "hintStepsEn": [
       "1. Bump the shield and upgraded bullets, stand in the x=14.3 stone pillar's backlight shade to shoot Sundial #1, then eat the x=18.6 poison mushroom and sprint through the fog door within 5.5s into the x=22.4 stone shade shelter to chill and cure simultaneously!",
       "2. Hop the predictive flower and floor saw onto the cloud to CP1, then shoot the slow-mo pocket watch (skipping the bridgehead betray-spring) to cross both narrow bridges beneath flying saws and toxic blade clouds.",
-      "3. Upon landing on Zone 2's east island, immediately eat the x=65.0 poison mushroom, hop the heat vent through Poison Fog Door #2, and cure within 5.5s on the sacred white flower or inside the x=70.8 shade shelter.",
+      "3. Upon landing on Zone 2's east island, immediately eat the x=65.0 poison mushroom, hop the heat vent through Poison Fog Door #2, and pass the docile white flower while poisoned to cure within 5.5s on the antidote pad inside the x=70.8 shade shelter.",
       "4. Cross the cloud into Zone 3 past the ceiling crusher and mole, then fire horizontally from the x=85.0 wood stand into the outer gallery mirror to trigger the dual-pedestal red valve and extinguish the beam gate.",
       "5. Hop the pre-gate piston and heat vent, chill on the final shade cooling pad at x=102.8, walk peacefully past the polite pink flower, and touch the x=110.5 real flag."
     ],
@@ -38739,7 +38621,7 @@
         "step": 4,
         "action": "bankshot_gallery_mirror_spin_pedestal_valve",
         "target": "lv141_gallery_mirror",
-        "desc": "三段登木台斜射x=92.85外廊镜并开启x=92.3底座红阀降下光束闸管"
+        "desc": "三段登木台水平平射x=92.85外廊镜并开启x=92.3底座红阀降下光束闸管"
       },
       {
         "step": 5,
@@ -38841,7 +38723,8 @@
         "h": 1.6,
         "triggerGx": 14,
         "lockTarget": "shadow",
-        "tracksShadow": true
+        "tracksShadow": true,
+        "tracksHeat": true
       },
       {
         "uuid": "lv141_sun_body_tracker",
@@ -38851,7 +38734,8 @@
         "w": 1.6,
         "h": 1.6,
         "triggerGx": 20,
-        "lockTarget": "body"
+        "lockTarget": "body",
+        "tracksHeat": true
       },
       {
         "uuid": "lv141_beam_gate_1",
@@ -39101,7 +38985,7 @@
         "t": "solid",
         "x": 22.4,
         "y": 4.6,
-        "w": 3.8,
+        "w": 3.0,
         "h": 0.9,
         "skin": "stone",
         "role": "second_shade_canopy"
@@ -39133,7 +39017,7 @@
       {
         "uuid": "lv141_v54_c1_06",
         "t": "antidote_pad",
-        "x": 20.05,
+        "x": 23.4,
         "y": 2.0,
         "role": "endgame_55s_antidote_goal"
       },
@@ -39193,7 +39077,7 @@
         "uuid": "lv141_v54_c2_13",
         "t": "saw_track",
         "x": 50.4,
-        "y": 4.4,
+        "y": 5.4,
         "dx": 3.2,
         "dy": 0.0,
         "speed": 2.0
@@ -39306,7 +39190,7 @@
         "uuid": "lv141_v54_c3_26",
         "t": "s3_cloud",
         "x": 75.5,
-        "y": 5.8,
+        "y": 7.8,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -39339,7 +39223,7 @@
         "uuid": "lv141_v54_c4_30",
         "t": "solid",
         "x": 82.6,
-        "y": 5.6,
+        "y": 6.85,
         "w": 2.2,
         "h": 0.8,
         "skin": "stone"
@@ -39677,34 +39561,34 @@
       "medium": "首阵拿左上盾与右上强化弹，避开地面圆锯只顶右下角（x=18.0）开1号门；二区翻石墙后吃 x=57.0 毒菇5.5秒冲破毒雾门踩 x=67.6 解毒垫；中庭上高带避开双飞锯只顶正中 x=84.0 砖；终阵借弹簧只顶最顶边正中 x=116.2,y=11.2 砖开门过活塞夺旗。",
       "full": [
         "① 首座九宫阵借两侧石阶与弹簧拿左上护盾、右上强化弹（勿碰外侧罚罪砖与右阶假弹簧），避开底层圆锯顶响右下角 x=18.0,y=4.4 解锁砖过1号门。",
-        "② 穿活塞与毒刃云抵存档桩，清伏击宝箱怪、诱落悬石翻越 x=54.1 石墙；随后拾取 x=57.0 毒菇在5.5秒内穿过毒雾门与落石（勿顶头顶怪物砖），触白花或 x=67.6 解毒垫净化。",
+        "② 穿活塞与毒刃云抵存档桩，清伏击宝箱怪、诱落悬石翻越 x=54.1 石墙；随后拾取 x=57.0 毒菇在5.5秒内穿过毒雾门与落石（勿顶头顶怪物砖），携毒经过温顺圣白花直踩 x=67.6 解毒垫净化。",
         "③ 中庭踩 x=76.2 弹簧跃上高空顺向履带，借时间减速泡躲开左右两台飞锯，精准顶响三砖正中 x=84.0,y=9.4 真解锁砖（左右两颗全是怪物毒饵！）开启中庭大门。",
         "④ 终阵完整九宫格严禁顶正中心怪物砖与顶排左右两角罚罪砖！借左右弹簧跃起只顶最顶边正中 x=116.2,y=11.2 解锁砖打开终阵大门。",
-        "⑤ 穿过终门卡拍躲开活塞与压顶碎石器，走过礼貌粉花在 x=136.7 触碰真旗（勿冲过头碰末端伪旗）。"
+        "⑤ 穿过终门卡拍躲开活塞与压顶碎石器，【收剑】不攻击稳步走过 x=132.4 礼貌粉花，在 x=136.7 触碰真旗（勿冲过头碰末端伪旗）。"
       ],
-      "light_en": "Penalty trap blocks, hanging drop stones, and high toxic blade clouds now fortify all three ?-block matrices—and a 5.5-second poison-fog sprint waits right behind the `x=54.1` stone wall! Never blindly bump center or flanking bait blocks!",
+      "light_en": "Penalty trap blocks, hanging drop stones, and high toxic blade clouds now fortify all three ?-block matrices-and a 5.5-second poison-fog sprint waits right behind the `x=54.1` stone wall! Never blindly bump center or flanking bait blocks!",
       "medium_en": "Matrix 1: grab top-left shield & top-right super shot, dodge the saw, and bump bottom-right `(18.0, 4.4)`; Zone 2: vault the `x=54.1` wall, then sprint with `x=57.0` poison through the fog door to `x=67.6` within 5.5s; Atrium: spring onto the high belt, dodge twin saws via time bubble, and bump center `(84.0, 9.4)`; Final Matrix: spring up to bump top-middle `(116.2, 11.2)` and dodge the exit piston/crusher to `x=136.7`.",
       "full_en": [
         "① In Matrix 1, use the side steps and springs to claim the top-left shield and top-right upgraded shot (avoiding outer penalty blocks and the right betray-spring), dodge the floor saw, and bump the bottom-right unlock block `(x=18.0, y=4.4)` through Gate 1.",
-        "② Weave past the piston and toxic blade clouds to CP1, clear the ambush mimic, bait down the hanging stone to vault the `x=54.1` wall, then eat the `x=57.0` poison mushroom and sprint within 5.5s through the fog door and drop stone (don't bump overhead monster blocks!) to the white flower or `x=67.6` antidote pad.",
-        "③ In the Atrium, bounce up the `x=76.2` spring onto the high forward belt, use the time-slow bubble to evade both flanking saws, and bump ONLY the dead-center true unlock block `(x=84.0, y=9.4)`—the side blocks spawn lethal traps—to open the atrium gate.",
+        "② Weave past the piston and toxic blade clouds to CP1, clear the ambush mimic, bait down the hanging stone to vault the `x=54.1` wall, then eat the `x=57.0` poison mushroom and sprint within 5.5s through the fog door and drop stone (don't bump overhead monster blocks!) past the docile white flower onto the `x=67.6` antidote pad.",
+        "③ In the Atrium, bounce up the `x=76.2` spring onto the high forward belt, use the time-slow bubble to evade both flanking saws, and bump ONLY the dead-center true unlock block `(x=84.0, y=9.4)`-the side blocks spawn lethal traps-to open the atrium gate.",
         "④ In the full 3x3 Final Matrix, strictly avoid the center monster block and top-corner penalty blocks! Use the side springs to bump the top-edge middle unlock block `(x=116.2, y=11.2)` and open the Nine-Grid Gate.",
-        "⑤ Pass through the open gate, time the piston and ceiling crusher, walk calmly past the polite pink flower, and claim the `x=136.7` real flag (do not overshoot into the end mimic flag)."
+        "⑤ Pass through the open gate, time the piston and ceiling crusher, sheath your blade to walk peacefully past the `x=132.4` polite pink flower, and claim the `x=136.7` real flag (do not overshoot into the end mimic flag)."
       ]
     },
     "hintSteps": [
       "① 首座九宫阵借两侧石阶与弹簧拿左上护盾、右上强化弹（勿碰外侧罚罪砖与右阶假弹簧），避开底层圆锯顶响右下角 x=18.0,y=4.4 解锁砖过1号门。",
-      "② 穿活塞与毒刃云抵存档桩，清伏击宝箱怪、诱落悬石翻越 x=54.1 石墙；随后拾取 x=57.0 毒菇在5.5秒内穿过毒雾门与落石（勿顶头顶怪物砖），触白花或 x=67.6 解毒垫净化。",
+      "② 穿活塞与毒刃云抵存档桩，清伏击宝箱怪、诱落悬石翻越 x=54.1 石墙；随后拾取 x=57.0 毒菇在5.5秒内穿过毒雾门与落石（勿顶头顶怪物砖），携毒经过温顺圣白花直踩 x=67.6 解毒垫净化。",
       "③ 中庭踩 x=76.2 弹簧跃上高空顺向履带，借时间减速泡躲开左右两台飞锯，精准顶响三砖正中 x=84.0,y=9.4 真解锁砖（左右两颗全是怪物毒饵！）开启中庭大门。",
       "④ 终阵完整九宫格严禁顶正中心怪物砖与顶排左右两角罚罪砖！借左右弹簧跃起只顶最顶边正中 x=116.2,y=11.2 解锁砖打开终阵大门。",
-      "⑤ 穿过终门卡拍躲开活塞与压顶碎石器，走过礼貌粉花在 x=136.7 触碰真旗（勿冲过头碰末端伪旗）。"
+      "⑤ 穿过终门卡拍躲开活塞与压顶碎石器，【收剑】不攻击稳步走过 x=132.4 礼貌粉花，在 x=136.7 触碰真旗（勿冲过头碰末端伪旗）。"
     ],
     "hintStepsEn": [
       "1. In Matrix 1, use the side stone steps and springs for the top-left shield and top-right upgraded shot (skip outer penalty blocks and the right step's betray-spring), dodge the floor saw, and bump the bottom-right unlock block (x=18.0, y=4.4) to open Gate 1.",
-      "2. Pass the piston and toxic blade clouds to CP1, clear the ambush mimic chest, bait down the drop stone to vault the x=54.1 wall, then eat the x=57.0 poison mushroom for a 5.5s sprint through the fog door and drop stone (never bump overhead monster blocks!) to the white flower or x=67.6 antidote pad.",
-      "3. In the Atrium, bounce up the x=76.2 spring onto the high forward conveyor, use the time bubble to dodge left and right flying saws, and bump ONLY the center unlock block at (x=84.0, y=9.4)—both side blocks are monster traps!—to open the atrium gate.",
+      "2. Pass the piston and toxic blade clouds to CP1, clear the ambush mimic chest, bait down the drop stone to vault the x=54.1 wall, then eat the x=57.0 poison mushroom for a 5.5s sprint through the fog door and drop stone (never bump overhead monster blocks!) past the docile white flower onto the x=67.6 antidote pad.",
+      "3. In the Atrium, bounce up the x=76.2 spring onto the high forward conveyor, use the time bubble to dodge left and right flying saws, and bump ONLY the center unlock block at (x=84.0, y=9.4)-both side blocks are monster traps!-to open the atrium gate.",
       "4. In Final Matrix 2, NEVER hit the dead-center monster block or the top-left/top-right penalty blocks! Bounce off the side springs to bump the top-middle unlock block at (x=116.2, y=11.2) and open the Nine-Grid Gate.",
-      "5. Pass the final gate, time your hops past the piston and ceiling crusher, walk peacefully past the polite flower, and touch the x=136.7 real flag (brake before the far-right decoy)."
+      "5. Pass the final gate, time your hops past the piston and ceiling crusher, sheath your blade to walk peacefully past the x=132.4 polite flower, and touch the x=136.7 real flag (brake before the far-right decoy)."
     ],
     "hintIllust": "hint_ill_signal",
     "checkpoints": [],
@@ -40295,8 +40179,8 @@
       {
         "uuid": "lv142_v54_c1_01",
         "t": "s3_drop_block",
-        "x": 10.6,
-        "y": 8.8,
+        "x": 8.2,
+        "y": 13.1,
         "w": 1.5,
         "h": 1.0,
         "skin": "stone",
@@ -40306,8 +40190,8 @@
       {
         "uuid": "lv142_v54_c1_02",
         "t": "s3_drop_block",
-        "x": 20.0,
-        "y": 8.8,
+        "x": 21.9,
+        "y": 13.1,
         "w": 1.5,
         "h": 1.0,
         "skin": "stone",
@@ -40326,7 +40210,7 @@
       {
         "uuid": "lv142_v54_c1_04",
         "t": "qblock",
-        "x": 9.2,
+        "x": 8.5,
         "y": 8.6,
         "loot": "hazard",
         "role": "wrong_outer_memory_q1"
@@ -40436,7 +40320,7 @@
         "uuid": "lv142_v54_c2_16",
         "t": "s3_cloud",
         "x": 53.8,
-        "y": 7.6,
+        "y": 10.6,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -40637,7 +40521,7 @@
       {
         "uuid": "lv142_v54_c3_38",
         "t": "s3_mole",
-        "x": 99.0,
+        "x": 101.4,
         "y": 2.0
       },
       {
@@ -40687,7 +40571,7 @@
         "x": 105.2,
         "y": 6.0,
         "w": 1.8,
-        "h": 1.1,
+        "h": 1.15,
         "skin": "stone",
         "staySolid": true,
         "riseTrap": false
@@ -40707,7 +40591,7 @@
         "uuid": "lv142_v54_c4_46",
         "t": "s3_drop_block",
         "x": 121.4,
-        "y": 9.2,
+        "y": 13.1,
         "w": 1.5,
         "h": 1.0,
         "skin": "stone",
@@ -40726,9 +40610,9 @@
       {
         "uuid": "lv142_v54_c4_48",
         "t": "s3_bush",
-        "x": 106.2,
+        "x": 106.95,
         "y": 2.0,
-        "w": 1.6,
+        "w": 1.05,
         "mode": "reflect_clip"
       },
       {
@@ -41070,36 +40954,36 @@
     },
     "hint_tiers": {
       "light": "顺向超音速履带上方增设了双升降压顶石与着陆区反伤红草（挥剑即弹刀气自伤！），二段后半还需借短加速带在5.5秒内携毒冲破毒雾门！",
-      "medium": "一段顺带低跳穿双压顶石与石锤，着陆跳过两丛反伤草；二段逆带稳立躲半空飞锯平射远阀，过绿管后吃毒菇5.5秒冲破毒雾门（触白花或三段 x=80.2 解毒垫）；三段过逆带跳弹簧上中层齿轮台开阀，从上台跃过伪旗清真刀草夺旗。",
+      "medium": "一段顺带低跳穿双压顶石与石锤，着陆跳过两丛反伤草；二段逆带稳立躲半空飞锯平射远阀，过绿管后吃毒菇5.5秒冲破毒雾门（携毒经过圣白花跃上三段 x=80.2 解毒垫净化）；三段过逆带跳弹簧上中层齿轮台开阀，从上台跃过伪旗清真刀草夺旗。",
       "full": [
         "① 顶出强化弹踏上1号顺向超音速带，借时间泡看准双升降压顶石与中段石锤间隙起跳，落地后直接跃过两丛反伤红草（切勿挥剑砍反伤草！）。",
         "② 存档桩拿护盾后踏上2号反向履带，按住右键抵消推力并留意半空飞锯，平射打响 x=59.5 远端红阀关吸管降绿管。",
-        "③ 越过绿管拾取 x=67.0 毒菇，乘加速小履带冲破毒雾门与活塞，在5.5秒内触碰 x=73.4 圣白花或跃过云桥踩三段起点解毒垫。",
+        "③ 越过绿管拾取 x=67.0 毒菇，乘加速小履带冲破毒雾门与活塞，在5.5秒内携毒经过 x=73.4 温顺圣白花，跃过云桥直踩三段起点 x=80.2 解毒垫净化。",
         "④ 越过三段前哨逆带与压顶石（勿踩分流前假弹簧），借 x=92.8 弹簧登上中间齿轮台拧响红阀，绝对别掉进底层电弧伪旗带！",
         "⑤ 从上层浮草台躲开飞锯落至伪旗后方，跳过宝箱怪并只砍 x=105.0 普通刀草（避开木台反伤草），越过矮管触碰真终点旗。"
       ],
       "light_en": "Twin crushers and landing-zone blade-reflecting bushes (slashing them bounces lethal waves back!) now guard Forward Supersonic Belt 1, while a mini boost belt powers a 5.5-second poison-fog sprint past Pipe 1!",
-      "medium_en": "Zone 1: time low jumps through twin crushers on Belt 1 via the time bubble and hop both landing reflect-bushes unarmed; Zone 2: hold Right on Reverse Belt 2 under the saw to snipe the `x=59.5` valve, then carry `x=67.0` poison across the mini boost belt through the fog door to `x=73.4` white flower or `x=80.2` pad within 5.5s; Zone 3: spring from `x=92.8` onto the mid gear island, cross the upper deck over the mimic lane, slash `x=105.0`, and vault Pipe 2.",
+      "medium_en": "Zone 1: time low jumps through twin crushers on Belt 1 via the time bubble and hop both landing reflect-bushes unarmed; Zone 2: hold Right on Reverse Belt 2 under the saw to snipe the `x=59.5` valve, then carry `x=67.0` poison across the mini boost belt through the fog door past the docile `x=73.4` white flower onto the `x=80.2` antidote pad within 5.5s; Zone 3: spring from `x=92.8` onto the mid gear island, cross the upper deck over the mimic lane, slash `x=105.0`, and vault Pipe 2.",
       "full_en": [
         "① Bump upgraded bullets and ride Forward Supersonic Belt #1, using the time bubble to time your leap between the twin crushers and mid hammer, then hop cleanly over both red reflect-bushes upon landing (never slash reflect-bushes!).",
         "② Claim the shield at CP1 and step onto Reverse Conveyor #2, holding Right to neutralize belt drift below the mid-air saw while firing horizontally into the `x=59.5` far red valve to shut suction and lower Pipe 1.",
-        "③ Vault Pipe 1, eat the `x=67.0` poison mushroom, and ride the short boost belt through the poison fog door and piston to purify within 5.5s on the `x=73.4` sacred white flower or across the cloud at Zone 3's `x=80.2` antidote pad.",
-        "④ Clear Zone 3's lead-in reverse belt and crusher (skip the pre-split betray-spring), then bounce up the `x=92.8` spring onto the middle gear island to spin the red valve—staying completely off the lower electric-arc mimic conveyor!",
+        "③ Vault Pipe 1, eat the `x=67.0` poison mushroom, and ride the short boost belt through the poison fog door and piston—passing the docile `x=73.4` sacred white flower while poisoned—to purify within 5.5s across the cloud on Zone 3's `x=80.2` antidote pad.",
+        "④ Clear Zone 3's lead-in reverse belt and crusher (skip the pre-split betray-spring), then bounce up the `x=92.8` spring onto the middle gear island to spin the red valve-staying completely off the lower electric-arc mimic conveyor!",
         "⑤ Hop across the upper safe-drop deck below the elevated saw to land east of the mimic flag, leap the mimic chest, slash ONLY the `x=105.0` normal blade bush, and vault lowered Pipe 2 to touch the real flag."
       ]
     },
     "hintSteps": [
       "① 顶出强化弹踏上1号顺向超音速带，借时间泡看准双升降压顶石与中段石锤间隙起跳，落地后直接跃过两丛反伤红草（切勿挥剑砍反伤草！）。",
       "② 存档桩拿护盾后踏上2号反向履带，按住右键抵消推力并留意半空飞锯，平射打响 x=59.5 远端红阀关吸管降绿管。",
-      "③ 越过绿管拾取 x=67.0 毒菇，乘加速小履带冲破毒雾门与活塞，在5.5秒内触碰 x=73.4 圣白花或跃过云桥踩三段起点解毒垫。",
+      "③ 越过绿管拾取 x=67.0 毒菇，乘加速小履带冲破毒雾门与活塞，在5.5秒内携毒经过 x=73.4 温顺圣白花，跃过云桥直踩三段起点 x=80.2 解毒垫净化。",
       "④ 越过三段前哨逆带与压顶石（勿踩分流前假弹簧），借 x=92.8 弹簧登上中间齿轮台拧响红阀，绝对别掉进底层电弧伪旗带！",
       "⑤ 从上层浮草台躲开飞锯落至伪旗后方，跳过宝箱怪并只砍 x=105.0 普通刀草（避开木台反伤草），越过矮管触碰真终点旗。"
     ],
     "hintStepsEn": [
       "1. Bump upgraded bullets and board Forward Supersonic Belt #1, using the time bubble to time your jump through the twin crushers and mid hammer, then hop straight over both landing reflect-bushes WITHOUT swinging your sword!",
       "2. Grab the shield at CP1 and step onto Reverse Belt #2, holding Right to cancel belt push while watching the mid-air saw and firing horizontally into the distant x=59.5 red valve to kill suction and lower Pipe 1.",
-      "3. Vault the pipe, pick up the x=67.0 poison mushroom, and ride the mini boost belt through the poison fog door and piston to purify within 5.5s on the x=73.4 sacred white flower or Zone 3's entry antidote pad.",
-      "4. Hop past Zone 3's entry reverse belt and crusher (skipping the pre-split betray-spring) and bounce up the x=92.8 spring onto the mid gear island to spin the red valve—never drop onto the lower arc-and-mimic belt!",
+      "3. Vault the pipe, pick up the x=67.0 poison mushroom, and ride the mini boost belt through the poison fog door and piston—passing the docile x=73.4 white flower while poisoned—to purify within 5.5s across the cloud on Zone 3's x=80.2 entry antidote pad.",
+      "4. Hop past Zone 3's entry reverse belt and crusher (skipping the pre-split betray-spring) and bounce up the x=92.8 spring onto the mid gear island to spin the red valve-never drop onto the lower arc-and-mimic belt!",
       "5. Cross the upper floating-grass drop deck beneath the high saw to land behind the mimic flag, hop the mimic chest, slash ONLY the x=105.0 regular blade bush (avoiding the perch reflect-bush), and vault Pipe 2 to the real flag."
     ],
     "hintIllust": "hint_ill_missile",
@@ -41541,7 +41425,7 @@
       {
         "uuid": "lv143_v54_c1_03",
         "t": "s3_bush",
-        "x": 21.8,
+        "x": 23.2,
         "y": 2.0,
         "w": 2.0,
         "mode": "reflect_clip",
@@ -41694,7 +41578,7 @@
         "uuid": "lv143_v54_c3_19",
         "t": "conveyor",
         "x": 68.2,
-        "y": 2.0,
+        "y": 1.5,
         "w": 1.8,
         "h": 0.5,
         "beltVx": 250.0,
@@ -41741,7 +41625,7 @@
         "uuid": "lv143_v54_c4_24",
         "t": "conveyor",
         "x": 82.8,
-        "y": 2.0,
+        "y": 1.4,
         "w": 3.8,
         "h": 0.6,
         "beltVx": -215.0
@@ -41909,7 +41793,7 @@
       {
         "uuid": "lv143_v54_c5_43",
         "t": "cool_pad",
-        "x": 24.8,
+        "x": 25.6,
         "y": 2.0,
         "w": 1.5
       },
@@ -42120,20 +42004,20 @@
     },
     "hint_tiers": {
       "light": "圣殿四艺新增了双段5.5秒致命毒炼/破雾竞速与二区高架假炸弹圆锯迷阵！漏掉镜、毒、晷、剑任意一槽或误砍石架真炸弹都会前功尽弃。",
-      "medium": "一区卡活塞拍吃毒踩解毒垫合炸弹破暗墙开1号镜槽；二区射日晷切夜相，躲圆锯只砍地面影柱开2号毒槽；云海段吃 x=73.2 毒菇5.5秒冲破三区毒雾门触白花/解毒垫；依次开3号晷槽与4号剑槽，跃过降平的四重圣门夺旗。",
+      "medium": "一区卡活塞拍吃毒踩解毒垫合炸弹破暗墙开1号镜槽；二区射日晷切夜相，躲圆锯只砍地面影柱开2号毒槽；云海段吃 x=73.2 毒菇5.5秒冲破三区毒雾门携毒越过圣白花踩 x=82.6 解毒垫；依次开3号晷槽与4号剑槽，跃过降平的四重圣门夺旗。",
       "full": [
         "① 一区拿强化弹，卡准 x=11.8 活塞间隙吃毒菇踩解毒垫合成炸弹（防头顶毒刃云），轰开暗墙拧响1号『镜之钥』并清掉门后宝箱怪。",
         "② 中段存档桩后射击日晷切至夜相，避开地面圆锯与两层高架真炸弹，只斩断 x=55.5 地面显形影柱并开启2号『毒之钥』。",
-        "③ 踏凝固的阴阳云至 x=72.8 中继台，拾取毒菇进入第二段5.5秒毒发冲刺，冲开三区入口 x=80.2 毒雾门并触碰圣白花或 x=82.6 解毒垫。",
+        "③ 踏凝固的阴阳云至 x=72.8 中继台，拾取毒菇进入第二段5.5秒毒发冲刺，冲开三区入口 x=80.2 毒雾门并携毒经过温顺圣白花直踩 x=82.6 解毒垫净化。",
         "④ 顶出护盾先触发3号『晷之钥』，跳过中间拟态伪旗与坠牌，再触发4号『剑之钥』使四重摩天圣门全部降平。",
         "⑤ 借时间减速泡依次跃过四根矮管，触碰 x=111.5 真旗（勿冲过头碰末端伪旗）。"
       ],
-      "light_en": "The Four Arts Sanctum now weaves two 5.5-second poison-alchemy/fog-door sprints with a saw-and-live-bomb gallery in Zone 2! Missing any one of Mirror, Venom, Sundial, or Sword—or striking a live shelf bomb—seals the sanctum.",
-      "medium_en": "Art 1: time the `x=11.8` piston to craft a poison-pad bomb, blast the secret wall, and spin Key 1 (Mirror); Art 2: shoot the sundial to Night, dodge the saw and shelf bombs, slash the `x=55.5` floor shadow pillar, and spin Key 2 (Venom); Cloud relay: carry `x=73.2` poison through the `x=80.2` fog door to `x=82.6`/white flower within 5.5s; Arts 3 & 4: spin Keys 3 (Sundial) and 4 (Sword) in order, then hop all four lowered Sacred Gates to `x=111.5`.",
+      "light_en": "The Four Arts Sanctum now weaves two 5.5-second poison-alchemy/fog-door sprints with a saw-and-live-bomb gallery in Zone 2! Missing any one of Mirror, Venom, Sundial, or Sword-or striking a live shelf bomb-seals the sanctum.",
+      "medium_en": "Art 1: time the `x=11.8` piston to craft a poison-pad bomb, blast the secret wall, and spin Key 1 (Mirror); Art 2: shoot the sundial to Night, dodge the saw and shelf bombs, slash the `x=55.5` floor shadow pillar, and spin Key 2 (Venom); Cloud relay: carry `x=73.2` poison through the `x=80.2` fog door past the docile white flower onto the `x=82.6` antidote pad within 5.5s; Arts 3 & 4: spin Keys 3 (Sundial) and 4 (Sword) in order, then hop all four lowered Sacred Gates to `x=111.5`.",
       "full_en": [
         "① Claim upgraded bullets in Zone 1, time the `x=11.8` piston to eat the poison mushroom and step on the antidote pad for a bomb (staying below toxic blade clouds), blast the secret wall to spin Key #1 (Mirror), and defeat the rear mimic chest.",
         "② Past CP1, shoot the sundial orb into Night phase, weave past the floor saw and two tiers of live shelf bombs, and slash ONLY the `x=55.5` manifested floor shadow pillar to unlock and spin Key #2 (Venom).",
-        "③ Cross the disarmed Yin-Yang cloud onto the `x=72.8` relay island, pick up the poison mushroom for a 5.5s sprint through Zone 3's `x=80.2` poison fog door, and purify on the sacred white flower or `x=82.6` antidote pad.",
+        "③ Cross the disarmed Yin-Yang cloud onto the `x=72.8` relay island, pick up the poison mushroom for a 5.5s sprint through Zone 3's `x=80.2` poison fog door, and purify past the docile white flower onto the `x=82.6` antidote pad.",
         "④ Bump out the shield, activate Key #3 (Sundial) first, leap over the penalty mimic flag and falling sign, and activate Key #4 (Sword) so all four skyscraper Sacred Gates drop flat.",
         "⑤ Use the time-slow bubble to vault across all four lowered gate pipes and claim the `x=111.5` real flag (brake before the end mimic flag)."
       ]
@@ -42141,14 +42025,14 @@
     "hintSteps": [
       "① 一区拿强化弹，卡准 x=11.8 活塞间隙吃毒菇踩解毒垫合成炸弹（防头顶毒刃云），轰开暗墙拧响1号『镜之钥』并清掉门后宝箱怪。",
       "② 中段存档桩后射击日晷切至夜相，避开地面圆锯与两层高架真炸弹，只斩断 x=55.5 地面显形影柱并开启2号『毒之钥』。",
-      "③ 踏凝固的阴阳云至 x=72.8 中继台，拾取毒菇进入第二段5.5秒毒发冲刺，冲开三区入口 x=80.2 毒雾门并触碰圣白花或 x=82.6 解毒垫。",
+      "③ 踏凝固的阴阳云至 x=72.8 中继台，拾取毒菇进入第二段5.5秒毒发冲刺，冲开三区入口 x=80.2 毒雾门并携毒经过温顺圣白花直踩 x=82.6 解毒垫净化。",
       "④ 顶出护盾先触发3号『晷之钥』，跳过中间拟态伪旗与坠牌，再触发4号『剑之钥』使四重摩天圣门全部降平。",
       "⑤ 借时间减速泡依次跃过四根矮管，触碰 x=111.5 真旗（勿冲过头碰末端伪旗）。"
     ],
     "hintStepsEn": [
       "1. Grab upgraded bullets in Zone 1, time the x=11.8 piston gap to eat the poison mushroom and hit the antidote pad for an alchemy bomb (staying below toxic blade clouds), blast the secret wall to spin Key #1 (Mirror), and clear the mimic chest.",
       "2. Past CP1, shoot the sundial into Night phase, dodge the floor saw and two tiers of live shelf bombs, and slash ONLY the manifested floor shadow pillar at x=55.5 before spinning Key #2 (Venom).",
-      "3. Cross the solidified Yin-Yang cloud to the x=72.8 relay island, eat the poison mushroom for a second 5.5s sprint through Zone 3's x=80.2 poison fog door, and purify on the sacred white flower or x=82.6 antidote pad.",
+      "3. Cross the solidified Yin-Yang cloud to the x=72.8 relay island, eat the poison mushroom for a second 5.5s sprint through Zone 3's x=80.2 poison fog door, and purify past the docile white flower onto the x=82.6 antidote pad.",
       "4. Bump the shield block, spin Key #3 (Sundial) first, hop past the middle mimic flag and falling sign, and spin Key #4 (Sword) to lower all four skyscraper Sacred Gate pipes.",
       "5. Use the time-slow bubble to hop across all four lowered pipes and touch the x=111.5 real flag (do not overshoot into the far-east decoy flag)."
     ],
@@ -42682,7 +42566,7 @@
         "uuid": "lv144_v54_c2_12",
         "t": "s3_bush",
         "x": 54.0,
-        "y": 6.2,
+        "y": 8.85,
         "w": 1.8,
         "mode": "reflect_clip"
       },
@@ -42690,7 +42574,7 @@
         "uuid": "lv144_v54_c2_13",
         "t": "solid",
         "x": 53.8,
-        "y": 5.5,
+        "y": 8.15,
         "w": 2.2,
         "h": 0.7,
         "skin": "wood"
@@ -42740,7 +42624,7 @@
         "uuid": "lv144_v54_c3_18",
         "t": "solid",
         "x": 72.2,
-        "y": 3.5,
+        "y": 6.1,
         "w": 2.2,
         "h": 0.7,
         "skin": "float_grass"
@@ -42839,13 +42723,6 @@
         "riseBack": true
       },
       {
-        "uuid": "lv144_v54_c4_29",
-        "t": "s3_manju",
-        "x": 58.3,
-        "y": 2.0,
-        "mode": "sky_drop"
-      },
-      {
         "uuid": "lv144_v54_c4_30",
         "t": "shy_brick",
         "x": 91.0,
@@ -42934,7 +42811,7 @@
         "uuid": "lv144_v54_c5_39",
         "t": "solid",
         "x": 33.8,
-        "y": 4.5,
+        "y": 6.1,
         "w": 1.8,
         "h": 0.7,
         "skin": "wood"
@@ -42980,17 +42857,6 @@
         "skin": "float_grass"
       },
       {
-        "uuid": "lv144_v54_c5_45",
-        "t": "s3_drop_block",
-        "x": 14.6,
-        "y": 9.7,
-        "w": 1.6,
-        "h": 1.0,
-        "skin": "stone",
-        "staySolid": true,
-        "riseTrap": false
-      },
-      {
         "uuid": "lv144_v54_c5_46",
         "t": "s3_slide_turf",
         "x": 47.6,
@@ -43007,13 +42873,6 @@
         "w": 1.4,
         "scootDx": 1.0,
         "mode": "return"
-      },
-      {
-        "uuid": "lv144_v54_c5_48",
-        "t": "heat_vent",
-        "x": 13.8,
-        "y": 3.0,
-        "w": 1.4
       },
       {
         "uuid": "lv144_v54_c5_49",
@@ -43243,19 +43102,19 @@
     },
     "hint_tiers": {
       "light": "倒悬曜金塔的天花板回廊布满了天花板坏笑砖、倒挂毒刃云与倒置荆棘！二段天顶还植入了5.5秒倒立毒冲刺，回环传送出塔后更要小心逆袭升砖与反伤草。",
-      "medium": "向右落下拨1号日晷，走一段天顶躲飞锯与倒挂毒云（或入下层副重力舱拿盾）；拨2号日晷在二段天顶携毒5.5秒冲过电弧开 x=73.5 红阀并触白花/解毒垫；拨3号日晷在三段天顶躲倒刺开总阀，进回环门破左暗门跳过反伤草夺塔外真旗。",
+      "medium": "向右落下拨1号日晷，走一段天顶躲飞锯与倒挂毒云（或入下层副重力舱拿盾）；拨2号日晷在二段天顶携毒5.5秒冲过电弧开 x=73.5 红阀，携毒经过 x=75.4 圣白花踩 x=78.8 解毒垫；拨3号日晷在三段天顶躲倒刺开总阀，进回环门破左暗门跳过反伤草夺塔外真旗。",
       "full": [
         "① 切勿跳碰右上假旗与叛变弹簧！落塔底拿强化弹，避开瓢虫与升砖射响1号日晷锚，踩重力垫上天顶（小跳避开天花板坏笑砖、飞锯与毒刃云，也可踩 x=40.2 重力垫下副舱拿护盾再返天顶）。",
-        "② 中段存档桩后拿护盾射响2号日晷锚再升天顶：若触 x=66.8 毒菇须跳过天顶电弧，顺路开启 x=73.5 红阀并在5.5秒内触 x=77.6 白花或 x=78.8 解毒垫后回落地面。",
+        "② 中段存档桩后拿护盾射响2号日晷锚再升天顶：触 x=66.8 毒菇后跳过天顶电弧，顺路开启 x=73.5 红阀并携毒经过 x=75.4 温顺圣白花，在5.5秒内直踩 x=78.8 解毒垫净化后回落地面。",
         "③ 越过矮管射响3号倒置日晷锚，踩重力垫登上东塔天顶，小跳过 x=91.6 倒挂荆棘拧开 x=97.5 塔外总阀，恢复重力走入 x=106.5 回环传送门。",
         "④ 瞬移回出生点正下方暗室，开火击碎左侧 x=11.2 暗门封壁出塔。",
         "⑤ 向左穿过压顶石、越过降下的塔外绿管，跳过逆袭升天砖与 x=1.0 反伤红草，触碰 x=-3.5 塔外真终点旗（勿越界碰最左伪旗）。"
       ],
       "light_en": "Kaizo ceiling bricks, hanging toxic blade clouds, and inverted spikes line the Inverted Solaris Spire's ceiling galleries! Ceiling 2 adds a 5.5-second upside-down poison sprint, and a rising brick + reflect-bush guard the exterior west of spawn.",
-      "medium_en": "Drop right to shoot Anchor 1 and traverse Ceiling 1 past saws and toxic clouds; shoot Anchor 2 and clear Ceiling 2's 5.5s upside-down sprint past the arc to spin the `x=73.5` valve and cure at `x=77.6`/`78.8`; shoot Anchor 3, hop `x=91.6` ceiling spikes to spin the `x=97.5` master valve, enter the `x=106.5` portal under spawn, shoot open `x=11.2` leftwards, and hop the `x=1.0` reflect-bush to `x=-3.5`.",
+      "medium_en": "Drop right to shoot Anchor 1 and traverse Ceiling 1 past saws and toxic clouds; shoot Anchor 2 and clear Ceiling 2's 5.5s upside-down sprint past the arc to spin the `x=73.5` valve, passing the docile `x=75.4` white flower while poisoned to cure at `x=78.8`; shoot Anchor 3, hop `x=91.6` ceiling spikes to spin the `x=97.5` master valve, enter the `x=106.5` portal under spawn, shoot open `x=11.2` leftwards, and hop the `x=1.0` reflect-bush to `x=-3.5`.",
       "full_en": [
         "① Skip the upper-right fake flag and betray-spring at spawn! Drop to the spire floor for upgraded bullets, dodge the ladybug and rising brick to shoot Sundial Anchor #1, and flip onto Ceiling 1 (short-hopping past ceiling Kaizo bricks, saws, and poison clouds, or dipping via `x=40.2` for a shield).",
-        "② Claim the shield at CP1, shoot Sundial Anchor #2, and flip onto Ceiling 2: if poisoned at `x=66.8`, hop the ceiling electric arc, spin the `x=73.5` red valve along the way, and purify within 5.5s on the `x=77.6` white flower or `x=78.8` antidote pad before flipping back down.",
+        "② Claim the shield at CP1, shoot Sundial Anchor #2, and flip onto Ceiling 2: after touching the `x=66.8` poison mushroom, hop the ceiling electric arc, spin the `x=73.5` red valve along the way, pass the docile `x=75.4` white flower while poisoned, and purify within 5.5s on the `x=78.8` antidote pad before flipping back down.",
         "③ Cross the lowered pipe, shoot inverted Sundial Anchor #3, ride the gravity pad onto Ceiling 3, short-hop the `x=91.6` inverted thorns to spin the `x=97.5` exterior master valve, and flip down into the `x=106.5` return portal.",
         "④ Arriving in the secret vault directly below initial spawn, fire left to shatter the `x=11.2` hatch seal wall and step outside the spire.",
         "⑤ Push westward past the crusher and lowered outer green pipe, hop over the rising gray brick and `x=1.0` red reflect-bush, and claim the `x=-3.5` exterior real flag (stopping before the far-left mimic)."
@@ -43263,14 +43122,14 @@
     },
     "hintSteps": [
       "① 切勿跳碰右上假旗与叛变弹簧！落塔底拿强化弹，避开瓢虫与升砖射响1号日晷锚，踩重力垫上天顶（小跳避开天花板坏笑砖、飞锯与毒刃云，也可踩 x=40.2 重力垫下副舱拿护盾再返天顶）。",
-      "② 中段存档桩后拿护盾射响2号日晷锚再升天顶：若触 x=66.8 毒菇须跳过天顶电弧，顺路开启 x=73.5 红阀并在5.5秒内触 x=77.6 白花或 x=78.8 解毒垫后回落地面。",
+      "② 中段存档桩后拿护盾射响2号日晷锚再升天顶：触 x=66.8 毒菇后跳过天顶电弧，顺路开启 x=73.5 红阀并携毒经过 x=75.4 温顺圣白花，在5.5秒内直踩 x=78.8 解毒垫净化后回落地面。",
       "③ 越过矮管射响3号倒置日晷锚，踩重力垫登上东塔天顶，小跳过 x=91.6 倒挂荆棘拧开 x=97.5 塔外总阀，恢复重力走入 x=106.5 回环传送门。",
       "④ 瞬移回出生点正下方暗室，开火击碎左侧 x=11.2 暗门封壁出塔。",
       "⑤ 向左穿过压顶石、越过降下的塔外绿管，跳过逆袭升天砖与 x=1.0 反伤红草，触碰 x=-3.5 塔外真终点旗（勿越界碰最左伪旗）。"
     ],
     "hintStepsEn": [
       "1. Never jump toward the upper-right fake flag or betray-spring! Drop to the spire floor for upgraded bullets, dodge the ladybug and rising brick to shoot Sundial Anchor #1, and flip onto Ceiling 1 (using short hops past Kaizo bricks, saws, and toxic clouds; optionally dip via x=40.2 for a sub-cabin shield).",
-      "2. Grab the shield past CP1, shoot Sundial Anchor #2, and flip onto Ceiling 2: if you touch the x=66.8 ceiling poison mushroom, hop the ceiling arc, spin the x=73.5 red valve en route, and purify within 5.5s on the x=77.6 white flower or x=78.8 antidote pad before flipping down.",
+      "2. Grab the shield past CP1, shoot Sundial Anchor #2, and flip onto Ceiling 2: after touching the x=66.8 ceiling poison mushroom, hop the ceiling arc, spin the x=73.5 red valve en route, pass the docile x=75.4 white flower while poisoned, and purify within 5.5s on the x=78.8 antidote pad before flipping down.",
       "3. Vault the lowered pipe, shoot inverted Sundial Anchor #3, flip onto the East Spire ceiling, short-hop the x=91.6 inverted spikes to spin the x=97.5 outer master valve, and restore gravity into the x=106.5 return portal.",
       "4. Warping into the hidden chamber directly beneath spawn, shoot through the x=11.2 left hatch wall to exit the spire.",
       "5. Run left past the ceiling crusher and lowered outer green pipe, hop over the rising gray brick and x=1.0 red reflect-bush, and touch the x=-3.5 exterior real flag (do not run past it into the far-left decoy)."
@@ -43384,16 +43243,16 @@
       {
         "uuid": "lv145_fake_up_step",
         "t": "solid",
-        "x": 21.2,
-        "y": 4.5,
+        "x": 21.5,
+        "y": 4.8,
         "w": 2.0,
-        "h": 2.0,
+        "h": 1.7,
         "skin": "wood"
       },
       {
         "uuid": "lv145_fake_top_flag",
         "t": "flag",
-        "x": 21.8,
+        "x": 22.55,
         "y": 6.5,
         "fake": true,
         "fakeType": "loop_back",
@@ -43784,8 +43643,8 @@
       {
         "uuid": "lv145_v54_c1_01",
         "t": "betray_spring",
-        "x": 20.0,
-        "y": 5.5,
+        "x": 21.55,
+        "y": 6.5,
         "mode": "calibrate",
         "launchVx": 380.0,
         "launchVy": -480.0
@@ -43794,7 +43653,7 @@
         "uuid": "lv145_v54_c1_02",
         "t": "s3_cloud",
         "x": 24.4,
-        "y": 8.6,
+        "y": 9.35,
         "w": 2.0,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -43804,10 +43663,10 @@
       {
         "uuid": "lv145_v54_c1_03",
         "t": "s3_ladybug",
-        "x": 22.0,
+        "x": 24.8,
         "y": 2.0,
-        "minGx": 20.4,
-        "maxGx": 25.8
+        "minGx": 22.6,
+        "maxGx": 27.0
       },
       {
         "uuid": "lv145_v54_c1_04",
@@ -44088,7 +43947,7 @@
         "uuid": "lv145_v54_c5_34",
         "t": "cloud",
         "x": 8.0,
-        "y": 7.6,
+        "y": 8.35,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -44221,7 +44080,7 @@
       {
         "uuid": "lv145_v54_c5_50",
         "t": "white_flower",
-        "x": 80.1,
+        "x": 75.4,
         "y": 7.4
       },
       {
@@ -44255,7 +44114,7 @@
         "uuid": "lv145_v54_c5_54",
         "t": "cloud",
         "x": 43.0,
-        "y": 11.4,
+        "y": 12.25,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -44265,7 +44124,7 @@
         "uuid": "lv145_v54_c5_55",
         "t": "cloud",
         "x": 75.3,
-        "y": 11.4,
+        "y": 12.25,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -44275,7 +44134,7 @@
         "uuid": "lv145_v54_c5_56",
         "t": "cloud",
         "x": 99.3,
-        "y": 11.4,
+        "y": 12.25,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -44373,7 +44232,7 @@
         "uuid": "lv145_v54_c5_68",
         "t": "s3_cloud",
         "x": 93.2,
-        "y": 11.4,
+        "y": 12.25,
         "w": 2.0,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -44440,37 +44299,37 @@
     },
     "hint_tiers": {
       "light": "终点区设有严格的零击杀审计（误杀任何一只瓢虫、粉花、团子、鼹鼠、忍狸都会封锁通关）！全程踏新增的高空相位/害羞钢丝桥绕过萌物，小心头顶连环坠牌、树冠圆锯与5.5秒毒雾走廊！",
-      "medium": "一段踏高空相位/害羞钢丝桥躲坠牌与毒云，零击杀越过三萌物；树冠双履带借时间泡跃过双飞锯与俯冲雷云；二区走上层钢丝桥过鼹鼠忍狸开日晷与红阀，吃 x=99.0 毒菇5.5秒穿毒雾门触白花/三区 x=111.4 解毒垫；三区躲石棚诱爆生态机甲，只斩断主电缆开总阀夺真旗。",
+      "medium": "一段踏高空相位/害羞钢丝桥躲坠牌与毒云，零击杀越过三萌物；树冠双履带借时间泡跃过双飞锯与俯冲雷云；二区走上层钢丝桥过鼹鼠忍狸开日晷与红阀，吃 x=99.0 毒菇5.5秒穿毒雾门携毒越圣白花踩三区 x=111.4 解毒垫；三区躲石棚诱爆生态机甲，只斩断主电缆后切回【收剑】开总阀夺真旗。",
       "full": [
         "① 顶出护盾开启收剑，踏木台与空中相位板/害羞砖组成的『高空钢丝桥』，躲开连环坠牌与高空毒刃云，不伤一怪通过1号和平门。",
         "② 树冠履带段借助两处时间减速泡，起跳越过履带圆锯与俯冲雷云（勿落深林惊扰萌物），踏云抵达中段存档桩。",
         "③ 二区继续沿高空浮台与相位/害羞钢丝桥绕过鼹鼠与忍狸，触碰日晷与 x=92.7 红阀降下黄昏绿管。",
-        "④ 过管后拾取 x=99.0 毒菇，在5.5秒内穿过毒雾门触碰 x=104.2 圣白花或踏云直踩三区入口 x=111.4 解毒垫净化。",
-        "⑤ 跃过热喷口与活塞躲进冷却石棚避开太阳俯冲，用身体轻触核心炸碎生态机外甲，拔剑【仅砍断 x=129.8 主电缆】拧总阀过终管，走过礼貌花触碰 x=142.7 真旗！"
+        "④ 过管后拾取 x=99.0 毒菇，在5.5秒内穿过毒雾门携毒越过 x=104.2 温顺圣白花，踏云直踩三区入口 x=111.4 解毒垫净化。",
+        "⑤ 跃过热喷口与活塞躲进冷却石棚避开太阳俯冲，用身体轻触核心炸碎生态机外甲，拔剑【仅砍断 x=129.8 主电缆】后立即切回【收剑】拧总阀过终管，稳步走过礼貌花触碰 x=142.7 真旗！"
       ],
-      "light_en": "A strict Zero-Kill Audit guards the finish—killing even a single ladybug, flower, manju, mole, or tanuki seals the exit! Traverse the high-wire phase/shy bridges above the mobs while dodging falling signs, belt saws, and a 5.5s poison-fog sprint!",
-      "medium_en": "Zone 1: sheath your blade and cross the high-wire phase/shy ledges past falling signs and belt saws with zero kills; Zone 2: stay on the upper high-wire bridge over the mole and tanuki to hit the sundial and `x=92.7` valve, then carry `x=99.0` poison through the fog door to `x=104.2` white flower or `x=111.4` pad within 5.5s; Zone 3: shelter in the cool bunker, body-ignite the machine armor, slash ONLY the `x=129.8` main cable, spin the valve, and spare the polite flower to `x=142.7`.",
+      "light_en": "A strict Zero-Kill Audit guards the finish-killing even a single ladybug, flower, manju, mole, or tanuki seals the exit! Traverse the high-wire phase/shy bridges above the mobs while dodging falling signs, belt saws, and a 5.5s poison-fog sprint!",
+      "medium_en": "Zone 1: sheath your blade and cross the high-wire phase/shy ledges past falling signs and belt saws with zero kills; Zone 2: stay on the upper high-wire bridge over the mole and tanuki to hit the sundial and `x=92.7` valve, then carry `x=99.0` poison through the fog door past the docile `x=104.2` white flower onto the `x=111.4` antidote pad within 5.5s; Zone 3: shelter in the cool bunker, body-ignite the machine armor, slash ONLY the `x=129.8` main cable, re-sheath, spin the valve, and walk past the polite flower to `x=142.7`.",
       "full_en": [
         "① Bump out the shield and engage Sheathed Blade mode, stepping across the wooden perches and high-wire phase/shy-brick bridge while dodging falling signs and high toxic clouds to clear Pacifist Gate 1 with zero kills.",
         "② On the canopy conveyors, use both time-slow bubbles to leap clear over the belt saws and swooping thunder clouds (never dropping into the forest floor mobs) to reach the mid checkpoint.",
         "③ In Zone 2, continue along the upper ledges and phase/shy high-wire bridge above the mole and tanuki to trigger the sundial and `x=92.7` red valve, lowering the dusk green pipe.",
-        "④ Past the pipe, eat the `x=99.0` poison mushroom and sprint within 5.5s through the poison fog door to touch the `x=104.2` sacred white flower or cross the cloud onto Zone 3's `x=111.4` antidote pad.",
-        "⑤ Hop the heat vent and piston into the shaded cooling bunker as the Sun dives, body-bump the trophy core to shatter the eco-machine's outer armor, draw your sword ONLY to sever the `x=129.8` main cable, spin the release valve, and walk past the polite flower to the `x=142.7` real flag!"
+        "④ Past the pipe, eat the `x=99.0` poison mushroom and sprint within 5.5s through the poison fog door—passing the docile `x=104.2` sacred white flower while poisoned—across the cloud onto Zone 3's `x=111.4` antidote pad.",
+        "⑤ Hop the heat vent and piston into the shaded cooling bunker as the Sun dives, body-bump the trophy core to shatter the eco-machine's outer armor, draw your sword ONLY to sever the `x=129.8` main cable, re-engage Sheathed Blade mode, spin the release valve, and walk past the polite flower to the `x=142.7` real flag!"
       ]
     },
     "hintSteps": [
       "① 顶出护盾开启收剑，踏木台与空中相位板/害羞砖组成的『高空钢丝桥』，躲开连环坠牌与高空毒刃云，不伤一怪通过1号和平门。",
       "② 树冠履带段借助两处时间减速泡，起跳越过履带圆锯与俯冲雷云（勿落深林惊扰萌物），踏云抵达中段存档桩。",
       "③ 二区继续沿高空浮台与相位/害羞钢丝桥绕过鼹鼠与忍狸，触碰日晷与 x=92.7 红阀降下黄昏绿管。",
-      "④ 过管后拾取 x=99.0 毒菇，在5.5秒内穿过毒雾门触碰 x=104.2 圣白花或踏云直踩三区入口 x=111.4 解毒垫净化。",
-      "⑤ 跃过热喷口与活塞躲进冷却石棚避开太阳俯冲，用身体轻触核心炸碎生态机外甲，拔剑【仅砍断 x=129.8 主电缆】拧总阀过终管，走过礼貌花触碰 x=142.7 真旗！"
+      "④ 过管后拾取 x=99.0 毒菇，在5.5秒内穿过毒雾门携毒越过 x=104.2 温顺圣白花，踏云直踩三区入口 x=111.4 解毒垫净化。",
+      "⑤ 跃过热喷口与活塞躲进冷却石棚避开太阳俯冲，用身体轻触核心炸碎生态机外甲，拔剑【仅砍断 x=129.8 主电缆】后立即切回【收剑】拧总阀过终管，稳步走过礼貌花触碰 x=142.7 真旗！"
     ],
     "hintStepsEn": [
       "1. Bump the shield and toggle Sheathed Blade mode, crossing the high-wire bridge of wooden perches, phase ledges, and shy bricks while dodging falling signs and high poison clouds to pass Pacifist Gate 1 with zero kills.",
       "2. Across the canopy conveyors, use both time-slow bubbles to jump over belt saws and swooping thunder clouds (staying out of the forest floor mobs) onto the cloud to CP1.",
       "3. In Zone 2, stay on the upper floating ledges and phase/shy high-wire bridge above the mole and tanuki, activating the sundial and x=92.7 red valve to lower the dusk green pipe.",
-      "4. Past the pipe, pick up the x=99.0 poison mushroom and sprint through the poison fog door within 5.5s to purify on the x=104.2 sacred white flower or across the cloud on Zone 3's x=111.4 antidote pad.",
-      "5. Hop the heat vent and piston into the cooling bunker to evade the Sun's dive, body-touch the bomb core to blast off the eco-machine's armor, draw your blade ONLY to sever the x=129.8 main cable, spin the master valve, and walk past the polite flower to the x=142.7 real flag!"
+      "4. Past the pipe, pick up the x=99.0 poison mushroom and sprint through the poison fog door within 5.5s—passing the docile x=104.2 sacred white flower while poisoned—across the cloud onto Zone 3's x=111.4 antidote pad.",
+      "5. Hop the heat vent and piston into the cooling bunker to evade the Sun's dive, body-touch the bomb core to blast off the eco-machine's armor, draw your blade ONLY to sever the x=129.8 main cable, re-sheath your blade, spin the master valve, and walk past the polite flower to the x=142.7 real flag!"
     ],
     "hintIllust": "hint_ill_reverse",
     "checkpoints": [],
@@ -45017,7 +44876,7 @@
         "uuid": "lv146_v54_c1_01",
         "t": "phase_plat",
         "x": 7.15,
-        "y": 3.8,
+        "y": 3.45,
         "w": 2.2,
         "period": 3.4,
         "duty": 0.68
@@ -45098,7 +44957,7 @@
         "uuid": "lv146_v54_c1_10",
         "t": "cloud",
         "x": 17.2,
-        "y": 8.4,
+        "y": 9.4,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -45109,7 +44968,7 @@
         "uuid": "lv146_v54_c1_11",
         "t": "cloud",
         "x": 24.6,
-        "y": 8.4,
+        "y": 9.4,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -45307,7 +45166,7 @@
         "uuid": "lv146_v54_c3_32",
         "t": "cloud",
         "x": 85.2,
-        "y": 8.6,
+        "y": 9.2,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -45529,7 +45388,7 @@
         "uuid": "lv146_v54_c5_56",
         "t": "s3_slide_turf",
         "x": 18.0,
-        "y": 7.4,
+        "y": 6.5,
         "w": 2.6,
         "h": 0.7,
         "slideDx": 1.8
@@ -45596,7 +45455,7 @@
         "uuid": "lv146_v54_c5_64",
         "t": "invis",
         "x": 75.6,
-        "y": 5.8,
+        "y": 8.15,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -45874,7 +45733,7 @@
       "2. In Segment 2, leap past the ladybug to grab ONLY the high Rusted Clock at x=41.5 (+8s), relay off the slide-turf onto the x=46.5 catapult over the floor decoy clock, and shoot the x=53.5 red valve mid-air past the piston to CP2.",
       "3. In Segment 3, bump the x=69.8 shield first, use a Tanuki clone log onto the y=4.6 bamboo high shortcut, hop the bridge saw, and chain jumps across the x=81.4 runaway slide-turf (skipping the lower Blue Clock trap and betray-spring).",
       "4. In Segment 4, skip the x=90.8 floor decoy clock and fleeing pit, jump-shoot the x=94.8 aerial switch to lower the final pipe, and hop across the cloud bridge and slide-turf beneath the flying saw and swooping thunder cloud.",
-      "5. Vault the lowered guard green pipe straight into the x=110.5 real flag to beat the clock (if time permits, bounce up the x=112.2 true spring for the bonus Yellow Clock and shard—never run further right into the mimic flag)!"
+      "5. Vault the lowered guard green pipe straight into the x=110.5 real flag to beat the clock (if time permits, bounce up the x=112.2 true spring for the bonus Yellow Clock and shard-never run further right into the mimic flag)!"
     ],
     "hintIllust": "hint_ill_paradox",
     "checkpoints": [],
@@ -46364,7 +46223,7 @@
         "uuid": "lv147_v54_c1_04",
         "t": "invis",
         "x": 15.0,
-        "y": 7.6,
+        "y": 8.15,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "empty"
@@ -46569,7 +46428,7 @@
       {
         "uuid": "lv147_v54_c5_27",
         "t": "s3_mimic_flag",
-        "x": 95.05,
+        "x": 117.8,
         "y": 2.0,
         "mode": "decoy"
       },
@@ -46921,22 +46780,22 @@
     },
     "hint_tiers": {
       "light": "主策补齐了全套六封反话信，并在信旁埋设了假浮台、假墙暗道、反牛顿升砖与左右反转诅咒图腾——盲信字面或盲目无脑反做都会中招！",
-      "medium": "①破否定牌踩实云（勿踏上下两层假平台）；②走木桥躲飞锯与反伤草开红阀；③打慢放钟低跳过断桥；④小心 x=63.8 反转图腾，踩 x=63.1 反向木夹上天桥跨云拿护盾；⑤登高台拧真阀（勿碰地阀与诱饵钮）；⑥收剑点亮 x=91.2 终端后踩 x=95.8 冲天板入圣堂夺真旗。",
+      "medium": "①破否定牌踩实云（勿踏上下两层假平台）；②走木桥躲飞锯与反伤草开红阀；③打慢放钟低跳过断桥；④小心 x=64.4 左右反转图腾（可开枪暂时停用或反向推摇杆），从左高桥收碎片后直跃右高桥拿护盾；⑤登高台拧真阀（勿碰地阀与诱饵钮）；⑥【收剑】点亮 x=91.2 终端后踩 x=95.8 冲天板入圣堂夺真旗。",
       "full": [
         "① 信①：拿强化弹打破否定挡牌，避开 x=10.2 逆袭升天砖踏中层安全云过坑（下层石砖与上层浮草台全是假平台！）。",
         "② 信②：跳上木桥躲过半空圆锯与地面反伤草，借助忍狸分身开启红阀降管。",
         "③ 信③：穿过活塞与预判花，开枪打响回溯慢放钟，以克制低跳过坍塌木桥（防头顶坏笑砖与俯冲雷云）。",
-        "④ 信④：避开地面电弧与 x=63.8 左右反转诅咒图腾，踏 x=63.1 反向木夹弹上左高桥，借中间安全云低穿过飞锯到右高桥拿护盾踩存档桩。",
+        "④ 信④：登左高桥（x=54.0..60.2）拾取记忆碎片（或踏地面 x=63.1 反向木夹弹回左高桥），留意地面 x=64.4 左右反转诅咒图腾（开枪可暂时停用，在紫圈内需反向按键），从 x=60.1 飞跃至 x=63.9 右高桥顶护盾踩存档桩。",
         "⑤ 信⑤：严禁碰地面假红阀与诱饵钮！跳上木台拧响 x=80.8 高处真阀降下绿管，清掉管后鼹鼠与伏击宝箱怪。",
         "⑥ 信⑥：读完残片，先切换【收剑】触碰 x=91.2 终端打开上方圣堂信号门，再踏 x=95.8 冲天木夹飞入 y=6.3 圣堂拿真旗（勿进 x=99.6 假墙暗道深处的反甩雷阵）！"
       ],
-      "light_en": "All six designer apology letters are layered double-speak surrounded by intangible ledges, fake-wall trap alleys, rising gray bricks, and a left-right mirror curse totem—neither blind obedience nor knee-jerk inversion survives!",
-      "medium_en": "① Break the negation sign and take the mid solid cloud (skip fake upper/lower ledges); ② Cross the wood bridge under the high saw and use a tanuki clone on the valve; ③ Shoot the slow-mo clock and low-hop the collapsing bridge; ④ Avoid the `x=64.4` curse totem, take the `x=63.1` reverse catapult onto the left skybridge, and hop the mid cloud for the shield; ⑤ Climb the stand to spin the `x=80.8` high true valve; ⑥ Sheath your blade to touch the `x=91.2` terminal, then ride the `x=95.8` skyward catapult to the real flag.",
+      "light_en": "All six designer apology letters are layered double-speak surrounded by intangible ledges, fake-wall trap alleys, rising gray bricks, and a left-right mirror curse totem-neither blind obedience nor knee-jerk inversion survives!",
+      "medium_en": "① Break the negation sign and take the mid solid cloud (skip fake upper/lower ledges); ② Cross the wood bridge under the high saw and use a tanuki clone on the valve; ③ Shoot the slow-mo clock and low-hop the collapsing bridge; ④ Watch the `x=64.4` mirror-LR curse totem (shoot to disable or invert steering) as you claim the shard on the left skybridge and leap across to the right skybridge for the shield; ⑤ Climb the stand to spin the `x=80.8` high true valve; ⑥ Sheath your blade to touch the `x=91.2` terminal, then ride the `x=95.8` skyward catapult to the real flag.",
       "full_en": [
         "① Letter #1: Bump upgraded bullets to shatter the negation blocker, avoid the `x=10.2` rising gray brick, and cross the pit via the middle solid cloud (both the lower stone slab and upper grass deck are fake!).",
         "② Letter #2: Hop up the wooden bypass bridge below the elevated saw and away from the ground reflect-bush, then use a Tanuki clone to spin the red valve and drop the pipe.",
         "③ Letter #3: Clear the piston and predictive flower, shoot the slow-mo clock, and take controlled low hops across the collapsing wooden bridge (staying below Kaizo bricks and swooping thunder clouds).",
-        "④ Letter #4: Avoid the electric arc and `x=64.4` mirror-control curse totem, launch off the `x=63.1` back-fling catapult onto the left upper span, and hop across the `x=60.6` middle safe cloud under the saw onto the right span for the shield and CP2.",
+        "④ Letter #4: Climb the left upper span (`x=54.0..60.2`) to claim the memory shard (or ride the `x=63.1` back-fling catapult up to it), watch for the `x=64.4` mirror-LR curse totem below (shoot to temporarily disable or invert Left/Right inside its aura), and leap from `x=60.1` onto the `x=63.9` right upper span for the shield and CP2.",
         "⑤ Letter #5: Strictly ignore the floor fake red valve and decoy button! Climb the wooden stand to spin the `x=80.8` upper true valve, vault the lowered pipe, and clear the mole and mimic chest.",
         "⑥ Letter #6: Read the scraps, toggle Sheathed Blade mode first to touch the `x=91.2` terminal and open the upper sanctum signal gate, then launch off the `x=95.8` skyward catapult into the `y=6.3` sanctum for the real flag (stay out of the `x=99.6` fake-wall mine alley)!"
       ]
@@ -46945,7 +46804,7 @@
       "① 信①：拿强化弹打破否定挡牌，避开 x=10.2 逆袭升天砖踏中层安全云过坑（下层石砖与上层浮草台全是假平台！）。",
       "② 信②：跳上木桥躲过半空圆锯与地面反伤草，借助忍狸分身开启红阀降管。",
       "③ 信③：穿过活塞与预判花，开枪打响回溯慢放钟，以克制低跳过坍塌木桥（防头顶坏笑砖与俯冲雷云）。",
-      "④ 信④：避开地面电弧与 x=63.8 左右反转诅咒图腾，踏 x=63.1 反向木夹弹上左高桥，借中间安全云低穿过飞锯到右高桥拿护盾踩存档桩。",
+      "④ 信④：登左高桥（x=54.0..60.2）拾取记忆碎片（或踏地面 x=63.1 反向木夹弹回左高桥），留意地面 x=64.4 左右反转诅咒图腾（开枪可暂时停用，在紫圈内需反向按键），从 x=60.1 飞跃至 x=63.9 右高桥顶护盾踩存档桩。",
       "⑤ 信⑤：严禁碰地面假红阀与诱饵钮！跳上木台拧响 x=80.8 高处真阀降下绿管，清掉管后鼹鼠与伏击宝箱怪。",
       "⑥ 信⑥：读完残片，先切换【收剑】触碰 x=91.2 终端打开上方圣堂信号门，再踏 x=95.8 冲天木夹飞入 y=6.3 圣堂拿真旗（勿进 x=99.6 假墙暗道深处的反甩雷阵）！"
     ],
@@ -46953,7 +46812,7 @@
       "1. Letter #1: Grab upgraded bullets to break the negation blocker, dodge the x=10.2 rising brick, and hop across the mid-height true cloud (both the lower stone floor and upper grass ledge are intangible fakes!).",
       "2. Letter #2: Climb onto the wooden bypass bridge over the floor spikes while staying below the high saw and clear of the reflect-bush, then use a Tanuki clone to trigger the red valve and lower the pipe.",
       "3. Letter #3: Pass the piston and predictive flower, shoot the rewind/slow-mo clock, and use restrained low hops across the collapsing wood bridge (avoiding overhead Kaizo bricks and swooping thunder clouds).",
-      "4. Letter #4: Dodge the electric arc and x=64.4 left-right mirror curse totem, step onto the x=63.1 back-fling catapult onto the left skybridge, and hop across the x=60.6 safe cloud beneath the high saw to the right skybridge for the shield and CP2.",
+      "4. Letter #4: Climb the left skybridge (x=54.0..60.2) for the memory shard (or bounce back up via the x=63.1 reverse catapult), account for the x=64.4 left-right mirror curse totem below (shoot to disable or counter-steer inside its ring), and leap from x=60.1 onto the x=63.9 right skybridge for the shield and CP2.",
       "5. Letter #5: Never touch the floor decoy valve or bait button! Climb the wooden step to spin the upper true valve at x=80.8, lowering the pipe before clearing the mole and ambush mimic chest.",
       "6. Letter #6: Read the torn scraps, switch to Sheathed Blade mode first to touch the x=91.2 terminal and unlock the upper sanctum gate, then step onto the x=95.8 skyward catapult into the y=6.3 sanctum for the real flag (never enter the x=99.6 fake-wall trap alley)!"
     ],
@@ -47500,7 +47359,7 @@
         "uuid": "lv148_v54_c1_04",
         "t": "s3_cloud",
         "x": 15.2,
-        "y": 5.8,
+        "y": 6.4,
         "w": 2.2,
         "h": 1.15,
         "mode": "hidden_knife",
@@ -47524,14 +47383,6 @@
         "dx": 3.2,
         "dy": 0.0,
         "speed": 2.0
-      },
-      {
-        "uuid": "lv148_v54_c2_07",
-        "t": "s3_bush",
-        "x": 31.55,
-        "y": 2.0,
-        "w": 1.8,
-        "mode": "reflect_clip"
       },
       {
         "uuid": "lv148_v54_c2_08",
@@ -47619,7 +47470,7 @@
         "uuid": "lv148_v54_c3_17",
         "t": "saw_track",
         "x": 60.4,
-        "y": 8.65,
+        "y": 10.65,
         "dx": 3.0,
         "dy": 0.0,
         "speed": 2.0
@@ -47628,7 +47479,7 @@
         "uuid": "lv148_v54_c3_18",
         "t": "s3_cloud",
         "x": 60.6,
-        "y": 4.8,
+        "y": 9.5,
         "w": 2.2,
         "h": 1.15,
         "mode": "safe_plat",
@@ -48043,7 +47894,7 @@
       {
         "uuid": "lv148_v54_c5_67",
         "t": "decoy_btn",
-        "x": 76.0,
+        "x": 74.2,
         "y": 3.6
       }
     ],
@@ -48103,33 +47954,33 @@
       "medium": "①风车区穿石棚底开1号钥（21.2），跳高架双履带锁节点躲飞锯；②飞瀑区先开排水阀关倒吸管再炸坝开2号钥（78.6）；③忍林区走高枝躲圆锯坠牌过三伪桩开3号钥（115.3）；④云海区携毒5.5秒入石棚冰垫解毒躲太阳开4号钥（142.3）；⑤曜金区越四矮管进 166.6 传送门回入口隐门夺真旗。",
       "full": [
         "① 风车圣域：拿护盾与强化弹，从石棚下方穿过（勿上棚顶电弧假旗台）开启 x=21.2 1号真钥；踩弹簧上天顶双履带，借时间泡躲飞锯、射 x=43.2 节点停住高空逆带稳落飞瀑区。",
-        "② 飞瀑圣域：清鼹鼠登木台先开 x=66.6 排水阀关闭倒吸管与绿管，引爆奖杯破水坝开启 x=78.6 2号真钥（若上高台吃毒菇须在5.5秒内触白花或 x=84.4 解毒垫），跳过活塞反伤草与伪旗。",
+        "② 飞瀑圣域：清鼹鼠登木台先开 x=66.6 排水阀关闭倒吸管与绿管，引爆奖杯破水坝开启 x=78.6 2号真钥（若上高台吃毒菇须在5.5秒内直踩 x=84.4 解毒垫净化），跳过活塞反伤草与云桥入忍林。",
         "③ 忍林圣域：存档桩后跳上 y=4.6 树冠长枝，小跳避开树冠圆锯、坠牌与封顶坏笑砖，一次性跨过底层三根恶魔伪桩与刀草，开启 x=115.3 3号真钥（勿碰回城旗）。",
-        "④ 云海圣域：顶护盾吃下 x=127.0 毒菇，5.5秒内跃过热喷口冲开毒雾门，钻进 x=132.4 石棚踩冰垫与 x=135.4 解毒垫躲过太阳俯冲，打日晷开 x=142.3 4号真钥。",
+        "④ 云海圣域：吃下 x=127.0 毒菇（可顺顶护盾），5.5秒内跃过热喷口冲开毒雾门、携毒经过 x=131.0 温顺圣白花钻进 x=132.4 石棚踩冰垫与 x=135.4 解毒垫躲过太阳俯冲，打日晷开 x=142.3 4号真钥。",
         "⑤ 曜金终廊：跳过活塞与反伤草，依次越过已降平的四钥绿管，无视最右假旗走入 x=166.6 传送门，回到起点左上方隐门触碰真旗！"
       ],
-      "light_en": "Trap density doubles across all four Arcadia sanctums on the Eve of 150! Sky twin-belt saws, aqueduct suction, canopy falling signs, and a 5.5s Cloud Sea solar-poison sprint guard the four true Key Valves—collect all four, then take the `x=166.6` portal back to the hidden entrance gate!",
+      "light_en": "Trap density doubles across all four Arcadia sanctums on the Eve of 150! Sky twin-belt saws, aqueduct suction, canopy falling signs, and a 5.5s Cloud Sea solar-poison sprint guard the four true Key Valves-collect all four, then take the `x=166.6` portal back to the hidden entrance gate!",
       "medium_en": "① Windmill: pass under the canopy for Key 1 (`21.2`) and shoot `x=43.2` on the sky belts; ② Aqueduct: open the `x=66.6` drain valve to kill suction BEFORE blasting the dam for Key 2 (`78.6`); ③ Bamboo: cross the `y=4.6` upper branch over all three fake stakes for Key 3 (`115.3`); ④ Cloud Sea: carry `x=127.0` poison through the fog door into the `x=132.4` shelter (`x=135.4` cure) within 5.5s and hit the sundial for Key 4 (`142.3`); ⑤ Solaris: cross all four lowered pipes into the `x=166.6` portal back to spawn's upper gate.",
       "full_en": [
         "① Windmill Sanctum: Bump the shield and upgraded bullets, walk beneath the stone canopy (skipping the roof arc decoy flag) to spin True Key #1 at `x=21.2`, then spring onto the high twin conveyors, dodge the saw inside the time bubble, and shoot the `x=43.2` node to stop the high reverse belt into the Aqueduct.",
-        "② Aqueduct Sanctum: Clear the mole, climb the wood step to spin the `x=66.6` drain valve FIRST (disabling suction and lowering the pipe), ignite the trophy to breach the dam for True Key #2 at `x=78.6` (if poisoned above, cure within 5.5s on the white flower or `x=84.4` pad), and hop the piston, reflect-bush, and fake flag.",
+        "② Aqueduct Sanctum: Clear the mole, climb the wood step to spin the `x=66.6` drain valve FIRST (disabling suction and lowering the pipe), ignite the trophy to breach the dam for True Key #2 at `x=78.6` (if poisoned above, cure within 5.5s on the `x=84.4` antidote pad), and hop the piston and cloud bridge into Bamboo.",
         "③ Bamboo Sanctum: Past the checkpoint, hop onto the `y=4.6` upper branch and use short hops past the elevated saw, falling signs, and Kaizo ceiling bricks to clear all three demon stakes below in one sweep, spinning True Key #3 at `x=115.3` (ignore the warp flag).",
-        "④ Cloud Sea Sanctum: Refresh your shield, eat the `x=127.0` poison mushroom, leap the heat vent through the poison fog door within 5.5s into the `x=132.4` stone shelter's ice pad and `x=135.4` antidote pad to evade the Sun's swoop, then shoot the sundial and spin True Key #4 at `x=142.3`.",
+        "④ Cloud Sea Sanctum: Eat the `x=127.0` poison mushroom (optionally bumping the shield), leap the heat vent through the poison fog door past the docile `x=131.0` white flower within 5.5s into the `x=132.4` stone shelter's ice pad and `x=135.4` antidote pad to evade the Sun's swoop, then shoot the sundial and spin True Key #4 at `x=142.3`.",
         "⑤ Solaris Gallery: Hop the piston and reflect-bush, vault across all four flattened key pipes, skip the far-right fake flag, and enter the `x=166.6` portal back to the hidden upper-left entrance gate for the real flag!"
       ]
     },
     "hintSteps": [
       "① 风车圣域：拿护盾与强化弹，从石棚下方穿过（勿上棚顶电弧假旗台）开启 x=21.2 1号真钥；踩弹簧上天顶双履带，借时间泡躲飞锯、射 x=43.2 节点停住高空逆带稳落飞瀑区。",
-      "② 飞瀑圣域：清鼹鼠登木台先开 x=66.6 排水阀关闭倒吸管与绿管，引爆奖杯破水坝开启 x=78.6 2号真钥（若上高台吃毒菇须在5.5秒内触白花或 x=84.4 解毒垫），跳过活塞反伤草与伪旗。",
+      "② 飞瀑圣域：清鼹鼠登木台先开 x=66.6 排水阀关闭倒吸管与绿管，引爆奖杯破水坝开启 x=78.6 2号真钥（若上高台吃毒菇须在5.5秒内直踩 x=84.4 解毒垫净化），跳过活塞反伤草与云桥入忍林。",
       "③ 忍林圣域：存档桩后跳上 y=4.6 树冠长枝，小跳避开树冠圆锯、坠牌与封顶坏笑砖，一次性跨过底层三根恶魔伪桩与刀草，开启 x=115.3 3号真钥（勿碰回城旗）。",
-      "④ 云海圣域：顶护盾吃下 x=127.0 毒菇，5.5秒内跃过热喷口冲开毒雾门，钻进 x=132.4 石棚踩冰垫与 x=135.4 解毒垫躲过太阳俯冲，打日晷开 x=142.3 4号真钥。",
+      "④ 云海圣域：吃下 x=127.0 毒菇（可顺顶护盾），5.5秒内跃过热喷口冲开毒雾门、携毒经过 x=131.0 温顺圣白花钻进 x=132.4 石棚踩冰垫与 x=135.4 解毒垫躲过太阳俯冲，打日晷开 x=142.3 4号真钥。",
       "⑤ 曜金终廊：跳过活塞与反伤草，依次越过已降平的四钥绿管，无视最右假旗走入 x=166.6 传送门，回到起点左上方隐门触碰真旗！"
     ],
     "hintStepsEn": [
       "1. Windmill Sanctum: Grab the shield and upgraded bullets, pass beneath the stone canopy (skip the top electric-arc fake flag) to spin Key Valve #1 at x=21.2, then spring onto the sky twin conveyors, dodge the saw via time bubble, and shoot the x=43.2 node to halt the high reverse belt into the Aqueduct zone.",
-      "2. Aqueduct Sanctum: Clear the mole and climb the wood step to open the x=66.6 drain valve FIRST (shutting suction and lowering the pipe), detonate the trophy to breach the dam for Key Valve #2 at x=78.6 (cure within 5.5s on the white flower or x=84.4 pad if poisoned above), and hop the piston, reflect-bush, and decoy flag.",
+      "2. Aqueduct Sanctum: Clear the mole and climb the wood step to open the x=66.6 drain valve FIRST (shutting suction and lowering the pipe), detonate the trophy to breach the dam for Key Valve #2 at x=78.6 (cure within 5.5s on the x=84.4 antidote pad if poisoned above), and hop the piston and cloud bridge into Bamboo.",
       "3. Bamboo Sanctum: Past CP3, climb onto the y=4.6 long upper branch and use short hops beneath the branch saw, falling signs, and Kaizo bricks to bypass all three demon fake stakes and blade bushes at once, spinning Key Valve #3 at x=115.3 (skip the warp flag).",
-      "4. Cloud Sea Sanctum: Bump a shield, eat the x=127.0 poison mushroom, hop the heat vent through the poison fog door within 5.5s into the x=132.4 stone shelter's cooling and x=135.4 antidote pads as the Sun dives, then shoot the sundial and spin Key Valve #4 at x=142.3.",
+      "4. Cloud Sea Sanctum: Eat the x=127.0 poison mushroom (optionally bumping a shield), hop the heat vent through the poison fog door past the docile x=131.0 white flower within 5.5s into the x=132.4 stone shelter's cooling and x=135.4 antidote pads as the Sun dives, then shoot the sundial and spin Key Valve #4 at x=142.3.",
       "5. Solaris Finale: Hop the piston and reflect-bush, vault all four lowered key pipes, ignore the far-right fake flag, and step into the x=166.6 return portal to warp back to the upper-left hidden entrance gate for the real flag!"
     ],
     "hintIllust": "hint_ill_fracture",
@@ -48550,7 +48401,8 @@
         "y": 7.4,
         "w": 1.6,
         "h": 1.6,
-        "triggerGx": 130.8
+        "triggerGx": 130.8,
+        "tracksHeat": true
       },
       {
         "uuid": "lv149_sundial_z4",
@@ -48806,7 +48658,7 @@
         "uuid": "lv149_v54_c1_03",
         "t": "cloud",
         "x": 17.2,
-        "y": 7.6,
+        "y": 8.25,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -48906,7 +48758,7 @@
         "uuid": "lv149_v54_c1_13",
         "t": "s3_drop_block",
         "x": 39.2,
-        "y": 8.6,
+        "y": 12.2,
         "w": 1.6,
         "h": 1.0,
         "skin": "stone",
@@ -48975,8 +48827,8 @@
       {
         "uuid": "lv149_v54_c2_21",
         "t": "white_flower",
-        "x": 84.0,
-        "y": 3.0
+        "x": 131.0,
+        "y": 2.0
       },
       {
         "uuid": "lv149_v54_c2_22",
@@ -49002,7 +48854,7 @@
         "uuid": "lv149_v54_c2_24",
         "t": "s3_bush",
         "x": 88.6,
-        "y": 3.6,
+        "y": 5.6,
         "w": 1.8,
         "mode": "reflect_clip"
       },
@@ -49010,7 +48862,7 @@
         "uuid": "lv149_v54_c2_25",
         "t": "phase_plat",
         "x": 88.8,
-        "y": 2.0,
+        "y": 1.0,
         "w": 1.0,
         "period": 3.2,
         "duty": 0.7
@@ -49019,14 +48871,6 @@
         "uuid": "lv149_v54_c3_26",
         "t": "s3_bush",
         "x": 114.35,
-        "y": 2.0,
-        "w": 1.8,
-        "mode": "ambush_blade"
-      },
-      {
-        "uuid": "lv149_v54_c3_27",
-        "t": "s3_bush",
-        "x": 80.35,
         "y": 2.0,
         "w": 1.8,
         "mode": "ambush_blade"
@@ -49062,7 +48906,7 @@
         "uuid": "lv149_v54_c3_31",
         "t": "invis",
         "x": 106.8,
-        "y": 7.4,
+        "y": 8.15,
         "w": 1.2,
         "s3Kaizo": true,
         "loot": "coin"
@@ -49108,7 +48952,7 @@
         "uuid": "lv149_v54_c3_36",
         "t": "s3_cloud",
         "x": 122.0,
-        "y": 5.8,
+        "y": 9.2,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -49163,7 +49007,7 @@
         "uuid": "lv149_v54_c4_43",
         "t": "s3_cloud",
         "x": 133.2,
-        "y": 7.4,
+        "y": 8.25,
         "w": 2.2,
         "h": 1.15,
         "mode": "sundial_knife",
@@ -49192,7 +49036,7 @@
         "uuid": "lv149_v54_c4_46",
         "t": "cloud",
         "x": 130.8,
-        "y": 6.8,
+        "y": 8.25,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -49602,37 +49446,37 @@
     },
     "hint_tiers": {
       "light": "终章 SOLARIS 五大圣域全面觉醒！首域严禁开火（零攻击自破一甲），三域忍林植入了5.5秒剧毒日蚀回廊，五域王座前哨有圆锯热浪、高空悬阴阳刀云，唯有登石坛拨日落日晷后『收剑、背对王座静立1.2秒』方能令耀斑熄灭！",
-      "medium": "①风车域零攻击躲圆锯与俯冲开阀破一甲；②飞瀑域开双水阀、躲地面圆锯斜射水幕镜破二甲；③忍林域携 x=79.4 毒菇借木桩翻墙穿毒雾门踩 x=89.2 解毒垫，斩影柱开阀破三甲；④苍穹域踩逆风飞板穿双云飞锯顶护盾砖破四甲；⑤王座域登中坛射日落日晷（同步化高空刃云），收剑背立1.2秒开核，一击斩破核心夺终章真旗！",
+      "medium": "①风车域零攻击躲圆锯与俯冲开阀破一甲；②飞瀑域开双水阀、站 x=48.0 木台水平平射水幕镜折射破二甲；③忍林域诱落坠牌后携 x=80.0 毒菇借木桩翻墙收碎片、穿毒雾门踩 x=89.2 解毒垫，破影柱开阀破三甲；④苍穹域踩逆风飞板穿双云顶 x=138.5 护盾砖破四甲；⑤王座域登石坛向左平射 x=149.2 日落日晷，石檐下【收剑】向左背立1.2秒开核，一击轰碎 x=156.2 核心崩解 SOLARIS，切回【收剑】走过礼貌花摘取 x=171.0 终章真旗！",
       "full": [
         "① 风车圣域（止戈试炼）：拿护盾与强化弹后【保持零攻击】，跃过热喷口与地面圆锯躲入冰垫木棚诱太阳俯冲，开启 x=24.5 红阀破一层神甲。",
-        "② 飞瀑圣域（镜幕试炼）：连开两只前置水阀，站 x=48.0 木台斜射水幕镜激活3号阀破二层神甲，跳过地面圆锯穿过绿管。",
-        "③ 忍林圣域（剧毒日蚀回廊）：存档桩后拾取 x=79.4 毒菇进入5.5秒竞速，借替身木桩（或碰圣白花）避开墙顶毒云翻越石墙，冲破毒雾门踩 x=89.2 解毒垫，挥剑斩碎 x=91.5 太阳影柱并开红阀破三层神甲。",
+        "② 飞瀑圣域（镜幕试炼）：连开两只前置水阀，站 x=48.0 木台水平平射水幕镜激活3号阀破二层神甲，跳过地面圆锯穿过绿管。",
+        "③ 忍林圣域（剧毒日蚀回廊）：清忍狸诱落坠牌后拾取 x=80.0 毒菇进入5.5秒竞速，借 x=83.8 木桩（携毒时 x=84.8 圣白花保持温顺）翻越石墙顺收 x=86.2 碎片，冲破毒雾门直踩 x=89.2 解毒垫净化，击碎 x=91.5 太阳影柱并开红阀破三层神甲。",
         "④ 苍穹圣域（万刃云海）：跳过预判花踏 x=118.5 逆风飞板，借时间减速泡避开双云桥飞锯与俯冲雷云落入王座前哨，躲开压顶石与前哨圆锯顶响 x=138.5 护盾砖破四层神甲。",
-        "⑤ 曜金王座（日落终审）：踩左弹簧登上 y=4.6 王座石坛，先向左射响 x=149.2 日晷切至黄昏日落相（头顶阴阳刃云同步化作祥云）；再站石檐下按【收剑】、向左背对 SOLARIS 静止1.2秒等终极光束熄灭，拔剑一击斩碎 x=156.2 王座核心通关！"
+        "⑤ 曜金王座（日落终审）：踩左弹簧登上 y=4.6 王座石坛，先向左平射 x=149.2 日晷切至黄昏日落相（头顶阴阳刃云同步化作祥云）；再站石檐下按【收剑】、向左背对 SOLARIS 静止1.2秒等终极光束熄灭，拔剑击碎 x=156.2 王座核心崩解太阳神，最后切回【收剑】礼貌走过 x=166.4 粉花触碰 x=171.0 终章真旗！"
       ],
       "light_en": "SOLARIS awakens across all five sanctums! Sanctum 1 forbids all attacks (zero-attack breaks Armor 1), Sanctum 3 adds a 5.5s poison-eclipse wall vault, and at the Golden Throne you must shoot the `x=149.2` Sunset Sundial, sheath your blade, and stand motionless facing LEFT away from SOLARIS under the canopy for 1.2s until its solar flare fades!",
-      "medium_en": "① Windmill: zero attacks—hop the saw into the ice shelter and spin `x=24.5` (Armor 1); ② Aqueduct: open two water valves, bank off the water-curtain mirror from `x=48.0` (Armor 2), and hop the post-gate saw; ③ Bamboo: carry poison over the wall via tanuki log through the fog door to `x=89.2` within 5.5s, then slash the `x=91.5` shadow pillar and valve (Armor 3); ④ Sky: launch from `x=118.5` across twin clouds and bump the `x=138.5` shield block (Armor 4); ⑤ Throne: spring onto the altar, shoot the `x=149.2` Sunset Sundial, stand sheathed facing left under the canopy for 1.2s, and slash the `x=156.2` core!",
+      "medium_en": "① Windmill: zero attacks-hop the saw into the ice shelter and spin `x=24.5` (Armor 1); ② Aqueduct: open two water valves, fire horizontally from `x=48.0` off the water-curtain mirror (Armor 2), and hop the post-gate saw; ③ Bamboo: bait the falling sign, carry `x=80.0` poison over the wall via tanuki log (grabbing the shard) through the fog door to `x=89.2` within 5.5s, then shatter the `x=91.5` shadow pillar and valve (Armor 3); ④ Sky: launch from `x=118.5` across twin clouds and bump the `x=138.5` shield block (Armor 4); ⑤ Throne: spring onto the `y=4.6` altar, shoot left into the `x=149.2` Sunset Sundial, stand sheathed facing left under the canopy for 1.2s, shatter the `x=156.2` core, and walk peacefully past the `x=166.4` polite flower to the `x=171.0` real flag!",
       "full_en": [
-        "① Windmill Sanctum (Pacifist Trial): Claim the shield and upgraded bullets, then maintain ZERO attacks—hop the heat vent and floor saw into the cooling wooden shelter to weather the Sun's dive and spin the `x=24.5` red valve to break Armor Layer #1.",
-        "② Aqueduct Sanctum (Mirror-Curtain Trial): Open both lead-in water valves, fire diagonally from the `x=48.0` wooden stand off the water-curtain mirror into Valve #3 to shatter Armor Layer #2, and hop the floor saw past the green pipe.",
-        "③ Bamboo Sanctum (Toxic Eclipse Corridor): Past CP3, pick up the `x=80.0` poison mushroom for a 5.5s sprint, vault the stone wall via a Tanuki clone log (or white flower) below the poison cloud, burst through the fog door onto the `x=89.2` antidote pad, and slash the `x=91.5` solar shadow pillar + red valve to break Layer #3.",
+        "① Windmill Sanctum (Pacifist Trial): Claim the shield and upgraded bullets, then maintain ZERO attacks-hop the heat vent and floor saw into the cooling wooden shelter to weather the Sun's dive and spin the `x=24.5` red valve to break Armor Layer #1.",
+        "② Aqueduct Sanctum (Mirror-Curtain Trial): Open both lead-in water valves, fire horizontally from the `x=48.0` wooden stand off the water-curtain mirror into Valve #3 to shatter Armor Layer #2, and hop the floor saw past the green pipe.",
+        "③ Bamboo Sanctum (Toxic Eclipse Corridor): Clear the tanuki and bait the falling sign, then eat the `x=80.0` poison mushroom for a 5.5s sprint—vault the stone wall via the `x=83.8` log (the `x=84.8` white flower stays docile while poisoned) to grab the `x=86.2` shard, burst through the fog door onto the `x=89.2` antidote pad, and shatter the `x=91.5` solar shadow pillar + red valve to break Layer #3.",
         "④ Sky Sanctum (Blade-Cloud Sea): Hop the predictive flower onto the `x=118.5` headwind catapult, use the time bubble across both cloud bridges beneath the elevated saw and swoop cloud into the Throne Outpost, and dodge the crusher and saw to bump the `x=138.5` shield block and break Layer #4.",
-        "⑤ Golden Throne (Sunset Finale): Bounce up the left spring onto the `y=4.6` stone altar, shoot left into the `x=149.2` Sunset Sundial to enter Dusk (pacifying the high Yin-Yang blade clouds), then stand beneath the stone canopy with Sheathed Blade active and your back turned left toward SOLARIS for 1.2s until the ultimate beam dies out—unsheathe for a single strike on the `x=156.2` Throne Core to clear the game!"
+        "⑤ Golden Throne (Sunset Finale): Bounce up the left spring onto the `y=4.6` stone altar, fire horizontally left into the `x=149.2` Sunset Sundial to enter Dusk (pacifying the high Yin-Yang blade clouds), then stand beneath the stone canopy with Sheathed Blade active and your back turned left toward SOLARIS for 1.2s until the ultimate beam dies out—unsheathe to shatter the `x=156.2` Throne Core, then re-sheath and walk peacefully past the `x=166.4` polite flower to claim the `x=171.0` Finale Real Flag!"
       ]
     },
     "hintSteps": [
       "① 风车圣域（止戈试炼）：拿护盾与强化弹后【保持零攻击】，跃过热喷口与地面圆锯躲入冰垫木棚诱太阳俯冲，开启 x=24.5 红阀破一层神甲。",
-      "② 飞瀑圣域（镜幕试炼）：连开两只前置水阀，站 x=48.0 木台斜射水幕镜激活3号阀破二层神甲，跳过地面圆锯穿过绿管。",
-      "③ 忍林圣域（剧毒日蚀回廊）：存档桩后拾取 x=79.4 毒菇进入5.5秒竞速，借替身木桩（或碰圣白花）避开墙顶毒云翻越石墙，冲破毒雾门踩 x=89.2 解毒垫，挥剑斩碎 x=91.5 太阳影柱并开红阀破三层神甲。",
+      "② 飞瀑圣域（镜幕试炼）：连开两只前置水阀，站 x=48.0 木台水平平射水幕镜激活3号阀破二层神甲，跳过地面圆锯穿过绿管。",
+      "③ 忍林圣域（剧毒日蚀回廊）：清忍狸诱落坠牌后拾取 x=80.0 毒菇进入5.5秒竞速，借 x=83.8 木桩（携毒时 x=84.8 圣白花保持温顺）翻越石墙顺收 x=86.2 碎片，冲破毒雾门直踩 x=89.2 解毒垫净化，击碎 x=91.5 太阳影柱并开红阀破三层神甲。",
       "④ 苍穹圣域（万刃云海）：跳过预判花踏 x=118.5 逆风飞板，借时间减速泡避开双云桥飞锯与俯冲雷云落入王座前哨，躲开压顶石与前哨圆锯顶响 x=138.5 护盾砖破四层神甲。",
-      "⑤ 曜金王座（日落终审）：踩左弹簧登上 y=4.6 王座石坛，先向左射响 x=149.2 日晷切至黄昏日落相（头顶阴阳刃云同步化作祥云）；再站石檐下按【收剑】、向左背对 SOLARIS 静止1.2秒等终极光束熄灭，拔剑一击斩碎 x=156.2 王座核心通关！"
+      "⑤ 曜金王座（日落终审）：踩左弹簧登上 y=4.6 王座石坛，先向左平射 x=149.2 日晷切至黄昏日落相（头顶阴阳刃云同步化作祥云）；再站石檐下按【收剑】、向左背对 SOLARIS 静止1.2秒等终极光束熄灭，拔剑击碎 x=156.2 王座核心崩解太阳神，最后切回【收剑】礼貌走过 x=166.4 粉花触碰 x=171.0 终章真旗！"
     ],
     "hintStepsEn": [
-      "1. Windmill Sanctum (Pacifist Trial): Grab the shield and upgraded bullets, then make ZERO attacks—hop the heat vent and floor saw into the ice-pad wooden shelter to bait the Sun's dive and spin the x=24.5 red valve to shatter Armor Layer #1.",
+      "1. Windmill Sanctum (Pacifist Trial): Grab the shield and upgraded bullets, then make ZERO attacks-hop the heat vent and floor saw into the ice-pad wooden shelter to bait the Sun's dive and spin the x=24.5 red valve to shatter Armor Layer #1.",
       "2. Aqueduct Sanctum (Water-Curtain Trial): Spin both lead-in water valves, stand on the x=48.0 wood deck to bank a shot off the water-curtain mirror into Valve #3 to shatter Armor Layer #2, and hop the floor saw past the lowered pipe.",
-      "3. Bamboo Sanctum (Venom Eclipse Corridor): Past CP3, eat the x=80.0 poison mushroom for a 5.5s sprint, vault the stone wall via a Tanuki decoy log (or touch the white flower) below the toxic cloud, burst through the fog door onto the x=89.2 antidote pad, and slash SOLARIS's x=91.5 shadow pillar + red valve to break Layer #3.",
+      "3. Bamboo Sanctum (Venom Eclipse Corridor): Clear the tanuki and bait the falling sign, then eat the x=80.0 poison mushroom for a 5.5s sprint—vault the stone wall via the x=83.8 log (the x=84.8 white flower stays calm while poisoned) for the x=86.2 shard, burst through the fog door onto the x=89.2 antidote pad, and shatter SOLARIS's x=91.5 shadow pillar + red valve to break Layer #3.",
       "4. Sky Sanctum (Ten-Thousand-Blade Sea): Hop the predictive flower onto the x=118.5 headwind board, use the time-slow bubble across the twin clouds beneath the elevated saw and swooping thunder cloud into the Throne Outpost, and dodge the crusher and saw to bump the x=138.5 shield block and break Layer #4.",
-      "5. Golden Throne (Sunset Judgment): Bounce up the left spring onto the y=4.6 throne altar, shoot left into the x=149.2 Sunset Sundial to shift into Dusk (disarming the overhead Yin-Yang blade clouds), then stand under the stone canopy with Sheathed Blade active and your back turned left to SOLARIS for 1.2s until its flare dies—draw your sword for one strike on the x=156.2 Throne Core to win!"
+      "5. Golden Throne (Sunset Judgment): Bounce up the left spring onto the y=4.6 throne altar, fire horizontally left into the x=149.2 Sunset Sundial to shift into Dusk (disarming the overhead Yin-Yang blade clouds), then stand under the stone canopy with Sheathed Blade active and your back turned left to SOLARIS for 1.2s until its flare dies—unsheathe to shatter the x=156.2 Throne Core, then re-sheath and walk past the x=166.4 polite flower to claim the x=171.0 Finale Real Flag!"
     ],
     "hintIllust": "hint_ill_boss",
     "checkpoints": [],
@@ -50408,21 +50252,10 @@
         "uuid": "lv150_v54_c2_13",
         "t": "solid",
         "x": 36.6,
-        "y": 5.5,
+        "y": 6.1,
         "w": 1.8,
         "h": 0.7,
         "skin": "wood"
-      },
-      {
-        "uuid": "lv150_v54_c2_14",
-        "t": "s3_drop_block",
-        "x": 48.2,
-        "y": 7.8,
-        "w": 1.6,
-        "h": 1.0,
-        "skin": "stone",
-        "staySolid": true,
-        "riseTrap": false
       },
       {
         "uuid": "lv150_v54_c2_15",
@@ -50480,7 +50313,7 @@
         "uuid": "lv150_v54_c2_21",
         "t": "s3_cloud",
         "x": 70.2,
-        "y": 5.8,
+        "y": 9.6,
         "w": 2.2,
         "h": 1.15,
         "mode": "swoop_cloud",
@@ -50531,7 +50364,7 @@
         "uuid": "lv150_v54_c3_27",
         "t": "cloud",
         "x": 86.2,
-        "y": 5.4,
+        "y": 9.4,
         "w": 1.65,
         "subType": "blade",
         "knife": true,
@@ -50608,7 +50441,7 @@
       {
         "uuid": "lv150_v54_c4_36",
         "t": "s3_cloud",
-        "x": 125.0,
+        "x": 129.6,
         "y": 10.6,
         "w": 2.2,
         "h": 1.15,
@@ -50619,7 +50452,7 @@
         "uuid": "lv150_v54_c4_37",
         "t": "cloud",
         "x": 121.6,
-        "y": 6.8,
+        "y": 10.2,
         "w": 1.65,
         "subType": "blade",
         "knife": true,

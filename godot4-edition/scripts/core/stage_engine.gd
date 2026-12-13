@@ -570,6 +570,7 @@ func reset_attempt() -> void:
 						player["from_shop_sword"] = false
 		player["invuln_timer"] = maxf(float(player.get("invuln_timer", 0.0)), 1.2)
 
+	_cached_shield_puzzle = _compute_has_shield_tool_puzzle()
 	update_camera(1.0)
 	hud_dirty = true
 
@@ -863,7 +864,7 @@ func _does_logic_event_match(edge_evt: String, runtime_evt: String) -> bool:
 		return true
 	if runtime_evt == "on_ground_pound" and (edge_evt in ["on_third_jump_ground_pound", "on_slam_and_hop", "on_drop_stomp", "on_slam_valve"]):
 		return true
-	if runtime_evt == "on_bump" and (edge_evt in ["on_hit", "on_upward_hit", "on_side_bump", "on_bump_and_push", "on_wind_bump"]):
+	if runtime_evt in ["on_bump", "on_hit"] and (edge_evt in ["on_hit", "on_upward_hit", "on_side_bump", "on_bump_and_push", "on_wind_bump", "on_slash_corner", "on_light_reflect"]):
 		return true
 	if runtime_evt == "on_shatter" and (edge_evt in ["on_broken", "on_break", "on_destroy", "on_detonate", "on_alchemy_bomb", "on_fall_impact"]):
 		return true
@@ -948,6 +949,7 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 				boss_sm.on_puzzle_event(self, str(edge.get("bossEvent", action)), context)
 				if action in ["sever_main_cable_defeat", "self_reflect_cannon_shatter_core", "trap_barrage_self_destruct_core"]:
 					target_obj["hp"] = 0
+					target_obj["defeated"] = true
 					boss_sm.state["boss_armor"] = 0
 					boss_sm.state["boss_hp"] = 0
 					boss_sm.state["defeated"] = true
@@ -1002,10 +1004,17 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 		elif action in ["drop_as_slope", "tilt_tower_form_slope", "drop_lever_ramp"]:
 			target_obj["revealed"] = true
 			target_obj["fallen_slope"] = true
-		elif action in ["drop_as_bridge", "enable_platform", "activate_platform", "bridge_pit_reach_key1", "enter_safe_mode_solidify_mesh"] or action.begins_with("stabilize_") or action.begins_with("solidify_"):
+		elif action in ["drop_as_bridge", "enable_platform", "activate_platform", "bridge_pit_reach_key1", "enter_safe_mode_solidify_mesh", "form_low_slope", "fill_beam_slot", "anchor_inner_bridge", "maintain_solid_phase", "restore_speed_deploy_sheath", "draw_island_within_vault", "create_calm_corridor", "open_underground_true_save", "form_climbable_stake_ramp", "return_to_entrance_sanctum", "open_outer_spire_exit"] or action.begins_with("stabilize_") or action.begins_with("solidify_") or action.begins_with("settle_in_") or action.begins_with("span_") or action.begins_with("land_in_"):
 			target_obj["revealed"] = true
+			target_obj["active"] = true
 			target_obj["bridge_on"] = true
 			target_obj["collidable"] = true
+			target_obj["fake"] = false
+			target_obj["s3_fake"] = false
+			if str(target_obj.get("t", "")) == "s3_cloud":
+				target_obj["disarmed"] = true
+				target_obj["mode"] = "safe_plat"
+				target_obj["thunder_frozen_timer"] = maxf(float(target_obj.get("thunder_frozen_timer", 0.0)), 99.0)
 			var br_grp: String = str(edge.get("group", target_obj.get("group", "")))
 			if br_grp != "":
 				signal_groups[br_grp] = true
@@ -1069,13 +1078,16 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			if target_obj.has("target_h_px") and target_obj.has("foot_y"):
 				target_obj["h"] = float(target_obj["target_h_px"])
 				target_obj["y"] = float(target_obj["foot_y"]) - float(target_obj["h"])
-		elif action == "activate_valve":
-			target_obj["spun"] = true
+		elif action in ["activate_valve", "bounce_blade_sever_vine", "split_into_four_keys", "expose_sprint_window"]:
 			target_obj["fake"] = false
-			var pg_v: String = str(target_obj.get("pipe_group", target_obj.get("pipeGroup", "")))
-			if pg_v != "":
-				s3_valves[pg_v] = true
-			fire_logic_event(targ_uid, "on_activate", context)
+			if str(target_obj.get("t", "")) == "s3_valve":
+				Sector3Arcadia.activate_valve(self, target_obj)
+			else:
+				target_obj["spun"] = true
+				var pg_v: String = str(target_obj.get("pipe_group", target_obj.get("pipeGroup", "")))
+				if pg_v != "":
+					s3_valves[pg_v] = true
+				fire_logic_event(targ_uid, "on_activate", context)
 		elif action.begins_with("disarm_"):
 			target_obj["disarmed"] = true
 			target_obj["blades_out"] = false
@@ -1127,6 +1139,11 @@ func _fire_logic_event_inner(trigger_uuid: String, event_name: String, context: 
 			var off_g_t: String = str(target_obj.get("offGroup", target_obj.get("group", "")))
 			if off_g_t != "":
 				signal_groups[off_g_t] = true
+		elif action in ["push_raft_across", "raise_water_level_to_exit"] or str(target_obj.get("t", "")) == "s3_slide_turf":
+			target_obj["triggered"] = true
+		elif action == "drop_brick_beneath_spawn" and str(target_obj.get("t", "")) == "s3_drop_block":
+			target_obj["drop_state"] = "fall"
+			target_obj["vy"] = 120.0
 		else:
 			target_obj["logic_state"] = action
 			target_obj["activated_by_logic"] = true
@@ -1693,8 +1710,12 @@ func _is_poison_timer_paused() -> bool:
 func apply_poison_infection(dur: float = POISON_LETHAL_SEC, is_puzzle_source: bool = true) -> void:
 	if player.is_empty() or bool(player.get("dead", false)) or fake_phase > 0:
 		return
-	if float(player.get("golden_timer", 0.0)) > 0.0 or float(player.get("antidote_window", 0.0)) > 0.0:
+	if float(player.get("golden_timer", 0.0)) > 0.0:
 		return
+	if float(player.get("antidote_window", 0.0)) > 0.0:
+		if not is_puzzle_source:
+			return
+		player["antidote_window"] = 0.0
 	if not is_puzzle_source:
 		if float(player.get("phase_walk_timer", 0.0)) > 0.0 or bool(player.get("has_wall_phase", false)) or float(player.get("golden_timer", 0.0)) > 0.0 or float(player.get("invuln_timer", 0.0)) > 0.0:
 			return
@@ -2788,6 +2809,12 @@ func _step_physics(dt: float, inp: Dictionary) -> void:
 					player["vy"] = minf(0.0, float(player["vy"]))
 					p_rect_x.position.y = float(player["y"])
 					continue
+				if float(player["grav_dir"]) > 0.0 and pen_t > 0.0 and pen_t <= 22.0 and pen_t + 4.0 < minf(pen_l, pen_r):
+					player["y"] = sr_x.position.y - ph_cur
+					player["vy"] = minf(0.0, float(player["vy"]))
+					player["on_ground"] = true
+					p_rect_x.position.y = float(player["y"])
+					continue
 				if pen_l <= pen_r:
 					player["x"] = sr_x.position.x - pw_cur - 0.25
 				else:
@@ -3279,7 +3306,7 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 					if m_key_cur != "" and str(b.get("last_mirror_key", "")) == m_key_cur:
 						break
 					b["last_mirror_key"] = m_key_cur
-					if bool(s.get("rotatable", false)):
+					if bool(s.get("rotatable", false)) or absf(fposmod(float(s.get("angle", 90.0)), 180.0) - 90.0) > 4.0:
 						var new_vel: Vector2 = GridMath.reflect_by_mirror_angle(Vector2(float(b.get("vx", 0.0)), float(b.get("vy", 0.0))), float(s.get("angle", 45.0)), 1.12)
 						b["vx"] = new_vel.x
 						b["vy"] = new_vel.y
@@ -3309,6 +3336,9 @@ func _step_bullets(dt: float, active_solids: Array, p_rect: Rect2) -> void:
 						if bool(b.get("reflected", false)):
 							s["broken"] = true
 							broken_solid_keys[str(s["key"])] = true
+							var ug_mb: String = str(s.get("unlock_group", s.get("unlockGroup", s.get("group", ""))))
+							if ug_mb != "":
+								signal_groups[ug_mb] = true
 							emit_sfx("boom")
 							unlock_ach("mirror_bankshot")
 							fire_logic_event(str(s.get("uuid", "")), "on_break", {})
@@ -3506,11 +3536,14 @@ func _step_bombs(dt: float, active_solids: Array) -> void:
 				continue
 			if GridMath.aabb_overlap(bmr, Rect2(float(s["x"]), float(s["y"]), float(s["w"]), float(s["h"]))):
 				if st == "mirror" and bool(s.get("reflects_bomb", false)):
-					var r_vel: Vector2 = GridMath.reflect_by_mirror_angle(Vector2(float(bm["vx"]), float(bm["vy"])), float(s.get("angle", 45.0)), 1.15)
-					bm["vx"] = r_vel.x
-					bm["vy"] = minf(-180.0, r_vel.y)
-					bm["fuse"] = maxf(float(bm["fuse"]), 0.45)
-					emit_sfx("mirror_ping")
+					var bm_mkey: String = str(s.get("key", s.get("uuid", "")))
+					if bm_mkey == "" or str(bm.get("last_mirror_key", "")) != bm_mkey:
+						bm["last_mirror_key"] = bm_mkey
+						var r_vel: Vector2 = GridMath.reflect_by_mirror_angle(Vector2(float(bm["vx"]), float(bm["vy"])), float(s.get("angle", 45.0)), 1.15)
+						bm["vx"] = r_vel.x
+						bm["vy"] = minf(-180.0, r_vel.y)
+						bm["fuse"] = maxf(float(bm["fuse"]), 0.45)
+						emit_sfx("mirror_ping")
 				else:
 					bm["vx"] = float(bm["vx"]) * 0.4
 					bm["vy"] = -absf(float(bm["vy"])) * 0.3
@@ -3664,7 +3697,14 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				if str(sp_s.get("t", "")) != "invis" and GridMath.aabb_overlap(Rect2(float(e["x"]), float(e["y"]), float(e["w"]), float(e["h"])), Rect2(float(sp_s["x"]), float(sp_s["y"]), float(sp_s["w"]), float(sp_s["h"]))):
 					e["y"] = float(sp_s["y"]) - float(e["h"])
 					e["falling_poop"] = false
+					if str(e.get("uuid", "")).begins_with("rain_poop_"):
+						e["rain_ttl"] = 4.5
 					break
+		elif e.has("rain_ttl") and not world_frozen:
+			e["rain_ttl"] = float(e["rain_ttl"]) - world_dt
+			if float(e["rain_ttl"]) <= 0.0:
+				entities.remove_at(i)
+				continue
 
 		if et == "flower" and not world_frozen:
 			var fsub: String = str(e.get("sub_type", ""))
@@ -3703,11 +3743,10 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 					e["vy"] = 60.0
 					emit_sfx("shoot")
 			elif fs == 1:
+				var sign_prev_y: float = float(e["y"])
 				e["vy"] = float(e["vy"]) + 1150.0 * world_dt
 				e["y"] = float(e["y"]) + float(e["vy"]) * world_dt
-				if GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 6.0, float(e["y"]) + 6.0, float(e["w"]) - 12.0, float(e["h"]) - 12.0)):
-					kill_player(false, "sign")
-					return
+				var landed_now: bool = false
 				for ss_var in active_solids:
 					var ss: Dictionary = ss_var
 					if str(ss.get("key", "")) != str(e["key"]) and str(ss.get("t", "")) != "invis":
@@ -3716,9 +3755,13 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 							e["h"] = 20.0
 							e["y"] = float(ss["y"]) - 20.0
 							e["fall_state"] = 2
+							landed_now = true
 							emit_sfx("block")
 							fire_logic_event(str(e.get("uuid", "")), "on_land", {})
 							break
+				if (not landed_now or float(player["y"]) > sign_prev_y + 6.0) and int(e.get("fall_state", 1)) == 1 and GridMath.aabb_overlap(p_rect, Rect2(float(e["x"]) + 6.0, float(e["y"]) + 6.0, float(e["w"]) - 12.0, float(e["h"]) - 12.0)):
+					kill_player(false, "sign")
+					return
 				if float(e["y"]) > GridMath.WORLD_ORIGIN_Y + 80.0:
 					e["x"] = float(e["spawn_x"])
 					e["y"] = float(e["spawn_y"])
@@ -3878,6 +3921,8 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				apply_poison_infection(_read_poison_duration(e), false)
 			return
 		elif et == "poison_item":
+			if float(player.get("golden_timer", 0.0)) > 0.0:
+				continue
 			var pi_uid: String = str(e.get("uuid", ""))
 			apply_poison_infection(_read_poison_duration(e), true)
 			_record_consumed_alchemy(e)
@@ -4029,7 +4074,13 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				player["has_fake_coin"] = true
 			if save != null:
 				save.add_coins(1)
-			if bool(e.get("weighted", false)) or bool(e.get("placeable", false)) or bool(props.get("weightedCoins", false)):
+			var has_coin_scale: bool = bool(props.get("weightedCoins", false))
+			if not has_coin_scale:
+				for ws_s_v in solids:
+					if str((ws_s_v as Dictionary).get("t", "")) == "weight_scale":
+						has_coin_scale = true
+						break
+			if has_coin_scale:
 				player["carried_coins"] = int(player.get("carried_coins", 0)) + 1
 				collected_coin_keys[str(e.get("key", ""))] = true
 			emit_sfx("coin")
@@ -4153,6 +4204,8 @@ func _step_core_entities(dt: float, world_dt: float, enemy_dt: float, prev_y: fl
 				emit_sfx("real_win")
 				fire_logic_event(str(e.get("uuid", "")), "on_activate", {})
 		elif et == "flag":
+			if bool(e.get("fallen_lever", false)):
+				continue
 			if bool(e.get("fake", false)):
 				trigger_fake_flag(e)
 				return
@@ -4396,7 +4449,8 @@ func _step_enemy_shots(dt: float, world_dt: float, active_solids: Array) -> void
 							"x": float(sh["x"]), "y": float(sh["y"]),
 							"w": 18.0, "h": 14.0,
 							"vx": rv.x, "vy": rv.y,
-							"upgraded": true, "s3_wave": false, "reflected": true, "life": 2.0
+							"upgraded": true, "s3_wave": false, "reflected": true, "life": 2.0,
+							"last_mirror_key": str(w_d.get("key", w_d.get("uuid", "")))
 						})
 						emit_sfx("mirror_ping")
 						fire_logic_event(str(w_d.get("uuid", "")), "on_bullet_reflect", {})

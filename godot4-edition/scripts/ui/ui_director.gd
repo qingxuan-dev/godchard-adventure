@@ -79,6 +79,8 @@ var toast_timer: float = 0.0
 var toast_text: String = ""
 var toast_icon_key: String = "ui_hint"
 var toast_color: Color = Color("#00f5ff")
+var toast_is_modal_ui: bool = false
+var saved_gameplay_toast: Dictionary = {}
 
 var ach_toast_timer: float = 0.0
 var ach_toast_title: String = ""
@@ -239,6 +241,7 @@ var hall_grid: GridContainer
 var options_panel: PanelContainer
 var opt_header_lbl: Label
 var opt_tab_btns: Dictionary = {}
+var btn_opt_close_x: Button
 
 var death_panel: PanelContainer
 var death_banner_rect: TextureRect
@@ -589,6 +592,7 @@ func _make_icon_slot_button(icon_key: String, sz: float = 50.0, border_col: Colo
 	var b: Button = Button.new()
 	b.custom_minimum_size = Vector2(sz, sz)
 	b.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
+	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_filter = Control.MOUSE_FILTER_STOP
 	if icon_key == "ui_btn_x" and badge_txt == "":
 		var sb_x_n: StyleBox = _make_9slice_style("ui_btn_close_x", 16.0, 16.0, 16.0, 16.0, 4.0, 4.0, Color.WHITE)
@@ -695,7 +699,6 @@ func _build_title_view() -> void:
 
 	btn_opts_img = _make_arcade_img_btn("btn_opts_zh", Vector2(248.0, 64.0))
 	btn_opts_img.pressed.connect(func() -> void:
-		audio.play_named("block", 1.05)
 		open_options_modal("config")
 	)
 	menu_vbox.add_child(btn_opts_img)
@@ -710,9 +713,9 @@ func _build_title_view() -> void:
 	ver_lbl.position = Vector2(64.0, 458.0)
 	ver_lbl.size = Vector2(268.0, 22.0)
 	ver_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var app_ver: String = str(ProjectSettings.get_setting("application/config/version", "5.6.0")).strip_edges()
+	var app_ver: String = str(ProjectSettings.get_setting("application/config/version", "5.7.0")).strip_edges()
 	if app_ver == "":
-		app_ver = "5.6.0"
+		app_ver = "5.7.0"
 	ver_lbl.text = "v%s · HI-BIT PIXEL EDITION" % app_ver
 	ver_lbl.add_theme_font_size_override("font_size", 11)
 	ver_lbl.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56, 0.88))
@@ -720,6 +723,7 @@ func _build_title_view() -> void:
 
 func _make_arcade_img_btn(tex_key: String, min_sz: Vector2) -> TextureButton:
 	var tb: TextureButton = TextureButton.new()
+	tb.focus_mode = Control.FOCUS_NONE
 	tb.custom_minimum_size = min_sz
 	tb.ignore_texture_size = true
 	tb.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
@@ -1078,8 +1082,8 @@ func _draw_hud_status_bars() -> void:
 	return
 
 func _on_hud_grid_pressed() -> void:
-	audio.play_named("block", 1.04)
 	open_level_select_modal()
+	audio.play_ui_sfx("block", 1.04)
 
 func _on_hud_next_pressed() -> void:
 	var nxt: int = _cur_lv_id() + 1
@@ -1131,8 +1135,8 @@ func _on_hud_hint_pressed() -> void:
 			"#fde047"
 		)
 		return
-	audio.play_named("hint_popup", 1.02)
 	open_hint_modal()
+	audio.play_ui_sfx("hint_popup", 1.02)
 
 func _build_hud_shop_item_slots() -> void:
 	hud_shop_slots.clear()
@@ -1182,7 +1186,7 @@ func _build_hud_shop_item_slots() -> void:
 
 func _on_hud_shop_pressed() -> void:
 	if active_modal == "options" and options_tab == "shop":
-		close_all_modals()
+		dismiss_active_modal()
 	else:
 		open_options_modal("shop")
 
@@ -1276,7 +1280,6 @@ func _sync_hud_shop_bar() -> void:
 	hud_shop_hbox.reset_size()
 
 func _on_hud_gear_pressed() -> void:
-	audio.play_named("block", 1.0)
 	open_options_modal("config")
 
 func refresh_hud() -> void:
@@ -1592,9 +1595,7 @@ func _get_cur_scroll_val(kind: String) -> float:
 func handle_priority_input(event: InputEvent) -> bool:
 	if standby_mode:
 		if (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) or (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed):
-			standby_mode = false
-			standby_veil.visible = false
-			audio.play_named("coin", 1.06)
+			exit_standby_mode()
 			return true
 		return false
 
@@ -2800,12 +2801,7 @@ func _build_cyber_stage_card(lv_num: int, is_frontier: bool) -> Control:
 	return btn
 
 func _close_hall_or_return() -> void:
-	var p: Dictionary = _player_dict()
-	if in_game and not p.is_empty() and bool(p.get("dead", false)):
-		var dc: String = str(_eng_get("pending_death_cause", "general"))
-		open_death_modal(dc if dc != "" else "general")
-	else:
-		close_all_modals(true)
+	dismiss_active_modal()
 
 # --- 4B. SETTINGS, ACCESSIBILITY, SHOP, ACHIEVEMENTS & CG GALLERY MODAL ---
 func _build_options_modal() -> void:
@@ -2834,14 +2830,9 @@ func _build_options_modal() -> void:
 	hdr.add_child(opt_header_lbl)
 
 	var close_b: Button = _make_icon_slot_button("ui_btn_x", 36.0, Color("#fb7185"))
+	btn_opt_close_x = close_b
 	close_b.pressed.connect(func() -> void:
-		audio.play_named("block", 0.96)
-		var p: Dictionary = _player_dict()
-		if in_game and not p.is_empty() and bool(p.get("dead", false)):
-			var dc: String = str(_eng_get("pending_death_cause", "general"))
-			open_death_modal(dc if dc != "" else "general")
-		else:
-			close_all_modals(true)
+		dismiss_active_modal()
 	)
 	hdr.add_child(close_b)
 
@@ -2853,6 +2844,7 @@ func _build_options_modal() -> void:
 	for tk_var in tab_defs:
 		var tk: String = str(tk_var)
 		var tb: Button = Button.new()
+		tb.focus_mode = Control.FOCUS_NONE
 		tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tb.custom_minimum_size = Vector2(0.0, 34.0)
 		tb.clip_text = true
@@ -2925,6 +2917,7 @@ func _refresh_options_contents() -> void:
 	else:
 		_populate_lore_tab()
 
+	_disable_child_button_focus(opt_body_vbox)
 	call_deferred("_sync_opt_vbox_layout")
 
 func _make_setting_row(icon_key: String, title_txt: String) -> HBoxContainer:
@@ -2962,6 +2955,7 @@ func _register_slider(sl: HSlider) -> void:
 	var sl_w: float = clampf((avail_opt_w - 430.0) * 0.42, 132.0, 196.0)
 	if avail_opt_w >= 760.0:
 		sl_w = maxf(148.0, sl_w)
+	sl.focus_mode = Control.FOCUS_NONE
 	sl.custom_minimum_size = Vector2(roundf(sl_w), 26.0)
 	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	active_sliders.append(sl)
@@ -3428,10 +3422,13 @@ func _populate_shop_tab() -> void:
 		buy_btn.add_theme_font_size_override("font_size", 12)
 		buy_btn.text = _tr("购买+1 (%d)" % price, "BUY +1 (%d)" % price)
 		buy_btn.disabled = save.coins < price
+		buy_btn.focus_mode = Control.FOCUS_NONE
 		buy_btn.pressed.connect(func() -> void:
 			var b_res: Dictionary = shop.buy_one(iid)
 			if bool(b_res.get("ok", false)):
 				audio.play_named("coin", 1.08)
+				_eng_set_if_has("hud_dirty", true)
+				last_hud_sig = ""
 				_refresh_options_contents()
 				refresh_hud()
 			else:
@@ -3454,11 +3451,14 @@ func _populate_shop_tab() -> void:
 		else:
 			use_btn.text = _tr("本局用1个", "USE 1 NOW")
 			use_btn.add_theme_stylebox_override("normal", _make_flat_box(Color("#064e3b"), Color("#4ade80"), 1, 6, 8, 4))
+			use_btn.focus_mode = Control.FOCUS_NONE
 			use_btn.pressed.connect(func() -> void:
 				var cur_p2: Dictionary = _eng_get("player", {})
 				var u_res: Dictionary = shop.consume_for_current_stage(iid, cur_p2, in_game)
 				if bool(u_res.get("ok", false)):
 					audio.play_named("shield_up", 1.08)
+					_eng_set_if_has("hud_dirty", true)
+					last_hud_sig = ""
 					_refresh_options_contents()
 					refresh_hud()
 				else:
@@ -3838,13 +3838,8 @@ func _build_hint_modal() -> void:
 
 	var close_hb: Button = _make_icon_slot_button("ui_btn_x", 34.0, Color("#fb7185"))
 	close_hb.pressed.connect(func() -> void:
-		audio.play_named("block", 0.96)
-		var p: Dictionary = _player_dict()
-		if in_game and not p.is_empty() and bool(p.get("dead", false)):
-			var dc: String = str(_eng_get("pending_death_cause", "general"))
-			open_death_modal(dc if dc != "" else "general")
-		else:
-			close_all_modals(true)
+		audio.play_ui_sfx("block", 0.96)
+		dismiss_active_modal()
 	)
 	hdr.add_child(close_hb)
 
@@ -4517,16 +4512,16 @@ func _build_exit_modal() -> void:
 	vb.add_child(brow)
 
 	btn_exit_standby = Button.new()
+	btn_exit_standby.focus_mode = Control.FOCUS_NONE
 	btn_exit_standby.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_exit_standby.custom_minimum_size = Vector2(108.0, 38.0)
 	btn_exit_standby.pressed.connect(func() -> void:
-		close_all_modals(false)
-		standby_mode = true
-		standby_veil.visible = true
+		enter_standby_mode()
 	)
 	brow.add_child(btn_exit_standby)
 
 	btn_exit_quit = Button.new()
+	btn_exit_quit.focus_mode = Control.FOCUS_NONE
 	btn_exit_quit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_exit_quit.custom_minimum_size = Vector2(108.0, 38.0)
 	btn_exit_quit.add_theme_stylebox_override("normal", _make_flat_box(Color("#4c0519"), Color("#fb7185"), 2, 8, 10, 6))
@@ -4536,25 +4531,25 @@ func _build_exit_modal() -> void:
 	brow.add_child(btn_exit_quit)
 
 	btn_exit_cancel = Button.new()
+	btn_exit_cancel.focus_mode = Control.FOCUS_NONE
 	btn_exit_cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn_exit_cancel.custom_minimum_size = Vector2(96.0, 38.0)
 	btn_exit_cancel.pressed.connect(func() -> void:
-		audio.play_named("block", 1.0)
-		close_all_modals(true)
+		audio.play_ui_sfx("block", 1.0)
+		dismiss_active_modal()
 	)
 	brow.add_child(btn_exit_cancel)
 
 func _build_standby_veil() -> void:
 	standby_veil = Button.new()
+	standby_veil.focus_mode = Control.FOCUS_NONE
 	standby_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	standby_veil.add_theme_stylebox_override("normal", _make_flat_box(Color(0.0, 0.01, 0.04, 0.96), Color.TRANSPARENT, 0, 0, 0, 0))
 	standby_veil.add_theme_stylebox_override("hover", _make_flat_box(Color(0.0, 0.01, 0.04, 0.96), Color.TRANSPARENT, 0, 0, 0, 0))
 	standby_veil.text = "◈ STANDBY MODE · 轻触屏幕任意位置唤醒哥查德"
 	standby_veil.visible = false
 	standby_veil.pressed.connect(func() -> void:
-		standby_mode = false
-		standby_veil.visible = false
-		audio.play_named("coin", 1.06)
+		exit_standby_mode()
 	)
 	add_child(standby_veil)
 
@@ -4564,7 +4559,81 @@ func _build_standby_veil() -> void:
 func is_modal_open() -> bool:
 	return active_modal != "" or standby_mode
 
+func is_audio_hard_paused() -> bool:
+	return standby_mode or (active_modal == "options") or (in_game and (active_modal in ["options", "hint", "hall", "exit"]))
+
+func is_audio_ui_silenced() -> bool:
+	return standby_mode or (active_modal == "options")
+
+func _sync_audio_pause_now() -> void:
+	if audio != null and audio.has_method("set_hard_pause_mode"):
+		audio.set_hard_pause_mode(is_audio_hard_paused(), is_audio_ui_silenced())
+
+func _release_gui_focus_safe() -> void:
+	if is_inside_tree() and get_viewport() != null:
+		var f_own: Control = get_viewport().gui_get_focus_owner()
+		if f_own != null:
+			f_own.release_focus()
+
+func _disable_child_button_focus(root_n: Node) -> void:
+	if root_n == null:
+		return
+	for ch in root_n.get_children():
+		if ch is BaseButton or ch is Slider:
+			(ch as Control).focus_mode = Control.FOCUS_NONE
+		_disable_child_button_focus(ch)
+
+func enter_standby_mode() -> void:
+	close_all_modals(true)
+	standby_mode = true
+	if standby_veil != null:
+		standby_veil.visible = true
+	swipe_down_hold_timer = 0.0
+	clear_touch_inputs()
+	_release_gui_focus_safe()
+	_sync_audio_pause_now()
+
+func exit_standby_mode() -> void:
+	standby_mode = false
+	if standby_veil != null:
+		standby_veil.visible = false
+	swipe_down_hold_timer = 0.0
+	clear_touch_inputs()
+	_release_gui_focus_safe()
+	_restore_frozen_hud_toasts_after_modal()
+	_sync_audio_pause_now()
+	if audio != null:
+		audio.play_ui_sfx("coin", 1.06)
+	if in_game:
+		last_hud_sig = ""
+		refresh_hud()
+
+func _restore_frozen_hud_toasts_after_modal() -> void:
+	if toast_is_modal_ui:
+		toast_is_modal_ui = false
+		if not saved_gameplay_toast.is_empty():
+			toast_text = str(saved_gameplay_toast.get("text", ""))
+			toast_icon_key = str(saved_gameplay_toast.get("icon", "ui_hint"))
+			toast_color = saved_gameplay_toast.get("color", Color("#00f5ff"))
+			toast_timer = float(saved_gameplay_toast.get("timer", 0.0))
+			saved_gameplay_toast.clear()
+			if toast_timer > 0.0 and fx_toast_panel != null:
+				fx_toast_icon.texture = _tex(toast_icon_key)
+				fx_toast_lbl.text = toast_text
+				fx_toast_lbl.add_theme_color_override("font_color", toast_color)
+				fx_toast_panel.offset_top = 60.0 if _has_active_boss_bar() else 12.0
+				fx_toast_panel.offset_bottom = fx_toast_panel.offset_top + 32.0
+				fx_toast_panel.add_theme_stylebox_override("panel", _make_flat_box(Color(0.04, 0.08, 0.24, 0.90), toast_color, 1, 12, 10, 3))
+				fx_toast_panel.visible = true
+		else:
+			toast_timer = 0.0
+			if fx_toast_panel != null:
+				fx_toast_panel.visible = false
+	if banner_timer > 0.0 and toast_timer <= 0.0 and special_banner_panel != null:
+		special_banner_panel.visible = true
+
 func close_all_modals(_clear_pads: bool = true) -> void:
+	var was_open: bool = (active_modal != "")
 	active_modal = ""
 	scroll_pointer_down = false
 	scroll_is_dragging = false
@@ -4579,13 +4648,49 @@ func close_all_modals(_clear_pads: bool = true) -> void:
 	clear_panel.visible = false
 	cg_panel.visible = false
 	exit_panel.visible = false
+	swipe_down_hold_timer = 0.0
 	clear_touch_inputs()
+	_release_gui_focus_safe()
+	_restore_frozen_hud_toasts_after_modal()
+	_sync_audio_pause_now()
+	if was_open and in_game:
+		last_hud_sig = ""
+		refresh_hud()
+
+func dismiss_active_modal() -> void:
+	if active_modal == "death" or active_modal == "clear":
+		return
+	if active_modal == "cg":
+		_on_skip_cg_pressed()
+		return
+	var p: Dictionary = _player_dict()
+	if in_game and (not p.is_empty()) and bool(p.get("dead", false)):
+		_eng_set_if_has("death_modal_delay", -1.0)
+		_eng_set_if_has("pending_death_modal_cause", "")
+		var dc: String = str(_eng_get("pending_death_cause", "general"))
+		open_death_modal(dc if dc != "" else "general")
+		return
+	var win_p: Variant = _eng_get("pending_win_result", {})
+	if in_game and typeof(win_p) == TYPE_DICTIONARY and not (win_p as Dictionary).is_empty():
+		var wr: Dictionary = (win_p as Dictionary).duplicate(true)
+		(win_p as Dictionary).clear()
+		var newly_ach: Array[String] = save.retro_sync_achievements() if save != null else []
+		for aid in newly_ach:
+			push_ach_toast(aid)
+		open_clear_modal(wr)
+		return
+	close_all_modals(true)
 
 func _open_exclusive(modal_name: String, panel: PanelContainer) -> void:
 	close_all_modals(true)
+	swipe_down_hold_timer = 0.0
+	clear_touch_inputs()
 	active_modal = modal_name
 	modal_backdrop.visible = true
 	panel.visible = true
+	_disable_child_button_focus(panel)
+	_release_gui_focus_safe()
+	_sync_audio_pause_now()
 	_relayout_responsive_modals(false)
 
 func show_title_screen() -> void:
@@ -4813,6 +4918,8 @@ func show_stage_banner(txt: String, col: Color = Color("#00f5ff"), dur: float = 
 		return
 	fx_toast_panel.visible = false
 	toast_timer = 0.0
+	toast_is_modal_ui = false
+	saved_gameplay_toast.clear()
 	banner_text = txt
 	banner_color = col
 	banner_timer = minf(dur, 1.75)
@@ -4825,8 +4932,21 @@ func show_stage_banner(txt: String, col: Color = Color("#00f5ff"), dur: float = 
 func push_toast(txt: String, icon_key: String = "ui_hint", color_hex: String = "#00f5ff") -> void:
 	if txt == "":
 		return
-	special_banner_panel.visible = false
-	banner_timer = 0.0
+	if is_modal_open():
+		if toast_timer > 0.0 and (not toast_is_modal_ui) and saved_gameplay_toast.is_empty():
+			saved_gameplay_toast = {
+				"text": toast_text,
+				"icon": toast_icon_key,
+				"color": toast_color,
+				"timer": toast_timer
+			}
+		toast_is_modal_ui = true
+		special_banner_panel.visible = false
+	else:
+		toast_is_modal_ui = false
+		saved_gameplay_toast.clear()
+		special_banner_panel.visible = false
+		banner_timer = 0.0
 	toast_text = txt
 	toast_icon_key = icon_key
 	toast_color = Color(color_hex)
@@ -4858,14 +4978,18 @@ func push_ach_toast(ach_id: String) -> void:
 	ach_toast_panel.visible = true
 
 func step_ui(dt: float) -> void:
-	anim_time += dt
-	if title_view.visible:
-		title_bg_view.step_anim(dt)
-		title_logo_tex.position.y = title_logo_base_y + sin(anim_time * 2.15) * 4.5
+	var settings_or_standby: bool = standby_mode or (active_modal == "options")
+	var freeze_gameplay_hud: bool = settings_or_standby or (in_game and is_modal_open())
 
-	if active_modal == "hint":
+	if not freeze_gameplay_hud:
+		anim_time += dt
+		if title_view.visible:
+			title_bg_view.step_anim(dt)
+			title_logo_tex.position.y = title_logo_base_y + sin(anim_time * 2.15) * 4.5
+
+	if active_modal == "hint" and (not standby_mode):
 		hint_blueprint.step_anim(dt)
-	elif active_modal == "clear":
+	elif active_modal == "clear" and (not standby_mode):
 		clear_medal_anim_t += dt
 		while clear_star_chime_idx < clear_earned_stars and clear_medal_anim_t >= (0.12 + float(clear_star_chime_idx) * 0.15):
 			audio.play_named("coin", 1.00 + float(clear_star_chime_idx) * 0.085)
@@ -4875,7 +4999,7 @@ func step_ui(dt: float) -> void:
 
 	# Subpixel kinetic inertia coasting for SmoothScrollBox (`options`, `hint`, `chapters`)
 	var spair: Array = _get_active_scroll_pair()
-	if not spair.is_empty() and not scroll_is_dragging and absf(scroll_velocity_y) > 4.0:
+	if (not standby_mode) and (not spair.is_empty()) and (not scroll_is_dragging) and absf(scroll_velocity_y) > 4.0:
 		var s_kind: String = str(spair[2])
 		var cur_y_step: float = _get_cur_scroll_val(s_kind)
 		_apply_smooth_scroll(s_kind, cur_y_step + scroll_velocity_y * dt)
@@ -4883,58 +5007,61 @@ func step_ui(dt: float) -> void:
 		if absf(scroll_velocity_y) <= 4.0:
 			scroll_velocity_y = 0.0
 
-	if swipe_down_hold_timer > 0.0:
+	if (not freeze_gameplay_hud) and swipe_down_hold_timer > 0.0:
 		swipe_down_hold_timer = maxf(0.0, swipe_down_hold_timer - dt)
 		if swipe_down_hold_timer <= 0.0:
 			_recompute_touch_actions()
 			if touch_overlay != null:
 				touch_overlay.queue_redraw()
 
-	if banner_timer > 0.0:
+	if (not freeze_gameplay_hud) and banner_timer > 0.0:
 		banner_timer = maxf(0.0, banner_timer - dt)
 		if banner_timer <= 0.0:
 			special_banner_panel.visible = false
 
-	if toast_timer > 0.0:
+	if toast_timer > 0.0 and ((not freeze_gameplay_hud) or toast_is_modal_ui):
 		toast_timer = maxf(0.0, toast_timer - dt)
 		if toast_timer <= 0.0:
 			fx_toast_panel.visible = false
+			if toast_is_modal_ui:
+				_restore_frozen_hud_toasts_after_modal()
 
-	if ach_toast_timer > 0.0:
+	if (not settings_or_standby) and ach_toast_timer > 0.0:
 		ach_toast_timer = maxf(0.0, ach_toast_timer - dt)
 		if ach_toast_timer <= 0.0:
 			ach_toast_panel.visible = false
 
-	# Step Accessibility Audio-Visual Subtitles & Sync from EventBus if present
-	var eb: Variant = _eng_get("event_bus", null)
-	if eb != null and typeof(eb) == TYPE_OBJECT and (eb as Object).has_method("get_active_captions"):
-		if (eb as Object).has_method("step_captions"):
-			(eb as Object).call("step_captions", dt)
-		var eb_caps: Variant = (eb as Object).call("get_active_captions")
-		if typeof(eb_caps) == TYPE_ARRAY:
-			for ec_v in (eb_caps as Array):
-				if typeof(ec_v) == TYPE_DICTIONARY:
-					var ec: Dictionary = ec_v
-					push_visual_subtitle(
-						str(ec.get("zh", "")),
-						str(ec.get("en", "")),
-						str(ec.get("icon", "ui_audio")),
-						str(ec.get("color", "#00f5ff")),
-						"chime",
-						float(ec.get("life", 1.2)),
-						str(ec.get("tag", "eb"))
-					)
+	# Step Accessibility Audio-Visual Subtitles & Sync from EventBus strictly when gameplay is NOT paused!
+	if in_game and (not is_modal_open()):
+		var eb: Variant = _eng_get("event_bus", null)
+		if eb != null and typeof(eb) == TYPE_OBJECT and (eb as Object).has_method("get_active_captions"):
+			if (eb as Object).has_method("step_captions"):
+				(eb as Object).call("step_captions", dt)
+			var eb_caps: Variant = (eb as Object).call("get_active_captions")
+			if typeof(eb_caps) == TYPE_ARRAY:
+				for ec_v in (eb_caps as Array):
+					if typeof(ec_v) == TYPE_DICTIONARY:
+						var ec: Dictionary = ec_v
+						push_visual_subtitle(
+							str(ec.get("zh", "")),
+							str(ec.get("en", "")),
+							str(ec.get("icon", "ui_audio")),
+							str(ec.get("color", "#00f5ff")),
+							"chime",
+							float(ec.get("life", 1.2)),
+							str(ec.get("tag", "eb"))
+						)
 
-	if not active_subtitles.is_empty():
-		for si in range(active_subtitles.size() - 1, -1, -1):
-			var sd: Dictionary = active_subtitles[si]
-			sd["life"] = float(sd.get("life", 0.0)) - dt
-			if float(sd["life"]) <= 0.0:
-				active_subtitles.remove_at(si)
-		if subtitle_overlay_canvas != null:
-			subtitle_overlay_canvas.queue_redraw()
+		if not active_subtitles.is_empty():
+			for si in range(active_subtitles.size() - 1, -1, -1):
+				var sd: Dictionary = active_subtitles[si]
+				sd["life"] = float(sd.get("life", 0.0)) - dt
+				if float(sd["life"]) <= 0.0:
+					active_subtitles.remove_at(si)
+			if subtitle_overlay_canvas != null:
+				subtitle_overlay_canvas.queue_redraw()
 
-	if in_game and active_modal == "":
+	if in_game and (not is_modal_open()):
 		var p_chk: Dictionary = _player_dict()
 		var need_refresh: bool = bool(_eng_get("hud_dirty", false))
 		if float(_eng_get("timer_left", -1.0)) >= 0.0:

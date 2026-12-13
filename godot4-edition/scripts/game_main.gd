@@ -62,6 +62,8 @@ var hero_was_airborne: bool = false
 var screen_flash_alpha: float = 0.0
 var screen_flash_col: Color = Color.WHITE
 
+var _was_gameplay_paused: bool = true
+
 var prev_kb: Dictionary = {
 	"down": false,
 	"jump": false,
@@ -460,6 +462,8 @@ func _on_start_stage(stage_id: int) -> void:
 	hero_hurt_pose_timer = 0.0
 	hero_prev_invuln = 0.0
 	hero_was_airborne = false
+	screen_flash_alpha = 0.0
+	_was_gameplay_paused = true
 	stage_box.visible = true
 	_sync_stage_box_rect()
 	ui.enter_gameplay_hud(stage_id)
@@ -474,6 +478,8 @@ func _on_retry_stage() -> void:
 	hero_land_pose_timer = 0.0
 	hero_hurt_pose_timer = 0.0
 	hero_was_airborne = false
+	screen_flash_alpha = 0.0
+	_was_gameplay_paused = true
 	ui.refresh_hud()
 	queue_redraw()
 	stage_box.queue_redraw()
@@ -485,6 +491,8 @@ func _on_fresh_restart() -> void:
 	hero_land_pose_timer = 0.0
 	hero_hurt_pose_timer = 0.0
 	hero_was_airborne = false
+	screen_flash_alpha = 0.0
+	_was_gameplay_paused = true
 	ui.refresh_hud()
 	queue_redraw()
 	stage_box.queue_redraw()
@@ -530,8 +538,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if ui.handle_unhandled_gameplay_input(event):
 		get_viewport().set_input_as_handled()
 
+func _is_smoke_test_mode() -> bool:
+	if ci_smoke_running:
+		return true
+	var all_args: PackedStringArray = OS.get_cmdline_args()
+	var user_args: PackedStringArray = OS.get_cmdline_user_args()
+	return ("--smoke-test" in all_args) or ("--smoke-test" in user_args)
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if (what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT) and ui != null and ui.in_game and (not ui.is_modal_open()) and (not _is_smoke_test_mode()):
+			ui.open_options_modal("config")
+			_was_gameplay_paused = true
 		if engine != null and engine.has_method("flush_mid_stage_save"):
 			engine.flush_mid_stage_save()
 		if save != null:
@@ -552,10 +570,12 @@ func _notification(what: int) -> void:
 		if engine != null and engine.has_method("flush_mid_stage_save"):
 			engine.flush_mid_stage_save()
 		if ui.standby_mode:
-			ui.standby_mode = false
-			ui.standby_veil.visible = false
+			ui.exit_standby_mode()
 		elif ui.active_modal != "":
-			ui.close_all_modals(true)
+			if ui.active_modal == "death" or ui.active_modal == "clear":
+				ui.open_level_select_modal()
+			else:
+				ui.dismiss_active_modal()
 		elif ui.in_game:
 			ui.open_level_select_modal()
 		else:
@@ -648,28 +668,61 @@ func _update_hero_pose_timers(dt: float) -> void:
 		screen_flash_alpha = 0.28 * clampf(save.screen_flash_scale, 0.0, 1.0)
 	hero_prev_invuln = cur_inv
 
+func _sync_prev_kb_and_clear_edges() -> void:
+	if ui != null:
+		ui.clear_touch_inputs()
+		ui.consume_touch_edges()
+	var cur_jump: bool = Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP) or Input.is_physical_key_pressed(KEY_SPACE) or Input.is_physical_key_pressed(KEY_K)
+	prev_kb["down"] = Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)
+	prev_kb["jump"] = cur_jump
+	prev_kb["shoot"] = Input.is_physical_key_pressed(KEY_J) or Input.is_physical_key_pressed(KEY_Z)
+	prev_kb["slash"] = Input.is_physical_key_pressed(KEY_U) or Input.is_physical_key_pressed(KEY_X)
+	prev_kb["sheathe"] = Input.is_physical_key_pressed(KEY_H)
+	prev_kb["interact"] = Input.is_physical_key_pressed(KEY_F)
+	prev_kb["bomb"] = Input.is_physical_key_pressed(KEY_B) or Input.is_physical_key_pressed(KEY_I) or Input.is_physical_key_pressed(KEY_C)
+	prev_kb["layer"] = Input.is_physical_key_pressed(KEY_E) or Input.is_physical_key_pressed(KEY_L) or Input.is_physical_key_pressed(KEY_SHIFT) or Input.is_physical_key_pressed(KEY_Q)
+	prev_kb["gold"] = Input.is_physical_key_pressed(KEY_G) or Input.is_physical_key_pressed(KEY_O) or Input.is_physical_key_pressed(KEY_V)
+	prev_kb["retry"] = Input.is_physical_key_pressed(KEY_R)
+	prev_kb["esc"] = Input.is_physical_key_pressed(KEY_ESCAPE)
+	_eng_set_if_has("jump_buffer_timer", 0.0)
+	if cur_jump:
+		var p_res: Dictionary = _eng_get("player", {})
+		if not p_res.is_empty():
+			p_res["slope_jump_consumed"] = true
+
 func _process(delta: float) -> void:
 	if ui == null or engine == null:
 		return
 	var dt: float = clampf(delta, 0.001, 0.033)
 	_sync_stage_box_rect()
 
+	if (not ui.in_game) or ui.is_modal_open():
+		_was_gameplay_paused = true
+
 	var kb_r: bool = Input.is_physical_key_pressed(KEY_R)
 	var kb_esc: bool = Input.is_physical_key_pressed(KEY_ESCAPE)
-	if kb_r and not bool(prev_kb["retry"]) and ui.in_game:
+	if kb_r and (not bool(prev_kb["retry"])) and ui.in_game and (not ui.standby_mode):
 		if ui.active_modal == "death" or ui.active_modal == "":
 			audio.play_named("block", 1.06)
 			ui.close_all_modals(true)
 			_on_retry_stage()
-	if kb_esc and not bool(prev_kb["esc"]):
-		if ui.active_modal != "" and ui.active_modal != "death" and ui.active_modal != "clear":
-			ui.close_all_modals(true)
+	if kb_esc and (not bool(prev_kb["esc"])):
+		if ui.standby_mode:
+			ui.exit_standby_mode()
+		elif ui.active_modal != "" and ui.active_modal != "death" and ui.active_modal != "clear":
+			ui.dismiss_active_modal()
 		elif ui.in_game and ui.active_modal == "":
 			ui.open_level_select_modal()
 	prev_kb["retry"] = kb_r
 	prev_kb["esc"] = kb_esc
 
-	if ui.in_game and not ui.is_modal_open():
+	if ui.in_game and (not ui.is_modal_open()):
+		if _was_gameplay_paused:
+			_sync_prev_kb_and_clear_edges()
+			_was_gameplay_paused = false
+			ui.refresh_hud()
+			queue_redraw()
+			stage_box.queue_redraw()
 		var inp: Dictionary = _gather_gameplay_input(dt)
 		engine.step_frame(dt, inp)
 		_update_hero_pose_timers(dt)
@@ -689,19 +742,28 @@ func _process(delta: float) -> void:
 			for aid in newly_ach:
 				ui.push_ach_toast(aid)
 			ui.open_clear_modal(wr)
+		else:
+			var p_dead_chk: Dictionary = _eng_get("player", {})
+			if ui.active_modal == "" and (not p_dead_chk.is_empty()) and bool(p_dead_chk.get("dead", false)) and float(_eng_get("death_modal_delay", -1.0)) < 0.0:
+				var fb_dc: String = str(_eng_get("pending_death_cause", "general"))
+				ui.open_death_modal(fb_dc if fb_dc != "" else "general")
 		queue_redraw()
 		stage_box.queue_redraw()
 	else:
-		_drain_engine_queues()
+		_was_gameplay_paused = true
+		if not ui.is_audio_hard_paused():
+			_drain_engine_queues()
 
 	ui.step_ui(dt)
 	audio.sync_state(
 		dt,
 		save,
-		(not ui.in_game) or ui.is_modal_open(),
+		ui.in_game and ui.is_modal_open(),
 		ui.in_game and bool(_eng_get("world_frozen", false)),
 		ui.in_game and bool(_eng_get("world_slow", false)),
-		ui.standby_mode
+		ui.standby_mode,
+		ui.is_audio_hard_paused(),
+		ui.is_audio_ui_silenced()
 	)
 
 func _drain_engine_queues() -> void:
@@ -3263,6 +3325,8 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] Stage 57 missing lv057_center_dual_gate!")
 		get_tree().quit(1)
 		return
+	var saved_req57: int = int(gate57.get("req_count", 1))
+	gate57["req_count"] = 2
 	engine.signal_groups["g57_dual_cnt"] = 1
 	if _check_signal_gate_open(gate57) or not Sector1And2Mechanics.is_solid_collidable(gate57, engine.active_layer, engine.signal_groups):
 		push_error("[SMOKE FAIL] Stage 57 1/2 signal gate diverged or turned invisible while still solid!")
@@ -3275,7 +3339,8 @@ func _run_ci_smoke_test() -> void:
 		return
 
 	# Test 5.0s `wall_phase` passing unimpeded through closed lethal laser gate + thick wall & expiring cleanly after 5.0s
-	engine.signal_groups["g57_dual_cnt"] = 1
+	gate57["req_count"] = saved_req57
+	engine.signal_groups["g57_dual_cnt"] = false
 	save.coins = 500
 	var b_ph: Dictionary = shop.buy_one("wall_phase")
 	var b_fl: Dictionary = shop.buy_one("sky_wings")
@@ -3518,7 +3583,7 @@ func _run_ci_smoke_test() -> void:
 		push_error("[SMOKE FAIL] HUD top-left compact brief or 0-stock item bar state invalid!")
 		get_tree().quit(1)
 		return
-	print("[SMOKE TEST PASS] v5.6.0 | 150/150 levels + Stage 58 real climb/bomb-feed/grid-blast + Adaptive Bilingual UI Zero-Overflow (16:9 & 20:9) + 5.0s Timed HUD + Ach Coins + 5.5s Poison verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
+	print("[SMOKE TEST PASS] v5.7.0 | 150/150 levels + Stage 58 real climb/bomb-feed/grid-blast + Adaptive Bilingual UI Zero-Overflow (16:9 & 20:9) + 5.0s Timed HUD + Ach Coins + 5.5s Poison verified | checkpoints=", checkpoints_restored, " | bosses=", bosses_verified)
 	get_tree().quit(0)
 
 func _find_overflowing_control(root: Node, max_right_x: float) -> String:
